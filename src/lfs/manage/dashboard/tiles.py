@@ -69,7 +69,12 @@ def _reviews_to_moderate(request: HttpRequest) -> Mapping[str, object]:
 
 
 def _out_of_stock(request: HttpRequest) -> Mapping[str, object]:
-    return {"count": stock.get_products_out_of_stock()}
+    total = stock.count_out_of_stock()
+    return {
+        "managed": total is not None,
+        "products": stock.get_out_of_stock() if total else [],
+        "total": total or 0,
+    }
 
 
 def _due_rating_mails(request: HttpRequest) -> Mapping[str, object]:
@@ -136,6 +141,7 @@ def _low_stock(request: HttpRequest) -> Mapping[str, object]:
     threshold = get_low_stock_threshold(request.user)
     return {
         "products": stock.get_low_stock(threshold),
+        "total": stock.count_low_stock(threshold),
         "threshold": threshold,
         "max_threshold": MAX_LOW_STOCK_THRESHOLD,
     }
@@ -196,6 +202,8 @@ TILES: list[Tile] = [
         _SNIPPETS + "out_of_stock.html",
         _out_of_stock,
         default=True,
+        width=2,
+        height=2,
     ),
     Tile(
         "due-rating-mails",
@@ -210,6 +218,7 @@ TILES: list[Tile] = [
         _SNIPPETS + "quick_links.html",
         _quick_links,
         default=True,
+        height=2,
     ),
     Tile(
         "revenue-today",

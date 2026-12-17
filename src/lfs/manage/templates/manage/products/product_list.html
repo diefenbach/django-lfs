@@ -36,12 +36,22 @@
             <main class="col-12 col-md p-4 pt-3 scrollable-content">
                 {% translate "Product overview" context "manage" as header_section %}
                 {% page_header section=header_section count=products_page.paginator.count %}{% endpage_header %}
+                {% if stock_summary %}
+                <p class="mb-2 text-body-secondary">
+                    {% if stock_summary.kind == "out" %}
+                    <i class="bi bi-x-circle text-danger me-1" aria-hidden="true"></i>{% blocktranslate context "manage" with articles=stock_summary.articles|floatformat:"0g" products=stock_summary.products|floatformat:"0g" %}Out of stock: {{ articles }} articles in {{ products }} products{% endblocktranslate %}
+                    {% else %}
+                    <i class="bi bi-exclamation-triangle text-warning me-1" aria-hidden="true"></i>{% blocktranslate context "manage" with articles=stock_summary.articles|floatformat:"0g" products=stock_summary.products|floatformat:"0g" threshold=stock_summary.threshold %}Low stock (up to {{ threshold }}): {{ articles }} articles in {{ products }} products{% endblocktranslate %}
+                    {% endif %}
+                </p>
+                {% endif %}
                 <!-- Products Table -->
                 {% if products_with_data %}
                     <div class="card shadow" style="height: calc(100vh - 160px);">
                         <div class="card-body overflow-y-auto">
                             <div class="table-responsive">
-                                <table class="table table-striped table-hover mb-0">
+                                {# Filtered by stock, the variants stand under their products: stripes would run across them. #}
+                                <table class="table {% if not stock_summary %}table-striped {% endif %}table-hover mb-0">
                                     <thead>
                                         <tr>
                                             <th>{% translate "Image" context "manage" %}</th>

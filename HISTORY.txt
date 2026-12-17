@@ -1,6 +1,27 @@
 HISTORY
 =======
 
+1.19.2 (unreleased)
+===================
+
+Added
+
+* ``lfs.catalog.stock`` has ``out_of_stock()``, ``get_out_of_stock()``, ``count_out_of_stock()``,
+  ``count_low_stock()`` and ``get_stock_variants()``, so add-ons count and list stock as the dashboard does.
+
+Changed
+
+* The dashboard tile ``Out of stock`` lists the products and variants out of stock (8 rows, each variant on its own
+  with its options, linked to it) instead of showing only their number, and counts them all in its header; it is
+  two columns wide and two rows high by default, and ``Quick links`` two rows high. ``Low stock`` lists 8 rows
+  instead of 10, names a variant with its options and counts them all in its header. Both tiles lead with ``Show
+  all`` to the product list filtered by their stock. Customized dashboards keep their layout (see the upgrade notes).
+* The product list filtered by ``Out of stock`` or ``Low stock`` shows under each product with variants the variants
+  the filter finds (options, stock amount, linked to the variant), how many of its variants these are, and above the
+  list how many articles in how many products the filter finds.
+* Inactive products and variants no longer count as out of stock: in the tile ``Out of stock``, the greeting and the
+  product list's filter.
+
 1.19.1 (2026-12-16)
 ===================
 

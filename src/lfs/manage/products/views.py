@@ -36,10 +36,11 @@ from lfs.catalog.settings import (
     PROPERTY_VALUE_TYPE_DEFAULT,
     PROPERTY_VALUE_TYPE_DISPLAY,
 )
+from lfs.catalog import stock
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.manage.dashboard.tiles import get_low_stock_threshold
 from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
-from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE, LoadOnScrollMixin, get_page
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE, LoadOnScrollMixin, get_page, is_rows_request
 from lfs.manage.mixins import DirectDeleteMixin
 from lfs.manage.product_lists import offered_products
 from lfs.manage.products.services import ProductFilterService
@@ -110,14 +111,19 @@ class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         product_filters = self.request.session.get(PRODUCT_LIST_FILTERS, {})
 
         # Filter products
+        threshold = get_low_stock_threshold(self.request.user)
         queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT)
         filtered_products = PRODUCT_ORDERING.apply(
-            filter_service.filter_products(
-                queryset, product_filters, low_stock_threshold=get_low_stock_threshold(self.request.user)
-            ),
+            filter_service.filter_products(queryset, product_filters, low_stock_threshold=threshold),
             self.request.session,
         )
         products_page = get_page(self.request, filtered_products, LIST_PAGE_SIZE)
+        stock_filter = _stock_filter(product_filters, threshold)
+        stock_variants = (
+            stock.get_stock_variants(stock_filter["rule"], [product.pk for product in products_page])
+            if stock_filter
+            else {}
+        )
 
         # Enrich products with data
         products_with_data = []
@@ -129,6 +135,7 @@ class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
                 "stock": product.stock_amount if product.manage_stock_amount else None,
                 "active": product.active,
                 "sub_type_display": PRODUCT_TYPE_LOOKUP.get(product.sub_type, product.sub_type),
+                "stock_variants": stock_variants.get(product.pk),
             }
             products_with_data.append(product_data)
 
@@ -151,9 +158,50 @@ class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
                 "products_with_data": products_with_data,
                 "product_filters": product_filters,
                 "filter_form": filter_form,
+                "stock_summary": _stock_summary(stock_filter, products_page.paginator.count)
+                if stock_filter and not is_rows_request(self.request)
+                else None,
             }
         )
         return ctx
+
+
+class _StockFilter(TypedDict):
+    kind: str
+    rule: Q
+    threshold: int
+
+
+class _StockSummary(TypedDict):
+    kind: str
+    articles: int
+    products: int
+    threshold: int
+
+
+def _stock_filter(product_filters: object, threshold: int) -> Optional[_StockFilter]:
+    """The stock rule of the product list's stock filter (``out`` or ``low`` up to ``threshold``), None without."""
+    kind = product_filters.get("stock") if isinstance(product_filters, dict) else None
+    if kind == "out":
+        return {"kind": kind, "rule": stock.out_of_stock(), "threshold": threshold}
+    if kind == "low":
+        return {"kind": kind, "rule": stock.low_stock(threshold), "threshold": threshold}
+    return None
+
+
+def _stock_summary(stock_filter: _StockFilter, products: int) -> _StockSummary:
+    """The line above the list filtered by stock: the articles (products and variants) the filter matches, counted as
+    the dashboard's stock tiles count them, in the ``products`` of the list."""
+    if stock_filter["kind"] == "out":
+        articles = stock.count_out_of_stock() or 0
+    else:
+        articles = stock.count_low_stock(stock_filter["threshold"])
+    return {
+        "kind": stock_filter["kind"],
+        "articles": articles,
+        "products": products,
+        "threshold": stock_filter["threshold"],
+    }
 
 
 class ManageProductsView(PermissionRequiredMixin, RedirectView):

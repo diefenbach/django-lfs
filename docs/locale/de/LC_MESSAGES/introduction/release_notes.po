@@ -24,6 +24,9 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when you upgrade is in :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
+msgid "1.19.2 (unreleased)"
+msgstr "1.19.2 (unveröffentlicht)"
+
 msgid "1.19.1 (2026-12-16)"
 msgstr "1.19.1 (2026-12-16)"
 
@@ -39,6 +42,9 @@ msgstr "1.19.0 (2026-12-16)"
 msgid "Added"
 msgstr "Hinzugefügt"
 
+msgid "``lfs.catalog.stock`` has ``out_of_stock()``, ``get_out_of_stock()``, ``count_out_of_stock()``, ``count_low_stock()`` and ``get_stock_variants()``, so add-ons count and list stock as the dashboard does."
+msgstr "``lfs.catalog.stock`` hat ``out_of_stock()``, ``get_out_of_stock()``, ``count_out_of_stock()``, ``count_low_stock()`` und ``get_stock_variants()``, damit Add-ons den Bestand so zählen und auflisten wie das Dashboard."
+
 msgid "``ProductAttachment`` and ``File`` (the files of a static block) have the properties ``file_type`` (the upper-case extension of the file name, for instance ``PDF``) and ``file_size`` (the size in bytes, or ``None`` if the file is missing on the storage, logged as a warning), so a theme can show type and size without breaking the page for a missing file. ``file_name`` is the name of the stored file and ``display_title`` the title made readable (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) by the new function ``lfs.catalog.models.readable_file_title``."
 msgstr "``ProductAttachment`` und ``File`` (die Dateien eines statischen Blocks) haben die Properties ``file_type`` (die Endung des Dateinamens in Großbuchstaben, zum Beispiel ``PDF``) und ``file_size`` (die Größe in Bytes, oder ``None``, wenn die Datei im Speicher fehlt, als Warnung protokolliert), sodass ein Theme Typ und Größe anzeigen kann, ohne dass eine fehlende Datei die Seite scheitern lässt. ``file_name`` ist der Name der gespeicherten Datei und ``display_title`` der Titel, lesbar gemacht (``MW_Bauplan_2021.pdf`` ergibt ``MW Bauplan 2021``) von der neuen Funktion ``lfs.catalog.models.readable_file_title``."
 
@@ -47,6 +53,15 @@ msgstr "Der Management-Befehl ``clean_file_titles`` gibt Dateien statischer Blö
 
 msgid "Changed"
 msgstr "Geändert"
+
+msgid "The dashboard tile ``Out of stock`` lists the products and variants out of stock (8 rows, each variant on its own with its options, linked to it) instead of showing only their number, and counts them all in its header; it is two columns wide and two rows high by default, and ``Quick links`` two rows high. ``Low stock`` lists 8 rows instead of 10, names a variant with its options and counts them all in its header. Both tiles lead with ``Show all`` to the product list filtered by their stock. Customized dashboards keep their layout (see the upgrade notes)."
+msgstr "Die Dashboard-Kachel ``Nicht vorrätig`` listet die nicht vorrätigen Produkte und Varianten auf (8 Zeilen, jede Variante für sich mit ihren Optionen, verlinkt), statt nur ihre Zahl zu zeigen, und zählt sie alle in ihrem Kopf; sie ist standardmäßig zwei Spalten breit und zwei Zeilen hoch, ``Schnellzugriff`` zwei Zeilen hoch. ``Niedriger Bestand`` listet 8 statt 10 Zeilen, nennt eine Variante mit ihren Optionen und zählt alle in ihrem Kopf. Beide Kacheln führen mit ``Alle anzeigen`` zur Produktliste, gefiltert nach ihrem Bestand. Angepasste Dashboards behalten ihr Layout (siehe die Upgrade-Hinweise)."
+
+msgid "The product list filtered by ``Out of stock`` or ``Low stock`` shows under each product with variants the variants the filter finds (options, stock amount, linked to the variant), how many of its variants these are, and above the list how many articles in how many products the filter finds."
+msgstr "Die nach ``Nicht vorrätig`` oder ``Niedriger Bestand`` gefilterte Produktliste zeigt unter jedem Produkt mit Varianten die Varianten, die der Filter findet (Optionen, Lagerbestand, verlinkt zur Variante), wie viele seiner Varianten das sind, und über der Liste, wie viele Artikel in wie vielen Produkten der Filter findet."
+
+msgid "Inactive products and variants no longer count as out of stock: in the tile ``Out of stock``, the greeting and the product list's filter."
+msgstr "Inaktive Produkte und Varianten zählen nicht mehr als nicht vorrätig: in der Kachel ``Nicht vorrätig``, der Begrüßung und dem Filter der Produktliste."
 
 msgid "The image browser of the text editor loads its images when it opens the first time; before, every management page requested them on load, also pages without a text editor."
 msgstr "Der Bildbrowser des Texteditors lädt seine Bilder, wenn er zum ersten Mal geöffnet wird; bisher hat jede Seite der Verwaltung sie beim Laden abgerufen, auch Seiten ohne Texteditor."

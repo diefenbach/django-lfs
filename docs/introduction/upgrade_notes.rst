@@ -7,6 +7,17 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.19.1 to 1.19.2
+===============================
+
+#. The dashboard tile ``Out of stock`` lists the products and variants out of stock and is two columns wide and two
+   rows high by default, ``Quick links`` two rows high. A dashboard a user has customized keeps its layout, with
+   ``Out of stock`` in its old size of one cell; the user can make it larger in the customize mode (see
+   :ref:`dashboard_management`), or restore the default layout with ``Default``.
+#. Inactive products and variants no longer count as out of stock: in the tile ``Out of stock``, the greeting and the
+   product list's filter ``Out of stock`` (as before for ``Low stock``). ``lfs.catalog.stock.get_low_stock`` names a
+   variant with its options and returns 8 products by default instead of 10.
+
 Upgrading from 1.18.5 to 1.19.0
 ===============================
 

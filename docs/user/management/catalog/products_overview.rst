@@ -35,12 +35,21 @@ Status
     ``Active`` or ``Inactive`` products.
 
 Stock
-    ``Out of stock``: products that manage their stock amount and have a stock amount of zero or less, and products
-    with a variant that does.
+    ``Out of stock``: active products that manage their stock amount and have a stock amount of zero or less, and
+    products with such a variant.
 
     ``Low stock``: the products of the tile ``Low stock`` of the :ref:`dashboard <dashboard_management>`: active
     products that manage their stock amount and have a stock amount from 1 up to the threshold you set at the tile (5
-    until you change it), and products with a variant that does.
+    until you change it), and products with such a variant.
+
+    With a stock filter, a product with variants is followed by the variants the filter finds, indented, each with its
+    options and stock amount; click one to open the variant. Its ``Stock`` column says how many of its variants these
+    are (``2 of 3 variants``). Above the table a line counts the articles (products and variants) the filter finds,
+    as the tiles of the dashboard count them, and the products they belong to (``Out of stock: 33 articles in 13
+    products``).
+
+    .. image:: /images/manage_products_overview_out_of_stock.png
+       :alt: The products overview filtered by Out of stock, with the variants under their product
 
 Click ``Apply`` to filter and ``Reset`` to show all products again. A select set to ``All`` does not filter.
 
