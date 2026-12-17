@@ -7,7 +7,7 @@ Products Overview
 =================
 
 This section describes the products overview (``Catalog / Product overview``): a table of all products, the newest
-first, with ``Image``, ``Name``, ``SKU``, ``Type``, ``Categories``, ``Price``, ``Stock`` and ``Status``. Variants are
+first, with ``Image``, ``Name``, ``SKU``, ``Product type``, ``Categories``, ``Price``, ``Stock`` and ``Status``. Variants are
 not listed; you find them on the :ref:`Variants tab <products_management_variants>` of their product.
 
 .. image:: /images/manage_products_overview.png
