@@ -946,3 +946,46 @@ def category(db):
         slug="test-category",
         position=10,
     )
+
+
+@pytest.fixture
+def sized_product(db):
+    """Makes a product with variants of the property Size, one variant per option, each managing its stock.
+
+    ``sized_product("Shirt", {"S": 0, "M": 3}, active=True)`` returns the product and its variants by option."""
+    from lfs.catalog.models import ProductPropertyValue, Property, PropertyGroup, PropertyOption
+    from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, PROPERTY_SELECT_FIELD, PROPERTY_VALUE_TYPE_VARIANT, VARIANT
+
+    size, _ = Property.objects.get_or_create(
+        name="Size", defaults={"title": "Size", "type": PROPERTY_SELECT_FIELD, "variants": True}
+    )
+    group, _ = PropertyGroup.objects.get_or_create(name="Sizes")
+
+    def make(name: str, stocks: dict[str, float], active: bool = True) -> tuple[Product, dict[str, Product]]:
+        parent = Product.objects.create(
+            name=name, slug=name.lower().replace(" ", "-"), active=active, sub_type=PRODUCT_WITH_VARIANTS
+        )
+        group.products.add(parent)
+        variants = {}
+        for position, (option_name, amount) in enumerate(stocks.items()):
+            option, _ = PropertyOption.objects.get_or_create(property=size, name=option_name)
+            variant = Product.objects.create(
+                slug=f"{parent.slug}-{option_name.lower()}",
+                sub_type=VARIANT,
+                parent=parent,
+                active=True,
+                variant_position=position,
+                manage_stock_amount=True,
+                stock_amount=amount,
+            )
+            ProductPropertyValue.objects.create(
+                product=variant,
+                property=size,
+                property_group=group,
+                value=str(option.id),
+                type=PROPERTY_VALUE_TYPE_VARIANT,
+            )
+            variants[option_name] = variant
+        return parent, variants
+
+    return make

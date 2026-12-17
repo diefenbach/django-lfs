@@ -1,0 +1,13 @@
+{% load i18n %}
+{% comment %}Opens the product list filtered by ``stock`` ("out" or "low", the latter with the user's threshold of the
+tile "Low stock"); the other product filters are cleared.{% endcomment %}
+<form method="post" action="{% url 'lfs_apply_product_filters_list' %}" class="d-inline">
+    {% csrf_token %}
+    <input type="hidden" name="name" value="">
+    <input type="hidden" name="sku" value="">
+    <input type="hidden" name="sub_type" value="">
+    <input type="hidden" name="price_calculator" value="">
+    <input type="hidden" name="status" value="">
+    <input type="hidden" name="stock" value="{{ stock }}">
+    <button type="submit" class="btn btn-outline-primary btn-sm">{% blocktranslate context "manage" with total=total|floatformat:"0g" %}Show all {{ total }}{% endblocktranslate %}<i class="bi bi-chevron-right ms-1" aria-hidden="true"></i></button>
+</form>

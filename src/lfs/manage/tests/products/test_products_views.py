@@ -1727,20 +1727,34 @@ class TestProductList:
 
         assert [r["product"] for r in rows] == [apple]
 
-    def test_the_stock_filter_shows_the_products_that_manage_their_stock_and_have_none_left(self, manager, shop):
-        Product.objects.create(name="Empty", slug="empty", manage_stock_amount=True, stock_amount=0)
-        Product.objects.create(name="Oversold", slug="oversold", manage_stock_amount=True, stock_amount=-2)
-        Product.objects.create(name="Stocked", slug="stocked", manage_stock_amount=True, stock_amount=5)
-        Product.objects.create(name="Unmanaged", slug="unmanaged", manage_stock_amount=False, stock_amount=0)
-        # A product with variants is shown, once, when one of its variants is out of stock.
-        shirt = Product.objects.create(name="Shirt", slug="shirt", sub_type=PRODUCT_WITH_VARIANTS)
-        pants = Product.objects.create(name="Pants", slug="pants", sub_type=PRODUCT_WITH_VARIANTS)
-        for parent, size, amount in [(shirt, "s", 0), (shirt, "m", 0), (shirt, "l", 3), (pants, "m", 2)]:
+    def test_the_stock_filter_shows_the_active_products_that_manage_their_stock_and_have_none_left(self, manager, shop):
+        for name, amount, managed, active in [
+            ("Empty", 0, True, True),
+            ("Oversold", -2, True, True),
+            ("Stocked", 5, True, True),
+            ("Unmanaged", 0, False, True),
+            ("Inactive", 0, True, False),  # not offered, so not missing in the shop either
+        ]:
+            Product.objects.create(
+                name=name, slug=name.lower(), manage_stock_amount=managed, stock_amount=amount, active=active
+            )
+        # A product with variants is shown, once, when one of its variants is out of stock, and only while active.
+        shirt = Product.objects.create(name="Shirt", slug="shirt", sub_type=PRODUCT_WITH_VARIANTS, active=True)
+        pants = Product.objects.create(name="Pants", slug="pants", sub_type=PRODUCT_WITH_VARIANTS, active=True)
+        coat = Product.objects.create(name="Coat", slug="coat", sub_type=PRODUCT_WITH_VARIANTS, active=False)
+        for parent, size, amount in [
+            (shirt, "s", 0),
+            (shirt, "m", 0),
+            (shirt, "l", 3),
+            (pants, "m", 2),
+            (coat, "s", 0),
+        ]:
             Product.objects.create(
                 name=f"{parent.name} {size}",
                 slug=f"{parent.slug}-{size}",
                 sub_type=VARIANT,
                 parent=parent,
+                active=True,
                 manage_stock_amount=True,
                 stock_amount=amount,
             )

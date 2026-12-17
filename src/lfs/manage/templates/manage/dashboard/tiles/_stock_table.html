@@ -1,0 +1,22 @@
+{% load i18n %}
+{% comment %}The products of a stock tile, each variant on its own with its properties, linked to the product; a
+name too long for the tile is cut off and shows in full as its tooltip.{% endcomment %}
+<div class="table-responsive">
+    <table class="table table-sm table-hover mb-0">
+        <thead>
+            <tr>
+                <th>{% translate 'Product' context "manage" %}</th>
+                <th class="text-end text-nowrap">{% translate 'Stock amount' context "manage" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            {# The link stretches over the whole row: a click anywhere in it opens the product. #}
+            <tr class="position-relative">
+                <td class="dashboard-name text-truncate"><a class="stretched-link text-decoration-none" href="{% url 'lfs_manage_product_data' product.product_id %}" title="{{ product.name }}">{{ product.name }}</a></td>
+                <td class="text-end">{{ product.stock|floatformat:"-2g" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
