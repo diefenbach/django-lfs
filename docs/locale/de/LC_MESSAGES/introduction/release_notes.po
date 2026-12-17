@@ -63,6 +63,9 @@ msgstr "Die nach ``Nicht vorrätig`` oder ``Niedriger Bestand`` gefilterte Produ
 msgid "Inactive products and variants no longer count as out of stock: in the tile ``Out of stock``, the greeting and the product list's filter."
 msgstr "Inaktive Produkte und Varianten zählen nicht mehr als nicht vorrätig: in der Kachel ``Nicht vorrätig``, der Begrüßung und dem Filter der Produktliste."
 
+msgid "The product list's column of the product type says ``Product type`` (German ``Produktart``) like the product's field and the list's filter; before, it said ``Type`` (``Typ``)."
+msgstr "Die Spalte der Produktart in der Produktliste heißt ``Produktart`` (englisch ``Product type``) wie das Feld des Produkts und der Filter der Liste; bisher hieß sie ``Typ`` (``Type``)."
+
 msgid "The image browser of the text editor loads its images when it opens the first time; before, every management page requested them on load, also pages without a text editor."
 msgstr "Der Bildbrowser des Texteditors lädt seine Bilder, wenn er zum ersten Mal geöffnet wird; bisher hat jede Seite der Verwaltung sie beim Laden abgerufen, auch Seiten ohne Texteditor."
 
