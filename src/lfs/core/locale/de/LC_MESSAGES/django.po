@@ -9375,3 +9375,15 @@ msgctxt "manage"
 msgid "Show all %(total)s"
 msgstr "Alle %(total)s anzeigen"
 
+
+msgctxt "manage"
+msgid "%(count)s of %(total)s variants"
+msgstr "%(count)s von %(total)s Varianten"
+
+msgctxt "manage"
+msgid "Out of stock: %(articles)s articles in %(products)s products"
+msgstr "Nicht vorrätig: %(articles)s Artikel in %(products)s Produkten"
+
+msgctxt "manage"
+msgid "Low stock (up to %(threshold)s): %(articles)s articles in %(products)s products"
+msgstr "Niedriger Bestand (bis %(threshold)s): %(articles)s Artikel in %(products)s Produkten"

@@ -1,6 +1,7 @@
 {% load i18n lfs_tags lfs_manage_tags %}
 {% comment %}A page of the rows of the product list, followed by the loader of the next page
-(manage/snippets/load_more.html).{% endcomment %}
+(manage/snippets/load_more.html). Filtered by stock, a product with variants is followed by the variants the filter
+matches.{% endcomment %}
 {% for product_data in products_with_data %}
 <tr class="product-row" style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_product_data' product_data.product.id %}'">
     <td>
@@ -32,7 +33,9 @@
         {% if product_data.price %}{{ product_data.price|currency:request }}{% else %}–{% endif %}
     </td>
     <td>
-        {% if product_data.stock is not None %}{{ product_data.stock|quantity }}{% else %}<span class="text-muted">∞</span>{% endif %}
+        {% if product_data.stock_variants %}
+            <span class="text-nowrap">{% blocktranslate context "manage" with count=product_data.stock_variants.variants|length total=product_data.stock_variants.total %}{{ count }} of {{ total }} variants{% endblocktranslate %}</span>
+        {% elif product_data.stock is not None %}{{ product_data.stock|quantity }}{% else %}<span class="text-muted">∞</span>{% endif %}
     </td>
     <td>
         {{ product_data.active|active_badge }}
@@ -57,5 +60,17 @@
         </div>
     </td>
 </tr>
+{% for variant in product_data.stock_variants.variants %}
+{# A variant of the product above that the stock filter matches; a click anywhere in the row opens the variant. #}
+<tr class="product-variant-row position-relative small">
+    <td></td>
+    <td colspan="5" class="ps-4 py-1">
+        <i class="bi bi-arrow-return-right text-muted me-1" aria-hidden="true"></i>
+        <a class="stretched-link text-decoration-none" href="{% url 'lfs_manage_product_data' variant.product_id %}">{{ variant.options }}</a>
+    </td>
+    <td class="py-1">{{ variant.stock|quantity }}</td>
+    <td colspan="2"></td>
+</tr>
+{% endfor %}
 {% endfor %}
 {% include "manage/snippets/load_more.html" with page=products_page colspan=9 %}

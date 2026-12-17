@@ -6,6 +6,7 @@ dashboard and add-ons compute their figures with these functions, so they agree.
 """
 
 import datetime
+from collections.abc import Iterable
 from typing import TypedDict
 
 from django.db.models import Case, Count, Max, Q, When
@@ -13,7 +14,7 @@ from django.utils import timezone
 
 from lfs.catalog.models import Product
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
-from lfs.core.templatetags.lfs_seo_tags import variant_name
+from lfs.core.templatetags.lfs_seo_tags import variant_name, variant_options
 from lfs.order.figures import NOT_REVENUE_STATES, revenue_orders
 from lfs.order.models import OrderItem
 
@@ -42,6 +43,21 @@ class StockProduct(TypedDict):
     product_id: int
     name: str
     stock: float
+
+
+class StockVariant(TypedDict):
+    """A variant whose stock runs low or is out, by its options (see ``variant_options``), and its stock amount."""
+
+    product_id: int
+    options: str
+    stock: float
+
+
+class StockVariants(TypedDict):
+    """The variants of a product that a stock rule matches, least stock first, and the number of all its variants."""
+
+    variants: list[StockVariant]
+    total: int
 
 
 def _active_articles() -> Q:
@@ -150,3 +166,28 @@ def get_out_of_stock(limit: int | None = OUT_OF_STOCK_ROWS) -> list[StockProduct
     """Returns the ``limit`` (None: all) products out of stock (see ``out_of_stock``) with the least stock, least
     first (then by name): a variant counts on its own, named with its properties."""
     return _stock_products(out_of_stock(), limit)
+
+
+def get_stock_variants(rule: Q, product_ids: Iterable[int]) -> dict[int, StockVariants]:
+    """Returns, for each of the products ``product_ids`` with a variant that ``rule`` (``out_of_stock()`` or
+    ``low_stock(threshold)``) matches, these variants, least stock first (then in the order of the variants), and the
+    number of all its variants. Products without such a variant are left out."""
+    matched = (
+        Product.objects.filter(rule, sub_type=VARIANT, parent__in=list(product_ids))
+        .select_related("parent")
+        .order_by("stock_amount", "variant_position", "pk")
+    )
+    result: dict[int, StockVariants] = {}
+    for variant in matched:
+        entry = result.setdefault(variant.parent_id, {"variants": [], "total": 0})
+        entry["variants"].append(
+            {
+                "product_id": variant.pk,
+                "options": variant_options(variant) or variant.get_name(),
+                "stock": variant.stock_amount,
+            }
+        )
+    totals = Product.objects.filter(parent__in=list(result)).order_by().values("parent").annotate(n=Count("pk"))
+    for row in totals:
+        result[row["parent"]]["total"] = row["n"]
+    return result
