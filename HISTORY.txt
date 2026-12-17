@@ -1,6 +1,23 @@
 HISTORY
 =======
 
+1.19.4 (unreleased)
+===================
+
+Changed
+
+* The title of a product attachment holds 100 characters instead of 60, like the title of a static block file; an
+  upload is titled after its file name up to 100 characters, and the management's field takes 100 characters
+  instead of 50. ``clean_file_titles`` completes titles that it cut at 60 characters before (see the upgrade
+  notes).
+
+Fixed
+
+* A product with variants showing ``Variant with the cheapest price`` raised a ``RecursionError`` on its product
+  page, its variants' pages and its categories' pages, and when it was saved, if one of its variants was for sale
+  without a for sale price of its own. Such a variant costs the for sale price entered at the product, no longer
+  the for sale price of the product's default variant.
+
 1.19.3 (2026-12-17)
 ===================
 

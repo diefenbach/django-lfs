@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:03+0100\n"
+"POT-Creation-Date: 2026-12-17 17:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -23,6 +23,15 @@ msgstr "Upgrade-Hinweise"
 
 msgid "This page describes the changes you should know about when upgrading LFS to a newer version. The full list of changes is in the :doc:`release_notes`."
 msgstr "Diese Seite beschreibt die Änderungen, die Sie kennen sollten, wenn Sie LFS auf eine neuere Version aktualisieren. Die vollständige Liste der Änderungen steht in den :doc:`release_notes`."
+
+msgid "Upgrading from 1.19.3 to 1.19.4"
+msgstr "Upgrade von 1.19.3 auf 1.19.4"
+
+msgid "A new migration makes the title of a product attachment 100 characters long instead of 60: run ``python manage.py migrate``. Then run ``clean_file_titles`` again, first with ``--dry-run``, so that it completes the titles it cut at 60 characters before: ``python manage.py clean_file_titles --dry-run`` and ``python manage.py clean_file_titles``."
+msgstr "Eine neue Migration macht den Titel eines Anhangs eines Produkts 100 statt 60 Zeichen lang: ``python manage.py migrate`` ausführen. Danach ``clean_file_titles`` erneut ausführen, zuerst mit ``--dry-run``, damit er die Titel vervollständigt, die er zuvor bei 60 Zeichen abgeschnitten hat: ``python manage.py clean_file_titles --dry-run`` und ``python manage.py clean_file_titles``."
+
+msgid "A variant for sale without a for sale price of its own costs the for sale price entered at its product. Before, it cost the for sale price of the product's default variant if that one had its own; check such variants if you relied on that."
+msgstr "Eine Variante im Angebot ohne eigenen Angebotspreis kostet den Angebotspreis, der bei ihrem Produkt eingetragen ist. Bisher kostete sie den Angebotspreis der Standardvariante des Produkts, wenn diese einen eigenen hatte; prüfen Sie solche Varianten, falls Sie sich darauf verlassen haben."
 
 msgid "Upgrading from 1.19.2 to 1.19.3"
 msgstr "Upgrade von 1.19.2 auf 1.19.3"
@@ -586,6 +595,7 @@ msgstr "Führen Sie ``python manage.py migrate`` aus. Migrationen hängen nicht 
 msgid "Review the templates that override LFS templates, above all those of the management interface: it has been rewritten with Bootstrap 5 and htmx."
 msgstr "Prüfen Sie die Templates, die LFS-Templates überschreiben, vor allem die der Verwaltung: Sie wurde mit Bootstrap 5 und htmx neu geschrieben."
 
+#, python-format, python-brace-format
 msgid "The URL name ``lfs_manage_product`` no longer exists. A template that still uses ``{% url 'lfs_manage_product' product.id %}`` (for example a theme's ``lfs/customer/order.html`` with links to the management for superusers) raises ``NoReverseMatch``. Link to a product in the management with ``{% url 'lfs_manage_product_data' product.id %}``, the product's Data tab (``product/<id>/data/`` in the management)."
 msgstr "Den URL-Namen ``lfs_manage_product`` gibt es nicht mehr. Ein Template, das noch ``{% url 'lfs_manage_product' product.id %}`` verwendet (zum Beispiel ``lfs/customer/order.html`` eines Themes mit Links in die Verwaltung für Superuser), löst ``NoReverseMatch`` aus. Verlinken Sie ein Produkt in der Verwaltung mit ``{% url 'lfs_manage_product_data' product.id %}``, dem Reiter Daten des Produkts (``product/<id>/data/`` in der Verwaltung)."
 
@@ -658,3 +668,4 @@ msgstr "Von 0.9 auf 0.10 und höher: LFS verwendet die Migrationen von Django; s
 
 msgid "From 0.5–0.8: upgrade to 0.9 first with its command ``lfs_migrate``, then continue as above."
 msgstr "Von 0.5–0.8: Aktualisieren Sie zuerst auf 0.9 mit dessen Befehl ``lfs_migrate`` und machen Sie dann wie oben weiter."
+

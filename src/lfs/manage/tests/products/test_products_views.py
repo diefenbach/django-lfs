@@ -709,11 +709,11 @@ class TestAttachmentsTab:
 
         response = manager.post(
             url("attachments", product),
-            {"action": "update", "item": [b.id, a.id], f"title-{a.id}": "x" * 60, f"description-{b.id}": "Sheet"},
+            {"action": "update", "item": [b.id, a.id], f"title-{a.id}": "x" * 110, f"description-{b.id}": "Sheet"},
         )
 
-        # The title is cut to 50 characters.
-        assert self.stored(product) == [("b", "Sheet", 10), ("x" * 50, "", 20)]
+        # The title is cut to the 100 characters the field holds.
+        assert self.stored(product) == [("b", "Sheet", 10), ("x" * 100, "", 20)]
         assert messages_of(response) == ["Attachments have been saved."]
 
     def test_lists_the_attachments_in_their_stored_order(self, manager, product, attachments):
@@ -771,6 +771,15 @@ class TestAttachmentsTab:
         assert self.stored(product) == [("a", "", 10), ("b", "", 20), ("Data sheet rose", "", 30)]
         assert product.attachments.get(title="Data sheet rose").file.read() == b"%PDF"
         assert messages_of(response) == ["Attachments have been added."]
+
+    def test_uploading_titles_long_names_in_full_up_to_100_characters(self, manager, product, media_root):
+        name = "Leistungserklaerung_megawood_Barfussdiele_Classic_Plus_Dielen_und_Unterkonstruktion_2024"
+
+        manager.post(url("attachments", product), {"files[]": [SimpleUploadedFile(f"{name}.pdf", b"%PDF")]})
+
+        assert product.attachments.get().title == name.replace("_", " ")
+        html = manager.get(url("attachments", product)).content.decode()
+        assert 'maxlength="100"' in html
 
     def test_lists_each_attachment_with_its_name_as_a_link_and_its_fields(self, manager, product, media_root):
         attachment = ProductAttachment(product=product, title="Care")

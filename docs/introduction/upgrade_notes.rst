@@ -7,6 +7,17 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.19.3 to 1.19.4
+===============================
+
+#. A new migration makes the title of a product attachment 100 characters long instead of 60: run ``python
+   manage.py migrate``. Then run ``clean_file_titles`` again, first with ``--dry-run``, so that it completes the
+   titles it cut at 60 characters before: ``python manage.py clean_file_titles --dry-run`` and ``python manage.py
+   clean_file_titles``.
+#. A variant for sale without a for sale price of its own costs the for sale price entered at its product. Before,
+   it cost the for sale price of the product's default variant if that one had its own; check such variants if you
+   relied on that.
+
 Upgrading from 1.19.2 to 1.19.3
 ===============================
 

@@ -698,7 +698,7 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
             last = product.attachments.aggregate(last=Max("position"))["last"] or 0
             for offset, file_content in enumerate(request.FILES.getlist("files[]"), start=1):
                 att = ProductAttachment(
-                    product=product, title=manage_utils.upload_title(file_content.name, 50), position=last + offset
+                    product=product, title=manage_utils.upload_title(file_content.name, 100), position=last + offset
                 )
                 att.file.save(file_content.name, file_content, save=True)
             # Refresh positions
@@ -711,7 +711,7 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
 
         if request.POST.get("action") == "update":
             attachments = product.attachments.all()
-            if manage_utils.save_sorted_items(attachments, request.POST, {"title": 50, "description": None}):
+            if manage_utils.save_sorted_items(attachments, request.POST, {"title": 100, "description": None}):
                 product_changed.send(product, request=request)
                 messages.success(self.request, pgettext_lazy("manage", "Attachments have been saved."))
             else:
