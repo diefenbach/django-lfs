@@ -7,6 +7,14 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.19.2 to 1.19.3
+===============================
+
+#. ``clean_file_titles`` also completes the titles of static block files and product attachments that were cut to 50
+   characters when they were stored (``MW_Bauplan_20`` gives ``MW Bauplan 2021``). Run it again after upgrading,
+   first with ``--dry-run`` to see what would change: ``python manage.py clean_file_titles --dry-run`` and ``python
+   manage.py clean_file_titles``.
+
 Upgrading from 1.19.1 to 1.19.2
 ===============================
 
@@ -949,6 +957,11 @@ theme and several add-ons are packages of their own.
 
 #. Review the templates that override LFS templates, above all those of the management interface: it has been
    rewritten with Bootstrap 5 and htmx.
+
+#. The URL name ``lfs_manage_product`` no longer exists. A template that still uses ``{% url 'lfs_manage_product'
+   product.id %}`` (for example a theme's ``lfs/customer/order.html`` with links to the management for superusers)
+   raises ``NoReverseMatch``. Link to a product in the management with ``{% url 'lfs_manage_product_data' product.id
+   %}``, the product's Data tab (``product/<id>/data/`` in the management).
 
 #. Check the shop on the copy before you switch: prices, shipping costs, the checkout with every payment method,
    the order mails, and the management interface.

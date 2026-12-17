@@ -94,8 +94,12 @@ clean_file_titles
     Not run by ``lfs_cleanup``. Gives the files of static blocks and the attachments of products uploaded before LFS
     1.19.0 the readable title a new upload gets (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``, see
     ``display_title``). It changes only titles that are still the file name: empty, the name of the stored file, or
-    ending with its extension; titles written by hand stay as they are. The command lists each change (id, old and
-    new title) and prints the counts; ``--dry-run`` only lists them::
+    ending with its extension. It also completes titles that were cut to 50 characters when they were stored
+    (``MW_Bauplan_20``, ``MW Bauplan 20`` or ``MW_Bauplan_2021.pd`` give ``MW Bauplan 2021``): a title that is the
+    start, but not the whole, of the file name, compared in any case and with underscores as spaces. The suffix
+    Django adds to a name already taken (``_aB3xY9z`` or ``_2`` before the extension) does not count as part of the
+    name. Titles written by hand stay as they are. New titles are cut to 60 characters, the length of the field. The
+    command lists each change (id, old and new title) and prints the counts; ``--dry-run`` only lists them::
 
         $ python manage.py clean_file_titles --dry-run
         $ python manage.py clean_file_titles
