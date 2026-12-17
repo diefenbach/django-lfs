@@ -1839,3 +1839,13 @@ class TestProductList:
             "test sku",
             "active",
         )
+
+    def test_names_the_column_of_the_product_type_like_the_field_in_german(self, manager, product, settings):
+        """The column shows the product type; German calls it "Produktart" like the product's field and the list's
+        filter, not "Typ"."""
+        settings.LANGUAGE_CODE = "de"
+
+        header = self.list_page(manager).content.decode().split("<thead>")[1].split("</thead>")[0]
+
+        assert "<th>Produktart</th>" in header
+        assert "<th>Typ</th>" not in header

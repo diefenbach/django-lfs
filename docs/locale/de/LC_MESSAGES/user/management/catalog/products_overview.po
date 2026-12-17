@@ -21,8 +21,8 @@ msgstr ""
 msgid "Products Overview"
 msgstr "Produktübersicht"
 
-msgid "This section describes the products overview (``Catalog / Product overview``): a table of all products, the newest first, with ``Image``, ``Name``, ``SKU``, ``Type``, ``Categories``, ``Price``, ``Stock`` and ``Status``. Variants are not listed; you find them on the :ref:`Variants tab <products_management_variants>` of their product."
-msgstr "Dieser Abschnitt beschreibt die Produktübersicht (``Katalog / Produktübersicht``): eine Tabelle aller Produkte, die neuesten zuerst, mit ``Bild``, ``Name``, ``Artikelnummer``, ``Typ``, ``Kategorien``, ``Preis``, ``Lagerdaten`` und ``Status``. Varianten stehen nicht in der Liste; Sie finden sie im :ref:`Tab Varianten <products_management_variants>` ihres Produkts."
+msgid "This section describes the products overview (``Catalog / Product overview``): a table of all products, the newest first, with ``Image``, ``Name``, ``SKU``, ``Product type``, ``Categories``, ``Price``, ``Stock`` and ``Status``. Variants are not listed; you find them on the :ref:`Variants tab <products_management_variants>` of their product."
+msgstr "Dieser Abschnitt beschreibt die Produktübersicht (``Katalog / Produktübersicht``): eine Tabelle aller Produkte, die neuesten zuerst, mit ``Bild``, ``Name``, ``Artikelnummer``, ``Produktart``, ``Kategorien``, ``Preis``, ``Lagerdaten`` und ``Status``. Varianten stehen nicht in der Liste; Sie finden sie im :ref:`Tab Varianten <products_management_variants>` ihres Produkts."
 
 msgid "The products overview with the filter on the left"
 msgstr "Die Produktübersicht, links der Filter"

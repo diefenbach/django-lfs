@@ -59,7 +59,7 @@
                                             {% include "manage/snippets/sortable_header.html" with url=sort_url column="name" label=sort_label %}
                                             {% url 'lfs_manage_set_product_ordering' 'sku' as sort_url %}{% translate "SKU" context "manage" as sort_label %}
                                             {% include "manage/snippets/sortable_header.html" with url=sort_url column="sku" label=sort_label %}
-                                            <th>{% translate "Type" context "manage" %}</th>
+                                            <th>{% translate "Product type" context "manage" %}</th>
                                             <th>{% translate "Categories" context "manage" %}</th>
                                             {% url 'lfs_manage_set_product_ordering' 'price' as sort_url %}{% translate "Price" context "manage" as sort_label %}
                                             {% include "manage/snippets/sortable_header.html" with url=sort_url column="price" label=sort_label %}

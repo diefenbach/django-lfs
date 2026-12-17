@@ -21,6 +21,8 @@ Changed
   list how many articles in how many products the filter finds.
 * Inactive products and variants no longer count as out of stock: in the tile ``Out of stock``, the greeting and the
   product list's filter.
+* The product list's column of the product type says ``Product type`` (German ``Produktart``) like the product's
+  field and the list's filter; before, it said ``Type`` (``Typ``).
 
 1.19.1 (2026-12-16)
 ===================
