@@ -226,7 +226,7 @@ msgid ""
 "manufacturer of its product."
 msgstr ""
 "Varianten werden nicht angeboten, weil der Shop eine Variante mit dem "
-"Hersteller ihres Produkts zeigt."
+"Hersteller ihres Basisprodukts zeigt."
 
 msgid "Remove products"
 msgstr "Produkte entfernen"
