@@ -177,14 +177,15 @@
   .base-price {
     font-size: 11px;
     color: $theme-muted;
-    margin-top: 5px;
+    margin-top: -2px;
+    line-height: 1.2;
   }
 
   // Close under the price it explains.
   .price-disclaimer {
     font-size: 10px;
     line-height: 1.2;
-    margin-top: 1px;
+    margin-top: 5px;
 
     a {
       color: $theme-muted;
