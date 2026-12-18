@@ -1,7 +1,8 @@
 How to use localized addresses
 ==============================
 
-Address localization is turned on by default in LFS. To turn it off, set this in settings.py::
+Localized addresses show the address form with the fields and labels of the customer's country. Address
+localization is turned on by default in LFS. To turn it off, set this in settings.py::
 
     POSTAL_ADDRESS_L10N = False
 

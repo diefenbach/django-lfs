@@ -2,6 +2,9 @@
 How to add your own payment processor
 =====================================
 
+A payment processor handles the payment of an order for a payment method, for instance by sending the customer to
+the page of a payment provider.
+
 Create an application
 =====================
 

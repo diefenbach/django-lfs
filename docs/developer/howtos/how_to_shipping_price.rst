@@ -2,6 +2,9 @@
 How to add your own shipping price calculator
 =============================================
 
+A shipping price calculator computes the price of a shipping method, which the customer sees in the cart and at
+the checkout.
+
 Create an application
 =====================
 

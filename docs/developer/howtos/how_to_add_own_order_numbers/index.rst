@@ -5,7 +5,8 @@ How to add your own order number generator
 Overview
 ========
 
-The order number generator of LFS is pluggable. A project can replace it with its own.
+The order number generator gives every new order its number. It is pluggable. A project can replace it with its
+own.
 
 See also the :download:`complete example application <country_specific_order_numbers.tar.gz>`, or the default
 implementation of LFS within ``lfs.order_numbers``.

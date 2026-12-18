@@ -4,7 +4,8 @@
 How to add own portlets
 =======================
 
-A :term:`portlet` type is a model that inherits from ``portlets.models.Portlet``. This gives it a ``title``. The model
+Portlets are the boxes beside the main content of a shop page, for instance the cart. A :term:`portlet` type is a
+model that inherits from ``portlets.models.Portlet``. This gives it a ``title``. The model
 renders itself for the shop and offers a form for the management. Once it is registered, the "Add new portlet" card of
 every "Portlets" tab offers it as a tile. LFS's own portlets in ``lfs/portlet/models/`` are the examples to follow.
 

@@ -5,7 +5,7 @@ How to add your own templates
 General
 =======
 
-Templates render the content of products and categories. LFS ships with several default templates. A project can add
+Templates decide how the page of a product or category looks. LFS ships with several default templates. A project can add
 its own.
 
 * All registered templates for categories can be selected in the "View" tab of the :doc:`Category Management

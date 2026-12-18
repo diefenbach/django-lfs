@@ -4,8 +4,6 @@
 How to add a custom product pricing module
 ==========================================
 
-The example below is a price calculator under which logged-in customers pay 10 % less.
-
 A price calculator decides how LFS calculates the price of a product from the price entered in the management
 interface. LFS ships with two calculators:
 
@@ -13,6 +11,8 @@ interface. LFS ships with two calculators:
 * "Price excludes tax" (``lfs.net_price.calculator.NetPriceCalculator``)
 
 Both inherit from ``lfs.plugins.PriceCalculator``.
+
+The example below is a price calculator under which logged-in customers pay 10 % less.
 
 Write the calculator
 ====================

@@ -2,6 +2,9 @@
 How to add your own criteria
 ============================
 
+Criteria decide when something applies in the shop, for instance whether a shipping method is offered for the
+current cart.
+
 In the example criterion, the :term:`shop manager` enters a SKU. An operator decides whether the criterion is valid when the
 product with the entered SKU is in the cart, or when it is not.
 

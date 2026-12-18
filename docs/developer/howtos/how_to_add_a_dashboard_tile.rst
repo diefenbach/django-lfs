@@ -4,7 +4,8 @@
 How to add a dashboard tile
 ===========================
 
-The tiles of the management dashboard are entries in the list ``TILES`` in ``lfs/manage/dashboard/tiles.py``.
+A dashboard tile shows one figure of the shop on the management dashboard, for instance the revenue of the last 30
+days. The tiles are entries in the list ``TILES`` in ``lfs/manage/dashboard/tiles.py``.
 
 Each user lays out the dashboard on a grid of four columns. The user decides which tiles to see, in which cell, and
 how many columns wide. This is stored in ``lfs.manage.models.DashboardSettings``. The dashboard only computes the data
