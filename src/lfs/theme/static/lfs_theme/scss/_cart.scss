@@ -188,7 +188,8 @@ $cart-image-phone: 72px;
 $cart-image-desktop: 120px;
 
 .ci {
-  .cart-item .image {
+  .cart-item .image,
+  .cart-option-icon {
     width: calc(#{$cart-image-phone} + var(--bs-gutter-x));
   }
 
@@ -201,7 +202,8 @@ $cart-image-desktop: 120px;
   }
 
   @media (min-width: 992px) {
-    .cart-item .image {
+    .cart-item .image,
+    .cart-option-icon {
       width: calc(#{$cart-image-desktop} + var(--bs-gutter-x));
     }
 
@@ -233,7 +235,8 @@ $cart-image-desktop: 120px;
   background-color: white;
 }
 
-// Shipping and payment rows of the checkout cart: an icon where the product rows have their image.
+// Discount, shipping and payment rows of the cart and the checkout cart: an icon where the product rows have their
+// image.
 .checkout-cart-icon {
     font-size: 2rem;
     color: var(--bs-secondary-color);

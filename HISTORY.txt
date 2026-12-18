@@ -16,6 +16,7 @@ Changed
 * In the cart overview of the checkout, discounts show a tag icon in front of their name, like shipping and payment
   show a truck and a card.
 * On the thank-you page and the customer's order page, discounts show a tag icon instead of the image placeholder.
+* On the cart page, discounts show a tag icon where the products show their image.
 
 1.19.4 (2026-12-17)
 ===================

@@ -39,6 +39,9 @@ msgstr "In der Warenkorbübersicht der Kasse zeigen Rabatte ein Preisschild-Symb
 msgid "On the thank-you page and the customer's order page, discounts show a tag icon instead of the image placeholder."
 msgstr "Auf der Dankeseite und der Bestellseite des Kunden zeigen Rabatte ein Preisschild-Symbol statt des Bildplatzhalters."
 
+msgid "On the cart page, discounts show a tag icon where the products show their image."
+msgstr "Auf der Warenkorbseite zeigen Rabatte ein Preisschild-Symbol, wo die Produkte ihr Bild zeigen."
+
 msgid "1.19.4 (2026-12-17)"
 msgstr "1.19.4 (2026-12-17)"
 

@@ -94,8 +94,11 @@
             {% endfor %}
             <div class="cart-options">
                 {% for discount in discounts %}
-                    <div class="row" id="discounts-display">
-                        <div class="col-7 col-lg cart-option-label fw-responsive">
+                    <div class="row align-items-center" id="discounts-display">
+                        <div class="col-auto text-center checkout-cart-icon cart-option-icon">
+                            <i class="bi bi-tag" aria-hidden="true"></i>
+                        </div>
+                        <div class="col fw-responsive">
                             {{ discount.name }}
                         </div>
                         <div class="d-none d-lg-block col-lg-2 offset-lg-2 text-end discount-price-net">
