@@ -60,7 +60,7 @@ msgid ""
 "or those of its product."
 msgstr ""
 "Bei einer Variante legt „Muster aktiv“ fest, ob sie eigene Muster "
-"verwendet oder die ihres Produkts."
+"verwendet oder die ihres Basisprodukts."
 
 msgid ""
 "The default theme shows the samples on the product page. Your own theme "

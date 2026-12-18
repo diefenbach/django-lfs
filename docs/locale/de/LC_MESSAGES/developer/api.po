@@ -1262,7 +1262,7 @@ msgid ""
 "(``manage/snippets/image_field.html``)."
 msgstr ""
 "Es gibt keine zweispaltigen Formulare. Eine Variante zeigt den Wert ihres "
-"Produkts unter ihrem Feld (``manage/snippets/inherited_value.html``). Das "
+"Basisprodukts unter ihrem Feld (``manage/snippets/inherited_value.html``). Das "
 "aktuelle Bild einer Kategorie oder eines Herstellers steht über seinem "
 "Upload-Feld (``manage/snippets/image_field.html``)."
 
