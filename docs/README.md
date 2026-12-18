@@ -120,7 +120,9 @@ other language. Building it into `docs/_build/html/de` as above makes the switch
   nach den alten Beschriftungen suchen, müssen angepasst werden.").
 - Buttons, menus, tabs and fields are named exactly as the German management interface shows them
   (`src/lfs/core/locale/de/LC_MESSAGES/django.po`, `msgctxt "manage"`), in „…“. English stays only where the
-  interface itself is English, for example data and code.
+  interface itself is English, for example code.
+- Example values are German: property and option names and sample products (``Farbe``/``rot`` for
+  ``Color``/``red``, ``Leinenserviette`` for ``Linen napkin``).
 - No translated English phrasing such as „Diese Seite sagt …“ or „Dieser Abschnitt zeigt …“. Say directly what the
   reader gets: „Beim Upgrade von LFS auf eine neuere Version ist Folgendes zu beachten.“
 - A link text taken from a page title must fit the case of the German sentence. Give such links an explicit label:
@@ -194,7 +196,8 @@ The terms in `glossary.rst` stay English in the German glossary (only their defi
 ``:term:`Shop-Manager <shop manager>` ``.
 
 Button and field names in „…“ are given as the German interface shows them. Names that have no German
-translation in the interface and example data (``Linen napkin``, ``Colour``) stay English.
+translation in the interface stay English. Example data is translated: ``Farbe``/``rot`` for ``Color``/``red``,
+``Leinenserviette`` for ``Linen napkin``. Code, settings and template paths stay as they are.
 
 ## Theme
 
