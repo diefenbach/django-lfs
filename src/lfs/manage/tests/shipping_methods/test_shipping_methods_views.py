@@ -1,5 +1,5 @@
 """The shipping method management, tested through real requests as a shop manager: the start page, adding a method,
-the data tab, the criteria of a method and of its prices, and the prices tab."""
+the data tab, and the criteria of a method and of its prices; the prices tab is in ../test_prices_tab.py."""
 
 import pytest
 from django.contrib.messages import get_messages
@@ -66,7 +66,7 @@ class TestAddShippingMethod:
 
         courier = ShippingMethod.objects.get(name="Courier")
         assert response["Location"] == url("lfs_manage_shipping_method", courier)
-        assert messages_of(response) == ["Shipping method has been created."]
+        assert messages_of(response) == ["Shipping method has been added."]
 
     def test_requires_a_name(self, manager):
         response = manager.post(reverse("lfs_manage_add_shipping_method"), {"name": ""})
@@ -137,7 +137,7 @@ class TestCriteriaTab:
     def test_saves_a_criterion_of_a_price(self, manager, express):
         price = ShippingMethodPrice.objects.create(shipping_method=express, price=2.0)
 
-        response = manager.post(
+        manager.post(
             reverse("lfs_manage_save_shipping_price_criteria", kwargs={"price_id": price.id}),
             a_cart_price_criterion(CartPriceCriterion.GREATER_THAN, 100),
             HTTP_HX_REQUEST="true",
@@ -145,52 +145,6 @@ class TestCriteriaTab:
 
         [criterion] = price.get_criteria()
         assert (criterion.operator, criterion.value) == (CartPriceCriterion.GREATER_THAN, 100.0)
-        assert response["HX-Redirect"] == url("lfs_manage_shipping_method_prices", express)
-
-
-class TestPricesTab:
-    def test_lists_the_prices(self, manager, express):
-        price = ShippingMethodPrice.objects.create(shipping_method=express, price=2.0)
-
-        assert list(manager.get(url("lfs_manage_shipping_method_prices", express)).context["prices"]) == [price]
-
-    def test_adds_a_price(self, manager, express):
-        response = manager.post(url("lfs_manage_shipping_method_prices", express), {"add_price": "1", "price": "2.5"})
-
-        assert [p.price for p in express.prices.all()] == [2.5]
-        assert messages_of(response) == ["Price has been added"]
-
-    @pytest.mark.parametrize("price", ["-1", "inf"])
-    def test_refuses_a_negative_or_infinite_price(self, manager, express, price: str):
-        response = manager.post(url("lfs_manage_shipping_method_prices", express), {"add_price": "1", "price": price})
-
-        assert not express.prices.exists()
-        assert messages_of(response) in (["Price cannot be negative"], ["Invalid price value"])
-
-    def test_updates_prices_and_renumbers_their_priorities(self, manager, express):
-        first = ShippingMethodPrice.objects.create(shipping_method=express, price=1.0, priority=10)
-        second = ShippingMethodPrice.objects.create(shipping_method=express, price=2.0, priority=20)
-
-        manager.post(
-            url("lfs_manage_shipping_method_prices", express),
-            {"action": "update", f"price-{first.id}": "3", f"priority-{first.id}": "30", f"price-{second.id}": "4"},
-        )
-
-        assert [(p.id, p.price, p.priority) for p in express.prices.all()] == [
-            (second.id, 4.0, 10),
-            (first.id, 3.0, 20),
-        ]
-
-    def test_deletes_selected_prices(self, manager, express):
-        keep = ShippingMethodPrice.objects.create(shipping_method=express, price=1.0)
-        delete = ShippingMethodPrice.objects.create(shipping_method=express, price=2.0)
-
-        response = manager.post(
-            url("lfs_manage_shipping_method_prices", express), {"action": "delete", f"delete-{delete.id}": "on"}
-        )
-
-        assert list(express.prices.all()) == [keep]
-        assert messages_of(response) == ["Prices have been deleted"]
 
 
 def test_delete_confirmation_names_the_method(manager, express):

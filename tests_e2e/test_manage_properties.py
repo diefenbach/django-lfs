@@ -26,7 +26,7 @@ from tests_e2e.test_manage_product_lists import drag, row
 
 def test_manager_adds_first_property_after_a_wrong_name(manager_page: Page, shop) -> None:
     manager_page.goto("/manage/properties")
-    manager_page.get_by_role("button", name="Add Your First Property").click()
+    manager_page.get_by_role("button", name="Add Property").click()
     dialog = manager_page.get_by_role("dialog")
 
     # Blanks pass the browser's check of the required field but not the server's, which strips them.
@@ -34,14 +34,14 @@ def test_manager_adds_first_property_after_a_wrong_name(manager_page: Page, shop
     dialog.get_by_role("button", name="Add Property").click()
 
     expect(dialog.get_by_text("This field is required.")).to_be_visible()
-    expect(manager_page.get_by_role("heading", name="No Properties Found")).to_be_visible()
+    expect(manager_page.get_by_role("heading", name="No properties")).to_be_visible()
     expect(manager_page).to_have_url(re.compile(r"/manage/no-properties$"))
 
     dialog.get_by_label("Name").fill("Size")
     dialog.get_by_role("button", name="Add Property").click()
 
     expect(manager_page).to_have_url(re.compile(r"/manage/property/\d+/data$"))
-    expect(manager_page.get_by_text("Property has been created.")).to_be_visible()
+    expect(manager_page.get_by_text("Property has been added.")).to_be_visible()
     size = Property.objects.get(name="Size")
     assert manager_page.url.endswith(f"/manage/property/{size.id}/data")
 
@@ -113,10 +113,10 @@ def test_deleting_an_option_marks_it_and_saving_asks_how_many_products_lose_it(
     pill = manager_page.locator(".lfs-action-bar")
 
     option_row(manager_page, "Red").get_by_role("button", name="Delete option").click()
-    expect(option_row(manager_page, "Red").get_by_text("Will be removed")).to_be_visible()
+    expect(option_row(manager_page, "Red").get_by_text("Will be deleted")).to_be_visible()
     expect(pill).to_be_visible()
     option_row(manager_page, "Red").get_by_role("button", name="Undo").click()
-    expect(option_row(manager_page, "Red").get_by_text("Will be removed")).to_be_hidden()
+    expect(option_row(manager_page, "Red").get_by_text("Will be deleted")).to_be_hidden()
     expect(pill).to_be_hidden()
 
     option_row(manager_page, "Red").get_by_role("button", name="Delete option").click()
@@ -126,7 +126,7 @@ def test_deleting_an_option_marks_it_and_saving_asks_how_many_products_lose_it(
     expect(dialog).to_contain_text("This cannot be undone.")
     assert colour.options.count() == 2
     with manager_page.expect_navigation():
-        dialog.get_by_role("button", name="Save and remove").click()
+        dialog.get_by_role("button", name="Save and delete").click()
 
     assert list(colour.options.values_list("name", flat=True)) == ["Green"]
     assert not ProductPropertyValue.objects.exists()

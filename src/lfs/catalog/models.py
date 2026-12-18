@@ -1,8 +1,11 @@
 from html import unescape
+import logging
 import math
+import os
 import secrets
 import sys
 import uuid
+from collections.abc import Callable
 from decimal import Decimal
 from typing import TypedDict
 
@@ -63,7 +66,6 @@ from lfs.catalog.settings import VARIANTS_DISPLAY_TYPE_CHOICES
 from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_PRICE
 from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_BASE_PRICE
 from lfs.catalog.settings import CATEGORY_VARIANT_CHEAPEST_PRICES
-from lfs.catalog.settings import CATEGORY_VARIANT_DEFAULT
 from lfs.catalog.settings import SELECT
 
 from lfs.tax.models import Tax
@@ -73,6 +75,9 @@ from lfs.manufacturer.models import Manufacturer
 from reviews import utils as reviews_utils
 from lfs.settings import lfs_setting
 from lfs.core.fields.settings_choices import SettingsChoicesCharField, SettingsChoicesPositiveSmallIntegerField
+
+
+logger = logging.getLogger(__name__)
 
 
 PRODUCT_TEMPLATES_CHOICES = [(index, d["name"]) for (index, d) in enumerate(PRODUCT_TEMPLATES)]
@@ -199,7 +204,7 @@ class Category(models.Model):
     product_cols = models.IntegerField(_("Product cols"), default=3)
     category_cols = models.IntegerField(_("Category cols"), default=3)
 
-    meta_title = models.CharField(_("Meta title"), max_length=100, default="<name>")
+    meta_title = models.CharField(_("Meta title"), blank=True, max_length=100, default="<name>")
     meta_keywords = models.TextField(_("Meta keywords"), blank=True)
     meta_description = models.TextField(_("Meta description"), blank=True)
 
@@ -302,10 +307,10 @@ class Category(models.Model):
 
     def get_meta_title(self):
         """
-        Returns the meta keywords of the catgory.
+        Returns the meta title of the category; the name when the meta title is empty.
         """
         mt = self.meta_title.replace("<name>", self.name)
-        return mt
+        return mt or self.name
 
     def get_meta_keywords(self):
         """
@@ -646,7 +651,7 @@ class Product(models.Model):
         "Image", verbose_name=_("Images"), object_id_field="content_id", content_type_field="content_type"
     )
 
-    meta_title = models.CharField(_("Meta title"), blank=True, default="<name>", max_length=80)
+    meta_title = models.CharField(_("Meta title"), blank=True, default="<name>", max_length=100)
     meta_keywords = models.TextField(_("Meta keywords"), blank=True)
     meta_description = models.TextField(_("Meta description"), blank=True)
 
@@ -719,10 +724,13 @@ class Product(models.Model):
     default_variant = models.ForeignKey(
         "self", models.SET_NULL, verbose_name=_("Default variant"), blank=True, null=True
     )
+    # New products show "from" the cheapest price and base price of their variants on category pages; existing ones
+    # keep theirs (None is treated as CATEGORY_VARIANT_DEFAULT).
     category_variant = models.SmallIntegerField(
         _("Category variant"),
         blank=True,
         null=True,
+        default=CATEGORY_VARIANT_CHEAPEST_PRICES,
     )
 
     variants_display_type = models.IntegerField(
@@ -732,7 +740,7 @@ class Product(models.Model):
     # Product Variants
     variant_position = models.IntegerField(default=999)
     parent = models.ForeignKey(
-        "self", models.SET_NULL, blank=True, null=True, verbose_name=_("Parent"), related_name="variants"
+        "self", models.CASCADE, blank=True, null=True, verbose_name=_("Parent"), related_name="variants"
     )
     active_name = models.BooleanField(_("Active name"), default=False)
     active_sku = models.BooleanField(_("Active SKU"), default=False)
@@ -784,6 +792,8 @@ class Product(models.Model):
 
     class Meta:
         ordering = ("name",)
+        verbose_name = _("Product")
+        verbose_name_plural = _("Products")
         app_label = "catalog"
 
     def __str__(self):
@@ -807,16 +817,21 @@ class Product(models.Model):
             self.effective_price = Decimal("0.00")
 
         if self.is_variant():
-            dv = self.parent.get_default_variant()
-            # if this is default variant
-            if dv and self.pk == dv.pk:
-                # trigger effective price calculation for parent to have it set to price of default variant
-                super(Product, self).save(*args, **kwargs)
-                self.parent.save()
-            else:
-                super(Product, self).save(*args, **kwargs)
+            # The parent's effective price is the price of its default variant. Saving a variant can change which
+            # one that is (stock, price, with a category variant that picks the cheapest one), so the parent is
+            # saved again when the variant is the default one before or after the save. The parent is read anew:
+            # saving the instance in ``self.parent`` would write back fields changed since it was loaded.
+            was_default = self._is_default_variant()
+            super(Product, self).save(*args, **kwargs)
+            if was_default or self._is_default_variant():
+                Product.objects.get(pk=self.parent_id).save()
         else:
             super(Product, self).save(*args, **kwargs)
+
+    def _is_default_variant(self) -> bool:
+        """Whether this variant is the default variant of its parent (``get_default_variant``), as stored."""
+        default_variant = Product.objects.get(pk=self.parent_id).get_default_variant()
+        return self.pk is not None and default_variant is not None and default_variant.pk == self.pk
 
     def get_absolute_url(self):
         """
@@ -1126,7 +1141,7 @@ class Product(models.Model):
             mt = self.meta_title
 
         mt = mt.replace("<name>", self.get_name())
-        return mt
+        return mt or self.get_name()
 
     def get_meta_keywords(self):
         """
@@ -1767,16 +1782,21 @@ class Product(models.Model):
 
         return related_products
 
-    def get_default_variant(self):
+    def get_default_variant(self) -> "Product | None":
         """
         Returns the default variant, which is supposed to be displayed within
         the product view.
 
-        This is either the selected variant or the first of ``_variants_to_show``: the first active variant that is
-        deliverable, or the first active one if none is. If the product has no active variants it is None.
+        This is the variant chosen as default (column Default of the Variants tab) if it is active. Otherwise
+        ("Automatic", or a chosen variant that is inactive, as it cannot be bought) it follows the category variant
+        setting, so that the product page opens with the variant category pages show: the cheapest variant
+        (``Variant with the cheapest price``), the one with the cheapest base price (``Variant with the cheapest
+        base price``), or else the first of ``_variants_to_show`` (the first active variant that is deliverable, or
+        the first active one if none is). A chosen variant that is active but not deliverable is kept. If the product
+        has no active variants it is None.
 
         The result is cached; saving a product clears the cache (``lfs.caching.listeners``), so the default follows
-        when an order or a manager changes a variant's stock.
+        when an order or a manager changes a variant's stock or price.
         """
         cache_key = "%s-default-variant-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, self.id)
         default_variant = cache.get(cache_key)
@@ -1784,13 +1804,17 @@ class Product(models.Model):
         if default_variant is not None:
             return default_variant
 
-        if self.default_variant is not None:
+        if self.default_variant is not None and self.default_variant.active:
             default_variant = self.default_variant
         elif self.is_product_with_variants():
             variants = self._variants_to_show()
             if not variants:
                 return None
-            default_variant = variants[0]
+            if self.category_variant == CATEGORY_VARIANT_CHEAPEST_PRICE:
+                default_variant = self.get_cheapest_variant()
+            elif self.category_variant == CATEGORY_VARIANT_CHEAPEST_BASE_PRICE:
+                default_variant = self.get_cheapest_variant_by_base_price()
+            default_variant = default_variant or variants[0]
 
         cache.set(cache_key, default_variant)
         return default_variant
@@ -1806,61 +1830,45 @@ class Product(models.Model):
         variants = list(self.variants.filter(active=True).order_by("variant_position", "name", "id"))
         return [variant for variant in variants if variant.is_deliverable()] or variants
 
-    def get_variant_for_category(self, request):
+    def get_variant_for_category(self, request) -> "Product | None":
         """
         Returns the variant which is supposed to be displayed within category
         view.
 
-        This is either the cheapest variant, the default variant, an explicitly
-        selected one or None.
+        This is the cheapest variant (``Variant with the cheapest price``), the one with the cheapest base price
+        (``Variant with the cheapest base price``), or else the default variant (``get_default_variant``). Any other
+        stored value, such as the id of a single variant (a setting before 1.19.0), counts as ``Default variant``.
+        ``request`` is not used: the variant does not depend on the visitor, so that cached pages show every visitor
+        the same one.
         """
         if self.category_variant == CATEGORY_VARIANT_CHEAPEST_PRICE:
-            return self.get_cheapest_variant(request)
+            return self.get_cheapest_variant()
         elif self.category_variant == CATEGORY_VARIANT_CHEAPEST_BASE_PRICE:
-            return self.get_cheapest_variant_by_base_price(request)
-        elif self.category_variant == CATEGORY_VARIANT_CHEAPEST_PRICES:
-            return self.get_default_variant()
-        elif self.category_variant == CATEGORY_VARIANT_DEFAULT:
-            return self.get_default_variant()
-        elif self.category_variant is None:
-            return self.get_default_variant()
-        else:
-            try:
-                return Product.objects.get(pk=self.category_variant)
-            except Product.DoesNotExist:
-                return self.get_default_variant()
+            return self.get_cheapest_variant_by_base_price()
+        return self.get_default_variant()
 
-    def get_cheapest_variant(self, request):
+    def get_cheapest_variant(self) -> "Product | None":
         """
-        Returns the cheapest variant by gross price among ``_variants_to_show`` (the deliverable ones, if any).
-        """
-        cheapest_variant = None
-        min_price = None
-        for variant in self._variants_to_show():
-            price = variant.get_price_gross(request)
-            if price == 0:
-                continue
-            if (min_price is None) or (price < min_price):
-                cheapest_variant = variant
-                min_price = price
+        Returns the variant with the cheapest price among ``_variants_to_show`` (the deliverable ones, if any), or
+        None if there is none with a price.
 
-        return cheapest_variant
-
-    def get_cheapest_variant_by_base_price(self, request):
+        The prices are compared net, without a request: the shop's default prices before customer taxes, the same
+        for every visitor, as the result is cached (``get_default_variant``) and shown on cached category pages.
+        Variants have their parent's product tax, so the order is the same as by the gross prices a visitor sees.
         """
-        Returns the cheapest variant by base gross price among ``_variants_to_show`` (the deliverable ones, if any).
-        """
-        cheapest_variant = None
-        min_price = None
-        for variant in self._variants_to_show():
-            price = variant.get_base_price_gross(request, amount=sys.maxsize)
-            if price == 0:
-                continue
-            if (min_price is None) or (price < min_price):
-                cheapest_variant = variant
-                min_price = price
+        return self._cheapest_variant(lambda variant: variant.get_price_net(None))
 
-        return cheapest_variant
+    def get_cheapest_variant_by_base_price(self) -> "Product | None":
+        """
+        Returns the variant with the cheapest base price among ``_variants_to_show`` (the deliverable ones, if any),
+        or None if there is none with a base price. Compared as in ``get_cheapest_variant``.
+        """
+        return self._cheapest_variant(lambda variant: variant.get_base_price_net(None, amount=sys.maxsize))
+
+    def _cheapest_variant(self, price_of: "Callable[[Product], Decimal]") -> "Product | None":
+        """The first of ``_variants_to_show`` with the lowest ``price_of``; a price of 0 (no price) does not count."""
+        prices = [(price, variant) for variant in self._variants_to_show() if (price := price_of(variant)) != 0]
+        return min(prices, key=lambda pair: pair[0], default=(None, None))[1]
 
     def get_cheapest_for_sale_price_gross(self, request):
         """
@@ -2112,10 +2120,14 @@ class Product(models.Model):
 
     @staticmethod
     def active_q() -> models.Q:
-        """The filter for products that are not variants and that ``is_active`` calls active, for filtering in the
-        database: active, and a product with variants only with an active variant (#98). Keep both rules in step."""
+        """The filter for the products that ``is_active`` calls active, for filtering in the database: active, a
+        product with variants only with an active variant (#98), and a variant only while its parent is an active
+        product with variants. Keep both rules in step."""
+        variant = models.Q(sub_type=VARIANT, parent__active=True, parent__sub_type=PRODUCT_WITH_VARIANTS)
         return models.Q(active=True) & (
-            ~models.Q(sub_type=PRODUCT_WITH_VARIANTS) | models.Q(Product.active_variant_exists())
+            ~models.Q(sub_type__in=[PRODUCT_WITH_VARIANTS, VARIANT])
+            | models.Q(sub_type=PRODUCT_WITH_VARIANTS) & models.Q(Product.active_variant_exists())
+            | variant
         )
 
     def is_deliverable(self):
@@ -2692,6 +2704,64 @@ class ProductPropertyValue(models.Model):
         super(ProductPropertyValue, self).save(*args, **kwargs)
 
 
+def readable_file_title(name: str, extension: str | None = None) -> str:
+    """A readable title made from a file name or a title: "MW_Bauplan_2021.pdf" gives "MW Bauplan 2021".
+
+    Removes ``extension`` from the end of ``name`` (case-insensitive) if it is there; without ``extension`` the
+    name's own extension (from the last dot on) is removed. Then underscores become spaces, repeated spaces collapse
+    and the ends are stripped. May return "".
+    """
+    if extension is None:
+        extension = os.path.splitext(name)[1]
+    if extension and name.lower().endswith(extension.lower()):
+        name = name[: -len(extension)]
+    return " ".join(name.replace("_", " ").split())
+
+
+class DownloadMixin:
+    """Name, readable title, type and size of the downloadable ``file`` of a model, as the shop shows them next to a
+    download."""
+
+    title: str
+    file: models.FileField
+
+    @property
+    def file_type(self) -> str:
+        """The upper-case extension of the file name without the dot ("PDF", "JPG"), or "" if it has none."""
+        return os.path.splitext(os.path.basename(self.file.name or ""))[1][1:].upper()
+
+    @property
+    def file_name(self) -> str:
+        """The name of the stored file without its folder ("manual_aB3xY9z.pdf"), or "" if there is no file."""
+        return os.path.basename(self.file.name or "")
+
+    @property
+    def display_title(self) -> str:
+        """The title made readable for the shop by ``readable_file_title``, without changing the stored title.
+
+        A trailing extension is removed only when it is the extension of the stored file. If nothing is left, the
+        file name made readable the same way is used.
+        """
+        return readable_file_title(self.title or "", os.path.splitext(self.file_name)[1]) or readable_file_title(
+            self.file_name
+        )
+
+    @property
+    def file_size(self) -> int | None:
+        """The size of the file in bytes, or None if there is no file or the storage cannot read it.
+
+        A file missing on the storage is logged as a warning instead of raising, so a page that lists it still
+        renders.
+        """
+        if not self.file.name:
+            return None
+        try:
+            return self.file.size
+        except OSError:
+            logger.warning("Cannot read the size of the file %s", self.file.name, exc_info=True)
+            return None
+
+
 class Image(models.Model):
     """
     An image with a title and several sizes. Can be part of a product or
@@ -2742,7 +2812,7 @@ class Image(models.Model):
         return self.title
 
 
-class File(models.Model):
+class File(DownloadMixin, models.Model):
     """
     A downloadable file.
 
@@ -3052,7 +3122,7 @@ class DeliveryTime(DeliveryTimeBase):
         app_label = "catalog"
 
 
-class ProductAttachment(models.Model):
+class ProductAttachment(DownloadMixin, models.Model):
     """
     Represents a downloadable attachment of a product.
 
@@ -3074,7 +3144,7 @@ class ProductAttachment(models.Model):
         The position of the attachment within a product.
     """
 
-    title = models.CharField(_("Title"), max_length=60)
+    title = models.CharField(_("Title"), max_length=100)
     description = models.TextField(_("Description"), blank=True)
     file = models.FileField(upload_to="files", max_length=500)
     product = models.ForeignKey(

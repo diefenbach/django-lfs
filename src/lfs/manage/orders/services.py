@@ -4,7 +4,7 @@ from typing import Any, Dict, Literal, Optional
 from django.db.models import QuerySet
 
 from lfs.manage.orders.forms import OPEN
-import lfs.order.settings
+from lfs.manage.order_states import order_state_name
 from lfs.order.filters import filter_orders
 from lfs.order.models import Order
 
@@ -107,7 +107,4 @@ class OrderDataService:
 
     def _get_state_name(self, state_id: int) -> str:
         """Get the display name for a state ID, or the ID itself for an unknown or hidden state."""
-        for state_tuple in lfs.order.settings.ORDER_STATES:
-            if state_tuple[0] == state_id:
-                return str(state_tuple[1])
-        return str(state_id)
+        return order_state_name(state_id)

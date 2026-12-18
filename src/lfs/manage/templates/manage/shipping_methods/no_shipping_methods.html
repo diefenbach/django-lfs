@@ -1,28 +1,21 @@
 {% extends "manage/base.html" %}
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
 
-{% block title %}{% trans "No Shipping Methods" %}{% endblock %}
+{% block title %}{% translate "Shipping methods" context "manage" %} – {% endblock %}
+
 {% block section %}no-shipping-mehods{% endblock %}
 {% block help_link %}user/management/shop/shipping_methods.html{% endblock %}
 {% block left-slot-wrapper %}{% endblock %}
 
 {% block content %}
-    <div class="d-flex justify-content-center align-items-center" style="min-height: 400px;">
-        <div class="text-center">
-            <div class="mb-4">
-                <i class="bi bi-truck display-1 text-muted"></i>
-            </div>
-            <h2 class="h4 mb-3">{% trans "Shipping Methods" %}</h2>
-            <p class="text-muted mb-4">{% trans "There are no shipping methods yet." %}</p>
-            <button type="button" class="btn btn-primary"
-                hx-get="{% url 'lfs_manage_add_shipping_method' %}"
-                hx-target="#modal-body-lg"
-                hx-trigger="click"
-                hx-swap="innerHTML">
-                <i class="bi bi-plus-circle"></i>
-                {% trans "Add Shipping Method" %}
-            </button>
-        </div>
+    {% translate "Shipping methods" context "manage" as header_section %}
+    <div class="pt-3">
+        {% page_header section=header_section %}{% endpage_header %}
+        {% translate "No shipping methods" context "manage" as empty_heading %}
+        {% translate "There are no shipping methods yet." context "manage" as empty_text %}
+        {% url 'lfs_manage_add_shipping_method' as empty_add_url %}
+        {% translate "Add shipping method" context "manage" as empty_add_label %}
+        {% include "manage/snippets/empty_state.html" with icon="bi-truck" heading=empty_heading text=empty_text add_url=empty_add_url add_label=empty_add_label %}
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}
 {% endblock %}

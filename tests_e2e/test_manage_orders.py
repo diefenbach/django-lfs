@@ -27,6 +27,7 @@ def order(shop: Shop) -> Order:
         email="jane@example.com",
     )
     order = Order.objects.create(
+        number="20824",  # differs from the ID, which the management does not show
         user=user,
         invoice_address=address,
         shipping_address=address,
@@ -47,7 +48,7 @@ def change_state(page: Page, order: Order, state: str) -> None:
     # The state field has no label; it is the only select field next to the "Change" button.
     page.get_by_role("main").get_by_role("combobox").select_option(label=state)
     page.get_by_role("button", name="Change").click()
-    expect(page.get_by_text("Order state has been changed")).to_be_visible()
+    expect(page.get_by_text("Order state has been changed.")).to_be_visible()
 
 
 def test_marking_an_order_as_sent_mails_the_customer_and_shows_in_the_account(
@@ -88,7 +89,7 @@ def open_resend_modal(page: Page, order: Order) -> tuple[Locator, list[Dialog]]:
     page.goto(f"/manage/order/{order.id}/")
     page.get_by_role("button", name="Resend Order").click()
     modal = page.locator("#lfs-modal-lg")
-    expect(modal.get_by_text(f"The order mail for order #{order.id} is sent again to:")).to_be_visible()
+    expect(modal.get_by_text("The order mail for order number 20824 is sent again to:")).to_be_visible()
     return modal, dialogs
 
 

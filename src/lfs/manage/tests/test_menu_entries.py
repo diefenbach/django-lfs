@@ -1,21 +1,17 @@
 """Every entry of the management menu ends on a full management page, also in an empty shop: an area without objects
 must not send the browser to the content of a modal, which shows as an unstyled page without the layout."""
 
-import re
-from pathlib import Path
-
 import pytest
 from django.test import Client
 from django.urls import reverse
 
-import lfs.manage
+from lfs.manage.menu import GROUPS
 
-BASE_TEMPLATE = Path(lfs.manage.__file__).parent / "templates" / "manage" / "base.html"
-MENU_ENTRIES = sorted(set(re.findall(r"""\{% url ['"](lfs_manage_\w+)['"] %\}""", BASE_TEMPLATE.read_text())))
+MENU_ENTRIES = sorted(url_name for _, _, items in GROUPS for _, url_name in items)
 
 
 def test_menu_entries_are_found_in_the_navigation():
-    """Guards the parsing below: without entries the parametrized test would pass by testing nothing."""
+    """Guards the list below: without entries the parametrized test would pass by testing nothing."""
     assert "lfs_manage_properties" in MENU_ENTRIES
     assert "lfs_manage_pages" in MENU_ENTRIES
 

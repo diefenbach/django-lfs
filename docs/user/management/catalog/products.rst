@@ -18,7 +18,7 @@ Filter
     and, with ``Out of stock`` or ``Low stock``, only those out of stock or running low (as in the
     :ref:`product overview <products_overview_management_interface>`). Click ``Apply`` to filter and ``Reset`` to show all
     products again. The list keeps its filter while you move from product to product; it is independent of the
-    filter of the product overview (``Catalog / Products Overview``) and of the links of the dashboard.
+    filter of the product overview (``Catalog / Product overview``) and of the links of the dashboard.
 
 Search
     Filters the list by name or SKU. The number at the end of the search field shows how many products the list holds
@@ -35,16 +35,17 @@ Site Actions
 ============
 
 Add Product
-    Opens a dialog to add a product. Select its ``Subtype`` (the :ref:`type of the product <product_types_label>`:
+    Opens a dialog to add a product. Select its ``Product type`` (the :ref:`type of the product <product_types_label>`:
     ``Standard``, ``Product with variants`` or ``Configurable product``), enter its ``Name`` and ``Slug``, and click
-    ``Add Product``. The slug is filled from the name while you type it; once you change the slug yourself, it stays
+    ``Add product``. The slug is filled from the name while you type it; once you change the slug yourself, it stays
     as you wrote it. The type can be changed later on the :ref:`Data tab <products_management_data>`.
 
 Delete Product
-    Deletes the selected product, after a confirmation.
+    Deletes the selected product, after a confirmation. A product with variants is deleted with all its variants;
+    the confirmation says how many.
 
-View Product
-    Opens the product in the shop.
+View in shop
+    Opens the product in the shop, in a new tab.
 
 Base Product
     Only on a variant: opens the product the variant belongs to.
@@ -84,7 +85,7 @@ Active
     Only active products are displayed to customers, can be found, and can be bought. A product with variants also
     needs at least one active variant; without one it is treated as inactive, and the product list marks it so.
 
-Type
+Product type
     The :ref:`type of the product <product_types_label>`: ``Standard``, ``Product with variants`` or
     ``Configurable product``. Not shown for variants. Changing the type deletes nothing: when a product with
     variants becomes another type, its variants and their property values stay stored, but the shop no longer
@@ -104,7 +105,7 @@ SKU
 Manufacturer
     The :doc:`manufacturer </user/management/shop/manufacturers>` of the product.
 
-SKU Manufacturer
+Manufacturer SKU
     The product id of the manufacturer (external SKU).
 
 Price
@@ -170,9 +171,9 @@ Configurable products
     Have two more fields:
 
     Active price calculation
-        If checked, the price is calculated with the formula in ``Price Calculation``.
+        If checked, the price is calculated with the formula in ``Price calculation``.
 
-    Price Calculation
+    Price calculation
         A formula that calculates the price from the values the customer selects for the properties. If the
         formula fails, the product's price is taken.
 
@@ -195,9 +196,10 @@ Configurable products
 Variants
     Have no tax and no quantity fields; they take them from their product. A variant takes its name, SKU, price,
     descriptions and static block from its product, too, unless you check the box beside the field and enter its
-    own value. ``Active for sale`` and ``Active base price`` have three values: ``Standard`` takes the setting of
-    the product, ``Yes`` and ``No`` set it for the variant (then with the for sale price, base price unit and amount
-    of the variant).
+    own value. The product's value shows as a grey line under the field, such as ``Base product: Bench``. ``Active
+    for sale`` and ``Active base price`` have three values: ``Standard`` takes the setting of the product, ``Yes``
+    and ``No`` set it for the variant (then with the for sale price, base price unit and amount of the variant).
+    A variant for sale without a for sale price of its own costs the for sale price entered at the product.
 
 .. _products_management_categories:
 
@@ -231,8 +233,8 @@ Images tab
 The images are displayed on the product page. The first image is the default image of the product, also displayed
 in overviews like categories or the search result. The tab shows them as cards in their order.
 
-Add images
-    Under ``Add images`` drop one or more image files on the upload area, or click it to choose them, and click
+Upload images
+    Below the images drop one or more image files on the upload area, or click it to choose them, and click
     ``Upload images``.
 
 Sort images
@@ -240,16 +242,18 @@ Sort images
     Alt+Arrow keys to move the image one place.
 
 Change images
-    Change the ``Title`` or the ``Alt Text`` (the text for screen readers and search engines).
+    Change the ``Title`` or the ``Alt text`` (the text for screen readers and search engines).
 
 Delete images
-    Click the trash button of an image: it is marked ``Will be removed``. Click again (``Undo``) to keep it.
+    Click the trash button of an image: it is marked ``Will be deleted``. Click again (``Undo``) to keep it.
+    ``Select all`` marks all images; while all are marked, the button says ``Deselect all`` and takes the marks
+    back.
 
 Nothing is stored until you click ``Save`` at the bottom of the screen; ``Cancel`` brings back the stored images. If
-images are marked for removal, LFS asks before deleting them: ``Save and remove`` saves and deletes them for good.
+images are marked for deletion, LFS asks before deleting them: ``Save and delete`` saves and deletes them for good.
 
 Variants
-    Show the images of their product. To give a variant images of its own, check ``Activate Images`` at the top of
+    Show the images of their product. To give a variant images of its own, check ``Activate images`` at the top of
     the tab and click ``Save``.
 
 .. _products_management_attachments:
@@ -263,22 +267,29 @@ Attachments tab
    :alt: The Attachments tab of a product with a PDF file
 
 Attachments are files the customer can download on the product page, for instance data sheets.
+In the default theme they are listed on the product page in the tab ``Attachments``: each with its title (without a
+file extension at its end, underscores shown as spaces), its description, and the type and size of the file
+(``PDF · 1.2 MB``). A click opens the file in a new tab.
 
-Add attachments
-    Under ``Add attachments`` drop one or more files on the upload area, or click it to choose them, and click
-    ``Upload attachments``.
+Each attachment has a card: the name of its file, which opens the file in a new tab, its type and size
+(``PDF · 156.5 KB``), and the fields ``Title`` and ``Description``.
+
+Upload attachments
+    Under ``Upload files`` drop one or more files on the upload area, or click it to choose them: they are uploaded
+    at once and appear at the end of the list. Each gets a title made from its file name, without the extension and
+    with underscores as spaces (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``); change it as you like.
 
 Sort attachments
-    Drag a row to its new place, or move the focus to its handle and press Alt+Arrow up or down.
+    Drag a card to its new place, or move the focus to its handle and press Alt+Arrow up or down.
 
 Change attachments
     Change the ``Title`` or the ``Description``.
 
 Delete attachments
-    Click the trash button of an attachment: it is marked ``Will be removed``. Click again (``Undo``) to keep it.
+    Click the trash button of an attachment: it is marked ``Will be deleted``. Click again (``Undo``) to keep it.
 
 As on the Images tab, ``Save`` stores the changes, ``Cancel`` brings back the stored attachments, and deleting
-attachments is confirmed with ``Save and remove``.
+attachments is confirmed with ``Save and delete``.
 
 .. _products_management_variants:
 
@@ -324,20 +335,75 @@ Add Variants
 
 Variants list
     Shows all variants with ``Active``, ``Slug``, ``SKU``, ``Name``, their property values, ``Price`` and ``Default``
-    (the variant preselected on the product page). Without a default variant the shop shows the first active
-    variant in the list that is deliverable, and the first active one if none is; so a sold-out first variant does
-    not make the product look not deliverable. A default variant you check is shown even when it is sold out;
-    ``None (first deliverable variant)`` above the variants removes it again. The checkbox in a column heading
-    checks or unchecks the column for all variants. Every other field of a variant is changed on its own page (the
-    pencil); the arrow opens the variant in the shop.
+    (the variant the product page opens with). A property column shows the property's name; hover over it to
+    see its property group. The checkbox before ``SKU``, ``Name`` and ``Price`` of a variant uses the variant's own
+    value; unchecked, the variant shows the parent product's. The checkbox in a column heading checks or unchecks the
+    column for all variants. Every other field of a variant is changed on its own page (the pencil); the arrow opens
+    the variant in the shop.
+
+Default
+    Leave ``Default`` on ``Automatic`` (above the variants): the product page then opens with the variant that
+    ``Category variant`` chooses, the one category pages show, whether a customer comes from a category, the search
+    or a search engine; with ``Default variant`` and ``From prices`` that is the first active variant in the list
+    that is deliverable, and the first active one if none is, so a sold-out first variant does not make the product
+    look not deliverable. Check a variant only for a reason, such as the most popular size, and best together with
+    ``Default variant`` or ``From prices`` (see the table under ``Category variant``): a default variant you check is
+    shown even when it is sold out. Only an active variant can be the default variant; the
+    radio of an inactive one is disabled, and unchecking ``Active`` of the default variant moves the choice back to
+    ``Automatic``. The shop passes over a default variant that became inactive anyway (saved before, or by an
+    import) as with ``Automatic``, and a warning below the variants says so.
 
 Category variant
-    Which variant the category overviews display: ``Default`` (the default variant), ``Cheapest price``,
-    ``Cheapest base price``, ``Cheapest prices`` (cheapest price and cheapest base price), or a selected variant.
-    With ``Default`` and ``Cheapest prices`` (which shows the default variant's name and image) a warning below the
-    field says when the chosen default variant is not deliverable: the shop then shows the product as not
-    deliverable. Choose ``None (first deliverable variant)`` or another variant in the column ``Default``. The
-    warning follows the saved settings.
+    Decides which variant category pages show and, with ``Automatic`` in the column ``Default``, which one the
+    product page opens with (the help text below the field says so):
+
+    ``Default variant``
+        The default variant, with its name, image and price.
+    ``Variant with the cheapest price``
+        The variant with the lowest price, with its name, image and price.
+    ``Variant with the cheapest base price``
+        The variant with the lowest base price (for example per metre), with its name, image and price.
+    ``From prices``
+        The name and image of the default variant and "from" the lowest price and the lowest base price of the
+        variants. The two can come from different variants.
+
+    The select decides what category pages show; the column ``Default`` decides which variant the product page opens
+    with. With ``Automatic``, the normal case, the product page follows the select, so both pages show the same
+    variant. A variant checked in the column ``Default`` wins on the product page with every setting: with ``Variant
+    with the cheapest price`` or ``Variant with the cheapest base price`` category pages still show (and link to) the
+    cheapest variant, but the product page reached any other way (the search, a search engine, a direct link) opens
+    with the checked variant. If both pages should agree, check a default variant only together with ``Default
+    variant`` or ``From prices``.
+
+    .. list-table::
+       :header-rows: 1
+
+       * - Category variant
+         - Category page shows
+         - Product page opens with, ``Automatic``
+         - Product page opens with, a checked default variant
+       * - ``Default variant``
+         - the default variant
+         - the first deliverable variant (the same)
+         - the checked variant (the same)
+       * - ``Variant with the cheapest price``
+         - the cheapest variant
+         - the cheapest variant (the same)
+         - the checked variant
+       * - ``Variant with the cheapest base price``
+         - the variant with the cheapest base price
+         - the variant with the cheapest base price (the same)
+         - the checked variant
+       * - ``From prices``
+         - name and image of the default variant, "from" prices
+         - the first deliverable variant (the same)
+         - the checked variant (the same)
+
+    With ``Default variant`` and ``From prices`` a warning below the field says when the checked default variant is not
+    deliverable: the shop then shows the product as not deliverable. Choose ``Automatic`` or another variant in the
+    column ``Default``. The warning follows the saved settings. A new product starts with ``From prices``, so
+    category pages show it "from" the cheapest price and base price of its variants; products added before keep
+    their setting. To show a certain variant, check it in the column ``Default``.
 
     All settings look only at the deliverable variants: a sold-out variant is neither shown nor counted for the
     cheapest price or base price while another variant can be bought. If no variant is deliverable, all active
@@ -524,11 +590,11 @@ Ordered at
 Packing
 ^^^^^^^
 
-Active packing
+Active packing unit
     If checked, the product is sold only in packings. For variants: ``Standard`` takes the setting of the product,
     ``Yes`` and ``No`` set it for the variant.
 
-Amount per packing
+Amount per packing unit
     The amount of products per packing.
 
 Packing unit
@@ -550,13 +616,14 @@ This tab is used to optimize the product page for search engines. As soon as you
 ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Meta title
-    Displayed in the title tag of the product page. By default the name of the product.
-
-Meta keywords
-    Displayed in the meta keywords tag of the product page.
+    Displayed in the title tag of the product page, up to 100 characters. The default is ``<name>``, the name of the
+    product. Optional: when it is empty, the shop shows the name of the product.
 
 Meta description
     Displayed in the meta description tag of the product page.
+
+Meta keywords
+    Displayed in the meta keywords tag of the product page.
 
 .. note::
 

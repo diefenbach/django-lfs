@@ -27,6 +27,7 @@ from .views import (
     ProductPropertyGroupSearchView,
     ProductPropertyGroupAddView,
     ResetProductFiltersView,
+    SetProductOrderingView,
 )
 
 urlpatterns = [
@@ -39,6 +40,11 @@ urlpatterns = [
         "products/list/",
         ProductListView.as_view(),
         name="lfs_manage_products_list",
+    ),
+    path(
+        "products/set-ordering/<str:ordering>/",
+        SetProductOrderingView.as_view(),
+        name="lfs_manage_set_product_ordering",
     ),
     path(
         "products/add/",

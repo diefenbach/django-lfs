@@ -1,18 +1,20 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags %}
+{% load i18n static crispy_forms_tags lfs_manage_tags %}
+
+{% block title %}{{ delivery_time.name }} – {% translate "Delivery times" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/shop/delivery_times.html{% endblock %}
 {% block content %}
     <div class="lfs-delivery-times">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% trans "Delivery Times" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Delivery times" context "manage" %}</div>
                     <div class="input-group mb-3">
                         <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                         <input type="search"
                             class="form-control"
-                            placeholder="{% trans 'Search' %}"
+                            placeholder="{% translate 'Search' context "manage" %}"
                             name="q"
                             value="{{ search_query }}"
                             hx-get="{{ request.path }}"
@@ -21,7 +23,7 @@
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
-                            aria-label="{% trans 'Search delivery times' %}">
+                            aria-label="{% translate 'Search delivery times' context "manage" %}">
                     </div>
                     <div id="delivery-times-list" class="list-group">
                         {% for dt in delivery_times %}
@@ -30,55 +32,25 @@
                                 {{ dt.name }}
                             </a>
                         {% empty %}
-                            <div class="text-muted small">{% trans "No delivery times found." %}</div>
+                            <div class="text-muted small">{% translate "No delivery times found." context "manage" %}</div>
                         {% endfor %}
                     </div>
                 </div>                            
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+            <main class="col-12 col-md p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="d-flex justify-content-between fw-semibold">
-                        <nav aria-label="Breadcrumb" class="me-2">
-                            <ol class="breadcrumb mb-0 small">
-                                <li class="breadcrumb-item">{% translate "Delivery Times" %}</li>
-                                <li class="breadcrumb-item active" aria-current="page">{{ delivery_time.name }}</li>
-                            </ol>
-                        </nav>                                
-                        <div class="site-actions mb-2" id="site-actions">
-                            <a class="btn btn-sm btn-outline-primary me-2"
-                               hx-get="{% url 'lfs_manage_add_delivery_time' %}"
-                               hx-target="#modal-body-lg"
-                               hx-trigger="click"
-                               hx-swap="innerHTML">
-                                <i class="bi bi-plus-circle-fill"></i>
-                                {% trans 'Add Delivery Time' %}
-                            </a>
-                            <a class="btn btn-sm btn-outline-danger me-2"
-                               hx-get="{% url 'lfs_manage_delete_delivery_time_confirm' delivery_time.id %}"
-                               hx-target="#modal-body-sm"
-                               hx-trigger="click"
-                               hx-swap="innerHTML"
-                               href="#">
-                                <i class="bi bi-trash"></i>
-                                {% trans 'Delete Delivery Time' %}
-                            </a>
-                            <a class="btn btn-sm btn-outline-secondary"
-                               href="{% url 'lfs_shop_view' %}">
-                                <i class="bi bi-box-arrow-up-right"></i>
-                                {% trans 'View Shop' %}
-                            </a>
-                        </div>
-                    </div>
+                    {% translate "Delivery times" context "manage" as header_section %}
+                    {% url 'lfs_manage_add_delivery_time' as header_add_url %}
+                    {% translate "Add delivery time" context "manage" as header_add_label %}
+                    {% url 'lfs_manage_delete_delivery_time_confirm' delivery_time.id as header_delete_url %}
+                    {% translate "Delete delivery time" context "manage" as header_delete_label %}
+                    {% url 'lfs_shop_view' as header_view_url %}
+                    {% page_header section=header_section title=delivery_time.name add_url=header_add_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label view_url=header_view_url %}{% endpage_header %}
 
-                    <ul class="nav nav-tabs" id="deliveryTimesTabs" role="tablist" hx-swap-oob="true">
-                        <li class="nav-item">
-                            <a class="nav-link active" href="#">{% trans "Data" %}</a>
-                        </li>
-                    </ul>
 
-                    <div class="tab-content border border-top-0 bg-body p-4">
-                        <div class="tab-pane show active">
+                    <div class="border bg-body p-4">
+                        <div>
                             <form class="lfs-form-width" action="{% url 'lfs_manage_delivery_time' delivery_time.id %}" method="post">
                                 {% csrf_token %}
                                 <input type="hidden" name="q" value="{{ search_query }}" id="search-query">
@@ -93,5 +65,4 @@
     </div>
 
     {% include 'manage/snippets/modals/modal-lg.html' %}
-    {% include 'manage/snippets/modals/modal-sm.html' %}
 {% endblock %}

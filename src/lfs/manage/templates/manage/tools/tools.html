@@ -1,5 +1,7 @@
 {% extends "manage/base.html" %}
-{% load i18n static %}
+{% load i18n static lfs_manage_tags %}
+
+{% block title %}{% translate "Tools" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/utils/miscellaneous.html{% endblock %}
 
@@ -7,20 +9,9 @@
     <div class="lfs-tools">
         <main class="col-12 p-4 pt-3 scrollable-content">
             <div class="padding-bottom-100">
-                <div class="d-flex justify-content-between fw-semibold mb-3">
-                    <nav aria-label="Breadcrumb" class="me-2">
-                        <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item active" aria-current="page">{% trans "Tools" %}</li>
-                        </ol>
-                    </nav>                                
-                    <div class="site-actions mb-2" id="site-actions">
-                        <a class="btn btn-sm btn-outline-secondary"
-                            href="{% url 'lfs_shop_view' %}">
-                            <i class="bi bi-box-arrow-up-right"></i>
-                            {% trans 'View Shop' %}
-                        </a>
-                    </div>
-                </div>
+                {% translate "Tools" context "manage" as header_section %}
+                {% url 'lfs_shop_view' as header_view_url %}
+                {% page_header section=header_section view_url=header_view_url %}{% endpage_header %}
 
                 <div class="row">
                     <div class="col-12">
@@ -43,7 +34,7 @@
                                                     {% csrf_token %}
                                                     <button type="submit" class="btn btn-primary btn-sm w-100">
                                                         <i class="bi bi-play-circle me-1"></i>
-                                                        {% trans "Execute" %}
+                                                        {% translate "Execute" context "manage" %}
                                                     </button>
                                                 </form>
                                             </div>

@@ -53,7 +53,7 @@ class TestAddSaveDelete:
         spring = Discount.objects.get(name="Spring")
         assert (spring.value, spring.type, spring.sums_up) == (15.0, DISCOUNT_TYPE_PERCENTAGE, True)
         assert response["Location"] == tab("lfs_manage_discount", spring)
-        assert messages_of(response) == ["Discount has been created."]
+        assert messages_of(response) == ["Discount has been added."]
 
     def test_adding_requires_name_value_and_type(self, manager):
         response = manager.post(reverse("lfs_manage_add_discount"), {})

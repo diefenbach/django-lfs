@@ -1,0 +1,30 @@
+{% load i18n %}
+{% comment %}
+A page of the images of the library, followed by the loader of the next page (manage/snippets/load_more.html). The
+checkbox "images" is sent only while the image is marked for deletion (sortable-items.js enables it); it is no hidden
+input, so the save pill sees the mark.
+{% endcomment %}
+{% for image in images %}
+    <div class="col" data-item>
+        <div class="card h-100">
+            <div class="d-flex align-items-center justify-content-end gap-2 px-2 py-1 border-bottom">
+                <input type="checkbox" name="images" value="{{ image.pk }}" checked disabled hidden data-item-delete>
+                {% include "manage/snippets/sortable_item_remove.html" %}
+            </div>
+            <img src="{{ image.image.url_100x100 }}"
+                 alt="{{ image.title }}"
+                 loading="lazy"
+                 class="card-img-top"
+                 style="width: 100px; height: 100px; object-fit: cover; margin: 0.5rem auto 0; display: block; cursor: pointer;"
+                 hx-get="{% url 'lfs_manage_images_preview' image.id %}"
+                 hx-target="#modal-body-lg"
+                 hx-trigger="click"
+                 hx-swap="innerHTML"
+                 title="{% translate 'Preview image' context "manage" %}">
+            <div class="card-body p-2">
+                <p class="card-title mb-0 small text-truncate" title="{{ image.title }}">{{ image.title }}</p>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+{% include "manage/snippets/load_more.html" with page=images_page %}

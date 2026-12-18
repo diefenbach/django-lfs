@@ -5,10 +5,10 @@ Confirms saving the Products tab of a manufacturer while it moves products here 
 (#product-list-form) with "confirmed"; Cancel goes back to the page with the changes still staged.
 {% endcomment %}
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% trans "Products change their manufacturer" %}
+    {% translate "Products change their manufacturer" context "manage" %}
 </h5>
 
-<p>{% blocktrans with name=manufacturer.name %}Saving moves these products from their manufacturer to {{ name }}:{% endblocktrans %}</p>
+<p>{% blocktranslate context "manage" with name=manufacturer.name %}Saving moves these products from their manufacturer to {{ name }}:{% endblocktranslate %}</p>
 <ul>
     {% for product in products %}
         <li>
@@ -17,9 +17,5 @@ Confirms saving the Products tab of a manufacturer while it moves products here 
     {% endfor %}
 </ul>
 
-<div class="d-flex justify-content-start gap-2">
-    <button type="submit" form="product-list-form" name="confirmed" value="1" class="btn btn-primary" data-bs-dismiss="modal">
-        <i class="bi bi-save me-1" aria-hidden="true"></i>{% translate "Save" context "button" %}
-    </button>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
-</div>
+{% translate "Save and move" context "manage" as label %}
+{% include "manage/snippets/dialog_buttons.html" with label=label icon="save" form_id="product-list-form" confirmed=True only %}

@@ -6,9 +6,7 @@ document.addEventListener('htmx:afterSwap', evt => {
     let modalEl;
     
     // Target-based modal selection
-    if (targetId === "modal-body-sm") {
-        modalEl = document.getElementById('lfs-modal-sm');
-    } else if (targetId === "modal-body-lg") {
+    if (targetId === "modal-body-lg") {
         modalEl = document.getElementById('lfs-modal-lg');
     } else if (targetId === "modal-body-xl") {
         modalEl = document.getElementById('lfs-modal-xl');
@@ -136,7 +134,7 @@ function textEditorOptions() {
 // The text editors of a form loaded into a modal (e.g. the text portlet's): set up when the form comes in, removed
 // when it is replaced (Apply with errors) or the modal closes, so the next form gets editors of its own.
 function isModalBody(element) {
-    return element !== null && element.matches('#modal-body-sm, #modal-body-lg, #modal-body-xl');
+    return element !== null && element.matches('#modal-body-lg, #modal-body-xl');
 }
 
 function removeTextEditors(root) {
@@ -231,18 +229,6 @@ window.addEventListener('beforeunload', (event) => {
     if (unsaved) event.preventDefault();
 });
 
-class PopupManager {
-    constructor() {
-        this.initializePopovers();
-    }
-
-    initializePopovers() {
-        document.querySelectorAll('[data-bs-toggle="popover"]')
-            .forEach(el => new bootstrap.Popover(el));
-    }
-}
-
-
 /**
  * Keeps a "select all" checkbox and its item checkboxes in step: checking it checks all items, and it shows checked,
  * unchecked or indeterminate as the items are. It listens on the document, so it also serves checkboxes that htmx
@@ -309,10 +295,9 @@ function showMessages(html) {
 // Shows an error message the way the server renders one, for a failed request whose answer brings no message.
 function showErrorMessage(text) {
     const alert = document.createElement('div');
-    alert.className = 'alert alert-danger position-fixed top-0 end-0 m-3 fade show';
+    alert.className = 'alert alert-danger lfs-message fade show';
     // Announced by screen readers, as it appears without a page load.
     alert.setAttribute('role', 'alert');
-    alert.style.zIndex = '1050';
     alert.dataset.autoDismiss = '';
     alert.textContent = text;
     document.body.append(alert);
@@ -380,3 +365,14 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
         applyThemeMode('system');
     }
 });
+
+
+/**
+ * Shows whether the trash button of a row or item (class lfs-item-remove) marks it for deletion: filled red
+ * (btn-danger) while marked, muted (btn-outline-secondary) otherwise. Every list that marks rows for deletion calls
+ * it, so their buttons look the same.
+ */
+window.lfsMarkRemoveButton = function (button, marked) {
+    button.classList.toggle('btn-danger', marked);
+    button.classList.toggle('btn-outline-secondary', !marked);
+};

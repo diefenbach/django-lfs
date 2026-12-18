@@ -37,15 +37,14 @@ def test_scrolling_the_reviews_loads_the_next_ones(manager_page: Page, shop) -> 
         Review.objects.create(content=lamp, user_name=f"Reviewer {n:02}", score=4, comment="Nice")
     manager_page.goto("/manage/reviews/")
     rows = manager_page.locator("tr.review-row")
-    expect(rows).to_have_count(30)
-    expect(manager_page.locator("[data-list-count]")).to_have_text("Total: 70")
+    expect(rows).to_have_count(50)
+    expect(manager_page.locator("[data-list-count]")).to_have_text("Count: 70")
 
-    scroll_to_end(rows)
-    expect(rows).to_have_count(60)
     scroll_to_end(rows)
 
     expect(rows).to_have_count(70)
-    expect(rows.last).to_contain_text("Reviewer 69")
+    expect(rows.first).to_contain_text("Reviewer 69")
+    expect(rows.last).to_contain_text("Reviewer 00")
     expect(manager_page.locator("[data-load-more]")).to_have_count(0)
 
 
@@ -64,11 +63,11 @@ def test_scrolling_the_orders_loads_the_next_ones(manager_page: Page, orders: li
 
 def test_scrolling_the_filtered_orders_loads_only_matching_ones(manager_page: Page, orders: list[Order]) -> None:
     manager_page.goto("/manage/orders/")
-    manager_page.get_by_placeholder("Customer name").fill("Jane")
+    manager_page.get_by_placeholder("Filter by name or order number...").fill("Jane")
     manager_page.get_by_role("button", name="Apply").click()
     rows = manager_page.locator("tr.order-row")
     expect(rows).to_have_count(50)
-    expect(manager_page.locator("[data-list-count]")).to_have_text("Total: 60")
+    expect(manager_page.locator("[data-list-count]")).to_have_text("Count: 60")
 
     scroll_to_end(rows)
 
@@ -77,34 +76,52 @@ def test_scrolling_the_filtered_orders_loads_only_matching_ones(manager_page: Pa
 
 
 def test_the_order_sidebar_shows_the_open_order_marked_far_down(manager_page: Page, orders: list[Order]) -> None:
-    oldest = orders[0]  # the last of 120, on the last page of the sidebar
+    oldest = orders[0]  # the last of 120, on the last page of the sidebar (orders 19 to 0)
     manager_page.goto(f"/manage/order/{oldest.id}/")
     sidebar = manager_page.locator("#navigation a[data-id]")
     current = manager_page.locator('#navigation [aria-current="page"]')
-    expect(current).to_contain_text(f"Order #{oldest.id}")
+    expect(current).to_contain_text(f"Order number {oldest.id}")
     expect(current).to_be_in_viewport()
-    expect(sidebar).to_have_count(8)
+    expect(sidebar).to_have_count(20)
 
     manager_page.get_by_role("link", name="Load previous").click()
 
-    expect(sidebar).to_have_count(16)
-    expect(sidebar.first).to_contain_text(f"Order #{orders[15].id}")
-    expect(current).to_contain_text(f"Order #{oldest.id}")
+    expect(sidebar).to_have_count(70)
+    expect(sidebar.first).to_contain_text(f"Order number {orders[69].id}")
+    expect(current).to_contain_text(f"Order number {oldest.id}")
 
-    sidebar.filter(has_text=f"Order #{orders[3].id}").click()
-    expect(current).to_contain_text(f"Order #{orders[3].id}")
+    sidebar.filter(has_text=f"Order number {orders[3].id}").click()
+    expect(current).to_contain_text(f"Order number {orders[3].id}")
 
 
-def test_toggle_all_selects_the_images_loaded_on_scroll(manager_page: Page, shop) -> None:
+def test_select_all_marks_the_images_loaded_on_scroll(manager_page: Page, shop) -> None:
     for n in range(60):
         Image.objects.create(title=f"Image {n:02}")
     manager_page.goto("/manage/images/")
-    checkboxes = manager_page.locator("input.toggle-images")
-    expect(checkboxes).to_have_count(50)
+    images = manager_page.locator("[data-item]")
+    expect(images).to_have_count(50)
 
     manager_page.locator("[data-load-more]").scroll_into_view_if_needed()  # the end of the list
-    expect(checkboxes).to_have_count(60)
-    manager_page.get_by_role("button", name="Toggle all").click()
+    expect(images).to_have_count(60)
+    manager_page.get_by_role("button", name="Select all").click()
 
-    expect(manager_page.locator("#selected-count")).to_have_text("60")
-    expect(manager_page.get_by_role("button", name="Delete selected")).to_be_enabled()
+    expect(manager_page.locator("[data-item].is-removed")).to_have_count(60)
+    expect(manager_page.locator(".lfs-action-bar")).to_be_visible()
+
+
+def test_images_loaded_on_scroll_turn_deselect_all_back_into_select_all(manager_page: Page, shop) -> None:
+    """Catches a button that still says "Deselect all" after the next page of images arrived unmarked: clicking it
+    would unmark the first page instead of marking the new images."""
+    for n in range(60):
+        Image.objects.create(title=f"Image {n:02}")
+    manager_page.goto("/manage/images/")
+    images = manager_page.locator("[data-item]")
+    expect(images).to_have_count(50)
+    manager_page.get_by_role("button", name="Select all", exact=True).click()
+    expect(manager_page.get_by_role("button", name="Deselect all", exact=True)).to_be_visible()
+
+    manager_page.locator("[data-load-more]").scroll_into_view_if_needed()
+    expect(images).to_have_count(60)
+    manager_page.get_by_role("button", name="Select all", exact=True).click()
+
+    expect(manager_page.locator("[data-item].is-removed")).to_have_count(60)

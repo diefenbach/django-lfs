@@ -59,7 +59,7 @@ def test_manager_deletes_selected_vouchers_after_confirming(manager_page: Page, 
     expect(modal.get_by_text("1 of them has already been used.")).to_be_visible()
     assert numbers(newsletter) == ["NEW1", "NEW2", "USED1"]
 
-    modal.get_by_role("button", name="Delete").click()
+    modal.get_by_role("button", name="Delete selected vouchers").click()
 
     expect(manager_page.get_by_text("2 vouchers have been deleted.")).to_be_visible()
     assert numbers(newsletter) == ["NEW2"]

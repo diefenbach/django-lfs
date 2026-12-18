@@ -8,19 +8,35 @@ from django.urls import reverse
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import TemplateView, FormView, RedirectView, DeleteView, View
 
 import lfs.core.utils
 import lfs.core.signals
 import lfs.order.settings
+from lfs.manage.order_states import order_states
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.mail import utils as mail_utils
 from lfs.order.models import Order
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE, LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
 from lfs.manage.orders.services import OrderFilterService, OrderDataService
 from lfs.manage.orders.forms import OrderFilterForm
+
+
+# The columns the order list can be ordered by; the newest order comes first.
+ORDER_ORDERING = ListOrdering(
+    "order",
+    {
+        "number": "number",
+        "customer": "customer_lastname",
+        "created": "created",
+        "price": "price",
+        "state": "state",
+    },
+    default="created",
+)
 
 
 class OrderListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
@@ -42,9 +58,10 @@ class OrderListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         order_filters = self.request.session.get("order-filters", {})
 
         # Filter orders
-        queryset = Order.objects.all().order_by("-created", "-id")
-        filtered_orders = filter_service.filter_orders(queryset, order_filters)
-        orders_page = get_page(self.request, filtered_orders, 50)
+        filtered_orders = ORDER_ORDERING.apply(
+            filter_service.filter_orders(Order.objects.all(), order_filters), self.request.session
+        )
+        orders_page = get_page(self.request, filtered_orders, LIST_PAGE_SIZE)
 
         # Enrich orders with data
         orders_with_data = data_service.get_orders_with_data(orders_page)
@@ -52,7 +69,7 @@ class OrderListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         # Build states context for template compatibility
         states = []
         state_id = order_filters.get("state")
-        for state in lfs.order.settings.ORDER_STATES:
+        for state in order_states():
             states.append({"id": state[0], "name": state[1], "selected": state_id == str(state[0])})
 
         # Prepare filter form
@@ -70,6 +87,7 @@ class OrderListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
                 "name": order_filters.get("name", ""),
                 "order_filters": order_filters,
                 "filter_form": filter_form,
+                **ORDER_ORDERING.context(self.request.session),
             }
         )
         return ctx
@@ -121,14 +139,15 @@ class OrderDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         order_filters = self.request.session.get("order-filters", {})
 
         # The orders beside it
-        queryset = Order.objects.all().order_by("-created", "-id")
-        filtered_orders = filter_service.filter_orders(queryset, order_filters)
-        orders_page = get_page(self.request, filtered_orders, 8, current=order)
+        filtered_orders = ORDER_ORDERING.apply(
+            filter_service.filter_orders(Order.objects.all(), order_filters), self.request.session
+        )
+        orders_page = get_page(self.request, filtered_orders, SIDEBAR_PAGE_SIZE, current=order)
 
         # Build states context for template compatibility
         states = []
         state_id = order_filters.get("state")
-        for state in lfs.order.settings.ORDER_STATES:
+        for state in order_states():
             states.append(
                 {
                     "id": state[0],
@@ -218,12 +237,12 @@ class ApplyOrderFiltersView(PermissionRequiredMixin, FormView):
 
         self.request.session["order-filters"] = order_filters
 
-        messages.success(self.request, _("Order filters have been updated."))
+        messages.success(self.request, pgettext_lazy("manage", "Order filters have been updated."))
         return HttpResponseRedirect(self.get_success_url())
 
     def form_invalid(self, form):
         """Keeps existing filters and informs the user about invalid input."""
-        messages.error(self.request, _("Invalid filter input. Please check the date fields."))
+        messages.error(self.request, pgettext_lazy("manage", "Invalid filter input. Please check the date fields."))
         return HttpResponseRedirect(self.get_success_url())
 
 
@@ -237,7 +256,7 @@ class ResetOrderFiltersView(PermissionRequiredMixin, RedirectView):
         if "order-filters" in self.request.session:
             del self.request.session["order-filters"]
 
-        messages.success(self.request, _("Order filters have been reset."))
+        messages.success(self.request, pgettext_lazy("manage", "Order filters have been reset."))
 
         # Redirect back to where we came from
         order_id = self.request.GET.get("order_id") or self.kwargs.get("order_id")
@@ -262,17 +281,17 @@ class ApplyPredefinedOrderFilterView(PermissionRequiredMixin, RedirectView):
         if filter_type == "today":
             # Start of today
             start_date = now.replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("Today")
+            filter_name = pgettext_lazy("manage", "Today")
         elif filter_type == "week":
             # Last 7 days including today
             start_date = (now - timedelta(days=6)).replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("Last 7 Days")
+            filter_name = pgettext_lazy("manage", "Last 7 days")
         elif filter_type == "month":
             # Start of current month
             start_date = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("This Month")
+            filter_name = pgettext_lazy("manage", "This month")
         else:
-            messages.error(self.request, _("Invalid filter type."))
+            messages.error(self.request, pgettext_lazy("manage", "Invalid filter type."))
             return (
                 reverse("lfs_manage_order", kwargs={"order_id": order_id}) if order_id else reverse("lfs_manage_orders")
             )
@@ -286,7 +305,9 @@ class ApplyPredefinedOrderFilterView(PermissionRequiredMixin, RedirectView):
             del order_filters["end"]
         self.request.session["order-filters"] = order_filters
 
-        messages.success(self.request, _("Filter applied: %(filter_name)s") % {"filter_name": filter_name})
+        messages.success(
+            self.request, pgettext_lazy("manage", "Filter applied: %(filter_name)s") % {"filter_name": filter_name}
+        )
 
         if order_id:
             return reverse("lfs_manage_order", kwargs={"order_id": order_id})
@@ -312,7 +333,7 @@ class OrderDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequired
     model = Order
     pk_url_kwarg = "order_id"
     permission_required = "core.manage_shop"
-    success_message = _("Order has been deleted.")
+    success_message = pgettext_lazy("manage", "Order has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_orders")
@@ -341,7 +362,7 @@ class SendOrderView(PermissionRequiredMixin, View):
         order_id = kwargs.get("order_id")
         order = lfs_get_object_or_404(Order, pk=order_id)
         mail_utils.send_order_received_mail(request, order)
-        messages.success(request, _("Order has been sent."))
+        messages.success(request, pgettext_lazy("manage", "Order has been sent."))
         return HttpResponseRedirect(reverse("lfs_manage_order", kwargs={"order_id": order.id}))
 
 
@@ -362,7 +383,7 @@ class ChangeOrderStateView(PermissionRequiredMixin, View):
         try:
             order.state = int(state_id)
         except ValueError:
-            messages.error(request, _("Invalid state selected."))
+            messages.error(request, pgettext_lazy("manage", "Invalid state selected."))
         else:
             order.state_modified = timezone.now()
             order.save()
@@ -374,6 +395,13 @@ class ChangeOrderStateView(PermissionRequiredMixin, View):
 
             lfs.core.signals.order_state_changed.send(sender=order, order=order, request=request, old_state=old_state)
 
-            messages.success(request, _("Order state has been changed"))
+            messages.success(request, pgettext_lazy("manage", "Order state has been changed."))
 
         return HttpResponseRedirect(reverse("lfs_manage_order", kwargs={"order_id": order_id}))
+
+
+class SetOrderOrderingView(SetListOrderingView):
+    """Orders the order list by a column."""
+
+    list_ordering = ORDER_ORDERING
+    list_url_name = "lfs_manage_orders"

@@ -1,8 +1,8 @@
-=========
-Utilities
-=========
+======
+System
+======
 
-This section describes the management interfaces of the ``Utils`` menu.
+This section describes the management interfaces of the ``System`` menu.
 
 .. toctree::
    :maxdepth: 2

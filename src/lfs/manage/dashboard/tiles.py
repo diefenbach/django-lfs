@@ -19,7 +19,7 @@ from django.contrib.auth.models import AbstractBaseUser, AnonymousUser
 from django.http import HttpRequest
 from django.utils import timezone
 from django.utils.functional import Promise
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from lfs.catalog import stock
 from lfs.core.utils import get_default_shop
@@ -69,7 +69,12 @@ def _reviews_to_moderate(request: HttpRequest) -> Mapping[str, object]:
 
 
 def _out_of_stock(request: HttpRequest) -> Mapping[str, object]:
-    return {"count": stock.get_products_out_of_stock()}
+    total = stock.count_out_of_stock()
+    return {
+        "managed": total is not None,
+        "products": stock.get_out_of_stock() if total else [],
+        "total": total or 0,
+    }
 
 
 def _due_rating_mails(request: HttpRequest) -> Mapping[str, object]:
@@ -136,6 +141,7 @@ def _low_stock(request: HttpRequest) -> Mapping[str, object]:
     threshold = get_low_stock_threshold(request.user)
     return {
         "products": stock.get_low_stock(threshold),
+        "total": stock.count_low_stock(threshold),
         "threshold": threshold,
         "max_threshold": MAX_LOW_STOCK_THRESHOLD,
     }
@@ -163,46 +169,88 @@ _SNIPPETS = "manage/dashboard/tiles/"
 
 # All tiles, in their default order. A plain list, so tiles can be added from elsewhere later.
 TILES: list[Tile] = [
-    Tile("greeting", _("Greeting"), _SNIPPETS + "greeting.html", _greeting, default=True, height=2),
+    Tile(
+        "greeting", pgettext_lazy("manage", "Greeting"), _SNIPPETS + "greeting.html", _greeting, default=True, height=2
+    ),
     Tile(
         "latest-orders",
-        _("Latest orders"),
+        pgettext_lazy("manage", "Latest orders"),
         _SNIPPETS + "latest_orders.html",
         _latest_orders,
         default=True,
         width=2,
         height=2,
     ),
-    Tile("open-orders", _("Open orders"), _SNIPPETS + "open_orders.html", _open_orders, default=True, height=2),
+    Tile(
+        "open-orders",
+        pgettext_lazy("manage", "Open orders"),
+        _SNIPPETS + "open_orders.html",
+        _open_orders,
+        default=True,
+        height=2,
+    ),
     Tile(
         "reviews-to-moderate",
-        _("Reviews to moderate"),
+        pgettext_lazy("manage", "Reviews to moderate"),
         _SNIPPETS + "reviews_to_moderate.html",
         _reviews_to_moderate,
         default=True,
     ),
-    Tile("out-of-stock", _("Out of stock"), _SNIPPETS + "out_of_stock.html", _out_of_stock, default=True),
+    Tile(
+        "out-of-stock",
+        pgettext_lazy("manage", "Out of stock"),
+        _SNIPPETS + "out_of_stock.html",
+        _out_of_stock,
+        default=True,
+        width=2,
+        height=2,
+    ),
     Tile(
         "due-rating-mails",
-        _("Due rating mails"),
+        pgettext_lazy("manage", "Due rating mails"),
         _SNIPPETS + "due_rating_mails.html",
         _due_rating_mails,
         default=True,
     ),
-    Tile("quick-links", _("Quick links"), _SNIPPETS + "quick_links.html", _quick_links, default=True),
-    Tile("revenue-today", _("Revenue today"), _SNIPPETS + "revenue.html", _revenue_today, default=True),
-    Tile("revenue-month", _("Revenue this month"), _SNIPPETS + "revenue.html", _revenue_month, default=True),
-    Tile("revenue-year", _("Revenue this year"), _SNIPPETS + "revenue.html", _revenue_year, default=True),
+    Tile(
+        "quick-links",
+        pgettext_lazy("manage", "Quick links"),
+        _SNIPPETS + "quick_links.html",
+        _quick_links,
+        default=True,
+        height=2,
+    ),
+    Tile(
+        "revenue-today",
+        pgettext_lazy("manage", "Revenue today"),
+        _SNIPPETS + "revenue.html",
+        _revenue_today,
+        default=True,
+    ),
+    Tile(
+        "revenue-month",
+        pgettext_lazy("manage", "Revenue this month"),
+        _SNIPPETS + "revenue.html",
+        _revenue_month,
+        default=True,
+    ),
+    Tile(
+        "revenue-year",
+        pgettext_lazy("manage", "Revenue this year"),
+        _SNIPPETS + "revenue.html",
+        _revenue_year,
+        default=True,
+    ),
     Tile(
         "average-order-value",
-        _("Average order value this year"),
+        pgettext_lazy("manage", "Average order value this year"),
         _SNIPPETS + "average_order_value.html",
         _average_order_value,
         default=True,
     ),
     Tile(
         "revenue-per-day",
-        _("Revenue per day against the previous year"),
+        pgettext_lazy("manage", "Revenue per day against the previous year"),
         _SNIPPETS + "revenue_per_day.html",
         _revenue_per_day,
         default=True,
@@ -211,7 +259,7 @@ TILES: list[Tile] = [
     ),
     Tile(
         "revenue-per-month",
-        _("Revenue per month against the previous year"),
+        pgettext_lazy("manage", "Revenue per month against the previous year"),
         _SNIPPETS + "revenue_per_month.html",
         _revenue_per_month,
         default=True,
@@ -220,13 +268,13 @@ TILES: list[Tile] = [
     ),
     Tile(
         "new-customers",
-        _("New customers of the last 30 days"),
+        pgettext_lazy("manage", "New customers of the last 30 days"),
         _SNIPPETS + "new_customers.html",
         _new_customers,
     ),
     Tile(
         "top-products",
-        _("Top products of the last 30 days"),
+        pgettext_lazy("manage", "Top products of the last 30 days"),
         _SNIPPETS + "top_products.html",
         _top_products,
         width=2,
@@ -234,7 +282,7 @@ TILES: list[Tile] = [
     ),
     Tile(
         "latest-reviews",
-        _("Latest reviews"),
+        pgettext_lazy("manage", "Latest reviews"),
         _SNIPPETS + "latest_reviews.html",
         _latest_reviews,
         width=2,
@@ -242,7 +290,7 @@ TILES: list[Tile] = [
     ),
     Tile(
         "shelf-warmers",
-        _("Shelf warmers: not sold for 90 days"),
+        pgettext_lazy("manage", "Shelf warmers: not sold for 90 days"),
         _SNIPPETS + "shelf_warmers.html",
         _shelf_warmers,
         width=2,
@@ -250,16 +298,18 @@ TILES: list[Tile] = [
     ),
     Tile(
         "orders-per-day",
-        _("Orders per day against the previous year"),
+        pgettext_lazy("manage", "Orders per day against the previous year"),
         _SNIPPETS + "orders_per_day.html",
         _orders_per_day,
         width=2,
         height=2,
     ),
-    Tile("low-stock", _("Low stock"), _SNIPPETS + "low_stock.html", _low_stock, width=2, height=2),
+    Tile(
+        "low-stock", pgettext_lazy("manage", "Low stock"), _SNIPPETS + "low_stock.html", _low_stock, width=2, height=2
+    ),
     Tile(
         "back-in-stock",
-        _("Waiting for products"),
+        pgettext_lazy("manage", "Waiting for products"),
         _SNIPPETS + "back_in_stock.html",
         _back_in_stock,
         default=True,

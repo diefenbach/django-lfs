@@ -69,9 +69,7 @@ class Command(BaseCommand):
         shop.shipping_countries.add(usa)
 
         # Actions
-        tabs = ActionGroup.objects.create(name="Tabs")
         footer = ActionGroup.objects.create(name="Footer")
-        Action.objects.create(group=tabs, title="Contact", link="/contact", active=True, position=1)
         Action.objects.create(
             group=footer, title="Terms and Conditions", link="/page/terms-and-conditions", active=True, position=1
         )

@@ -1,0 +1,30 @@
+{% load i18n %}
+{% comment %}
+The criteria of a stored price in its row on the Prices tab (manage/method_prices/price_row.html): the button that opens
+them in the modal, and the criteria in short. Saving the modal sends this part again, with oob, and htmx puts it in
+place of the one in the row, so the rest of the tab keeps what the manager has not saved yet. A row marked "Will be
+removed" (removed) cannot open the modal. Context: price, criteria_url_name, the URL name of the modal.
+{% endcomment %}
+<div id="price-criteria-{{ price.pk }}" class="d-flex flex-column gap-1"{% if oob %} hx-swap-oob="true"{% endif %}>
+    <button type="button"
+            class="btn btn-outline-primary btn-sm"
+            data-edit-criteria
+            hx-get="{% url criteria_url_name price.pk %}"
+            hx-target="#modal-body-lg"
+            hx-swap="innerHTML"{% if removed %}
+            disabled{% endif %}>
+        <i class="bi bi-funnel" aria-hidden="true"></i>
+        {% translate "Edit Criteria" context "manage" %}
+    </button>
+    {% for criterion in price.get_criteria %}
+        <small class="text-muted">
+            <i class="bi bi-check-circle text-success" aria-hidden="true"></i>
+            {{ criterion }}
+        </small>
+    {% empty %}
+        <small class="text-muted">
+            <i class="bi bi-dash-circle text-muted" aria-hidden="true"></i>
+            {% translate "No criteria" context "manage" %}
+        </small>
+    {% endfor %}
+</div>

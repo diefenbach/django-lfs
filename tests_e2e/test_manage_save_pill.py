@@ -134,7 +134,7 @@ def test_removing_a_criterion_is_stored_with_the_save_pill(manager_page: Page, s
     expect(pill).to_be_hidden()
 
     rows.first.locator(".criterion-delete-button").click()
-    expect(rows.first.get_by_text("Will be removed")).to_be_visible()
+    expect(rows.first.get_by_text("Will be deleted")).to_be_visible()
     pill.get_by_role("button", name="Save", exact=True).click()
 
     expect(rows).to_have_count(0)

@@ -1,14 +1,14 @@
 {% load i18n l10n %}
 {% comment %}
 The options of a select field on the Data tab of a property, part of the save pill's form (PropertyDataView). A stored
-option sends its name and price (option-<id>-name, option-<id>-price); its trash button marks it "Will be removed"
+option sends its name and price (option-<id>-name, option-<id>-price); its trash button marks it "Will be deleted"
 (the hidden checkbox remove_option is checked and its fields are disabled), and again takes the mark back. "Add"
 stages a new option as a row that sends new_option_name and new_option_price; its trash button takes it out at once.
 Saving while options are removed asks first in the large modal (PropertyOptionsRemoveConfirmView), whose Save submits
 the form with "confirmed": removing an option deletes the products' values that have it.
 {% endcomment %}
 <div id="options-management" data-property-type="{{ select_field_type }}" class="mt-4">
-    <h4 class="h5 mb-3">{% trans 'Select field options' %}</h4>
+    <h4 class="h5 mb-3">{% translate 'Select field options' context "manage" %}</h4>
     {% if form.non_field_errors %}
         <div class="alert alert-danger py-2">{{ form.non_field_errors|join:" " }}</div>
     {% endif %}
@@ -16,8 +16,8 @@ the form with "confirmed": removing an option deletes the products' values that 
         <table class="table table-sm align-middle">
             <thead>
                 <tr>
-                    <th>{% trans 'Name' %}</th>
-                    <th>{% trans 'Price' %}</th>
+                    <th>{% translate 'Name' context "manage" %}</th>
+                    <th>{% translate 'Price' context "manage" %}</th>
                     <th></th>
                 </tr>
             </thead>
@@ -27,19 +27,19 @@ the form with "confirmed": removing an option deletes the products' values that 
                         <tr data-option{% if option.removed %} class="is-removed"{% endif %}>
                             <td>
                                 <input class="form-control form-control-sm" type="text" name="option-{{ option.id }}-name"
-                                       value="{{ option.name }}" required aria-label="{% trans 'Name' %}"{% if option.removed %} disabled{% endif %}>
+                                       value="{{ option.name }}" required aria-label="{% translate 'Name' context "manage" %}"{% if option.removed %} disabled{% endif %}>
                             </td>
                             <td>
                                 <input class="form-control form-control-sm" type="number" step="0.01" min="0"
                                        name="option-{{ option.id }}-price" value="{{ option.price }}"
-                                       aria-label="{% trans 'Price' %}"{% if option.removed %} disabled{% endif %}>
+                                       aria-label="{% translate 'Price' context "manage" %}"{% if option.removed %} disabled{% endif %}>
                             </td>
                             <td class="text-nowrap text-end">
-                                <span class="badge text-bg-danger" data-removed-badge{% if not option.removed %} hidden{% endif %}>{% trans "Will be removed" %}</span>
+                                <span class="badge text-bg-danger" data-removed-badge{% if not option.removed %} hidden{% endif %}>{% translate "Will be deleted" context "manage" %}</span>
                                 <input type="checkbox" name="remove_option" value="{{ option.id }}" class="d-none" tabindex="-1"{% if option.removed %} checked{% endif %}>
-                                <button type="button" class="btn btn-sm btn-outline-danger" data-remove-option
-                                        data-label-remove="{% trans 'Delete option' %}" data-label-undo="{% trans 'Undo' %}"
-                                        {% if option.removed %}title="{% trans 'Undo' %}" aria-label="{% trans 'Undo' %}"{% else %}title="{% trans 'Delete option' %}" aria-label="{% trans 'Delete option' %}"{% endif %}>
+                                <button type="button" class="btn btn-sm lfs-item-remove {% if option.removed %}btn-danger{% else %}btn-outline-secondary{% endif %}" data-remove-option
+                                        data-label-remove="{% translate 'Delete option' context "manage" %}" data-label-undo="{% translate 'Undo' context "manage" %}"
+                                        {% if option.removed %}title="{% translate 'Undo' context "manage" %}" aria-label="{% translate 'Undo' context "manage" %}"{% else %}title="{% translate 'Delete option' context "manage" %}" aria-label="{% translate 'Delete option' context "manage" %}"{% endif %}>
                                     <i class="bi {% if option.removed %}bi-arrow-counterclockwise{% else %}bi-trash{% endif %}" aria-hidden="true"></i>
                                 </button>
                             </td>
@@ -53,15 +53,15 @@ the form with "confirmed": removing an option deletes the products' values that 
                 <tr>
                     <td>
                         <input class="form-control form-control-sm" type="text" id="new-option-name"
-                               placeholder="{% trans 'Option name' %}" aria-label="{% trans 'Option name' %}">
+                               placeholder="{% translate 'Option name' context "manage" %}" aria-label="{% translate 'Option name' context "manage" %}">
                     </td>
                     <td>
                         <input class="form-control form-control-sm" type="number" step="0.01" min="0" id="new-option-price"
-                               placeholder="0.00" aria-label="{% trans 'Price' %}">
+                               placeholder="0.00" aria-label="{% translate 'Price' context "manage" %}">
                     </td>
                     <td class="text-end">
                         <button type="button" class="btn btn-sm btn-success" data-add-option>
-                            <i class="bi bi-plus" aria-hidden="true"></i> {% trans 'Add' %}
+                            <i class="bi bi-plus" aria-hidden="true"></i> {% translate 'Add' context "manage" %}
                         </button>
                     </td>
                 </tr>
@@ -124,6 +124,7 @@ the form with "confirmed": removing an option deletes the products' values that 
             button.setAttribute("aria-label", label);
             button.title = label;
             button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-trash";
+            lfsMarkRemoveButton(button, removing);
             button.dispatchEvent(new Event("change", {bubbles: true}));
         });
 

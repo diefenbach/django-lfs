@@ -1,8 +1,9 @@
 // Upload zones: every file input of the management sits in a zone (manage/snippets/dropzone.html) on which files can be
 // dropped or which opens the file dialog when clicked; Enter or Space on the input, which keeps the keyboard focus,
 // does the same. Dropped files go into the input as if they had been chosen, so the form, its Upload or Save button and
-// the save pill work as before. The zone shows the chosen names, and for a single image a preview. It refuses files
-// the input does not accept and, on an input for one file, more than one file.
+// the save pill work as before; an input marked data-upload-on-select submits its form as soon as it has files. The
+// zone shows the chosen names, and for a single image a preview. It refuses files the input does not accept and, on an
+// input for one file, more than one file.
 
 // Whether the file matches the input's accept attribute: extensions (".pdf"), types ("image/png") or groups ("image/*").
 function dropzoneAccepts(input, file) {
@@ -45,7 +46,11 @@ function setUpDropzone(input, template) {
     zone.prepend(input);
     input.classList.add('visually-hidden');
 
-    input.addEventListener('change', () => showDropzoneFiles(zone, input));
+    input.addEventListener('change', () => {
+        showDropzoneFiles(zone, input);
+        // An upload without a button (manage/snippets/upload_files.html) sends the files at once.
+        if (input.hasAttribute('data-upload-on-select') && input.files.length) input.form.requestSubmit();
+    });
     // A reset form (the image library after an upload) empties the input after the event.
     input.form?.addEventListener('reset', () => setTimeout(() => showDropzoneFiles(zone, input)));
 

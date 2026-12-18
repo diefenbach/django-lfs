@@ -51,7 +51,7 @@ def test_adds_a_tax(manager):
     tax = Tax.objects.get()
     assert (tax.rate, tax.description) == (7.0, "Books")
     assert response["Location"] == reverse("lfs_manage_tax", kwargs={"pk": tax.id})
-    assert messages_of(response) == ["Tax has been added."]
+    assert messages_of(response) == ["Product tax has been added."]
 
 
 def test_a_rate_must_be_a_number(manager):
@@ -70,7 +70,7 @@ def test_saves_a_tax(manager):
     tax.refresh_from_db()
     assert (tax.rate, tax.description) == (19.0, "Standard")
     assert response["Location"] == url
-    assert messages_of(response) == ["Tax has been saved."]
+    assert messages_of(response) == ["Product tax has been saved."]
 
 
 def test_saving_and_adding_keep_the_search(manager):
@@ -93,7 +93,7 @@ def test_deleting_shows_the_next_tax_and_keeps_its_products(manager):
     assert list(Tax.objects.all()) == [reduced]
     assert Product.objects.get(pk=lamp.pk).tax is None
     assert response["Location"] == reverse("lfs_manage_tax", kwargs={"pk": reduced.id})
-    assert messages_of(response) == ["Tax has been deleted."]
+    assert messages_of(response) == ["Product tax has been deleted."]
 
 
 def test_deleting_the_last_tax_shows_the_empty_page(manager):
@@ -103,11 +103,11 @@ def test_deleting_the_last_tax_shows_the_empty_page(manager):
 
 
 def test_the_product_data_tab_offers_each_tax_by_its_rate_without_trailing_zeros(manager, shop):
-    """A rate is stored with two decimal places; the select shows 19 % as "19%", not "19.00%"."""
+    """A rate is stored with two decimal places; the select shows it as "19 %", not "19.00 %"."""
     Tax.objects.create(rate=19)
     Tax.objects.create(rate=Decimal("5.5"))
     product = Product.objects.create(name="Spade", slug="spade")
 
     html = manager.get(reverse("lfs_manage_product_data", kwargs={"id": product.id})).content.decode()
 
-    assert re.findall(r'<option value="\d+"[^>]*>([^<]*%)</option>', html) == ["19%", "5.5%"]
+    assert re.findall(r'<option value="\d+"[^>]*>([^<]*%)</option>', html) == ["19\xa0%", "5.5\xa0%"]

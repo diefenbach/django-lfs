@@ -3,10 +3,11 @@ from urllib.parse import urlencode
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.forms import modelform_factory
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic.base import TemplateView
 from django.views.generic.edit import UpdateView, DeleteView, CreateView
 from django.views.generic import RedirectView
@@ -16,6 +17,13 @@ from django.views.generic import View
 from lfs.core.models import Action
 from lfs.core.models import ActionGroup
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
+
+LABELS = {
+    "active": pgettext_lazy("manage", "Active"),
+    "title": pgettext_lazy("manage", "Title"),
+    "link": pgettext_lazy("manage", "Link"),
+    "group": pgettext_lazy("manage", "Group"),
+}
 
 
 class ManageActionsView(PermissionRequiredMixin, RedirectView):
@@ -35,7 +43,7 @@ class ManageActionsView(PermissionRequiredMixin, RedirectView):
 
 class ActionUpdateView(PermissionRequiredMixin, UpdateView):
     model = Action
-    fields = ("active", "title", "link")
+    form_class = modelform_factory(Action, fields=("active", "title", "link"), labels=LABELS)
     template_name = "manage/actions/action.html"
     permission_required = "core.manage_shop"
     context_object_name = "action"
@@ -79,7 +87,7 @@ class ActionUpdateView(PermissionRequiredMixin, UpdateView):
         response = super().form_valid(form)
         _update_positions()
 
-        messages.success(self.request, _("Action has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Action has been saved."))
 
         return response
 
@@ -95,7 +103,7 @@ class ActionCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
     """Provides a modal form to add a new action."""
 
     model = Action
-    fields = ("active", "title", "link", "group")
+    form_class = modelform_factory(Action, fields=("active", "title", "link", "group"), labels=LABELS)
     template_name = "manage/actions/add_action.html"
     permission_required = "core.manage_shop"
 
@@ -122,7 +130,7 @@ class ActionCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
         response = super().form_valid(form)
         _update_positions()
 
-        messages.success(self.request, _("Action has been added."))
+        messages.success(self.request, pgettext_lazy("manage", "Action has been added."))
 
         return response
 
@@ -144,7 +152,7 @@ class ActionDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequire
 
     model = Action
     permission_required = "core.manage_shop"
-    success_message = _("Action has been deleted.")
+    success_message = pgettext_lazy("manage", "Action has been deleted.")
 
     def get_success_url(self):
         """Return the URL to redirect to after successful deletion."""

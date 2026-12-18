@@ -19,6 +19,12 @@ from django.http import Http404, HttpRequest
 # The parameter of the page to show.
 PAGE = "page"
 
+# The number of entries a page of a list shows, the same in every list of the management.
+LIST_PAGE_SIZE = 50
+
+# The number of entries a page of a detail page's sidebar shows, the same in every sidebar.
+SIDEBAR_PAGE_SIZE = 50
+
 
 def is_rows_request(request: HttpRequest) -> bool:
     """Whether the request is the snippet's request for a further page of a list's rows, which is answered with the

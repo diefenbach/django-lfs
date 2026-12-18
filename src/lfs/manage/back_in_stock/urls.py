@@ -24,4 +24,9 @@ urlpatterns = [
         views.BackInStockDeleteView.as_view(),
         name="lfs_manage_delete_back_in_stock",
     ),
+    path(
+        "back-in-stock/set-ordering/<str:ordering>/",
+        views.SetBackInStockOrderingView.as_view(),
+        name="lfs_manage_set_back_in_stock_ordering",
+    ),
 ]

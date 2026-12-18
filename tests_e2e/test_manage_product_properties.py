@@ -73,7 +73,7 @@ def test_manager_picks_a_group_enters_values_and_saves_both_at_once(
     value_input(manager_page, FILTER, clothes, "Colour").get_by_label("Colour 02").check()
     save.click()
 
-    expect(manager_page.get_by_text("Properties have been updated.")).to_be_visible()
+    expect(manager_page.get_by_text("Properties have been saved.")).to_be_visible()
     expect(group_row(manager_page, clothes).get_by_text("New", exact=True)).to_have_count(0)
     expect(value_input(manager_page, DISPLAY, clothes, "Material")).to_have_value("Wool")
     expect(value_input(manager_page, FILTER, clothes, "Colour").get_by_label("Colour 02")).to_be_checked()
@@ -118,7 +118,7 @@ def test_manager_marks_a_group_for_removal_takes_it_back_and_confirms_it_when_sa
     save.click()
     dialog.get_by_role("button", name="Save and remove").click()
 
-    expect(manager_page.get_by_text("Properties have been updated.")).to_be_visible()
+    expect(manager_page.get_by_text("Properties have been saved.")).to_be_visible()
     expect(manager_page.locator("[data-assigned-property-group]")).to_have_count(0)
     expect(material).to_have_count(0)
     assert not rose_bush.property_groups.exists()
@@ -139,7 +139,7 @@ def test_manager_shows_all_options_of_a_long_list_and_checks_one_at_the_end(
     colours.get_by_label("Colour 20").check()
     manager_page.get_by_role("button", name="Save", exact=True).click()
 
-    expect(manager_page.get_by_text("Properties have been updated.")).to_be_visible()
+    expect(manager_page.get_by_text("Properties have been saved.")).to_be_visible()
     shown = ProductPropertyValue.objects.filter(product=rose_bush, type=DISPLAY, property__name="Colour")
     assert [PropertyOption.objects.get(pk=v.value).name for v in shown] == ["Colour 20"]
 

@@ -7,12 +7,13 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView, View
 
 from lfs.caching.utils import lfs_get_object_or_404
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.manufacturers.forms import ManufacturerAddForm, ManufacturerForm
+from lfs.manage.forms import seo_form
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.catalog.models import Product
 from lfs.catalog.settings import VARIANT
@@ -141,7 +142,7 @@ class ManufacturerDataView(PermissionRequiredMixin, ManufacturerTabMixin, Update
             form.instance.image = None
 
         response = super().form_valid(form)
-        messages.success(self.request, _("Manufacturer data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Manufacturer data has been saved."))
         return response
 
 
@@ -170,7 +171,7 @@ class ManufacturerProductsView(PermissionRequiredMixin, ManufacturerTabMixin, Te
             product_lists.change_manufacturer(manufacturer, added, removed, bool(request.POST.get("confirmed")))
         except product_lists.InvalidIds as error:
             return HttpResponseBadRequest(str(error))
-        messages.success(request, _("The products of the manufacturer have been saved."))
+        messages.success(request, pgettext_lazy("manage", "The products of the manufacturer have been saved."))
         query = {"keep-filters": "1"}
         if request.GET.get("q"):
             query["q"] = request.GET["q"]
@@ -195,7 +196,7 @@ class ManufacturerProductsView(PermissionRequiredMixin, ManufacturerTabMixin, Te
         ctx.update(picked)
         ctx.update(
             {
-                "title": _("Products of this manufacturer"),
+                "title": pgettext_lazy("manage", "Products of this manufacturer"),
                 "icon": "bi-check-circle",
                 "unordered": True,
                 "changes": True,
@@ -232,7 +233,7 @@ class ManufacturerSEOView(PermissionRequiredMixin, ManufacturerTabMixin, UpdateV
     """View for SEO tab of a Manufacturer."""
 
     model = Manufacturer
-    fields = ["meta_title", "meta_description", "meta_keywords"]
+    form_class = seo_form(Manufacturer)
     tab_name = "seo"
     help_anchor = "manufacturers-management-seo"
     pk_url_kwarg = "id"
@@ -245,7 +246,7 @@ class ManufacturerSEOView(PermissionRequiredMixin, ManufacturerTabMixin, UpdateV
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("SEO data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "SEO data has been saved."))
         return response
 
 
@@ -271,7 +272,7 @@ class ManufacturerCreateView(HtmxRedirectMixin, SuccessMessageMixin, PermissionR
     form_class = ManufacturerAddForm
     template_name = "manage/manufacturers/add_manufacturer.html"
     permission_required = "core.manage_shop"
-    success_message = _("Manufacturer has been created.")
+    success_message = pgettext_lazy("manage", "Manufacturer has been added.")
 
     def get_success_url(self):
         return reverse("lfs_manage_manufacturer", kwargs={"id": self.object.id})
@@ -295,7 +296,7 @@ class ManufacturerDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionR
     model = Manufacturer
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Manufacturer has been deleted.")
+    success_message = pgettext_lazy("manage", "Manufacturer has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_manufacturers")

@@ -1,27 +1,19 @@
 {% extends "manage/base.html" %}
-{% load i18n static %}
+{% load i18n static lfs_manage_tags %}
+
+{% block title %}{% translate "Static blocks" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/html/static_block.html{% endblock %}
 
 {% block content %}
-    <div class="d-flex justify-content-center align-items-center" style="min-height: 400px;">
-        <div class="text-center">
-            <div class="mb-4">
-                <i class="bi bi-layout-text-window display-1 text-muted"></i>
-            </div>
-            <h2 class="h4 mb-3">{% trans "No Static Blocks" %}</h2>
-            <p class="text-muted mb-4">
-                {% trans "You haven't created any static blocks yet. Static blocks allow you to add custom HTML content to your store pages." %}
-            </p>
-            <button type="button" class="btn btn-primary" 
-                hx-get="{% url 'lfs_manage_add_static_block' %}"
-                hx-target="#modal-body-lg"
-                hx-trigger="click" 
-                hx-swap="innerHTML">
-                <i class="bi bi-plus-circle"></i>
-                {% trans "Create Your First Static Block" %}
-            </button>
-        </div>
+    {% translate "Static blocks" context "manage" as header_section %}
+    <div class="pt-3">
+        {% page_header section=header_section %}{% endpage_header %}
+        {% translate "No static blocks" context "manage" as empty_heading %}
+        {% translate "You haven't created any static blocks yet. Static blocks allow you to add custom HTML content to your store pages." context "manage" as empty_text %}
+        {% url 'lfs_manage_add_static_block' as empty_add_url %}
+        {% translate "Add static block" context "manage" as empty_add_label %}
+        {% include "manage/snippets/empty_state.html" with icon="bi-layout-text-window" heading=empty_heading text=empty_text add_url=empty_add_url add_label=empty_add_label %}
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}
     <script src="{% static 'lfs/js/management/shared.js' %}"></script>

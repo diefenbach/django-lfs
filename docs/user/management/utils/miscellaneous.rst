@@ -1,11 +1,11 @@
-=============
-Miscellaneous
-=============
+=====
+Tools
+=====
 
 .. image:: /images/manage_miscellaneous.png
-   :alt: The miscellaneous page
+   :alt: The tools page
 
-Utilities for repairs (``Utils / Miscellaneous``); normally you never need them. Click ``Execute`` beside a
+Utilities for repairs (``Utils / Tools``); normally you never need them. Click ``Execute`` beside a
 utility to run it.
 
 Clear Cache

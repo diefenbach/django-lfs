@@ -16,8 +16,18 @@
     overflow-y: auto;
 }
 
-// On a phone (below md) the pages with a list on the left show the list above the content (col-12 col-md-3 and
-// col-12 col-md-9 in the templates). The window scrolls instead of each column; the list keeps its own scrolling
+// From md the list on the left of a page (aside.lfs-sidebar) has a fixed width, at least 15rem and at most 22rem,
+// instead of a quarter of the window, so the list of names does not grow with the screen; the content (main.col-md)
+// takes the rest of the row.
+@media (min-width: 768px) {
+    .row > .lfs-sidebar {
+        flex: 0 0 auto;
+        width: clamp(15rem, 22vw, 22rem);
+    }
+}
+
+// On a phone (below md) the pages with a list on the left show the list above the content (col-12 lfs-sidebar and
+// col-12 col-md in the templates). The window scrolls instead of each column; the list keeps its own scrolling
 // within half a screen, so the content is near, and a line below it instead of beside it.
 @media (max-width: 767.98px) {
     .scrollable-content {
@@ -41,14 +51,36 @@
 }
 
 // Forms of labels and fields read badly when a field runs over a wide screen: they take the full width on a phone
-// and at most this much on a wide one. Simple lists (like the units) are narrower still. Tables with many columns
-// and the editors for the main texts (products, categories, pages, static blocks) stay wide.
+// and at most this much on a wide one. This is the one width of the management for every single-column form, also
+// with rich text editors, for uploads, single search fields and small edit tables (files, attachments, carousel,
+// property options). Simple lists (like the units) are narrower still. Data tables, lists, pickers and grids take
+// the full width.
 .lfs-form-width {
     max-width: 48rem;
 }
 
 .lfs-form-width-narrow {
     max-width: 32rem;
+}
+
+// A table that scrolls sideways (.table-responsive) also holds its absolutely positioned content, such as the hidden
+// labels (.visually-hidden) in its cells: without a positioned box around them they stand where the wide table ends
+// and make a phone's page scroll sideways (the shop's carousel tab).
+.table-responsive {
+    position: relative;
+}
+
+// Image grids (the image library, a product's images) from 1920 pixels: as many columns as fit, so the cards keep
+// about the size they have at 1440 pixels instead of growing with the screen. Below, the row-cols classes apply.
+@media (min-width: 1920px) {
+    .row.lfs-image-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+
+        > * {
+            width: auto;
+        }
+    }
 }
 
 .padding-bottom-100 {
@@ -152,4 +184,68 @@
 // The colour mode switch in the user menu (base.html, shared.js) marks the chosen mode with a check.
 .dropdown-item:not(.active) .lfs-theme-check {
     visibility: hidden;
+}
+
+// A page's messages (manage/snippets/messages.html) float at the top right below the header, not over its help and
+// user menu; 4.25rem is the header's height (57px and its 3px line) and a gap.
+.lfs-message {
+    position: fixed;
+    top: 4.25rem;
+    right: 1rem;
+    z-index: 1050;
+    max-width: calc(100vw - 2rem);
+}
+
+// On a phone (below md) the window scrolls instead of the columns (see .scrollable-content), and the footer, two or
+// three lines high there, would cover the end of every page and the buttons there. It stands below the content
+// instead, and the save pill floats near the bottom of the window.
+@media (max-width: 767.98px) {
+    .lfs-manage-footer.fixed-bottom {
+        position: static;
+    }
+
+    .lfs-action-bar {
+        bottom: 1rem;
+    }
+}
+
+// The page header (manage/snippets/page_header.html): the breadcrumb as the page's heading, as small as a
+// breadcrumb, and the header actions.
+.lfs-page-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+// The header actions fold into one "Actions" menu below lg, their buttons stacked in it; from lg the menu is a row of
+// buttons and its toggle is hidden.
+.lfs-page-actions {
+    > .dropdown-menu {
+        padding: 0.5rem;
+        min-width: 14rem;
+
+        &.show {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        > .btn {
+            text-align: start;
+        }
+    }
+
+    @media (min-width: 992px) {
+        > .dropdown-menu {
+            position: static;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            min-width: 0;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            background: none;
+            box-shadow: none;
+        }
+    }
 }

@@ -46,7 +46,7 @@ def test_help_and_user_menu_stand_at_the_right_edge(manager_page: Page, shop) ->
     manager_page.goto("/manage/dashboard/")
     help_link = manager_page.get_by_role("link", name=re.compile("^Help"))
     user_menu = manager_page.get_by_role("button", name="manager")
-    last_menu = manager_page.locator("body > nav.navbar").get_by_role("button", name="Utils")
+    last_menu = manager_page.locator("body > nav.navbar").get_by_role("button", name="System", exact=True)
 
     expect(help_link).to_be_visible()
     expect(help_link).to_have_attribute("target", "_blank")

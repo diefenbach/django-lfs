@@ -2,11 +2,11 @@
 
 .. _preferences:
 
-===========
-Preferences
-===========
+=============
+Shop Settings
+=============
 
-This section describes the preferences of the shop (``Shop / Preferences``).
+This section describes the settings of the shop (``Shop / Shop settings``).
 
 .. _preferences_tabs:
 
@@ -52,10 +52,10 @@ City
 E-Mails
 ^^^^^^^
 
-From e-mail address
+Sender email
     The sender of all e-mails the shop sends.
 
-Notification email addresses
+Notification emails
     The addresses that get the notifications of the shop, e.g. about new orders, and the messages of the contact
     form. Separate several addresses by commas or line breaks. Without one, the contact form sends no message and
     asks the visitor to contact the shop another way.
@@ -73,7 +73,7 @@ Checkout type
     Authenticated only
         Customers have to register and log in to check out.
 
-Confirm TOC
+Confirm terms and conditions
     If checked, customers have to confirm the terms and conditions of the shop to check out.
 
 Back-in-stock notifications
@@ -109,10 +109,10 @@ Google
 Google Analytics ID
     The Google Analytics ID of the shop.
 
-Google Analytics Site Tracking
+Google Analytics site tracking
     If checked, the shop is tracked with Google Analytics.
 
-Google Analytics E-Commerce Tracking
+Google Analytics e-commerce tracking
     If checked, orders are tracked with the e-commerce feature of Google Analytics.
 
 .. note::
@@ -208,7 +208,7 @@ Order Numbers tab
 .. image:: /images/manage_shop_order_numbers.png
    :alt: The Order Numbers tab of the preferences
 
-Last Order Number
+Last order number
     The number of the last order. The next order gets this number plus one. Saving changes this number only when you
     edited it, so orders placed while the tab is open keep their numbers. If an order was placed after you opened the
     tab, a changed number is not saved and you are asked to check it again. A number is refused if the next order
@@ -283,7 +283,7 @@ Reorder
     Drag a unit by its handle to another place, or focus the handle and press Alt+Arrow up or down.
 
 Delete
-    Click the trash button of a unit; it is marked ``Will be removed`` until you click the button again. A unit that
+    Click the trash button of a unit; it is marked ``Will be deleted`` until you click the button again. A unit that
     products still use cannot be deleted: saving is refused with the number of these products, and nothing is
     changed. Choose another unit for these products first.
 

@@ -9,7 +9,7 @@ from django.db.models import Model, Q
 from django.urls import reverse
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import SafeString, mark_safe
-from django.utils.translation import gettext, gettext_lazy as _
+from django.utils.translation import pgettext, pgettext_lazy
 
 from lfs.catalog.models import Category, Product, StaticBlock
 from lfs.catalog.settings import VARIANT
@@ -26,8 +26,8 @@ class FileUploadForm(forms.Form):
 
 
 class SelectWithEditLink(forms.Select):
-    """A select with two buttons beside it: an eye that previews the chosen object, and a pencil that opens the
-    saved object for editing.
+    """A select with two buttons beside it: a preview button (window icon) that shows the chosen object, and a pencil
+    that opens the saved object for editing.
 
     ``preview_url`` holds ``{id}`` where the chosen object's id goes; the page shows the preview in a modal without
     leaving, so it works for an unsaved choice too. ``edit_url`` is the edit page of the saved object, or None when
@@ -45,13 +45,13 @@ class SelectWithEditLink(forms.Select):
     ) -> str:
         """Return the select and the buttons in one input group."""
         select = super().render(name, value, attrs, renderer)
-        preview = _("Preview Static Block")
-        edit = _("Edit static block")
+        preview = pgettext_lazy("manage", "Preview static block")
+        edit = pgettext_lazy("manage", "Edit static block")
         link = format_html(' href="{}"', self.edit_url) if self.edit_url else mark_safe(" hidden")
         return format_html(
             '<div class="input-group">{}'
             '<button type="button" class="btn btn-outline-secondary" data-preview-url="{}" title="{}" '
-            'aria-label="{}"{}><i class="bi bi-eye" aria-hidden="true"></i></button>'
+            'aria-label="{}"{}><i class="bi bi-window" aria-hidden="true"></i></button>'
             '<a class="btn btn-outline-secondary d-flex align-items-center"{} '
             'title="{}" aria-label="{}" data-unsaved-title="{}"><i class="bi bi-pencil" aria-hidden="true"></i></a>'
             "</div>",
@@ -63,15 +63,15 @@ class SelectWithEditLink(forms.Select):
             link,
             edit,
             edit,
-            _("Save first to edit this block"),
+            pgettext_lazy("manage", "Save first to edit this block"),
         )
 
 
 def setup_static_block_field(form: forms.ModelForm, name: str, back_url: str) -> None:
     """Turn the static block field ``name`` of ``form`` into a searchable select of all blocks by name.
 
-    Beside it an eye previews the chosen block, and a pencil opens the saved block for editing, so the manager need
-    not search it in the list; after saving the block they come back to ``back_url``. Below it the help text names the other pages that show the saved block,
+    Beside it a preview button shows the chosen block, and a pencil opens the saved block for editing, so the manager
+    need not search it in the list; after saving the block they come back to ``back_url``. Below it the help text names the other pages that show the saved block,
     since a change to it shows there too; the select carries the saved block's id as ``data-saved-value`` so the page
     hides that text while another block is chosen.
     """
@@ -90,7 +90,9 @@ def setup_static_block_field(form: forms.ModelForm, name: str, back_url: str) ->
         attrs={"data-static-block-select": True, "data-saved-value": block_id or ""},
     )
     # After the widget, as setting the choices hands them to the widget.
-    field.choices = [("", _("No static block"))] + [(sb.id, sb.name) for sb in StaticBlock.objects.order_by("name")]
+    field.choices = [("", pgettext_lazy("manage", "No static block"))] + [
+        (sb.id, sb.name) for sb in StaticBlock.objects.order_by("name")
+    ]
 
 
 def static_block_usage(block_id: int, exclude: Model) -> SafeString | str:
@@ -115,7 +117,7 @@ def static_block_usage(block_id: int, exclude: Model) -> SafeString | str:
 
     links = [(reverse("lfs_manage_category", kwargs={"id": c.pk}), c.name) for c in categories.order_by("name")]
     if shops.exists():
-        links.append((reverse("lfs_manage_shop_data"), gettext("Start page")))
+        links.append((reverse("lfs_manage_shop_data"), pgettext("manage", "Start page")))
     total = len(links) + products.count()
     room = max(MAX_USAGE_LINKS - len(links), 0)
     links += [
@@ -125,8 +127,8 @@ def static_block_usage(block_id: int, exclude: Model) -> SafeString | str:
     if not links:
         return ""
     html = format_html_join(", ", '<a href="{}">{}</a>', links[:MAX_USAGE_LINKS])
-    html = format_html("{} {}", _("Also used in:"), html)
+    html = format_html("{} {}", pgettext_lazy("manage", "Also used in:"), html)
     rest = total - min(total, MAX_USAGE_LINKS)
     if rest:
-        html = format_html("{} {}", html, gettext("and %(count)s more") % {"count": rest})
+        html = format_html("{} {}", html, pgettext("manage", "and %(count)s more") % {"count": rest})
     return html

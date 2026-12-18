@@ -7,14 +7,23 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import FormView, DeleteView, RedirectView, TemplateView
 
 from lfs.cart.models import Cart
 from lfs.manage.carts.forms import CartFilterForm
 from lfs.manage.carts.services import CartFilterService, CartDataService
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE, LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
+
+
+# The columns the cart list can be ordered by; the last modified cart comes first.
+CART_ORDERING = ListOrdering(
+    "cart",
+    {"id": "id", "customer": "user__last_name", "modification_date": "modification_date"},
+    default="modification_date",
+)
 
 
 class CartListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
@@ -36,9 +45,10 @@ class CartListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         cart_filters = self.request.session.get("cart-filters", {})
 
         # Filter carts
-        queryset = Cart.objects.all().order_by("-modification_date", "-id")
-        filtered_carts = filter_service.filter_carts(queryset, cart_filters)
-        carts_page = get_page(self.request, filtered_carts, 50)
+        filtered_carts = CART_ORDERING.apply(
+            filter_service.filter_carts(Cart.objects.select_related("user"), cart_filters), self.request.session
+        )
+        carts_page = get_page(self.request, filtered_carts, LIST_PAGE_SIZE)
 
         # Enrich carts with data
         carts_with_data = data_service.get_carts_with_data(carts_page, self.request)
@@ -53,6 +63,7 @@ class CartListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
                 "carts_with_data": carts_with_data,
                 "cart_filters": cart_filters,
                 "filter_form": filter_form,
+                **CART_ORDERING.context(self.request.session),
             }
         )
         return ctx
@@ -67,7 +78,7 @@ class CartListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         if cart_filters.get("end"):
             end = filter_service.parse_iso_date(cart_filters["end"])
 
-        return {"start": start, "end": end}
+        return {"name": cart_filters.get("name", ""), "start": start, "end": end}
 
 
 class NoCartsView(PermissionRequiredMixin, TemplateView):
@@ -105,9 +116,10 @@ class CartDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         cart_filters = self.request.session.get("cart-filters", {})
 
         # The carts beside it
-        queryset = Cart.objects.all().order_by("-modification_date", "-id")
-        filtered_carts = filter_service.filter_carts(queryset, cart_filters)
-        carts_page = get_page(self.request, filtered_carts, 10, current=cart)
+        filtered_carts = CART_ORDERING.apply(
+            filter_service.filter_carts(Cart.objects.select_related("user"), cart_filters), self.request.session
+        )
+        carts_page = get_page(self.request, filtered_carts, SIDEBAR_PAGE_SIZE, current=cart)
 
         # Get enriched cart data (summary + customer) via service
         cart_data = data_service.get_carts_with_data([cart], self.request)
@@ -142,7 +154,7 @@ class CartDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         if cart_filters.get("end"):
             end = filter_service.parse_iso_date(cart_filters["end"])
 
-        return {"start": start, "end": end}
+        return {"name": cart_filters.get("name", ""), "start": start, "end": end}
 
 
 class ApplyCartFiltersView(PermissionRequiredMixin, FormView):
@@ -168,6 +180,12 @@ class ApplyCartFiltersView(PermissionRequiredMixin, FormView):
         end = form.cleaned_data.get("end")
 
         filter_service = CartFilterService()
+        name = form.cleaned_data.get("name", "").strip()
+        if name:
+            cart_filters["name"] = name
+        elif "name" in cart_filters:
+            del cart_filters["name"]
+
         if start:
             cart_filters["start"] = filter_service.format_iso_date(start)
         elif "start" in cart_filters:
@@ -180,7 +198,7 @@ class ApplyCartFiltersView(PermissionRequiredMixin, FormView):
 
         self.request.session["cart-filters"] = cart_filters
 
-        messages.success(self.request, _("Cart filters have been updated."))
+        messages.success(self.request, pgettext_lazy("manage", "Cart filters have been updated."))
         return super().form_valid(form)
 
 
@@ -190,9 +208,12 @@ class CartDeleteConfirmView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/carts/delete_cart.html"
     permission_required = "core.manage_shop"
 
-    def get_context_data(self, **kwargs):
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """Add the cart and its total, computed as on the cart's page."""
         context = super().get_context_data(**kwargs)
-        context["cart"] = get_object_or_404(Cart, pk=self.kwargs["id"])
+        cart = get_object_or_404(Cart, pk=self.kwargs["id"])
+        context["cart"] = cart
+        context["cart_total"] = CartDataService().get_cart_summary(cart, self.request)["total"]
         return context
 
 
@@ -202,7 +223,7 @@ class CartDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequiredM
     model = Cart
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Cart has been deleted.")
+    success_message = pgettext_lazy("manage", "Cart has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_carts")
@@ -218,7 +239,7 @@ class ResetCartFiltersView(PermissionRequiredMixin, RedirectView):
         if "cart-filters" in self.request.session:
             del self.request.session["cart-filters"]
 
-        messages.success(self.request, _("Cart filters have been reset."))
+        messages.success(self.request, pgettext_lazy("manage", "Cart filters have been reset."))
 
         # Redirect back to where we came from
         cart_id = self.request.GET.get("cart_id")
@@ -243,17 +264,17 @@ class ApplyPredefinedCartFilterView(PermissionRequiredMixin, RedirectView):
         if filter_type == "today":
             # Start of today
             start_date = now.replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("Today")
+            filter_name = pgettext_lazy("manage", "Today")
         elif filter_type == "week":
             # Last 7 days including today
             start_date = (now - timedelta(days=6)).replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("Last 7 Days")
+            filter_name = pgettext_lazy("manage", "Last 7 days")
         elif filter_type == "month":
             # Start of current month
             start_date = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("This Month")
+            filter_name = pgettext_lazy("manage", "This month")
         else:
-            messages.error(self.request, _("Invalid filter type."))
+            messages.error(self.request, pgettext_lazy("manage", "Invalid filter type."))
             return reverse("lfs_manage_cart", kwargs={"id": cart_id}) if cart_id else reverse("lfs_manage_carts")
 
         # Save only start to session (service uses half-open interval and handles missing end)
@@ -265,9 +286,18 @@ class ApplyPredefinedCartFilterView(PermissionRequiredMixin, RedirectView):
             del cart_filters["end"]
         self.request.session["cart-filters"] = cart_filters
 
-        messages.success(self.request, _("Filter applied: %(filter_name)s") % {"filter_name": filter_name})
+        messages.success(
+            self.request, pgettext_lazy("manage", "Filter applied: %(filter_name)s") % {"filter_name": filter_name}
+        )
 
         if cart_id:
             return reverse("lfs_manage_cart", kwargs={"id": cart_id})
         else:
             return reverse("lfs_manage_carts")
+
+
+class SetCartOrderingView(SetListOrderingView):
+    """Orders the cart list by a column."""
+
+    list_ordering = CART_ORDERING
+    list_url_name = "lfs_manage_carts"

@@ -28,6 +28,8 @@ from lfs.catalog.settings import (
     PROPERTY_VALUE_TYPE_FILTER,
 )
 
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE
+
 pytestmark = pytest.mark.django_db
 
 
@@ -122,7 +124,7 @@ class TestSidebar:
         assert "Shoe size" in entry
         assert "Größe" in entry
         assert ">Select<" in entry
-        assert 'title="For Variants"' in entry
+        assert 'title="For variants"' in entry
         assert 'title="Filterable"' in entry
         assert 'title="Configurable"' not in entry
         assert 'title="Display on product"' not in entry
@@ -228,7 +230,7 @@ class TestAdd:
         assert size.title == "Size"
         assert list(Property.objects.values_list("name", "position")) == [("Colour", 10), ("Size", 20)]
         assert response["Location"] == reverse("lfs_manage_property", kwargs={"id": size.id})
-        assert messages_of(response) == ["Property has been created."]
+        assert messages_of(response) == ["Property has been added."]
 
     def test_requires_a_name(self, manager):
         manager.post(reverse("lfs_add_property"), {"name": ""})
@@ -440,7 +442,7 @@ class TestOptions:
         assert list(colour.options.values_list("name", flat=True)) == ["Red"]
         assert Property.objects.get(pk=colour.pk).title == ""
         assert response.status_code == 200
-        assert "Removing options must be confirmed. Nothing has been saved." in response.content.decode()
+        assert "Deleting options must be confirmed. Nothing has been saved." in response.content.decode()
 
     @pytest.mark.parametrize(
         "data",
@@ -691,12 +693,12 @@ class TestGroupsAndProducts:
         assert "No product has this property." in response.content.decode()
 
     def test_pages_through_many_products(self, manager, colour):
-        products = [Product.objects.create(name=f"Shirt {i:02}", slug=f"shirt-{i}") for i in range(26)]
+        products = [Product.objects.create(name=f"Shirt {i:03}", slug=f"shirt-{i}") for i in range(LIST_PAGE_SIZE + 1)]
         group_with("Shirts", colour, *products)
 
         response = manager.get(reverse("lfs_manage_property_products", kwargs={"id": colour.id}), {"page": 2})
 
-        assert [p.name for p in response.context["products_page"].object_list] == ["Shirt 25"]
+        assert [p.name for p in response.context["products_page"].object_list] == [f"Shirt {LIST_PAGE_SIZE:03}"]
 
 
 class TestDelete:

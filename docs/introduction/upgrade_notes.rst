@@ -7,12 +7,12 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
-Upgrading from 1.18 to 2.0
+Upgrading from 1.19 to 2.0
 ==========================
 
 #. LFS rounds amounts to cents when it calculates them, not only when it shows them (see :doc:`/developer/money`): the
    unit price, each line, shipping, payment, each discount and the voucher, half up; totals and the tax of an order are
-   the sums of these rounded amounts. Amounts of new orders can therefore differ by a cent from what 1.18 calculated
+   the sums of these rounded amounts. Amounts of new orders can therefore differ by a cent from what 1.19 calculated
    for the same cart, for example with net prices, percentage vouchers and discounts, fractional quantities or packing
    units. Orders placed before the upgrade keep their stored amounts and are shown as before.
 #. Amounts are ``Decimal``, rounded to cents (see :doc:`/developer/money`): the prices of ``Product`` and of the
@@ -35,7 +35,7 @@ Upgrading from 1.18 to 2.0
    * **Products, shipping, payment, vouchers, discounts, price criteria and tax rates** are converted by the database.
      Before, the migration checks that every value fits its new field without rounding. If one does not, for example
      a price with three decimal places, it stops and names the field and the IDs, such as ``catalog.Product.price:
-     1 value has more decimal places than 2 ... (ids 7)``. Correct these values (with LFS 1.18 in the management
+     1 value has more decimal places than 2 ... (ids 7)``. Correct these values (with LFS 1.19 in the management
      interface, or in the database) and run ``migrate`` again; nothing has been changed until then.
    * Base price amounts with more than six decimal places (``0.4681647`` packages per m²) are rounded to six; the base
      price changes by less than a millionth.
@@ -62,6 +62,224 @@ Upgrading from 1.18 to 2.0
    again gets the amounts calculated first.
 #. The analytics snapshots (``cart_items_to_tracking_snapshot``, ``order_to_tracking_snapshot``) still contain
    numbers, now the floats of the rounded amounts; the value of a cart is the sum of its rounded lines.
+
+Upgrading from 1.19.3 to 1.19.4
+===============================
+
+#. A new migration makes the title of a product attachment 100 characters long instead of 60: run ``python
+   manage.py migrate``. Then run ``clean_file_titles`` again, first with ``--dry-run``, so that it completes the
+   titles it cut at 60 characters before: ``python manage.py clean_file_titles --dry-run`` and ``python manage.py
+   clean_file_titles``.
+#. A variant for sale without a for sale price of its own costs the for sale price entered at its product. Before,
+   it cost the for sale price of the product's default variant if that one had its own; check such variants if you
+   relied on that.
+
+Upgrading from 1.19.2 to 1.19.3
+===============================
+
+#. ``clean_file_titles`` also completes the titles of static block files and product attachments that were cut to 50
+   characters when they were stored (``MW_Bauplan_20`` gives ``MW Bauplan 2021``). Run it again after upgrading,
+   first with ``--dry-run`` to see what would change: ``python manage.py clean_file_titles --dry-run`` and ``python
+   manage.py clean_file_titles``.
+
+Upgrading from 1.19.1 to 1.19.2
+===============================
+
+#. The dashboard tile ``Out of stock`` lists the products and variants out of stock and is two columns wide and two
+   rows high by default, ``Quick links`` two rows high. A dashboard a user has customized keeps its layout, with
+   ``Out of stock`` in its old size of one cell; the user can make it larger in the customize mode (see
+   :ref:`dashboard_management`), or restore the default layout with ``Default``.
+#. Inactive products and variants no longer count as out of stock: in the tile ``Out of stock``, the greeting and the
+   product list's filter ``Out of stock`` (as before for ``Low stock``). ``lfs.catalog.stock.get_low_stock`` names a
+   variant with its options and returns 8 products by default instead of 10.
+
+Upgrading from 1.18.5 to 1.19.0
+===============================
+
+#. The management has one width rule (see :ref:`api_manage_widths`). A theme or add-on that overrides a management
+   page with a list on the left should use ``col-12 lfs-sidebar`` on its ``<aside>`` and ``col-12 col-md`` on its
+   ``<main>`` instead of ``col-md-3`` and ``col-md-9``; with the old classes the page keeps the old widths. One that
+   overrides the Data tab of a page, static block, category, manufacturer, property or product
+   (``manage/pages/tabs/_data.html``, ``manage/static_blocks/tabs/_data.html``,
+   ``manage/categories/tabs/_data.html``, ``manage/manufacturers/tabs/_data.html``,
+   ``manage/properties/property.html``, ``manage/products/tabs/_data.html``), the vouchers
+   (``manage/voucher/tabs/_vouchers.html``), a review (``manage/reviews/tabs/_data.html``) or the snippet
+   ``manage/snippets/form_field.html`` should add the class ``lfs-form-width`` to its form, and show a variant's
+   inherited value with ``manage/snippets/inherited_value.html`` under the field. Nothing changes in the shop.
+#. Deleting a category with sub categories in the management interface moves them up one level by default, under
+   the parent of the deleted category; before, they always moved to the top level. The delete dialog now asks
+   whether to move them or to delete them as well. Nothing changes for categories without sub categories.
+#. Deleting a product now deletes its variants as well (migration ``catalog.0024`` changes only what Django does on
+   delete, not the database). Variants that deleting a product left behind before stay until you remove them: run
+   ``python manage.py cleanup_orphaned_variants --dry-run`` to list them and ``python manage.py
+   cleanup_orphaned_variants`` to delete them, with their images and attachments. Code that deletes a product to
+   detach its variants should set ``parent`` of the variants to another product first.
+#. The Prices tab of shipping and payment methods stores nothing before ``Save``: ``Add Price`` adds a row on the
+   page, the trash button marks a price for removal, and the buttons ``Update Prices`` and ``Delete Selected`` are
+   gone. Tell your shop managers. A theme or add-on that overrides ``manage/shipping_methods/tabs/_prices.html`` or
+   ``manage/payment_methods/tabs/_prices.html`` must follow the new form, which both include from
+   ``manage/method_prices/prices_tab.html``: the views no longer accept ``add_price`` and ``action``, but read
+   ``price-<id>`` and ``priority-<id>`` of each stored price, ``remove_price`` (the ids of the prices to delete) and
+   ``new_price`` and ``new_priority`` (in pairs) of the new ones. Their context has ``price_rows`` instead of
+   ``prices``.
+#. Deleting a shipping or payment method, one of their prices, a discount or a customer tax now deletes its criteria
+   as well. Criteria that such deletions left behind before stay until you remove them: run ``python manage.py
+   cleanup_orphaned_criteria --dry-run`` to count them and ``python manage.py cleanup_orphaned_criteria`` to delete
+   them. They have no effect in the shop.
+#. Saving the criteria of a price in its dialog on the Prices tab no longer loads the tab again: the answer replaces
+   only the criteria beside the price, so price changes not saved yet stay. A theme or add-on that overrides
+   ``manage/method_prices/price_row.html`` or ``manage/criteria/criteria_modal.html`` must follow: the row includes
+   the criteria from ``manage/method_prices/price_criteria.html`` (its ``id`` ``price-criteria-<id>`` is the target),
+   and the views ``lfs_manage_save_shipping_price_criteria`` and ``lfs_manage_save_payment_price_criteria`` answer an
+   htmx request with ``manage/method_prices/price_criteria_saved.html`` instead of ``HX-Redirect``.
+#. The meta title of categories and manufacturers is no longer required, and a product's meta title holds up to 100
+   characters instead of 80 (migrations ``catalog.0026`` and ``manufacturer.0005`` change no stored values). When a
+   meta title is empty, ``get_meta_title()`` of a product, category or manufacturer returns the name. The SEO tabs of
+   the three include ``manage/snippets/seo_tab.html``; a theme or add-on that overrides
+   ``manage/products/tabs/_seo.html``, ``manage/categories/tabs/_seo.html`` or
+   ``manage/manufacturers/tabs/_seo.html`` should do the same. The product's ``SEOForm`` no longer has a crispy
+   ``helper``.
+#. The buttons that open the shop from the management are called ``View in shop`` and open a new tab; the static
+   block's preview is called ``Preview``. Tell your shop managers. A theme or add-on that overrides the header of a
+   management page (for example ``manage/static_blocks/static_block.html``) should write its htmx actions as
+   ``<button type="button">`` instead of ``<a>``, so they can be reached with the keyboard, and open the shop with
+   ``target="_blank" rel="noopener"``.
+#. The texts of the management have the translation context ``manage`` (``{% translate "…" context "manage" %}``,
+   ``pgettext("manage", …)``), so only django-lfs's catalog translates them and a theme can no longer change their
+   wording. A theme or add-on that overrides a management template should give the texts it keeps from LFS the same
+   context; without it, they are translated only where its own catalog or another app's catalog has them. A project
+   that translates management texts in its own catalog must add ``msgctxt "manage"`` to those entries. Several
+   English texts changed with the glossary (``Add Shipping Method`` is ``Add shipping method``, ``… has been
+   created.`` is ``… has been added.``, ``Preferences`` is ``Shop settings``); update own translations and tests that
+   look for them. The criteria types in ``LFS_CRITERIA`` use ``pgettext_lazy("manage", …)``; a project that sets
+   ``LFS_CRITERIA`` itself keeps its own labels and should do the same. Tell your shop managers about the German
+   terms: ``Versandart``, ``Zahlungsart``, ``Produktsteuer``, ``Kundensteuer``, ``Shop-Einstellungen``,
+   ``Werkzeuge`` and ``Gutscheingruppen``.
+#. Products whose category variant is ``Variant with the cheapest price`` (before ``Cheapest price``) or ``Variant
+   with the cheapest base price`` (before ``Cheapest base price``) and that have no default variant checked
+   (``Automatic``) now open with that variant on the product page, from everywhere: categories, the search, search
+   engines and links to the product's own URL. Adding the product to the cart and sorting by price take that variant too. Check
+   a variant in the column ``Default`` where the product page should keep opening with another one.
+#. The Variants tab no longer offers single variants as category variant; migration ``catalog.0028`` sets
+   ``Default variant`` on every product that had one, whether the variant is active, inactive or gone (an inactive
+   one was shown on category pages before). Where a certain variant should be shown, check it in the column
+   ``Default`` of the Variants tab. ``Product.get_variant_for_category`` takes any value other than the four
+   settings as ``Default variant``. ``Product.get_cheapest_variant()`` and ``get_cheapest_variant_by_base_price()``
+   no longer take a request: they compare the net prices without customer taxes, the same for every visitor, since
+   the result is cached; code that passes a request must drop it.
+#. The management pages have a common header, the tag ``page_header`` of ``lfs_manage_tags`` (see
+   :ref:`api_page_header`), and their browser title comes from the block ``title``, which ends with ``" – "``;
+   ``manage/base.html`` adds ``LFS``. A theme or add-on that overrides a management page (an object page, a list or
+   a ``no_*.html`` empty page) should use the tag and the snippet ``manage/snippets/empty_state.html`` too, and end
+   its block ``title`` with ``" – "``: a block ``title`` of its own without it now runs into ``LFS``. The header
+   actions keep the ``id`` ``site-actions``; the breadcrumb is an ``<h1>`` with ``<span>`` or ``<a>`` items instead
+   of a ``<nav>`` with an ``<ol>``, and the categories' ``Actions`` menu and the buttons ``All Orders``, ``All
+   Customers``, ``All Carts`` and ``All Reviews`` are gone; update tests that look for them.
+#. The main menu of ``manage/base.html`` is built from ``lfs.manage.menu`` and grouped anew: ``Catalog``, ``Sales``,
+   ``Marketing``, ``Content``, ``Shop`` and ``System``, each sorted alphabetically. Tell your shop managers where
+   manufacturers, images, properties, reviews and rating mails are now. A theme that overrides ``manage/base.html``
+   should take over the menu loop, the block ``title`` with ``LFS`` after it and the messages of
+   ``manage/snippets/messages.html``, which use the class ``lfs-message`` (below the header) instead of
+   ``position-fixed top-0``.
+#. The lists of the management show 50 entries a page and can be ordered by their column headers; rows no longer
+   have a delete button (carts, reviews, products): tell your shop managers that they delete an entry on its page. A
+   theme or add-on that overrides a list or row template of the management should take over the headers
+   (``manage/snippets/sortable_header.html``), the formats of ``lfs_manage_tags`` (``short_datetime``,
+   ``short_date``, ``currency``, ``percent``, ``quantity``, ``or_dash``, ``active_badge``) and the ``aria-label`` of
+   its icon buttons, and give the column ``Total`` to the order list (``manage/orders/_order_rows.html`` has six
+   columns now). The views ``SetCustomerOrderingView`` and ``SetReviewOrderingView`` keep their URLs; the functions
+   ``get_customer_ordering`` and ``get_review_ordering`` and the methods ``get_ordering`` of the customer and review
+   filter services are gone, use ``CUSTOMER_ORDERING`` and ``REVIEW_ORDERING`` (``lfs.manage.list_ordering``).
+#. ``str()`` of a tax is the rate in the active language, ``19 %`` (with a no-break space), instead of ``19.0%``.
+   Code that parses it should read ``rate`` instead.
+#. The order filter (``lfs.order.filters.filter_orders``) finds an order by its number too: ``name`` matches the
+   customer's names or the order number.
+#. The delete dialogs of the management extend ``manage/snippets/delete_dialog.html``, and the other dialogs render
+   their buttons with ``manage/snippets/dialog_buttons.html`` (see :ref:`api_dialogs`): ``Cancel`` stands on the
+   left, the primary button on the right and says what it does. A theme or add-on that overrides a delete dialog
+   (``manage/*/delete_*.html``, ``manage/images/delete_images_confirm.html``) should extend the snippet; its form
+   now has the id ``delete-dialog-form``, so inputs outside it (such as the choice for the sub categories of a
+   category) need ``form="delete-dialog-form"``. The images list opens its delete dialog in the large modal like all
+   others. Several button texts changed: the dialogs say ``Add Voucher Group`` instead of ``Save``, ``Save criteria``
+   in the criteria of a price, ``Save and move`` when products change their manufacturer, ``Add portlet`` and
+   ``Apply changes`` in the portlet dialogs, and ``Delete notification`` and ``Delete selected vouchers`` instead of
+   ``Delete``; the product filter says ``Apply`` instead of ``Search``. Update tests that look for them.
+#. The small modal ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm`` with ``#modal-body-sm``) is gone. A
+   template of a theme or add-on that includes it fails with ``TemplateDoesNotExist``: remove the include, and load
+   its dialogs into the large modal (``hx-target="#modal-body-lg"``).
+#. A list whose filter matches nothing shows ``manage/snippets/empty_state.html`` with ``reset_url``; a theme or
+   add-on that overrides a list template of orders, customers, carts, reviews or products should do the same. Some
+   texts changed: ``Reset Filters`` is ``Reset filters``, the colour mode ``System`` is ``Auto``, the label of the
+   products' name filter is ``Filter by name``, and the title of adding a sub category is ``Add subcategory to
+   “…”``. Update own translations and tests that look for them.
+#. A default variant that is inactive is passed over by the shop, which shows the first deliverable active variant
+   instead, as without a default variant; before, the product page preselected the inactive variant and showed its
+   price, though it could not be put into the cart. The Variants tab of a product no longer saves an inactive variant
+   as default variant and warns about one saved before; choose ``Automatic`` (before ``None (first deliverable
+   variant)``) or an active variant there. Code that reads ``Product.default_variant`` directly instead of
+   ``get_default_variant()`` should check ``active`` itself.
+#. New products start with the category variant ``Cheapest prices`` (migration ``catalog.0027`` changes only the
+   model default, no stored values), so category pages show a product with variants "from" its cheapest price and
+   base price. Existing products keep their setting; set ``Cheapest prices`` on the Variants tab of older products
+   where you want the same. Code and tests that create a product and expect the default variant on category pages
+   should set ``category_variant`` explicitly.
+#. The global images moved in the menu from ``Catalog`` to ``Content`` and work like a product's images: the trash
+   button of an image marks it, ``Select all`` marks all, and ``Save`` opens the delete dialog, which names the texts
+   that still show them. The upload sits below the list; the upload tab and its URL ``manage/images/upload/``
+   (``lfs_manage_images_upload``) are gone, and the view ``lfs_manage_images_add`` answers with a redirect to the list
+   and messages instead of JSON. Tell your shop managers. A theme or add-on that overrides
+   ``manage/images/tabs/_list.html``, ``_image_cards.html`` or ``_upload.html`` must move to
+   ``manage/images/_list.html`` and ``manage/images/_image_cards.html``; the upload form of the list and of a
+   product's Images tab is ``manage/snippets/upload_images.html``.
+#. Where saving deletes the marked objects, the management says ``Delete`` and ``Will be deleted`` instead of
+   ``Remove`` and ``Will be removed``: the files of products and static blocks (their dialog says ``Save and delete``),
+   portlets, prices of shipping and payment methods, units, property options and criteria (``Delete criterion``).
+   ``Remove`` stays where only a link or an assignment goes away. The criteria operators say ``Less than or equal
+   to`` and ``Greater than or equal to`` and have the context ``manage`` (German ``Kleiner oder gleich``, ``Größer
+   oder gleich``, ``Gleich``, ``Enthält``). The English texts of the management are in sentence case (``Add
+   product``, ``Delete static block``, ``Start date``, ``Topsellers``), and the portlet types are called ``Average
+   rating``, ``Delivery time``, ``Recent products``, ``Related products``, ``Topsellers`` and ``For sale``. Update
+   own translations and tests that look for them.
+#. The forms of the management set their labels, help texts and the error for a slug that is already taken
+   themselves, with the context ``manage``, instead of taking them from the models; the models are unchanged. A
+   project that translates a model's field in its own catalog (``verbose_name``) no longer changes the management
+   that way; translate the management's text with ``msgctxt "manage"`` instead. An add-on whose management forms
+   should not follow the theme should do the same (``Meta.labels`` with ``pgettext_lazy("manage", …)``). Some labels
+   changed: ``Product type`` (before ``Subtype`` and ``Type``), ``Manufacturer SKU``, ``Sender email``,
+   ``Notification emails``, ``Confirm terms and conditions``, ``Amount per packing unit``, ``Active packing unit``,
+   ``Last order number``, and in German ``Meta-Titel``, ``Meta-Beschreibung`` and ``Meta-Keywords``; update tests
+   that look for them and tell your shop managers.
+#. The choices of the management's forms (product types, price calculators, templates, order states, ...) have the
+   context ``manage`` as well. LFS's defaults of ``LFS_PRICE_CALCULATORS``, ``LFS_SHIPPING_METHOD_PRICE_CALCULATORS``,
+   ``CATEGORY_TEMPLATES`` and ``PRODUCT_TEMPLATES`` name their entries with ``pgettext_lazy("manage", …)``; a project
+   that sets these settings itself keeps its own names and should give them the same context. A project that
+   translates such a choice in its own catalog without context no longer changes the management; translate it with
+   ``msgctxt "manage"`` instead. The management names the order states itself: use the template filter
+   ``order_state`` of ``lfs_manage_tags`` instead of ``get_state_display`` in management templates of an add-on.
+   ``Payment Failed`` and ``Payment Flagged`` are ``Payment failed`` and ``Payment flagged`` in the English
+   management; update tests that look for them.
+#. The template tag ``{% tabs %}`` and its template ``lfs/shop/tabs.html`` are gone. A theme that calls ``{% tabs %}``
+   shows the same links with ``{% actions Tabs %}`` and a loop over ``actions`` (see
+   :ref:`how_to_add_own_action_groups`); mark the link of the current page in the theme itself. The action group
+   ``Tabs`` and its actions stay in an existing shop: delete them in ``Shop / Actions`` and in the Django shell
+   (``ActionGroup.objects.filter(name="Tabs").delete()``), or keep the group for a menu of your theme. New shops no
+   longer get it from ``lfs_init``.
+#. A file uploaded to a static block or a product gets a readable title (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan
+   2021``) instead of its file name; before, the title was the file name. To give the files uploaded before the same
+   title, run ``python manage.py clean_file_titles --dry-run`` to see what would change and ``python manage.py
+   clean_file_titles`` to save it. Titles written by hand stay as they are. A theme or add-on that overrides
+   ``manage/static_blocks/tabs/_files.html`` or ``manage/products/tabs/_attachments.html`` should include
+   ``manage/snippets/sortable_files.html``: both tabs post ``action=update`` (the Files tab before ``update``) and
+   save the ``description-<id>`` of each file too.
+
+Upgrading from 1.18.4 to 1.18.5
+===============================
+
+#. A shop with its own ``lfs/shop/robots.txt`` that disallows everything but a few paths, as the default theme's
+   does, should add ``Allow: /reviews/add/``: search engines then fetch the review form, see its ``noindex`` and drop
+   the review form's URLs from their index. A theme with its own ``reviews/review_form.html`` or
+   ``reviews/review_preview.html`` should add ``{% block head %}<meta name="robots" content="noindex">{% endblock %}``
+   to them.
 
 Upgrading from 1.18.3 to 1.18.4
 ===============================
@@ -806,6 +1024,11 @@ theme and several add-ons are packages of their own.
 
 #. Review the templates that override LFS templates, above all those of the management interface: it has been
    rewritten with Bootstrap 5 and htmx.
+
+#. The URL name ``lfs_manage_product`` no longer exists. A template that still uses ``{% url 'lfs_manage_product'
+   product.id %}`` (for example a theme's ``lfs/customer/order.html`` with links to the management for superusers)
+   raises ``NoReverseMatch``. Link to a product in the management with ``{% url 'lfs_manage_product_data' product.id
+   %}``, the product's Data tab (``product/<id>/data/`` in the management).
 
 #. Check the shop on the copy before you switch: prices, shipping costs, the checkout with every payment method,
    the order mails, and the management interface.

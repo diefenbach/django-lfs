@@ -64,7 +64,7 @@ class TestTinyMCEImageBrowserModalView:
         response = client.get(reverse("tinymce_image_browser_modal"))
 
         assert response.status_code == 200
-        assert "Select Image" in response.content.decode()
+        assert "Select image" in response.content.decode()
         assert "imageBrowserModal" in response.content.decode()
 
 

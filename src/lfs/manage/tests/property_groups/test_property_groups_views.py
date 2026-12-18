@@ -157,7 +157,7 @@ class TestAddSaveDelete:
         lamps = PropertyGroup.objects.get()
         assert lamps.name == "Lamps"
         assert response["Location"] == reverse("lfs_manage_property_group", kwargs={"id": lamps.id})
-        assert messages_of(response) == ["Property group has been created."]
+        assert messages_of(response) == ["Property group has been added."]
 
     def test_a_group_needs_a_name(self, manager):
         manager.post(reverse("lfs_manage_add_property_group"), {"name": "  "})

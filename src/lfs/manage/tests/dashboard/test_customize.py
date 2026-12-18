@@ -18,26 +18,35 @@ pytestmark = pytest.mark.django_db
 
 DEFAULT_KEYS = [tile.key for tile in TILES if tile.default]
 # The daily work at the top, the revenue below. Number tiles take one cell; the greeting, the latest orders, the open
-# orders and the charts two rows, the latest orders and the charts also two columns, the products customers wait for
-# the whole last row. The rows are full, so no tile is stretched and no cell stays free.
+# orders, the products out of stock, the quick links and the charts two rows, the latest orders, the products out of
+# stock and the charts also two columns, the products customers wait for the whole last row. The rows are full, so no
+# tile is stretched and no cell stays free.
 DEFAULT_LAYOUT = {
     "greeting": (0, 0),
     "latest-orders": (0, 1),
     "open-orders": (0, 3),
     "reviews-to-moderate": (2, 0),
     "out-of-stock": (2, 1),
-    "due-rating-mails": (2, 2),
-    "quick-links": (2, 3),
-    "revenue-today": (3, 0),
-    "revenue-month": (3, 1),
-    "revenue-year": (3, 2),
-    "average-order-value": (3, 3),
-    "revenue-per-day": (4, 0),  # the two charts side by side in the fifth and sixth row
-    "revenue-per-month": (4, 2),
-    "back-in-stock": (6, 0),  # four columns wide in the seventh row
+    "due-rating-mails": (2, 3),
+    "quick-links": (3, 0),
+    "revenue-today": (3, 3),
+    "revenue-month": (4, 1),
+    "revenue-year": (4, 2),
+    "average-order-value": (4, 3),
+    "revenue-per-day": (5, 0),  # the two charts side by side in the sixth and seventh row
+    "revenue-per-month": (5, 2),
+    "back-in-stock": (7, 0),  # four columns wide in the eighth row
 }
-TWO_ROWS = {"greeting", "open-orders", "revenue-per-day", "revenue-per-month", "latest-orders"}
-# The default layout without the quick links, so the last cell of the third row is free.
+TWO_ROWS = {
+    "greeting",
+    "open-orders",
+    "out-of-stock",
+    "quick-links",
+    "revenue-per-day",
+    "revenue-per-month",
+    "latest-orders",
+}
+# The default layout without the quick links, so the first cells of the fourth and fifth row are free.
 WITH_A_FREE_CELL = {key: cell for key, cell in DEFAULT_LAYOUT.items() if key != "quick-links"}
 
 
@@ -117,7 +126,7 @@ def test_the_default_layout_gives_lists_and_charts_two_rows_and_leaves_no_cell_f
         for down in range(item["height"])
         for across in range(item["width"])
     ]
-    assert sorted(taken) == [(row, col) for row in range(7) for col in range(4)]  # no gaps, no overlaps
+    assert sorted(taken) == [(row, col) for row in range(8) for col in range(4)]  # no gaps, no overlaps
 
 
 def test_a_tile_that_is_off_by_default_is_not_shown(manager):
@@ -272,9 +281,9 @@ def test_invalid_stored_entries_are_ignored(manager, admin_user):
 
 
 def test_moving_a_tile_to_a_free_cell_leaves_its_old_cells_free(manager, admin_user):
-    response = move(manager, "latest-orders", 7, 0)
+    response = move(manager, "latest-orders", 8, 0)
 
-    expected = {**DEFAULT_LAYOUT, "latest-orders": (7, 0)}
+    expected = {**DEFAULT_LAYOUT, "latest-orders": (8, 0)}
     assert stored_layout(admin_user) == expected
     assert layout(response) == expected
     assert layout(dashboard(manager)) == expected
@@ -282,39 +291,39 @@ def test_moving_a_tile_to_a_free_cell_leaves_its_old_cells_free(manager, admin_u
 
 
 def test_moving_a_tile_onto_another_one_swaps_them(manager, admin_user):
-    move(manager, "revenue-today", 3, 1)
+    move(manager, "revenue-today", 4, 1)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (3, 1), "revenue-month": (3, 0)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (4, 1), "revenue-month": (3, 3)}
 
 
 def test_a_wide_tile_dropped_on_the_last_column_stays_inside_the_grid(manager, admin_user):
-    move(manager, "latest-orders", 7, 3)
+    move(manager, "latest-orders", 8, 3)
 
-    assert stored_layout(admin_user)["latest-orders"] == (7, 2)
+    assert stored_layout(admin_user)["latest-orders"] == (8, 2)
 
 
 def test_a_wide_tile_dropped_on_a_small_one_swaps_place_and_size_with_it(manager, admin_user):
-    response = move(manager, "revenue-per-day", 3, 0)
+    response = move(manager, "revenue-per-day", 4, 1)
 
-    expected = {**DEFAULT_LAYOUT, "revenue-per-day": (3, 0), "revenue-today": (4, 0)}
+    expected = {**DEFAULT_LAYOUT, "revenue-per-day": (4, 1), "revenue-month": (5, 0)}
     assert stored_layout(admin_user) == expected
     assert layout(response) == expected
-    assert (sizes(response)["revenue-per-day"], sizes(response)["revenue-today"]) == ((1, 1), (2, 2))
+    assert (sizes(response)["revenue-per-day"], sizes(response)["revenue-month"]) == ((1, 1), (2, 2))
 
 
 def test_a_small_tile_dropped_on_another_cell_of_a_large_one_swaps_place_and_size_with_it(manager, admin_user):
-    move(manager, "revenue-today", 5, 1)  # the second row and column of Revenue per day
+    move(manager, "revenue-today", 6, 1)  # the second row and column of Revenue per day
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (4, 0), "revenue-per-day": (3, 0)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-today": (5, 0), "revenue-per-day": (3, 3)}
     widths, heights = stored_widths(admin_user), stored_heights(admin_user)
     assert (widths["revenue-today"], heights["revenue-today"]) == (2, 2)
     assert (widths["revenue-per-day"], heights["revenue-per-day"]) == (1, 1)
 
 
 def test_a_wide_tile_dropped_on_a_wide_one_swaps_with_it(manager, admin_user):
-    move(manager, "latest-orders", 4, 2)
+    move(manager, "latest-orders", 5, 2)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "latest-orders": (4, 2), "revenue-per-month": (0, 1)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "latest-orders": (5, 2), "revenue-per-month": (0, 1)}
 
 
 def test_a_wide_tile_dropped_on_a_free_cell_pushes_the_tile_next_to_it_into_its_old_place(manager, admin_user):
@@ -420,9 +429,9 @@ def test_a_widened_tile_pushes_the_tiles_in_its_way_down_to_the_next_free_cells(
     switch_tiles(admin_user, WITH_A_FREE_CELL)
     resize(manager, "greeting", 0, 3, 2)
 
-    # The latest orders (two columns, two rows) lose all their cells and do not fit into the free cell of the third
-    # row, so they move on into new rows at the bottom; the open orders at the right edge stay.
-    expected = {**WITH_A_FREE_CELL, "latest-orders": (7, 0)}
+    # The latest orders (two columns, two rows) lose all their cells and do not fit into the free cells of the
+    # first column, so they move on into new rows at the bottom; the open orders at the right edge stay.
+    expected = {**WITH_A_FREE_CELL, "latest-orders": (8, 0)}
     assert stored_layout(admin_user) == expected
     assert stored_widths(admin_user)["greeting"] == 3
     assert stored_widths(admin_user)["latest-orders"] == 2
@@ -440,7 +449,7 @@ def test_a_widened_tile_makes_its_neighbour_narrower(manager, admin_user):
     resize(manager, "revenue-per-day", 0, 3, 2)
 
     # Revenue per month gives up the cells it loses and keeps its right edge and its height.
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (4, 3)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (5, 3)}
     assert stored_heights(admin_user)["revenue-per-month"] == 2
     widths = stored_widths(admin_user)
     assert (widths["revenue-per-day"], widths["revenue-per-month"]) == (3, 1)
@@ -449,7 +458,7 @@ def test_a_widened_tile_makes_its_neighbour_narrower(manager, admin_user):
 def test_a_neighbour_without_cells_left_moves_on_with_its_width(manager, admin_user):
     resize(manager, "revenue-per-day", 0, 4, 2)
 
-    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (7, 0)}
+    assert stored_layout(admin_user) == {**DEFAULT_LAYOUT, "revenue-per-month": (8, 0)}
     assert stored_widths(admin_user)["revenue-per-month"] == 2
 
 
@@ -466,9 +475,10 @@ def test_a_tile_growing_to_the_left_makes_its_neighbour_there_narrower(manager, 
 
 def test_a_tile_growing_to_the_left_keeps_its_right_edge_and_pushes_a_covered_neighbour(manager, admin_user):
     switch_tiles(admin_user, WITH_A_FREE_CELL)
-    resize(manager, "out-of-stock", 0, 2)
+    resize(manager, "out-of-stock", 0, 3, 2)
 
-    assert stored_layout(admin_user) == {**WITH_A_FREE_CELL, "out-of-stock": (2, 0), "reviews-to-moderate": (2, 3)}
+    # Reviews to moderate stood in the new first column and moves on to the next free cell behind its place.
+    assert stored_layout(admin_user) == {**WITH_A_FREE_CELL, "out-of-stock": (2, 0), "reviews-to-moderate": (4, 0)}
 
 
 def test_moving_and_switching_keep_the_width_of_a_tile(manager, admin_user):
@@ -856,7 +866,8 @@ def test_hidden_tiles_are_not_computed(manager, admin_user, mocker):
         mocker.spy(module, name)
         for module, name in (
             (services, "get_open_orders"),
-            (stock, "get_products_out_of_stock"),
+            (stock, "count_out_of_stock"),
+            (stock, "get_low_stock"),
             (services, "get_due_rating_mails"),
             (figures, "get_period_revenue"),
             (figures, "get_average_order_value"),

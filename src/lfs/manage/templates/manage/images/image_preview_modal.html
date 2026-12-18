@@ -16,11 +16,11 @@
             <h6 class="mb-2">{{ image.title }}</h6>
             <div class="row text-muted small">
                 <div class="col-md-6">
-                    <strong>{% trans "Dimensions:" %}</strong> 
+                    <strong>{% translate "Dimensions:" context "manage" %}</strong> 
                     {{ image.image.width }}x{{ image.image.height }}px
                 </div>
                 <div class="col-md-6">
-                    <strong>{% trans "File size:" %}</strong> 
+                    <strong>{% translate "File size:" context "manage" %}</strong> 
                     {{ image.image.size|filesizeformat }}
                 </div>
             </div>

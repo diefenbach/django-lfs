@@ -6,7 +6,11 @@ from django.db.models import QuerySet
 from django.http import HttpRequest, HttpResponse, QueryDict
 from django.template.loader import render_to_string
 
-from lfs.catalog.models import Category
+from lfs.catalog.models import Category, readable_file_title
+
+# The empty value of the management: a cell or field without a value shows it, and so does the empty option of a
+# select (see the formats in lfs.manage.templatetags.lfs_manage_tags).
+EMPTY = "–"
 
 
 def get_current_page(request, objs, obj, amount):
@@ -56,6 +60,12 @@ def render_with_messages(request: HttpRequest, template_name: str, context: dict
     html = render_to_string(template_name, context, request=request)
     html += render_to_string("manage/snippets/messages.html", request=request)
     return HttpResponse(html)
+
+
+def upload_title(name: str, max_length: int) -> str:
+    """The title of an uploaded file: its name made readable (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``), or
+    the name itself if nothing readable is left (``.pdf``), cut to ``max_length``."""
+    return (readable_file_title(name) or name)[:max_length]
 
 
 def save_sorted_items(items: QuerySet, data: QueryDict, fields: dict[str, int | None]) -> bool:

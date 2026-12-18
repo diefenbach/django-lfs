@@ -1,8 +1,9 @@
 """The lists of the management load their rows page by page while they are scrolled (lfs.manage.load_on_scroll),
 tested through real requests as a shop manager for every such list: the page shows the first rows and a loader for
-the next page, the loader's request returns only the rows of its page and the loader for the page after it, the last
-page has no loader, the filters stay, and a request costs as many queries for page 5 as for page 1. The sidebars of
-the detail pages start at the page that holds the open item."""
+the next page (a page of every list holds the same number of entries, and so does a page of every sidebar), the
+loader's request returns only the rows of its page and the loader for the page after it, the last page has no loader,
+the filters stay, and a request costs as many queries for page 5 as for page 1. The sidebars of the detail pages start
+at the page that holds the open item."""
 
 import datetime
 import re
@@ -21,6 +22,7 @@ from lfs.addresses.models import Address
 from lfs.cart.models import Cart
 from lfs.catalog.models import BackInStockSubscription, Image, Product, Property, PropertyGroup
 from lfs.customer.models import Customer
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE
 from lfs.order.models import Order
 from lfs.order.settings import CLOSED
 
@@ -111,20 +113,20 @@ def property_products(n: int) -> str:
 
 
 LISTS = [
-    List("reviews", 30, listed("lfs_manage_reviews", reviews)),
-    List("orders", 50, listed("lfs_manage_orders", orders)),
-    List("customers", 30, listed("lfs_manage_customers", customers)),
-    List("carts", 50, listed("lfs_manage_carts", carts)),
-    List("products", 22, listed("lfs_manage_products_list", products)),
-    List("images", 50, listed("lfs_manage_images_list", images)),
-    List("back-in-stock", 50, listed("lfs_manage_back_in_stock", back_in_stock_subscriptions)),
-    List("rating mails", 50, listed("lfs_manage_rating_mails", due_orders)),
+    List("reviews", LIST_PAGE_SIZE, listed("lfs_manage_reviews", reviews)),
+    List("orders", LIST_PAGE_SIZE, listed("lfs_manage_orders", orders)),
+    List("customers", LIST_PAGE_SIZE, listed("lfs_manage_customers", customers)),
+    List("carts", LIST_PAGE_SIZE, listed("lfs_manage_carts", carts)),
+    List("products", LIST_PAGE_SIZE, listed("lfs_manage_products_list", products)),
+    List("images", LIST_PAGE_SIZE, listed("lfs_manage_images_list", images)),
+    List("back-in-stock", LIST_PAGE_SIZE, listed("lfs_manage_back_in_stock", back_in_stock_subscriptions)),
+    List("rating mails", LIST_PAGE_SIZE, listed("lfs_manage_rating_mails", due_orders)),
     List("image browser", 20, listed("tinymce_image_browser", images)),
-    List("property products", 25, property_products),
-    List("review sidebar", 10, detail("lfs_manage_review", "id", reviews, 0)),
-    List("order sidebar", 8, detail("lfs_manage_order", "order_id", orders, -1)),
-    List("customer sidebar", 10, detail("lfs_manage_customer", "customer_id", customers, -1)),
-    List("cart sidebar", 10, detail("lfs_manage_cart", "id", carts, -1)),
+    List("property products", LIST_PAGE_SIZE, property_products),
+    List("review sidebar", SIDEBAR_PAGE_SIZE, detail("lfs_manage_review", "id", reviews, -1)),
+    List("order sidebar", SIDEBAR_PAGE_SIZE, detail("lfs_manage_order", "order_id", orders, -1)),
+    List("customer sidebar", SIDEBAR_PAGE_SIZE, detail("lfs_manage_customer", "customer_id", customers, -1)),
+    List("cart sidebar", SIDEBAR_PAGE_SIZE, detail("lfs_manage_cart", "id", carts, -1)),
 ]
 
 
@@ -189,7 +191,7 @@ class TestEveryList:
 class TestFilters:
     def test_the_next_reviews_follow_the_filter(self, manager):
         lamp = Product.objects.create(name="Lamp", slug="lamp")
-        for i in range(70):
+        for i in range(2 * (LIST_PAGE_SIZE + 5)):
             Review.objects.create(content=lamp, user_name="Anna" if i % 2 else "Bob", score=4)
         manager.post(reverse("lfs_apply_review_filters_list"), {"name": "anna"})
 
@@ -200,7 +202,7 @@ class TestFilters:
 
     def test_the_next_orders_follow_the_filter(self, manager):
         address = Address.objects.create()
-        for i in range(120):
+        for i in range(2 * (LIST_PAGE_SIZE + 10)):
             Order.objects.create(
                 invoice_address=address, shipping_address=address, customer_firstname="Jane" if i % 2 else "Bob"
             )
@@ -231,7 +233,7 @@ def marked(html: str) -> list[str]:
 
 class TestSidebar:
     def test_starts_at_the_page_of_the_open_order_and_marks_it(self, manager):
-        oldest, *_ = items = orders(20)  # the newest first, 8 a page: the oldest is on page 3
+        oldest, *_ = items = orders(2 * SIDEBAR_PAGE_SIZE + 4)  # the newest first: the oldest is on page 3
 
         html = manager.get(reverse("lfs_manage_order", kwargs={"order_id": oldest.id})).content.decode()
 
@@ -241,17 +243,19 @@ class TestSidebar:
         assert loader(html) is None
 
     def test_loads_the_orders_before_the_page_of_the_open_order(self, manager):
-        oldest, *_ = items = orders(20)
+        oldest, *_ = items = orders(2 * SIDEBAR_PAGE_SIZE + 4)
         url = reverse("lfs_manage_order", kwargs={"order_id": oldest.id})
 
         html = manager.get(url, {"page": 2, "direction": "previous"}, **HTMX).content.decode()
 
-        assert re.findall(r'<a [^>]*data-id="(\d+)"', html) == [str(o.id) for o in reversed(items[4:12])]
+        assert re.findall(r'<a [^>]*data-id="(\d+)"', html) == [
+            str(o.id) for o in reversed(items[4 : SIDEBAR_PAGE_SIZE + 4])
+        ]
         assert loader(html, "previous").endswith("?page=1&direction=previous")
         assert loader(html) is None  # the page after them is shown already
 
     def test_starts_at_the_first_page_when_the_filter_hides_the_open_order(self, manager):
-        oldest, *_ = orders(20)
+        oldest, *_ = orders(2 * SIDEBAR_PAGE_SIZE + 4)
         Order.objects.filter(pk=oldest.pk).update(customer_firstname="Hidden")
         manager.post(reverse("lfs_manage_set_order_filter"), {"name": "customer"})
 
@@ -270,7 +274,7 @@ class TestSidebar:
         ],
     )
     def test_every_sidebar_shows_and_marks_the_open_item_far_down(self, manager, url_name, kwarg, make):
-        items = make(35)
+        items = make(2 * SIDEBAR_PAGE_SIZE + 5)
         html = manager.get(reverse(url_name, kwargs={kwarg: items[0].id})).content.decode()
         far = [i for i in items if str(i.id) not in re.findall(r'data-id="(\d+)"', html)][0]
 

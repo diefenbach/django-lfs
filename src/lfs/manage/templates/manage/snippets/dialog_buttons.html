@@ -1,0 +1,20 @@
+{% load i18n %}
+{% comment %}
+The buttons of a dialog in the shared modal: [Cancel] on the left, the primary button on the right, as in the save
+pill. The primary button says what happens ("Add shipping method", "Save and remove"), never a bare "Save".
+{% include "manage/snippets/dialog_buttons.html" with label=label icon="plus-circle" only %}
+
+  label     the text of the primary button
+  icon      its Bootstrap icon without "bi-"
+  danger    a red button, for what deletes or removes
+  form_id   the id of the form it submits, when the buttons sit outside it
+  confirmed submit with confirmed=1 and close the modal (the confirmation before saving a tab)
+{% endcomment %}
+<div class="d-flex justify-content-end gap-2 mt-3">
+    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+        {% translate "Cancel" context "manage" %}
+    </button>
+    <button type="submit" class="btn {% if danger %}btn-danger{% else %}btn-primary{% endif %}"{% if form_id %} form="{{ form_id }}"{% endif %}{% if confirmed %} name="confirmed" value="1" data-bs-dismiss="modal"{% endif %}>
+        <i class="bi bi-{{ icon }} me-1" aria-hidden="true"></i>{{ label }}
+    </button>
+</div>

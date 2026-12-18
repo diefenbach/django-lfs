@@ -9,7 +9,7 @@ from django.core.mail import EmailMultiAlternatives
 from django.db import transaction
 from django.db.models import QuerySet
 from django.template.loader import render_to_string
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 # lfs imports
 import lfs.core.utils
@@ -141,7 +141,7 @@ class RatingMailService:
     def _send(self, order: Order, to: list[str], bcc: list[str]) -> None:
         """Render and send the rating mail of ``order``; errors of the mail server are raised."""
         content = self.generate_email_content(order)
-        subject = _("Please rate your products on ") + self.shop.name
+        subject = pgettext_lazy("manage", "Please rate your products on ") + self.shop.name
         mail = EmailMultiAlternatives(
             subject=subject, body=content["text"], from_email=self.shop.from_email, to=to, bcc=bcc
         )

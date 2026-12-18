@@ -3,16 +3,42 @@ from typing import Dict, Any
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.contrib.sessions.backends.base import SessionBase
+from django.db.models import QuerySet
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import FormView, DeleteView, RedirectView, TemplateView
 
 from reviews.models import Review
 from lfs.manage.reviews.forms import ReviewFilterForm, ReviewStateForm
 from lfs.manage.reviews.services import ReviewFilterService, ReviewDataService
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE, LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
+
+
+# The columns the review list can be ordered by; the newest review comes first. The product is ordered by its name
+# shown, in Python (order_reviews).
+REVIEW_ORDERING = ListOrdering(
+    "review",
+    {
+        "id": "id",
+        "user_name": "user_name",
+        "creation_date": "creation_date",
+        "active": "active",
+        "product": "content_id",
+    },
+    default="id",
+)
+
+
+def order_reviews(reviews: "QuerySet[Review]", session: SessionBase) -> "QuerySet[Review] | list[Review]":
+    """Return ``reviews`` in the order the manager chose; by product, a list ordered by the product's name."""
+    column, direction = REVIEW_ORDERING.get(session)
+    if column != "product":
+        return REVIEW_ORDERING.apply(reviews, session)
+    return sorted(reviews, key=lambda r: r.content.get_name() if r.content else "", reverse=direction == "-")
 
 
 class ReviewListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
@@ -37,23 +63,9 @@ class ReviewListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         queryset = Review.objects.all()
         filtered_reviews = filter_service.filter_reviews(queryset, review_filters)
 
-        # Apply ordering
-        ordering = self.request.session.get("review-ordering", "id")
-        ordering_order = self.request.session.get("review-ordering-order", "")
+        filtered_reviews = order_reviews(filtered_reviews, self.request.session)
 
-        if ordering == "product":
-            # Special handling for product ordering (requires Python sorting)
-            reviews_list = list(filtered_reviews)
-            if ordering_order == "-":
-                reviews_list.sort(key=lambda k: k.content.get_name() if k.content else "", reverse=True)
-            else:
-                reviews_list.sort(key=lambda k: k.content.get_name() if k.content else "")
-            filtered_reviews = reviews_list
-        else:
-            ordering_str = filter_service.get_ordering(ordering, ordering_order)
-            filtered_reviews = filtered_reviews.order_by(ordering_str, "pk")
-
-        reviews_page = get_page(self.request, filtered_reviews, 30)
+        reviews_page = get_page(self.request, filtered_reviews, LIST_PAGE_SIZE)
 
         # Enrich reviews with data
         reviews_with_data = data_service.get_reviews_with_data(reviews_page)
@@ -72,7 +84,7 @@ class ReviewListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
                 "reviews_with_data": reviews_with_data,
                 "review_filters": review_filters,
                 "filter_form": filter_form,
-                "ordering": ordering,
+                **REVIEW_ORDERING.context(self.request.session),
             }
         )
         return ctx
@@ -116,23 +128,9 @@ class ReviewDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         queryset = Review.objects.all()
         filtered_reviews = filter_service.filter_reviews(queryset, review_filters)
 
-        # Apply ordering
-        ordering = self.request.session.get("review-ordering", "id")
-        ordering_order = self.request.session.get("review-ordering-order", "")
+        filtered_reviews = order_reviews(filtered_reviews, self.request.session)
 
-        if ordering == "product":
-            # Special handling for product ordering (requires Python sorting)
-            reviews_list = list(filtered_reviews)
-            if ordering_order == "-":
-                reviews_list.sort(key=lambda k: k.content.get_name() if k.content else "", reverse=True)
-            else:
-                reviews_list.sort(key=lambda k: k.content.get_name() if k.content else "")
-            filtered_reviews = reviews_list
-        else:
-            ordering_str = filter_service.get_ordering(ordering, ordering_order)
-            filtered_reviews = filtered_reviews.order_by(ordering_str, "pk")
-
-        reviews_page = get_page(self.request, filtered_reviews, 10, current=review)
+        reviews_page = get_page(self.request, filtered_reviews, SIDEBAR_PAGE_SIZE, current=review)
 
         # Get enriched review data via service
         review_data = data_service.get_review_with_data(review)
@@ -152,7 +150,7 @@ class ReviewDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
                 "active_tab": self.tab_name,
                 "review_filters": review_filters,
                 "filter_form": filter_form,
-                "ordering": ordering,
+                **REVIEW_ORDERING.context(self.request.session),
                 "review_data": review_data,
                 "state_form": ReviewStateForm(initial={"active": "1" if review.active else "0"}),
             }
@@ -184,13 +182,13 @@ class ApplyReviewFiltersView(PermissionRequiredMixin, FormView):
             del review_filters["active"]
 
         self.request.session["review-filters"] = review_filters
-        messages.success(self.request, _("Review filters have been applied"))
+        messages.success(self.request, pgettext_lazy("manage", "Review filters have been applied."))
 
         return self.get_success_response()
 
     def form_invalid(self, form):
         """Handle invalid form."""
-        messages.error(self.request, _("Invalid filter data"))
+        messages.error(self.request, pgettext_lazy("manage", "Invalid filter data"))
         return self.get_success_response()
 
     def get_success_response(self):
@@ -213,7 +211,7 @@ class ResetReviewFiltersView(PermissionRequiredMixin, RedirectView):
         if "review-filters" in self.request.session:
             del self.request.session["review-filters"]
 
-        messages.success(self.request, _("Review filters have been reset"))
+        messages.success(self.request, pgettext_lazy("manage", "Review filters have been reset"))
 
         # Check if we came from a specific review
         review_id = self.request.GET.get("review_id")
@@ -224,34 +222,17 @@ class ResetReviewFiltersView(PermissionRequiredMixin, RedirectView):
 
 
 # The columns the review list can be ordered by.
-REVIEW_ORDERINGS = ("id", "user_name", "creation_date", "active", "product")
+class SetReviewOrderingView(SetListOrderingView):
+    """Orders the review list by a column, and returns to the review's page with ``review_id``."""
 
+    list_ordering = REVIEW_ORDERING
+    list_url_name = "lfs_manage_reviews"
 
-class SetReviewOrderingView(PermissionRequiredMixin, RedirectView):
-    """Sets review ordering."""
-
-    permission_required = "core.manage_shop"
-
-    def get_redirect_url(self, *args, **kwargs):
-        """Set ordering and redirect."""
-        ordering = kwargs.get("ordering", "id")
-        session = self.request.session
-
-        # The ordering is kept in the session; an unknown field would break every review page of this session.
-        if ordering in REVIEW_ORDERINGS:
-            # The same column again reverses the direction, another column starts ascending.
-            if ordering == session.get("review-ordering") and session.get("review-ordering-order", "") == "":
-                session["review-ordering-order"] = "-"
-            else:
-                session["review-ordering-order"] = ""
-            session["review-ordering"] = ordering
-
-        # Check if we came from a specific review
+    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
+        """Store the choice, then the review's page or the list."""
+        url = super().get_redirect_url(*args, **kwargs)
         review_id = self.request.GET.get("review_id")
-        if review_id:
-            return reverse("lfs_manage_review", kwargs={"id": review_id})
-        else:
-            return reverse("lfs_manage_reviews")
+        return reverse("lfs_manage_review", kwargs={"id": review_id}) if review_id else url
 
 
 class ReviewDeleteConfirmView(PermissionRequiredMixin, TemplateView):
@@ -274,7 +255,7 @@ class ReviewDeleteView(PermissionRequiredMixin, DirectDeleteMixin, SuccessMessag
     permission_required = "core.manage_shop"
     model = Review
     pk_url_kwarg = "id"
-    success_message = _("Review has been deleted")
+    success_message = pgettext_lazy("manage", "Review has been deleted")
 
     def get_success_url(self):
         """Redirect based on where the delete request came from."""
@@ -289,13 +270,9 @@ class ReviewDeleteView(PermissionRequiredMixin, DirectDeleteMixin, SuccessMessag
             # This means it came from an individual review page
             # Try to find next review with same ordering
             try:
-                ordering = "%s%s" % (
-                    self.request.session.get("review-ordering-order", ""),
-                    self.request.session.get("review-ordering", "id"),
-                )
                 # Exclude the current object being deleted from the query
                 current_id = self.kwargs.get(self.pk_url_kwarg)
-                next_review = Review.objects.exclude(id=current_id).order_by(ordering).first()
+                next_review = REVIEW_ORDERING.apply(Review.objects.exclude(id=current_id), self.request.session).first()
                 if next_review:
                     return reverse("lfs_manage_review", kwargs={"id": next_review.id})
             except (Review.DoesNotExist, IndexError):
@@ -318,14 +295,14 @@ class SetReviewStateView(PermissionRequiredMixin, FormView):
             review = Review.objects.get(pk=review_id)
             review.active = int(form.cleaned_data["active"])
             review.save()
-            messages.success(self.request, _("Review state has been updated"))
+            messages.success(self.request, pgettext_lazy("manage", "Review state has been updated."))
         except Review.DoesNotExist:
-            messages.error(self.request, _("Review not found"))
+            messages.error(self.request, pgettext_lazy("manage", "Review not found"))
 
         return redirect("lfs_manage_review", id=review_id)
 
     def form_invalid(self, form):
         """Handle invalid form."""
         review_id = self.kwargs.get("id")
-        messages.error(self.request, _("Invalid state data"))
+        messages.error(self.request, pgettext_lazy("manage", "Invalid state data"))
         return redirect("lfs_manage_review", id=review_id)

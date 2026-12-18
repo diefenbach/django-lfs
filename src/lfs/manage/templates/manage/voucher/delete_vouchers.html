@@ -1,35 +1,36 @@
+{% extends "manage/snippets/delete_dialog.html" %}
 {% load i18n %}
 
-<h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% trans 'Delete selected vouchers' %}
-</h5>
+{% block title %}{% translate "Delete selected vouchers" context "manage" %}{% endblock %}
+{% block submit_label %}{% translate "Delete selected vouchers" context "manage" %}{% endblock %}
 
-{% if voucher_ids %}
-    <div class="alert alert-danger">
-        <i class="bi bi-exclamation-triangle me-2"></i>
-        {% blocktrans count counter=voucher_ids|length %}{{ counter }} voucher will be deleted.{% plural %}{{ counter }} vouchers will be deleted.{% endblocktrans %}
-        {% if used_count %}
-            {% blocktrans count counter=used_count %}{{ counter }} of them has already been used.{% plural %}{{ counter }} of them have already been used.{% endblocktrans %}
-        {% endif %}
-    </div>
+{% block dialog %}
+    {% if voucher_ids %}
+        {{ block.super }}
+    {% else %}
+        <p>{% translate "Please select the vouchers you want to delete first." context "manage" %}</p>
+        <div class="d-flex justify-content-end">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% translate "Close" context "manage" %}</button>
+        </div>
+    {% endif %}
+{% endblock %}
 
-    <div class="d-flex justify-content-start gap-2">
-        <form method="post" action="{% url 'lfs_manage_delete_vouchers' voucher_group.id %}" class="d-inline">
-            {% csrf_token %}
-            {% for voucher_id in voucher_ids %}
-                <input type="hidden" name="voucher-ids" value="{{ voucher_id }}">
-            {% endfor %}
-            <button type="submit" class="btn btn-danger">
-                <i class="bi bi-trash me-1"></i>{% trans 'Delete' %}
-            </button>
-        </form>
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-            {% trans 'Cancel' %}
-        </button>
-    </div>
-{% else %}
-    <p>{% trans 'Please select the vouchers you want to delete first.' %}</p>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% trans 'Close' %}
-    </button>
-{% endif %}
+{% block question %}{% blocktranslate context "manage" count counter=voucher_ids|length %}{{ counter }} voucher will be deleted.{% plural %}{{ counter }} vouchers will be deleted.{% endblocktranslate %}{% endblock %}
+
+{% block details %}
+    <dt class="col-sm-4">{% translate "Group" context "manage" %}:</dt>
+    <dd class="col-sm-8">{{ voucher_group.name }}</dd>
+
+    <dt class="col-sm-4">{% translate "Vouchers" context "manage" %}:</dt>
+    <dd class="col-sm-8">{{ voucher_ids|length }}</dd>
+{% endblock %}
+
+{% block consequences %}{% if used_count %}{% blocktranslate context "manage" count counter=used_count %}{{ counter }} of them has already been used.{% plural %}{{ counter }} of them have already been used.{% endblocktranslate %}{% endif %}{% endblock %}
+
+{% block action %}{% url 'lfs_manage_delete_vouchers' voucher_group.id %}{% endblock %}
+
+{% block form_fields %}
+    {% for voucher_id in voucher_ids %}
+        <input type="hidden" name="voucher-ids" value="{{ voucher_id }}">
+    {% endfor %}
+{% endblock %}

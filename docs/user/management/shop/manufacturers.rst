@@ -21,8 +21,8 @@ Delete Manufacturer
     Deletes the selected manufacturer, after a confirmation. Its products stay; they just have no manufacturer
     any more.
 
-View Manufacturer
-    Opens the manufacturer's page in the shop.
+View in shop
+    Opens the manufacturer's page in the shop, in a new tab.
 
 .. _manufacturers_management_tabs:
 
@@ -60,7 +60,7 @@ Description
 
 Image
     The logo of the manufacturer. Drop an image file on the upload area or click it to choose one; it is stored with
-    ``Save``. Check ``Delete image`` beside the ``Current Image`` to remove it.
+    ``Save``. The ``Current image`` stands above the upload area; check ``Delete image`` below it to remove it.
 
 As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
 changes, ``Cancel`` discards them.
@@ -89,7 +89,7 @@ Add products
     down) select the products and drag them into the products of the manufacturer on the right, which are marked as
     the place to drop them. They go to the top, marked ``New``. A product that has another manufacturer shows it below
     its name; saving moves it to this manufacturer. Before such a product is saved, a dialog lists the products that
-    change their manufacturer, each with the one it has now: ``Save`` moves them, ``Cancel`` goes back to the page
+    change their manufacturer, each with the one it has now: ``Save and move`` moves them, ``Cancel`` goes back to the page
     with the changes still unsaved. Variants are not offered: the shop shows a variant with the
     manufacturer of its product.
 
@@ -120,7 +120,8 @@ This tab is used to optimize the manufacturer's page for search engines. As soon
 ``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
 
 Meta title
-    Displayed in the title tag of the manufacturer's page. The default is ``<name>``, the name of the manufacturer.
+    Displayed in the title tag of the manufacturer's page, up to 100 characters. The default is ``<name>``, the name
+    of the manufacturer. Optional: when it is empty, the shop shows the name of the manufacturer.
 
 Meta description
     Displayed in the meta description tag of the manufacturer's page.

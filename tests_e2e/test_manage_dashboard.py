@@ -38,7 +38,7 @@ def test_dashboard_shows_the_figures_and_its_links_lead_to_the_lists(
 
     page.get_by_role("button", name="Paid 1").click()
     orders = page.get_by_role("main").get_by_role("table")
-    expect(orders.get_by_text(f"#{paid.id}")).to_be_visible()
+    expect(orders.get_by_text(paid.number, exact=True)).to_be_visible()
     expect(orders.get_by_role("row")).to_have_count(2)  # the header and the paid order
 
     page.goto("/manage/dashboard/")
@@ -112,53 +112,58 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
     # The products customers wait for fill the last row of the default layout; without them the rows below are free.
     page.locator("#dashboard-sidebar").get_by_role("switch", name="Waiting for products").uncheck()
-    # Without the quick links the last cell of the third row is free, for the steps below.
+    # Without the quick links the first cells of the fourth and fifth row are free; a tile switched off leaves its
+    # cells free.
     page.locator("#dashboard-sidebar").get_by_role("switch", name="Quick links").uncheck()
-    expect(free_cell(page, 2, 3)).to_have_count(1)
+    expect(free_cell(page, 3, 0)).to_have_count(1)
+    expect(free_cell(page, 4, 0)).to_have_count(1)
 
-    # A tile switched on goes into the first free cells it fits into: the top products, off by default, below the rest.
+    # A tile switched on goes into the first free cells it fits into: the top products (two columns, two rows), off
+    # by default, do not fit into the free cells of the first column and go below the rest.
     page.locator("#dashboard-sidebar").get_by_role("switch", name="Top products of the last 30 days").check()
-    expect(cell(page, "top-products")).to_have_attribute("data-row", "6")
+    expect(cell(page, "top-products")).to_have_attribute("data-row", "7")
     expect(cell(page, "top-products")).to_have_attribute("data-col", "0")
 
     # A tile dropped on a free cell stands there; its old cells stay free, nothing moves up.
-    drag(page, "top-products", free_cell(page, 8, 0))
-    expect(cell(page, "top-products")).to_have_attribute("data-row", "8")
-    expect(free_cell(page, 6, 0)).to_have_count(1)
-    expect(free_cell(page, 7, 1)).to_have_count(1)
+    drag(page, "top-products", free_cell(page, 9, 0))
+    expect(cell(page, "top-products")).to_have_attribute("data-row", "9")
+    expect(free_cell(page, 7, 0)).to_have_count(1)
+    expect(free_cell(page, 8, 1)).to_have_count(1)
     expect(cell(page, "latest-orders")).to_have_attribute("data-row", "0")
 
     # A tile dropped on another one swaps with it.
     drag(page, "revenue-today", cell(page, "revenue-month"))
+    expect(cell(page, "revenue-today")).to_have_attribute("data-row", "4")
     expect(cell(page, "revenue-today")).to_have_attribute("data-col", "1")
-    expect(cell(page, "revenue-month")).to_have_attribute("data-col", "0")
+    expect(cell(page, "revenue-month")).to_have_attribute("data-row", "3")
+    expect(cell(page, "revenue-month")).to_have_attribute("data-col", "3")
 
-    # A small tile switched on goes into the first free cell, next to the due rating mails; switched off, it leaves
+    # A small tile switched on goes into the first free cell, where the quick links stood; switched off, it leaves
     # its cell free, and switched on again, it goes back there.
     switch = page.locator("#dashboard-sidebar").get_by_role("switch", name="New customers of the last 30 days")
     switch.check()
-    expect(cell(page, "new-customers")).to_have_attribute("data-row", "2")
-    expect(cell(page, "new-customers")).to_have_attribute("data-col", "3")
+    expect(cell(page, "new-customers")).to_have_attribute("data-row", "3")
+    expect(cell(page, "new-customers")).to_have_attribute("data-col", "0")
     switch.uncheck()
     expect(cell(page, "new-customers")).to_have_count(0)
-    expect(free_cell(page, 2, 3)).to_have_count(1)
+    expect(free_cell(page, 3, 0)).to_have_count(1)
     switch.check()
-    expect(cell(page, "new-customers")).to_have_attribute("data-col", "3")
+    expect(cell(page, "new-customers")).to_have_attribute("data-row", "3")
 
     # A tile widened by dragging its right edge makes its neighbour narrower, already while dragging.
-    grab_edge(page, "revenue-per-day", cell(page, "due-rating-mails"))  # into column 2
+    grab_edge(page, "revenue-per-day", cell(page, "revenue-year"))  # into column 2
     expect(cell(page, "revenue-per-month")).to_have_attribute("style", re.compile(r"--col: 4; --span: 1;"))
     release(page)
     expect(cell(page, "revenue-per-day")).to_have_attribute("style", re.compile(r"--span: 3;"))
     expect(cell(page, "revenue-per-month")).to_have_attribute("data-col", "3")
 
     # A neighbour that loses all its cells makes way: it moves on to the next free cell behind it.
-    grab_edge(page, "due-rating-mails", cell(page, "average-order-value"))  # into column 3
-    expect(cell(page, "new-customers")).to_have_class(re.compile(r"\bdashboard-making-way\b"))
+    grab_edge(page, "revenue-year", cell(page, "average-order-value"))  # into column 3
+    expect(cell(page, "average-order-value")).to_have_class(re.compile(r"\bdashboard-making-way\b"))
     release(page)
-    expect(cell(page, "due-rating-mails")).to_have_attribute("style", re.compile(r"--span: 2;"))
-    expect(cell(page, "new-customers")).to_have_attribute("data-row", "6")
-    expect(cell(page, "new-customers")).to_have_attribute("data-col", "0")
+    expect(cell(page, "revenue-year")).to_have_attribute("style", re.compile(r"--span: 2;"))
+    expect(cell(page, "average-order-value")).to_have_attribute("data-row", "7")
+    expect(cell(page, "average-order-value")).to_have_attribute("data-col", "0")
 
     # Dragged by its left edge, a tile keeps its right end, and its neighbour on the left gets narrower.
     grab_edge(page, "revenue-per-month", cell(page, "latest-orders"), edge="start")  # into column 1
@@ -179,9 +184,9 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     expect(page.locator('[draggable="true"]')).to_have_count(0)
     expect(page.locator(".dashboard-free-cell")).to_have_count(0)
     page.reload()
-    expect(cell(page, "top-products")).to_have_attribute("data-row", "8")
+    expect(cell(page, "top-products")).to_have_attribute("data-row", "9")
     stored = {entry["key"]: (entry["row"], entry["col"]) for entry in DashboardSettings.objects.get(user=manager).tiles}
-    assert (stored["top-products"], stored["revenue-today"], stored["new-customers"]) == ((8, 1), (3, 1), (6, 0))
+    assert (stored["top-products"], stored["revenue-today"], stored["average-order-value"]) == ((9, 1), (4, 1), (7, 0))
 
     # Default asks first: cancelled, the layout stays; confirmed, the default layout comes back.
     page.get_by_role("button", name="Customize").click()
@@ -189,7 +194,7 @@ def test_manager_lays_out_the_dashboard_on_its_grid(manager_page: Page, manager)
     modal = page.get_by_role("dialog", name="Restore the default layout?")
     modal.get_by_role("button", name="Cancel").click()
     expect(modal).to_be_hidden()
-    expect(cell(page, "top-products")).to_have_attribute("data-row", "8")
+    expect(cell(page, "top-products")).to_have_attribute("data-row", "9")
     page.locator("#dashboard-sidebar").get_by_role("button", name="Default").click()
     modal.get_by_role("button", name="Restore default").click()
     expect(modal).to_be_hidden()
@@ -226,21 +231,21 @@ def test_manager_makes_tiles_taller_and_lower_by_their_bottom_edge(manager_page:
     page.locator("#dashboard-sidebar").get_by_role("switch", name="Waiting for products").uncheck()
 
     # A tile takes three rows at most: dragged into the fourth row, the greeting reaches three, and the reviews to
-    # moderate in its way make way, already while dragging; the revenue of today below them does not.
+    # moderate in its way make way, already while dragging; the quick links below them do not.
     grab_bottom_edge(page, "greeting", cell(page, "revenue-today"))
     expect(cell(page, "greeting")).to_have_attribute("style", re.compile(r"--rowspan: 3;"))
     expect(cell(page, "reviews-to-moderate")).to_have_class(re.compile(r"\bdashboard-making-way\b"))
-    expect(cell(page, "revenue-today")).not_to_have_class(re.compile(r"\bdashboard-making-way\b"))
+    expect(cell(page, "quick-links")).not_to_have_class(re.compile(r"\bdashboard-making-way\b"))
     release(page)
     expect(cell(page, "greeting")).to_have_attribute("style", re.compile(r"--rowspan: 3;"))
-    expect(cell(page, "reviews-to-moderate")).to_have_attribute("data-row", "6")
+    expect(cell(page, "reviews-to-moderate")).to_have_attribute("data-row", "7")
     expect(cell(page, "reviews-to-moderate")).to_have_attribute("data-col", "0")
 
-    # Dragged down into the next row, Out of stock takes two rows; Revenue this month below it moves on.
+    # Dragged down into the next row, Out of stock takes three rows; Revenue this month below it moves on.
     grab_bottom_edge(page, "out-of-stock", cell(page, "revenue-month"))
     release(page)
-    expect(cell(page, "out-of-stock")).to_have_attribute("style", re.compile(r"--rowspan: 2;"))
-    expect(cell(page, "revenue-month")).to_have_attribute("data-row", "6")
+    expect(cell(page, "out-of-stock")).to_have_attribute("style", re.compile(r"--rowspan: 3;"))
+    expect(cell(page, "revenue-month")).to_have_attribute("data-row", "7")
     expect(cell(page, "revenue-month")).to_have_attribute("data-col", "1")
 
     # Dragged up into its first row, the latest orders take one row and leave the cells below free.
@@ -251,7 +256,7 @@ def test_manager_makes_tiles_taller_and_lower_by_their_bottom_edge(manager_page:
     expect(free_cell(page, 1, 2)).to_have_count(1)
 
     heights = {entry["key"]: entry["height"] for entry in DashboardSettings.objects.get(user=manager).tiles}
-    assert (heights["greeting"], heights["out-of-stock"], heights["latest-orders"]) == (3, 2, 1)
+    assert (heights["greeting"], heights["out-of-stock"], heights["latest-orders"]) == (3, 3, 1)
     page.reload()
     expect(cell(page, "greeting")).to_have_attribute("style", re.compile(r"--rowspan: 3;"))
 
@@ -420,21 +425,21 @@ def test_customize_stays_in_view_while_the_page_scrolls(manager_page: Page) -> N
     expect(page.locator("#dashboard-sidebar")).to_be_visible()
 
 
-@pytest.mark.skip(
-    reason="Flaky in CI (the checkbox sometimes does not change its state under load), see private todo of 2026-12-08"
-)
 def test_a_laptop_window_has_the_grid_with_its_edges(manager_page: Page) -> None:
     page = manager_page
     page.set_viewport_size({"width": 1000, "height": 900})  # from 992 pixels the dashboard is a grid of four columns
     page.goto("/manage/dashboard/")
     page.get_by_role("button", name="Customize").click()
-    page.locator("#dashboard-sidebar").get_by_role("switch", name="Quick links").uncheck()
+    expect(page.locator("#dashboard-sidebar")).to_be_visible()
+    # The sidebar slides in and the tiles glide aside; a click on a switch still moving missed it on a slow runner.
+    page.wait_for_function("document.getAnimations().length === 0")
+    page.locator("#dashboard-sidebar").get_by_role("switch", name="Due rating mails").uncheck()
     expect(free_cell(page, 2, 3)).to_be_visible()
 
-    grab_edge(page, "due-rating-mails", free_cell(page, 2, 3))  # into column 3
+    grab_edge(page, "reviews-to-moderate", free_cell(page, 2, 3))  # over Out of stock into column 3
     release(page)
 
-    expect(cell(page, "due-rating-mails")).to_have_attribute("style", re.compile(r"--span: 2;"))
+    expect(cell(page, "reviews-to-moderate")).to_have_attribute("style", re.compile(r"--span: 4;"))
 
 
 def test_the_last_free_cells_can_be_scrolled_above_the_footer(manager_page: Page) -> None:

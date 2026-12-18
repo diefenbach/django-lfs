@@ -97,12 +97,37 @@ def test_the_product_lists_of_the_management_mark_it_inactive_until_a_variant_is
     discount = Discount.objects.create(name="Summer", value=10.0, type=DISCOUNT_TYPE_ABSOLUTE, active=True)
 
     def mark() -> str:
-        """The mark of the shirt among the products the discount offers to add."""
-        html = client.get(reverse("lfs_manage_discount_products", kwargs={"id": discount.id})).content.decode()
+        """The mark of the shirt among all products the discount offers to add (inactive ones too)."""
+        url = reverse("lfs_manage_discount_products", kwargs={"id": discount.id})
+        html = client.get(url, {"discount_products_only_active": "0"}).content.decode()
         row = html[html.index(f'<tr data-id="{shirt.id}"') :]
         row = row[: row.index("</tr>")]
-        return "active" if "bi-check-circle-fill" in row else "inactive"
+        return "active" if ">Active</span>" in row else "inactive"
 
     assert mark() == "inactive"
     Product.objects.filter(slug="shirt-s").update(active=True)
     assert mark() == "active"
+
+
+def test_the_database_filter_for_active_products_agrees_with_is_active(shirt):
+    """Lists filter by ``Product.active_q`` and mark rows by ``is_active``: both must call the same products active,
+    variants included."""
+    shirt_s = Product.objects.get(slug="shirt-s")
+    lamp = Product.objects.create(name="Lamp", slug="lamp", active=True)
+    chair = Product.objects.create(name="Chair", slug="chair", active=False)
+    sofa = Product.objects.create(name="Sofa", slug="sofa", active=False, sub_type=PRODUCT_WITH_VARIANTS)
+    sofa_red = Product.objects.create(name="Sofa red", slug="sofa-red", active=True, parent=sofa, sub_type=VARIANT)
+    table = Product.objects.create(name="Table", slug="table", active=True, sub_type=PRODUCT_WITH_VARIANTS)
+    oak = Product.objects.create(name="Table oak", slug="table-oak", active=True, parent=table, sub_type=VARIANT)
+    pine = Product.objects.create(name="Table pine", slug="table-pine", active=False, parent=table, sub_type=VARIANT)
+    bench = Product.objects.create(name="Bench", slug="bench", active=True)
+    left_over = Product.objects.create(name="Bench oak", slug="bench-oak", active=True, parent=bench, sub_type=VARIANT)
+    orphan = Product.objects.create(name="Orphan", slug="orphan", active=True)
+    Product.objects.filter(pk=orphan.pk).update(sub_type=VARIANT)  # a variant whose parent is gone
+    orphan.refresh_from_db()
+    products = [shirt, shirt_s, lamp, chair, sofa, sofa_red, table, oak, pine, bench, left_over, orphan]
+
+    filtered = set(Product.objects.filter(Product.active_q()))
+
+    assert {p.name for p in products if p in filtered} == {p.name for p in products if p.is_active()}
+    assert {p.name for p in filtered} == {"Lamp", "Table", "Table oak", "Bench"}

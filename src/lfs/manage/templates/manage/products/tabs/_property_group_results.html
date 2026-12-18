@@ -18,9 +18,9 @@ it on the page (ProductPropertyGroupAddView); it is assigned when the tab is sav
     </div>
     {% if total > groups|length %}
         <div class="form-text">
-            {% blocktrans with shown=groups|length %}{{ shown }} of {{ total }} shown – type to narrow the list.{% endblocktrans %}
+            {% blocktranslate context "manage" with shown=groups|length %}{{ shown }} of {{ total }} shown – type to narrow the list.{% endblocktranslate %}
         </div>
     {% endif %}
 {% else %}
-    <div class="form-text">{% trans "No matching property groups." %}</div>
+    <div class="form-text">{% translate "No matching property groups." context "manage" %}</div>
 {% endif %}

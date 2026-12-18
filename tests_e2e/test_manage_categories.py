@@ -3,10 +3,10 @@ with the lock button, and the browser remembers the choice across page loads) an
 
 from collections.abc import Callable
 
-import pytest
 from playwright.sync_api import Locator, Page, Response, Route, expect
 
 from lfs.catalog.models import Category
+from tests_e2e.test_manage_product_lists import swap_in_something_else
 
 
 def category(name: str, position: int) -> Category:
@@ -41,7 +41,14 @@ TREE_IS_STILL = "() => ![...document.querySelectorAll('#level-1 li')].some(li =>
 
 
 def drag_to_upper_edge(page: Page, source: Locator, target: Locator) -> None:
-    """Drags a category by its handle to the upper edge of a target, so that it lands above it.
+    """Drags a category by its handle to the upper edge of a target, so that it lands above it (see
+    `move_to_upper_edge`)."""
+    move_to_upper_edge(page, source, target)
+    page.mouse.up()
+
+
+def move_to_upper_edge(page: Page, source: Locator, target: Locator) -> None:
+    """Moves a category by its handle to the upper edge of a target, without dropping it yet.
 
     The mouse moves in steps, because SortableJS only moves an item when it sees the pointer pass over the other
     items, and like a hand it waits after each step until the tree stands still: SortableJS ignores the pointer over
@@ -60,7 +67,6 @@ def drag_to_upper_edge(page: Page, source: Locator, target: Locator) -> None:
     for step in range(1, steps + 1):
         page.wait_for_function(TREE_IS_STILL)
         page.mouse.move(x + dx * step, y + dy * step)
-    page.mouse.up()
 
 
 def drag_above(page: Page, source: Locator, target: Locator) -> None:
@@ -145,7 +151,6 @@ def test_search_results_cannot_be_sorted(manager_page: Page, shop) -> None:
     assert parents() == {"Garden": None, "Kitchen": None, "Tools": "Garden", "Plants": "Garden", "Spades": "Tools"}
 
 
-@pytest.mark.skip(reason="flaky in CI: the dragged category sometimes is not moved after a search")
 def test_the_tree_can_be_sorted_again_after_a_search(manager_page: Page, shop) -> None:
     garden, kitchen, tools, plants = garden_tree()
     manager_page.goto(f"/manage/category/{garden.id}/data")
@@ -183,6 +188,26 @@ def test_sorting_reports_that_it_was_saved(manager_page: Page, shop) -> None:
         manager_page.locator(f"#category_{lights.id}"),
     )
     expect(manager_page.get_by_text("The categories have been sorted.")).to_be_visible()
+
+
+def test_a_drag_goes_on_while_the_page_swaps_in_something_else(manager_page: Page, shop) -> None:
+    """Each swap of htmx, also one elsewhere on the page, set the tree up anew, which broke off a drag going on: the
+    category was not sorted."""
+    lights = category("Lights", position=10)
+    furniture = category("Furniture", position=20)
+    manager_page.goto(f"/manage/category/{lights.id}/data")
+    manager_page.locator("#toggle-dnd").click()
+
+    move_to_upper_edge(
+        manager_page,
+        manager_page.locator(f"#category_{furniture.id} .drag-handle"),
+        manager_page.locator(f"#category_{lights.id}"),
+    )
+    swap_in_something_else(manager_page)
+    with manager_page.expect_response(SORT_URL):
+        manager_page.mouse.up()
+
+    assert list(Category.objects.order_by("position").values_list("name", flat=True)) == ["Furniture", "Lights"]
 
 
 def test_sorting_that_fails_says_so_and_shows_the_stored_tree_again(manager_page: Page, shop) -> None:
@@ -249,24 +274,37 @@ def test_cancel_resets_the_category_data_to_the_stored_values(manager_page: Page
     assert (decking.name, decking.description) == ("Decking", "<p>Hard wood.</p>")
 
 
-def test_actions_menu_adds_and_deletes_categories(manager_page: Page, shop) -> None:
-    """Adding and deleting sit in one actions menu; viewing the category in the shop stays a button of its own."""
+def test_header_adds_and_deletes_categories(manager_page: Page, shop) -> None:
+    """Adding a top category, adding a subcategory and deleting are header buttons like on every other page."""
     decking = Category.objects.create(name="Decking", slug="decking")
     manager_page.goto(f"/manage/category/{decking.id}/data")
-    actions = manager_page.get_by_role("button", name="Actions")
 
-    expect(manager_page.get_by_role("link", name="View Category")).to_be_visible()
-    expect(manager_page.get_by_role("button", name="Delete Category")).to_be_hidden()
-
-    actions.click()
+    expect(manager_page.get_by_role("link", name="View in shop")).to_be_visible()
     expect(manager_page.get_by_role("button", name="Add Top Category")).to_be_visible()
-    manager_page.get_by_role("button", name="Add Category").click()
-    expect(manager_page.get_by_role("dialog")).to_contain_text("Add Sub Category")
+    manager_page.get_by_role("button", name="Add category", exact=True).click()
+    expect(manager_page.get_by_role("dialog")).to_contain_text("Add subcategory to “Decking”")
 
     manager_page.keyboard.press("Escape")
-    actions.click()
     manager_page.get_by_role("button", name="Delete Category").click()
     expect(manager_page.get_by_role("dialog").get_by_text("Decking", exact=True)).to_be_visible()
+
+
+def test_deleting_a_category_with_the_choice_to_delete_its_subcategories_deletes_them(manager_page: Page, shop) -> None:
+    """The choice sits outside the dialog's form and is tied to it by its form attribute: if that were lost, the
+    browser would not post it and the subcategories would be moved instead of deleted."""
+    decking = Category.objects.create(name="Decking", slug="decking", level=1)
+    boards = Category.objects.create(name="Boards", slug="boards", parent=decking, level=2)
+    Category.objects.create(name="Screws", slug="screws", parent=boards, level=3)
+    manager_page.goto(f"/manage/category/{decking.id}/data")
+
+    manager_page.get_by_role("button", name="Delete Category").click()
+    dialog = manager_page.get_by_role("dialog")
+    expect(dialog.get_by_label("Move subcategories up one level (to the top level)")).to_be_checked()
+    dialog.get_by_label("Delete subcategories as well").check()
+    dialog.get_by_role("button", name="Delete Category").click()
+
+    expect(manager_page.get_by_text("Category has been deleted.")).to_be_visible()
+    assert not Category.objects.exists()
 
 
 def test_view_and_seo_tabs_have_the_save_pill_with_cancel(manager_page: Page, shop) -> None:

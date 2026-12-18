@@ -4,6 +4,7 @@ from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 # lfs imports
 from lfs.checkout.settings import CHECKOUT_TYPES
@@ -18,12 +19,12 @@ from lfs.order.settings import CLOSED
 
 # schema.org values of MerchantReturnPolicy.returnFees and .returnMethod
 RETURN_FEES_CHOICES = [
-    ("FreeReturn", _("Free return")),
-    ("ReturnFeesCustomerResponsibility", _("Customer pays the return")),
+    ("FreeReturn", pgettext_lazy("manage", "Free return")),
+    ("ReturnFeesCustomerResponsibility", pgettext_lazy("manage", "Customer pays the return")),
 ]
 RETURN_METHOD_CHOICES = [
-    ("ReturnByMail", _("By mail")),
-    ("ReturnInStore", _("In store")),
+    ("ReturnByMail", pgettext_lazy("manage", "By mail")),
+    ("ReturnInStore", pgettext_lazy("manage", "In store")),
 ]
 
 

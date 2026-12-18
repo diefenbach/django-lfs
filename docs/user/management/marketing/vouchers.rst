@@ -6,7 +6,7 @@
 Vouchers
 ========
 
-This section describes the management interface for vouchers (``Marketing / Vouchers``). Vouchers are created in
+This section describes the management interface for vouchers (``Marketing / Voucher groups``). Vouchers are created in
 voucher groups, e.g. one group per campaign.
 
 Site actions
@@ -58,16 +58,16 @@ Vouchers tab
 Add New Vouchers
     Fill in the form and click ``Add vouchers``:
 
-    Amount
+    Quantity
         How many vouchers to create.
 
     Value
-        The value of each voucher, an amount or a percentage depending on ``Kind of``.
+        The value of each voucher, an amount or a percentage depending on ``Type``.
 
     Start date / End date
         The period in which the vouchers can be redeemed.
 
-    Kind of
+    Type
         ``Absolute`` or ``Percentage``.
 
     Effective from
@@ -88,7 +88,7 @@ Existing Vouchers
     Lists the vouchers of the group. Search them by number and filter them by usage (``All vouchers``, ``Used
     vouchers``, ``Unused vouchers``); select vouchers and click ``Delete selected vouchers`` to delete them. A
     dialog says how many vouchers will be deleted and how many of them have already been used; they are deleted
-    only when you click ``Delete`` there, ``Cancel`` keeps them.
+    only when you click ``Delete selected vouchers`` there, ``Cancel`` keeps them.
 
     The list has these columns:
 

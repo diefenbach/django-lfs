@@ -58,6 +58,6 @@ Plug it in
        ]
 
 #. Select it for a product (``Data`` tab, ``Price calculator``) or as the default of the shop (``Shop /
-   Preferences``, ``Default Values``, ``Price calculator``). Products without their own calculator use the default.
+   Shop settings``, ``Default Values``, ``Price calculator``). Products without their own calculator use the default.
 
 A product of 34.90 now costs 34.90 for visitors and 31.41 for logged-in customers.

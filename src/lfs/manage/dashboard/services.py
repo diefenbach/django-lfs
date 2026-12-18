@@ -14,8 +14,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.db.models import Count, Max, Q, QuerySet, Sum
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
-from django.utils.translation import gettext as _
-from django.utils.translation import ngettext
+from django.utils.translation import npgettext, pgettext
 from reviews.models import Review
 
 from lfs.catalog.models import BackInStockSubscription, Product
@@ -28,6 +27,7 @@ from lfs.marketing.utils import get_orders_due_for_rating_mail
 from lfs.order.figures import a_year_earlier, percent_change, revenue_orders
 from lfs.order.models import Order
 import lfs.order.settings
+from lfs.manage.order_states import order_states
 
 ZERO = Decimal("0.00")
 """The revenue of a day or month without orders."""
@@ -158,7 +158,7 @@ def get_open_orders() -> list[OpenOrders]:
         .annotate(count=Count("id"))
         .values_list("state", "count")
     )
-    names = dict(lfs.order.settings.ORDER_STATES)
+    names = dict(order_states())
     return [{"state": state, "name": str(names[state]), "count": counts.get(state, 0)} for state in open_states]
 
 
@@ -414,10 +414,10 @@ def get_salutation() -> str:
     evening from 18:00 (and through the night)."""
     hour = timezone.localtime().hour
     if 5 <= hour < 11:
-        return _("Good morning")
+        return pgettext("manage", "Good morning")
     if 11 <= hour < 18:
-        return _("Good afternoon")
-    return _("Good evening")
+        return pgettext("manage", "Good afternoon")
+    return pgettext("manage", "Good evening")
 
 
 def get_todays_tasks(shop: Shop) -> list[Task]:
@@ -429,13 +429,23 @@ def get_todays_tasks(shop: Shop) -> list[Task]:
     mails = get_due_rating_mails(shop)
     out_of_stock = stock.get_products_out_of_stock() or 0
     lines = [
-        ("orders", orders, ngettext("%(count)s order to process", "%(count)s orders to process", orders)),
-        ("reviews", reviews, ngettext("%(count)s review to moderate", "%(count)s reviews to moderate", reviews)),
-        ("rating-mails", mails, ngettext("%(count)s rating mail is due", "%(count)s rating mails are due", mails)),
+        ("orders", orders, npgettext("manage", "%(count)s order to process", "%(count)s orders to process", orders)),
+        (
+            "reviews",
+            reviews,
+            npgettext("manage", "%(count)s review to moderate", "%(count)s reviews to moderate", reviews),
+        ),
+        (
+            "rating-mails",
+            mails,
+            npgettext("manage", "%(count)s rating mail is due", "%(count)s rating mails are due", mails),
+        ),
         (
             "out-of-stock",
             out_of_stock,
-            ngettext("%(count)s product is out of stock", "%(count)s products are out of stock", out_of_stock),
+            npgettext(
+                "manage", "%(count)s product is out of stock", "%(count)s products are out of stock", out_of_stock
+            ),
         ),
     ]
     return [{"key": key, "text": text % {"count": count}} for key, count, text in lines if count]

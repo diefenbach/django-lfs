@@ -8,7 +8,7 @@ from playwright.sync_api import Locator, Page, expect
 
 from lfs.catalog.models import File, Image, Product, ProductAttachment, StaticBlock
 
-REMOVE_QUESTION = "Saving deletes the 1 files marked “Will be removed”. This cannot be undone."
+REMOVE_QUESTION = "Saving deletes the 1 files marked “Will be deleted”. This cannot be undone."
 
 
 @pytest.fixture
@@ -74,7 +74,7 @@ def test_a_dragged_order_of_images_is_stored_with_save(manager_page: Page, with_
     expect_titles(manager_page, ["pink", "red", "white"])
     expect(pill).to_be_visible()
     save(manager_page)
-    expect(manager_page.get_by_text("Images have been updated.")).to_be_visible()
+    expect(manager_page.get_by_text("Images have been saved.")).to_be_visible()
 
     manager_page.reload()
     expect_titles(manager_page, ["pink", "red", "white"])
@@ -84,7 +84,7 @@ def test_a_dragged_order_of_images_is_stored_with_save(manager_page: Page, with_
 def test_cancel_brings_back_the_stored_images(manager_page: Page, with_images: Product) -> None:
     manager_page.goto(f"/manage/product/{with_images.id}/images/")
     drag_before(manager_page, item(manager_page, "pink"), item(manager_page, "red"))
-    item(manager_page, "white").get_by_role("button", name="Remove").click()
+    item(manager_page, "white").get_by_role("button", name="Delete").click()
 
     manager_page.locator(".lfs-action-bar").get_by_role("link", name="Cancel").click()
 
@@ -115,15 +115,15 @@ def test_removing_an_image_is_marked_and_asked_for_at_save(manager_page: Page, w
     pill = manager_page.locator(".lfs-action-bar")
     white = item(manager_page, "white")
 
-    white.get_by_role("button", name="Remove").click()
-    expect(white.get_by_text("Will be removed")).to_be_visible()
+    white.get_by_role("button", name="Delete").click()
+    expect(white.get_by_text("Will be deleted")).to_be_visible()
     expect(white.get_by_label("Title")).to_be_disabled()
     expect(pill).to_be_visible()
     white.get_by_role("button", name="Undo").click()
-    expect(white.get_by_text("Will be removed")).to_be_hidden()
+    expect(white.get_by_text("Will be deleted")).to_be_hidden()
     expect(pill).to_be_hidden()
 
-    white.get_by_role("button", name="Remove").click()
+    white.get_by_role("button", name="Delete").click()
     save(manager_page)
     dialog = manager_page.get_by_role("dialog")
     expect(dialog).to_contain_text(REMOVE_QUESTION)
@@ -132,8 +132,8 @@ def test_removing_an_image_is_marked_and_asked_for_at_save(manager_page: Page, w
     assert stored_images(with_images) == ["red", "white", "pink"]
 
     save(manager_page)
-    manager_page.get_by_role("dialog").get_by_role("button", name="Save and remove").click()
-    expect(manager_page.get_by_text("Images have been updated.")).to_be_visible()
+    manager_page.get_by_role("dialog").get_by_role("button", name="Save and delete").click()
+    expect(manager_page.get_by_text("Images have been saved.")).to_be_visible()
     expect_titles(manager_page, ["red", "pink"])
     assert stored_images(with_images) == ["red", "pink"]
 
@@ -141,7 +141,7 @@ def test_removing_an_image_is_marked_and_asked_for_at_save(manager_page: Page, w
 def test_enter_in_a_field_asks_before_removing_too(manager_page: Page, with_images: Product) -> None:
     """Enter submits the form with its first submit button, which must be Save and not the dialog's button."""
     manager_page.goto(f"/manage/product/{with_images.id}/images/")
-    item(manager_page, "white").get_by_role("button", name="Remove").click()
+    item(manager_page, "white").get_by_role("button", name="Delete").click()
 
     item(manager_page, "red").get_by_label("Title").press("Enter")
 
@@ -157,7 +157,7 @@ def test_a_dragged_order_of_attachments_is_stored_with_save(manager_page: Page, 
     drag_before(manager_page, item(manager_page, "Data sheet"), item(manager_page, "Care"))
     expect_titles(manager_page, ["Data sheet", "Care"])
     save(manager_page)
-    expect(manager_page.get_by_text("Attachment has been updated.")).to_be_visible()
+    expect(manager_page.get_by_text("Attachments have been saved.")).to_be_visible()
 
     expect_titles(manager_page, ["Data sheet", "Care"])
     assert list(rose_bush.attachments.values_list("title", flat=True)) == ["Data sheet", "Care"]
@@ -171,10 +171,10 @@ def test_static_block_files_are_sorted_and_removed_with_save(manager_page: Page,
     manager_page.goto(f"/manage/static-block/{block.id}/files/")
 
     drag_before(manager_page, item(manager_page, "Map"), item(manager_page, "Terms"))
-    item(manager_page, "Prices").get_by_role("button", name="Remove").click()
+    item(manager_page, "Prices").get_by_role("button", name="Delete").click()
     save(manager_page)
-    manager_page.get_by_role("dialog").get_by_role("button", name="Save and remove").click()
+    manager_page.get_by_role("dialog").get_by_role("button", name="Save and delete").click()
 
-    expect(manager_page.get_by_text("Files have been updated successfully.")).to_be_visible()
+    expect(manager_page.get_by_text("Files have been saved.")).to_be_visible()
     expect_titles(manager_page, ["Map", "Terms"])
     assert list(block.files.values_list("title", flat=True)) == ["Map", "Terms"]

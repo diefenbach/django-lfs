@@ -15,23 +15,28 @@ Site Actions
 
 Add Top Category
     Adds a category to the root of the catalog. The dialog asks for the ``Name`` and the ``Slug`` (the unique last
-    part of the URL) of the new category; ``Add Category`` adds it and opens it. The slug is filled from the name
+    part of the URL) of the new category; ``Add category`` adds it and opens it. The slug is filled from the name
     while you type it; once you change the slug yourself, it stays as you wrote it.
 
 Add Category
     Adds a sub category to the selected category, with the same dialog.
 
 Delete Category
-    Deletes the selected category, after a confirmation.
+    Deletes the selected category, after a confirmation. If the category has sub categories, the dialog asks what
+    should happen to them:
 
-    .. warning::
+    ``Move subcategories up one level``
+        The default. The sub categories, with their own sub categories, take the place of the deleted category in
+        the tree: under its parent category, or at the top level if the deleted category was a top-level category.
 
-        The sub categories of a deleted category are not deleted: they move to the top level of the catalog, with
-        their own sub categories. Move them to their new place in the tree afterwards, or delete them one by one.
-        The products of the deleted category stay in the shop but are no longer assigned to it.
+    ``Delete subcategories as well``
+        Deletes the category together with all its sub categories, nested ones included. The dialog shows how many
+        that are.
 
-View Category
-    Opens the category in the shop.
+    Products are never deleted: they stay in the shop and are only removed from the deleted categories.
+
+View in shop
+    Opens the category in the shop, in a new tab.
 
 Category Tree
 =============
@@ -87,8 +92,8 @@ Exclude from navigation
 
 Image
     The image of the category, displayed in category overviews and on the category page. Drop an image file on the
-    upload area or click it to choose one; it is stored with ``Save``. Check ``Delete image`` beside the ``Current
-    Image`` to remove it.
+    upload area or click it to choose one; it is stored with ``Save``. The ``Current image`` stands above the upload
+    area; check ``Delete image`` below it to remove it.
 
 Static block Above / Static block Below
     An optional :ref:`static block <static_blocks_concepts>`, displayed above resp. below the products or sub
@@ -168,7 +173,8 @@ SEO tab
 This tab is used to optimize the category page for search engines.
 
 Meta title
-    Displayed in the title tag of the category page. The default is ``<name>``, the name of the category.
+    Displayed in the title tag of the category page, up to 100 characters. The default is ``<name>``, the name of
+    the category. Optional: when it is empty, the shop shows the name of the category.
 
 Meta description
     Displayed in the meta description tag of the category page.

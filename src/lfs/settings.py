@@ -11,7 +11,7 @@ from collections.abc import Callable
 from typing import Any
 
 from django.conf import settings
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 # Django apps, LFS, and the add-ons LFS needs, in an order that works. LFS's theme comes first, so its templates win
 # over those of Django's admin (registration/) and of the add-ons; a shop's own theme goes before all of them.
@@ -123,19 +123,19 @@ DEFAULTS: dict[str, Any] = {
         {
             "file": "lfs/catalog/categories/product/default.html",
             "image": "/media/lfs/icons/product_default.png",
-            "name": _("Category with products"),
+            "name": pgettext_lazy("manage", "Category with products"),
         },
         {
             "file": "lfs/catalog/categories/category/default.html",
             "image": "/media/lfs/icons/category_square.png",
-            "name": _("Category with subcategories"),
+            "name": pgettext_lazy("manage", "Category with subcategories"),
         },
     ],
     "PRODUCT_TEMPLATES": [
         {
             "file": "lfs/catalog/products/product_inline.html",
             "image": "/media/lfs/icons/product_default.png",
-            "name": _("Default"),
+            "name": pgettext_lazy("manage", "Default"),
         },
     ],
     "LFS_THUMBNAIL_SIZES": ((60, 60), (100, 100), (200, 200), (300, 300), (400, 400), (600, 600)),
@@ -161,23 +161,23 @@ DEFAULTS: dict[str, Any] = {
     "LFS_RECENT_PRODUCTS_LIMIT": 5,
     "LFS_ORDER_NUMBER_GENERATOR": "lfs.order_numbers.models.OrderNumberGenerator",
     "LFS_PRICE_CALCULATORS": [
-        ["lfs.gross_price.calculator.GrossPriceCalculator", _("Price includes tax")],
-        ["lfs.net_price.calculator.NetPriceCalculator", _("Price excludes tax")],
+        ["lfs.gross_price.calculator.GrossPriceCalculator", pgettext_lazy("manage", "Price includes tax")],
+        ["lfs.net_price.calculator.NetPriceCalculator", pgettext_lazy("manage", "Price excludes tax")],
     ],
     "LFS_SHIPPING_METHOD_PRICE_CALCULATORS": [
-        ["lfs.shipping.calculator.GrossShippingMethodPriceCalculator", _("Price includes tax")],
-        ["lfs.shipping.calculator.NetShippingMethodPriceCalculator", _("Price excludes tax")],
+        ["lfs.shipping.calculator.GrossShippingMethodPriceCalculator", pgettext_lazy("manage", "Price includes tax")],
+        ["lfs.shipping.calculator.NetShippingMethodPriceCalculator", pgettext_lazy("manage", "Price excludes tax")],
     ],
     "LFS_CRITERIA": [
-        ["lfs.criteria.models.CartPriceCriterion", _("Cart Price")],
-        ["lfs.criteria.models.CombinedLengthAndGirthCriterion", _("Combined Length and Girth")],
-        ["lfs.criteria.models.CountryCriterion", _("Country")],
-        ["lfs.criteria.models.HeightCriterion", _("Height")],
-        ["lfs.criteria.models.LengthCriterion", _("Length")],
-        ["lfs.criteria.models.WidthCriterion", _("Width")],
-        ["lfs.criteria.models.WeightCriterion", _("Weight")],
-        ["lfs.criteria.models.ShippingMethodCriterion", _("Shipping Method")],
-        ["lfs.criteria.models.PaymentMethodCriterion", _("Payment Method")],
+        ["lfs.criteria.models.CartPriceCriterion", pgettext_lazy("manage", "Cart price")],
+        ["lfs.criteria.models.CombinedLengthAndGirthCriterion", pgettext_lazy("manage", "Combined length and girth")],
+        ["lfs.criteria.models.CountryCriterion", pgettext_lazy("manage", "Country")],
+        ["lfs.criteria.models.HeightCriterion", pgettext_lazy("manage", "Height")],
+        ["lfs.criteria.models.LengthCriterion", pgettext_lazy("manage", "Length")],
+        ["lfs.criteria.models.WidthCriterion", pgettext_lazy("manage", "Width")],
+        ["lfs.criteria.models.WeightCriterion", pgettext_lazy("manage", "Weight")],
+        ["lfs.criteria.models.ShippingMethodCriterion", pgettext_lazy("manage", "Shipping method")],
+        ["lfs.criteria.models.PaymentMethodCriterion", pgettext_lazy("manage", "Payment method")],
     ],
 }
 

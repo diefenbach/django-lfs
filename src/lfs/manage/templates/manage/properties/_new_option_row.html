@@ -5,12 +5,12 @@ copies, or, after a rejected save, a new option as it was sent (option.name, opt
 out at once.
 {% endcomment %}
 <tr data-option data-new>
-    <td><input class="form-control form-control-sm" type="text" name="new_option_name" value="{{ option.name }}" required aria-label="{% trans 'Name' %}"></td>
-    <td><input class="form-control form-control-sm" type="number" step="0.01" min="0" name="new_option_price" value="{{ option.price }}" aria-label="{% trans 'Price' %}"></td>
+    <td><input class="form-control form-control-sm" type="text" name="new_option_name" value="{{ option.name }}" required aria-label="{% translate 'Name' context "manage" %}"></td>
+    <td><input class="form-control form-control-sm" type="number" step="0.01" min="0" name="new_option_price" value="{{ option.price }}" aria-label="{% translate 'Price' context "manage" %}"></td>
     <td class="text-nowrap text-end">
-        <span class="badge text-bg-success">{% trans "New" %}</span>
-        <button type="button" class="btn btn-sm btn-outline-danger" data-remove-option
-                title="{% trans 'Delete option' %}" aria-label="{% trans 'Delete option' %}">
+        <span class="badge text-bg-success">{% translate "New" context "manage" %}</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary lfs-item-remove" data-remove-option
+                title="{% translate 'Delete option' context "manage" %}" aria-label="{% translate 'Delete option' context "manage" %}">
             <i class="bi bi-trash" aria-hidden="true"></i>
         </button>
     </td>

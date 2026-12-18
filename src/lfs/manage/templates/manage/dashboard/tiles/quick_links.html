@@ -6,9 +6,9 @@
     </div>
     <div class="card-body">
         <div class="list-group list-group-flush">
-            <a class="list-group-item list-group-item-action px-3" href="{% url 'lfs_manage_orders' %}"><i class="bi bi-receipt me-2" aria-hidden="true"></i>{% trans 'Orders' %}</a>
-            <a class="list-group-item list-group-item-action px-3" href="{% url 'lfs_manage_products' %}"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{% trans 'Products' %}</a>
-            <a class="list-group-item list-group-item-action px-3" href="{% url 'lfs_manage_categories' %}"><i class="bi bi-diagram-3 me-2" aria-hidden="true"></i>{% trans 'Categories' %}</a>
+            <a class="list-group-item list-group-item-action px-3" href="{% url 'lfs_manage_orders' %}"><i class="bi bi-receipt me-2" aria-hidden="true"></i>{% translate 'Orders' context "manage" %}</a>
+            <a class="list-group-item list-group-item-action px-3" href="{% url 'lfs_manage_products' %}"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{% translate 'Products' context "manage" %}</a>
+            <a class="list-group-item list-group-item-action px-3" href="{% url 'lfs_manage_categories' %}"><i class="bi bi-diagram-3 me-2" aria-hidden="true"></i>{% translate 'Categories' context "manage" %}</a>
         </div>
     </div>
 </section>

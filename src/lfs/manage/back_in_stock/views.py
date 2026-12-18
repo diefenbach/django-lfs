@@ -6,18 +6,32 @@ from django.http import HttpRequest, HttpResponse
 from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import DeleteView, TemplateView, View
 
 from lfs.catalog.models import BackInStockSubscription
 from lfs.core.utils import get_default_shop
 from lfs.manage.back_in_stock.forms import BackInStockFilterForm
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, LoadOnScrollMixin, get_page
 from lfs.manage.mixins import DirectDeleteMixin
 
 
 # The session key of the list's filter.
 FILTERS_SESSION_KEY = "back-in-stock-filters"
+
+# The columns the list can be ordered by; the newest subscription comes first.
+BACK_IN_STOCK_ORDERING = ListOrdering(
+    "back-in-stock",
+    {
+        "product": "product__name",
+        "email": "email",
+        "created": "created",
+        "confirmed": "confirmed",
+        "notified": "notified",
+    },
+    default="created",
+)
 
 
 def filter_subscriptions(
@@ -48,11 +62,14 @@ class BackInStockListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateVi
     rows_template_name = "manage/back_in_stock/_back_in_stock_rows.html"
 
     def get_context_data(self, **kwargs: object) -> dict[str, object]:
-        """Adds the requested page of subscriptions as ``page``."""
+        """Adds the requested page of subscriptions as ``page``, in the chosen order (``ordering``,
+        ``ordering_order``)."""
         context = super().get_context_data(**kwargs)
         filters = self.request.session.get(FILTERS_SESSION_KEY, {})
         subscriptions = BackInStockSubscription.objects.select_related("product", "product__parent")
-        context["page"] = get_page(self.request, filter_subscriptions(subscriptions, filters), 50)
+        subscriptions = BACK_IN_STOCK_ORDERING.apply(filter_subscriptions(subscriptions, filters), self.request.session)
+        context["page"] = get_page(self.request, subscriptions, LIST_PAGE_SIZE)
+        context.update(BACK_IN_STOCK_ORDERING.context(self.request.session))
         context["filter_form"] = BackInStockFilterForm(initial=filters)
         context["filtered"] = bool(filters)
         context["notifications_on"] = get_default_shop(self.request).back_in_stock_notifications
@@ -77,7 +94,7 @@ class BackInStockDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRe
 
     model = BackInStockSubscription
     permission_required = "core.manage_shop"
-    success_message = _("The notification has been deleted.")
+    success_message = pgettext_lazy("manage", "The notification has been deleted.")
 
     def get_success_url(self) -> str:
         """The list of subscriptions."""
@@ -107,3 +124,10 @@ class ResetBackInStockFiltersView(PermissionRequiredMixin, View):
         """Drops the filter from the session."""
         request.session.pop(FILTERS_SESSION_KEY, None)
         return redirect("lfs_manage_back_in_stock")
+
+
+class SetBackInStockOrderingView(SetListOrderingView):
+    """Orders the back-in-stock list by a column."""
+
+    list_ordering = BACK_IN_STOCK_ORDERING
+    list_url_name = "lfs_manage_back_in_stock"

@@ -495,15 +495,11 @@
                         {% with files=product.get_static_block.files.all %}
                             {% if product.get_static_block.display_files and files %}
                                 <h4 class="section">{% trans 'Downloads' %}</h4>
-                                <ul>
+                                <div class="attachment-list static-block-files">
                                     {% for file in files %}
-                                        <li>
-                                            <a href="{{ file.get_absolute_url }}">
-                                                {{ file.title }}
-                                            </a>
-                                        </li>
+                                        {% include "lfs/catalog/products/_download_row.html" with download=file url=file.get_absolute_url new_tab=False %}
                                     {% endfor %}
-                                </ul>
+                                </div>
                             {% endif %}
                         {% endwith %}
                     </div>
@@ -513,15 +509,9 @@
                 <div class="tab-pane" id="attachments" role="tabpanel" aria-labelledby="attachments-tab">
                     <div class="attachments-tab">
                         <h4 class="section">{% trans 'Attachments' %}</h4>
-                        <div class="attachment-list">
+                        <div class="attachment-list attachments">
                             {% for attachment in attachments %}
-                                <a class="attachment-row" href="{{ attachment.get_url }}" target="_blank" rel="noopener">
-                                    <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
-                                    <span class="attachment-text">
-                                        <span class="attachment-title">{{ attachment.title }}</span>
-                                        {% if attachment.description %}<small>{{ attachment.description }}</small>{% endif %}
-                                    </span>
-                                </a>
+                                {% include "lfs/catalog/products/_download_row.html" with download=attachment url=attachment.get_url new_tab=True %}
                             {% endfor %}
                         </div>
                     </div>

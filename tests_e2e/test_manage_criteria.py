@@ -110,15 +110,15 @@ def test_removal_is_marked_can_be_undone_and_is_stored_with_save(manager_page: P
     pill = manager_page.locator(".lfs-action-bar")
     weight = rows.nth(1)
 
-    weight.get_by_role("button", name="Remove criterion").click()
-    expect(weight.get_by_text("Will be removed")).to_be_visible()
+    weight.get_by_role("button", name="Delete criterion").click()
+    expect(weight.get_by_text("Will be deleted")).to_be_visible()
     expect(weight.locator("select.criterion-type")).to_be_disabled()
     expect(pill).to_be_visible()
     weight.get_by_role("button", name="Undo").click()
-    expect(weight.get_by_text("Will be removed")).to_be_hidden()
+    expect(weight.get_by_text("Will be deleted")).to_be_hidden()
     expect(pill).to_be_hidden()
 
-    weight.get_by_role("button", name="Remove criterion").click()
+    weight.get_by_role("button", name="Delete criterion").click()
     pill.get_by_role("button", name="Save", exact=True).click()
 
     expect_types(rows, [CART_PRICE])
@@ -136,8 +136,8 @@ def test_the_order_of_a_shipping_prices_criteria_is_stored_from_its_modal(manage
     expect_types(rows, [CART_PRICE, WEIGHT])
     drag_above(manager_page, rows.nth(1), rows.nth(0))
     expect_types(rows, [WEIGHT, CART_PRICE])
-    with manager_page.expect_navigation():
-        dialog.get_by_role("button", name="Save", exact=True).click()
+    dialog.get_by_role("button", name="Save criteria").click()
+    expect(dialog).to_be_hidden()
 
     assert stored_types(price) == [WeightCriterion, CartPriceCriterion]
     manager_page.get_by_role("button", name="Edit Criteria").click()

@@ -239,6 +239,7 @@ class PortletManager {
         button.title = label;
         button.setAttribute('aria-label', label);
         button.querySelector('i').className = removing ? 'bi bi-arrow-counterclockwise' : 'bi bi-trash';
+        lfsMarkRemoveButton(button, removing);
         this.notify(row);
     }
 

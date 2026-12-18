@@ -1,19 +1,21 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags %}
+{% load i18n static crispy_forms_tags lfs_manage_tags %}
+
+{% block title %}{{ static_block.name }} – {% translate "Static blocks" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/html/static_block.html{% endblock %}
 
 {% block content %}
     <div class="lfs-static-blocks">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% trans "Static blocks" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Static blocks" context "manage" %}</div>
                     <div class="input-group mb-3">
                         <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                         <input type="search"
                             class="form-control"
-                            placeholder="{% trans 'Search' %}"
+                            placeholder="{% translate 'Search' context "manage" %}"
                             name="q"
                             value="{{ search_query }}"
                             hx-get="{{ request.path }}"
@@ -22,7 +24,7 @@
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
-                            aria-label="{% trans 'Search static blocks' %}">
+                            aria-label="{% translate 'Search static blocks' context "manage" %}">
                     </div>
                     <div class="list-group" id="static-blocks-list">
                         {% for sb in static_blocks %}
@@ -31,56 +33,28 @@
                                 {{ sb.name }}
                             </a>
                         {% empty %}
-                            <div class="text-muted small">{% trans "No static blocks found." %}</div>
+                            <div class="text-muted small">{% translate "No static blocks found." context "manage" %}</div>
                         {% endfor %}
                     </div>
                 </div>                            
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+            <main class="col-12 col-md p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="d-flex justify-content-between fw-semibold">
-                        <nav aria-label="Breadcrumb" class="me-2">
-                            <ol class="breadcrumb mb-0 small">
-                                <li class="breadcrumb-item">Statische Blöcke</li>
-                                <li class="breadcrumb-item active" aria-current="page">{{ static_block.name }}</li>
-                            </ol>
-                        </nav>                                
-                        <div class="site-actions mb-2" id="site-actions">
-                            <a class="btn btn-sm btn-outline-primary me-2"
-                                    hx-get="{% url 'lfs_manage_add_static_block' %}"
-                                    hx-target="#modal-body-lg"
-                                    hx-trigger="click"
-                                    hx-swap="innerHTML">
-                                <i class="bi bi-plus-circle-fill"></i>
-                                {% trans 'Add Static Block' %}
-                            </a>
-                            <a class="btn btn-sm btn-outline-danger me-2"
-                               hx-get="{% url 'lfs_manage_delete_static_block_confirm' static_block.id %}"
-                               hx-target="#modal-body-lg"
-                               hx-trigger="click"
-                               hx-swap="innerHTML"
-                               href="#">
-                                <i class="bi bi-trash"></i>
-                                {% trans 'Delete Static Block' %}
-                            </a>
-                            <a class="btn btn-sm btn-outline-secondary"
-                                    hx-get="{% url 'lfs_preview_static_block' static_block.id %}"
-                                    hx-target="#modal-body-xl"
-                                    hx-trigger="click"
-                                    hx-swap="innerHTML">
-                                <i class="bi bi-eye"></i>
-                                {% trans 'Preview Static Block' %}
-                            </a>
-                        </div>
-                    </div>
+                    {% url 'lfs_preview_static_block' static_block.id as header_preview_url %}
+                    {% translate "Static blocks" context "manage" as header_section %}
+                    {% url 'lfs_manage_add_static_block' as header_add_url %}
+                    {% translate "Add static block" context "manage" as header_add_label %}
+                    {% url 'lfs_manage_delete_static_block_confirm' static_block.id as header_delete_url %}
+                    {% translate "Delete static block" context "manage" as header_delete_label %}
+                    {% page_header section=header_section title=static_block.name add_url=header_add_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label preview_url=header_preview_url %}{% endpage_header %}
 
                     <ul class="nav nav-tabs">
                         {% for key, url in tabs %}
                             <li class="nav-item">
                                 <a class="nav-link {% if active_tab == key %}active{% endif %}" 
                                     href="{{ url }}">
-                                    {% if key == "data" %}{% trans "Data" %}{% elif key == "files" %}{% trans "Files" %}{% endif %}
+                                    {% if key == "data" %}{% translate "Data" context "manage" %}{% elif key == "files" %}{% translate "Files" context "manage" %}{% endif %}
                                 </a>
                             </li>
                         {% endfor %}

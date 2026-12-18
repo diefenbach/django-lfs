@@ -1,7 +1,7 @@
 """The management form of the default order number generator."""
 
 from django import forms
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext, pgettext_lazy
 
 from lfs.order.models import Order
 from lfs.order_numbers.models import OrderNumberGenerator
@@ -24,6 +24,7 @@ class OrderNumberGeneratorForm(forms.ModelForm):
     class Meta:
         model = OrderNumberGenerator
         fields = ["last", "format"]
+        labels = {"last": pgettext_lazy("manage", "Last order number"), "format": pgettext_lazy("manage", "Format")}
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
@@ -37,7 +38,9 @@ class OrderNumberGeneratorForm(forms.ModelForm):
                 number_format % 1
             except (TypeError, ValueError, KeyError):
                 raise forms.ValidationError(
-                    _("This format cannot produce an order number. Use %d for the number, e.g. ACME-%04d.")
+                    pgettext_lazy(
+                        "manage", "This format cannot produce an order number. Use %d for the number, e.g. ACME-%04d."
+                    )
                 )
         return number_format
 
@@ -51,7 +54,7 @@ class OrderNumberGeneratorForm(forms.ModelForm):
             if Order.objects.filter(number=next_number).exists():
                 self.add_error(
                     "last",
-                    _("The next order number would be %(number)s, which an order already has.")
+                    pgettext("manage", "The next order number would be %(number)s, which an order already has.")
                     % {"number": next_number},
                 )
         return cleaned_data

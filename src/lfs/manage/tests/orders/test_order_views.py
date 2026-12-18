@@ -258,7 +258,7 @@ class TestState:
         jane.refresh_from_db()
         assert jane.state == CANCELED and jane.state_modified > at(1)
         assert response["Location"] == reverse("lfs_manage_order", kwargs={"order_id": jane.id})
-        assert messages_of(response) == ["Order state has been changed"]
+        assert messages_of(response) == ["Order state has been changed."]
         assert mail.outbox == []
 
     @pytest.mark.parametrize("state", [PAID, SENT])
@@ -323,7 +323,7 @@ class TestSendAndDelete:
 
         content = manager.get(reverse("lfs_manage_send_order_confirm", kwargs={"order_id": jane.id})).content.decode()
 
-        assert f"The order mail for order #{jane.id} is sent again to:" in content
+        assert f"The order mail for order number {jane.id} is sent again to:" in content  # jane has no number
         assert "jane@example.com" in content
         assert f'action="{reverse("lfs_manage_send_order", kwargs={"order_id": jane.id})}"' in content
         assert mail.outbox == []

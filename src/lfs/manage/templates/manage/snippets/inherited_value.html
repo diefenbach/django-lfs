@@ -1,0 +1,3 @@
+{% load i18n lfs_manage_tags %}
+{# The parent's value of a variant's field: a grey line under the field. Parameter: value. #}
+<div class="form-text">{% blocktranslate context "manage" with value=value|or_dash %}Base product: {{ value }}{% endblocktranslate %}</div>

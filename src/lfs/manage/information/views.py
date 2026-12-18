@@ -8,7 +8,7 @@ import django
 from django.apps import apps as app_registry
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db import connection
-from django.utils.translation import gettext as _
+from django.utils.translation import pgettext
 from django.views.generic.base import TemplateView
 
 from lfs import __version__ as lfs_version
@@ -96,7 +96,9 @@ class EnvironmentView(PermissionRequiredMixin, TemplateView):
             if app["distribution"]:
                 lines.append(f"{app['name']}: {app['distribution']} {app['version']}")
             else:
-                lines.append(f"{app['name']}: {_('in project')}{' ' + app['version'] if app['version'] else ''}")
+                lines.append(
+                    f"{app['name']}: {pgettext('manage', 'in project')}{' ' + app['version'] if app['version'] else ''}"
+                )
 
         context.update(
             {
@@ -105,9 +107,9 @@ class EnvironmentView(PermissionRequiredMixin, TemplateView):
                 "python_version": python_version,
                 "database": database,
                 "groups": [
-                    {"title": _("LFS extensions"), "apps": extensions},
-                    {"title": _("Apps in project"), "apps": project_apps},
-                    {"title": _("Other packages"), "apps": other_apps},
+                    {"title": pgettext("manage", "LFS extensions"), "apps": extensions},
+                    {"title": pgettext("manage", "Apps in project"), "apps": project_apps},
+                    {"title": pgettext("manage", "Other packages"), "apps": other_apps},
                 ],
                 "support_text": "\n".join(lines),
             }

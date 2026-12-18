@@ -96,14 +96,14 @@ Configurable
     before adding the product to the cart. If the property is ``Required``, the customer must do so. The value
     entered as ``Default value`` is preset on the product page.
 
-For Variants
+For variants
     The property can be used to create the variants of a product with variants: LFS creates a variant for each
     combination of options. The variants and the options they stand for are managed on the :ref:`Variants tab of
     the product <products_management_variants>`.
 
 .. note::
 
-    The settings ``Step type`` and ``Step`` under ``Step Properties`` of a float field are stored, but the filter
+    The settings ``Step type`` and ``Step`` under ``Step properties`` of a float field are stored, but the filter
     of the shop does not use them at the moment: it always offers a range from the smallest to the largest value.
 
 Local properties

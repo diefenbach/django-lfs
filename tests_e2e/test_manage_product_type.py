@@ -30,7 +30,7 @@ def test_manager_changes_a_product_with_variants_to_a_standard_product_after_con
     expect(tabs.get_by_role("tab", name="Variants")).to_be_visible()
 
     form = manager_page.locator("#product-data-form")
-    form.get_by_label("Type", exact=True).select_option(label="Standard")
+    form.get_by_label("Product type*", exact=True).select_option(label="Standard")
     # A mark on the loaded page: it is gone if the page is posted and loaded again before the dialog opens.
     manager_page.evaluate("window.notReloaded = true")
     form.get_by_role("button", name="Save").click()
@@ -48,7 +48,7 @@ def test_manager_changes_a_product_with_variants_to_a_standard_product_after_con
     dialog.get_by_role("button", name="Cancel").click()
     expect(dialog).to_be_hidden()
     assert manager_page.evaluate("window.notReloaded") is True
-    expect(form.get_by_label("Type", exact=True)).to_have_value(STANDARD_PRODUCT)
+    expect(form.get_by_label("Product type*", exact=True)).to_have_value(STANDARD_PRODUCT)
     lamp.refresh_from_db()
     assert lamp.sub_type == PRODUCT_WITH_VARIANTS
 
@@ -56,7 +56,7 @@ def test_manager_changes_a_product_with_variants_to_a_standard_product_after_con
     dialog.get_by_role("button", name="Change type").click()
 
     expect(manager_page.get_by_text("Product data has been saved.")).to_be_visible()
-    expect(form.get_by_label("Type", exact=True)).to_have_value(STANDARD_PRODUCT)
+    expect(form.get_by_label("Product type*", exact=True)).to_have_value(STANDARD_PRODUCT)
     expect(tabs.get_by_role("tab", name="Variants")).to_have_count(0)
     lamp.refresh_from_db()
     assert lamp.sub_type == STANDARD_PRODUCT
@@ -71,7 +71,7 @@ def test_manager_changes_a_standard_product_without_being_asked(manager_page: Pa
     manager_page.goto(f"/manage/product/{spade.id}/data/")
 
     form = manager_page.locator("#product-data-form")
-    form.get_by_label("Type", exact=True).select_option(label="Product with variants")
+    form.get_by_label("Product type*", exact=True).select_option(label="Product with variants")
     form.get_by_role("button", name="Save").click()
 
     expect(manager_page.get_by_text("Product data has been saved.")).to_be_visible()

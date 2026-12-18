@@ -1,27 +1,19 @@
 {% extends "manage/base.html" %}
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
+
+{% block title %}{% translate "Voucher groups" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/marketing/vouchers.html{% endblock %}
 
 {% block content %}
-    <div class="d-flex justify-content-center align-items-center" style="min-height: 400px;">
-        <div class="text-center">
-            <div class="mb-4">
-                <i class="bi bi-ticket-perforated display-1 text-muted"></i>
-            </div>
-            <h2 class="h4 mb-3">{% trans "No Voucher Groups" %}</h2>
-            <p class="text-muted mb-4">
-                {% trans "You haven't created any voucher groups yet. Voucher groups help organize your discount vouchers and promotional codes." %}
-            </p>
-            <button type="button" class="btn btn-primary" 
-                hx-get="{% url 'lfs_manage_add_voucher_group' %}"
-                hx-target="#modal-body-lg"
-                hx-trigger="click" 
-                hx-swap="innerHTML">
-                <i class="bi bi-plus-circle"></i>
-                {% trans "Create Your First Voucher Group" %}
-            </button>
-        </div>
+    {% translate "Voucher groups" context "manage" as header_section %}
+    <div class="pt-3">
+        {% page_header section=header_section %}{% endpage_header %}
+        {% translate "No voucher groups" context "manage" as empty_heading %}
+        {% translate "You haven't created any voucher groups yet. Voucher groups help organize your discount vouchers and promotional codes." context "manage" as empty_text %}
+        {% url 'lfs_manage_add_voucher_group' as empty_add_url %}
+        {% translate "Add voucher group" context "manage" as empty_add_label %}
+        {% include "manage/snippets/empty_state.html" with icon="bi-ticket-perforated" heading=empty_heading text=empty_text add_url=empty_add_url add_label=empty_add_label %}
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}
 {% endblock %}
