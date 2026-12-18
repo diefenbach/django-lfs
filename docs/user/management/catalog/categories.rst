@@ -85,7 +85,8 @@ Short description
     A short description of the category, used in overviews.
 
 Description
-    The detailed description of the category, displayed on the category page.
+    The detailed description of the category, displayed on the category page. The number of products stands beside
+    it, level with its last line; without a description it stands beside the category's name.
 
 Exclude from navigation
     If checked, the category is not displayed in the navigation of the shop.

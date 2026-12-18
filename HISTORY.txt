@@ -7,6 +7,9 @@ HISTORY
 Changed
 
 * Headings (h1-h3) no longer have a negative letter-spacing, as in the Höhne shops.
+* On category pages the number of products stands beside the category's description, level with its last line on
+  the right (on phones below it, on the left); without a description it stays beside the heading. The filter keeps
+  it up to date in both places.
 
 1.20.0 (2026-12-18)
 ===================
