@@ -1,6 +1,14 @@
 HISTORY
 =======
 
+1.20.1 (unreleased)
+===================
+
+Removed
+
+* The template tags ``category_tree`` and ``category_tree_children`` (``lfs_tags``), because their templates
+  ``lfs/catalog/category_tree.html`` and ``lfs/catalog/category_tree_children.html`` no longer exist.
+
 1.20.0 (2026-12-18)
 ===================
 
