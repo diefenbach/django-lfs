@@ -37,7 +37,7 @@ msgid "A new migration makes the title of a product attachment 100 characters lo
 msgstr "Eine neue Migration verlängert den Titel eines Produktanhangs von 60 auf 100 Zeichen. Nach ``python manage.py migrate`` führt man ``clean_file_titles`` erneut aus, zuerst mit ``--dry-run``. So werden die Titel vervollständigt, die vorher bei 60 Zeichen abgeschnitten wurden:"
 
 msgid "A variant for sale without a for sale price of its own now costs the for sale price entered at its product. Before, it cost the for sale price of the product's default variant, if that variant had its own. Check such variants if the shop relied on the old behaviour."
-msgstr "Eine Variante im Angebot ohne eigenen Angebotspreis kostet jetzt den Angebotspreis, der bei ihrem Produkt eingetragen ist. Bisher kostete sie den Angebotspreis der Standardvariante des Produkts, wenn diese einen eigenen hatte. Hat sich der Shop darauf verlassen, sollte man solche Varianten prüfen."
+msgstr "Eine Variante im Angebot ohne eigenen Angebotspreis kostet jetzt den Angebotspreis, der bei ihrem Elternprodukt eingetragen ist. Bisher kostete sie den Angebotspreis der Standardvariante des Produkts, wenn diese einen eigenen hatte. Hat sich der Shop darauf verlassen, sollte man solche Varianten prüfen."
 
 msgid "Upgrading from 1.19.2 to 1.19.3"
 msgstr "Upgrade von 1.19.2 auf 1.19.3"
