@@ -33,6 +33,9 @@ msgstr "Überschriften (h1-h3) haben keinen negativen Buchstabenabstand mehr, wi
 msgid "On category pages the number of products stands beside the category's description, level with its last line on the right (on phones below it, on the left); without a description it stays beside the heading. The filter keeps it up to date in both places."
 msgstr "Auf Kategorieseiten steht die Anzahl der Produkte neben der Beschreibung der Kategorie, rechts auf Höhe ihrer letzten Zeile (auf Smartphones darunter, links); ohne Beschreibung bleibt sie neben der Überschrift. Der Filter hält sie an beiden Stellen aktuell."
 
+msgid "On the product page, the product's title stands above the portlet columns like a category's heading, so the right portlet column starts level with the image and the box with the price. After a variant is chosen, the title names it. The tag ``display_product_name`` of ``lfs_theme_tags`` returns the name of the product the page shows."
+msgstr "Auf der Produktseite steht der Titel des Produkts wie die Überschrift einer Kategorie über den Portlet-Spalten, sodass die rechte Portlet-Spalte auf einer Höhe mit dem Bild und der Box mit dem Preis beginnt. Nachdem eine Variante gewählt wurde, nennt der Titel sie. Der Tag ``display_product_name`` von ``lfs_theme_tags`` gibt den Namen des Produkts zurück, das die Seite zeigt."
+
 msgid "1.20.0 (2026-12-18)"
 msgstr "1.20.0 (2026-12-18)"
 

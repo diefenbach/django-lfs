@@ -7,6 +7,15 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
+Upgrading from 1.20.0 to 1.20.1
+===============================
+
+#. The product page's title moved from ``lfs/catalog/products/product_inline.html`` to the block ``page_header`` of
+   ``lfs/catalog/product_base.html``, above the portlet columns. A theme that overrides only
+   ``product_inline.html`` shows the title twice: remove its ``<h1>`` and give ``#product-form`` the attribute
+   ``data-product-title="{{ product.get_name }}"``, from which ``product.js`` sets the title after a variant is
+   chosen.
+
 Upgrading from 1.19.3 to 1.19.4
 ===============================
 

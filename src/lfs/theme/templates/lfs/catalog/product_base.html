@@ -34,6 +34,22 @@
     {% breadcrumbs product %}
 {% endblock %}
 
+{% comment %}
+    The title stands above the columns like a category's heading, so the right portlet column starts level with image
+    and buy box. It names the product shown (a product with variants shows its default variant); product.js sets it
+    from the product form after a variant is chosen, as #product-inline is replaced then. No margin above it: #content
+    spaces every page alike.
+{% endcomment %}
+{% block page_header %}
+    <div class="row">
+        {% if SlotLeft %}<div class="d-none d-xl-block col-xl-3"></div>{% endif %}
+        <div class="col">
+            <h1 class="product-title">{% display_product_name product %}</h1>
+        </div>
+        {% if SlotRight %}<div class="d-none d-xl-block col-xl-3"></div>{% endif %}
+    </div>
+{% endblock %}
+
 {% block content %}
     {# .pid (product inline default) scopes the rules of _products.scss. #}
     <div class="pid">

@@ -114,6 +114,23 @@ def test_visitor_picks_a_variant_by_its_properties(visitor_page: Page, tax: Tax)
     assert [item.product.name for item in CartItem.objects.all()] == ["Shirt M"]
 
 
+def test_title_above_the_columns_names_the_chosen_variant(visitor_page: Page, tax: Tax) -> None:
+    """The title stands outside #product-inline, which product.js replaces; without the script setting it, the
+    heading kept naming the variant the page opened with."""
+    shirt_with_sizes(tax, LIST)
+
+    visitor_page.goto("/product/shirt/")
+    title = visitor_page.locator("h1.product-title")
+    expect(title).to_have_text("Shirt L")
+    expect(visitor_page.locator("#product-inline h1")).to_have_count(0)
+    visitor_page.locator("label").filter(
+        has=visitor_page.get_by_role("radio", name=re.compile(r"\bM Shirt M\b"))
+    ).click()
+
+    expect(visitor_page).to_have_url(re.compile(r"/product/shirt-m/$"))
+    expect(title).to_have_text("Shirt M")
+
+
 @pytest.fixture
 def sign(tax: Tax) -> Product:
     """A configurable sign for 10.00 in white (no extra charge) or gold (5.00 more)."""

@@ -274,6 +274,12 @@ def _own_name(variant: Product) -> str:
 
 
 @register.simple_tag
+def display_product_name(product: Product) -> str:
+    """Return the name of the product the product page shows: a product with variants shows its default variant."""
+    return lfs.catalog.utils.get_display_product(None, product).get_name()
+
+
+@register.simple_tag
 def variant_list(variants: list[Product]) -> VariantList:
     """Split the properties of ``variants`` into those that tell them apart, one column each, and those that all
     variants share, which the list shows once. A variant's own name is no column, since mostly every variant has the
