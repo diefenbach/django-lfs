@@ -9,9 +9,11 @@ Criteria
 Overview
 ========
 
-Criteria are a central concept of LFS. Several places use them to restrict or
-display information based on the current situation. Examples are the products
-in the cart or the country the products are delivered to.
+Criteria are conditions that decide what the shop offers in the current
+situation. For example, they check:
+
+* the products in the cart
+* the country the products are delivered to
 
 A criterion has a value and an operator. Both decide whether the criterion is
 true or false. Details follow under "Criteria" below.

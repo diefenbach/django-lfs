@@ -9,13 +9,15 @@ Delivery Times
 Overview
 ========
 
-LFS calculates the delivery times of single products and of the cart
-automatically. Delivery times are :doc:`managed centrally
-</user/management/shop/delivery_times>` and :doc:`assigned to shipping methods
-</user/management/shop/shipping_methods>`.
+The delivery time tells customers how long it takes until the goods arrive, for
+example "2-3 days". LFS calculates it automatically for each product and for the
+cart.
 
-So a delivery time generally depends on the customer's first valid or selected
-shipping method. A product can override this explicitly (see below).
+Delivery times are :doc:`managed centrally
+</user/management/shop/delivery_times>` and :doc:`assigned to shipping methods
+</user/management/shop/shipping_methods>`. So a delivery time usually depends on
+the customer's first valid or selected shipping method. A product can override
+it (see below).
 
 Products
 ========
@@ -55,9 +57,9 @@ product page and to the cart.
 Miscellaneous
 =============
 
-The :ref:`internal delivery time <products_management_stock>` can be added to
-the delivery time for the customer. It is the time the shop owner needs to
-order the product.
+The shop owner sometimes has to order a product first. This time is the
+:ref:`internal delivery time <products_management_stock>`. It can be added to
+the delivery time for the customer.
 
 See also
 ========

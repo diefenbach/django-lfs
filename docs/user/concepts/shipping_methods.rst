@@ -9,16 +9,21 @@ Shipping Methods
 Overview
 ========
 
-A shop can have any number of :doc:`shipping methods
-</user/howtos/how_to_shipping_method>`.
+Shipping methods are the ways the shop delivers goods, for example a parcel
+service or a freight forwarder. A shop can have any number of :doc:`shipping
+methods </user/howtos/how_to_shipping_method>`.
 
-The customer can choose from all *valid* shipping methods. A shipping method is
-valid if all of its :doc:`criteria <criteria>` are true.
+The customer chooses from all *valid* shipping methods. A shipping method is
+valid if all of its :doc:`criteria <criteria>` are true. An example is parcels
+only up to 30 kg.
 
-A shipping method can have several prices. As with payment methods, each price
-depends on criteria. The first valid price is the current price of the shipping
-method. A price is valid if all of its criteria are true. If no price is valid,
-LFS takes the default price from the "Data" tab.
+A shipping method can have several prices, for example free shipping from a
+certain cart price on. As with payment methods, each price has criteria of its
+own:
+
+* A price is valid if all of its criteria are true.
+* The first valid price is the current price of the shipping method.
+* If no price is valid, LFS takes the default price from the "Data" tab.
 
 Each shipping method also has a :doc:`delivery time
 </user/concepts/delivery_times>`. It states how long the delivery takes when

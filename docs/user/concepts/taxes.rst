@@ -13,7 +13,11 @@ Taxes
 Overview
 ========
 
-There are two types of taxes: product taxes and customer taxes.
+Taxes decide the gross price customers pay, for example 19 % VAT. There are two
+types of taxes:
+
+* product taxes
+* customer taxes
 
 **Product taxes** define the default tax of a product. LFS uses them to
 calculate the default net or gross price of a product. Which of the two depends
