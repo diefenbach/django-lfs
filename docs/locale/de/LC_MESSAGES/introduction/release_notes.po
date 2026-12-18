@@ -209,7 +209,7 @@ msgid "A date alone in the language's short date format. Before, the vouchers sh
 msgstr "Ein Datum ohne Uhrzeit im kurzen Datumsformat der Sprache. Vorher zeigten die Gutscheine in jeder Sprache ``14.12.2026``."
 
 msgid "Money with the shop's currency. Before, the vouchers and the parent prices of a variant showed ``€``."
-msgstr "Geldbeträge mit der Währung des Shops. Vorher zeigten die Gutscheine und die Preise des Elternprodukts einer Variante ``€``."
+msgstr "Geldbeträge mit der Währung des Shops. Vorher zeigten die Gutscheine und die Preise des Basisprodukts einer Variante ``€``."
 
 msgid "Percentages as ``19 %``, also in the tax selects, as ``str()`` of a tax. Before, they showed ``19.0%``, ``19,0`` and ``5,00 %``."
 msgstr "Prozentwerte als ``19 %``, auch in den Auswahllisten der Steuern, als ``str()`` einer Steuer. Vorher hieß es ``19.0%``, ``19,0`` und ``5,00 %``."
@@ -257,7 +257,7 @@ msgid "The English texts of the management are in sentence case throughout (\"Ad
 msgstr "Die englischen Texte der Verwaltung stehen durchgehend in Satzschreibung („Add product“, „Delete static block“, „Start date“). „Topseller Products“ und das Portlet „Product Forsale“ heißen „Topsellers“ und „For sale“. Die Portlet-Typen heißen „Average rating“, „Delivery time“, „Recent products“ und „Related products“."
 
 msgid "A variant's \"For sale\" field is named like its parent's (German \"Im Angebot\", before \"Im Angebot aktivieren\")."
-msgstr "Das Feld „Im Angebot“ einer Variante heißt wie das ihres Elternprodukts (vorher „Im Angebot aktivieren“)."
+msgstr "Das Feld „Im Angebot“ einer Variante heißt wie das ihres Basisprodukts (vorher „Im Angebot aktivieren“)."
 
 msgid "An empty \"Prices\" tab of a payment method shows the credit card of the payment methods instead of a dollar sign."
 msgstr "Ein leerer Tab „Preise“ einer Zahlungsart zeigt die Kreditkarte der Zahlungsarten statt eines Dollarzeichens."
@@ -266,7 +266,7 @@ msgid "On a phone the criteria table scrolls sideways instead of squeezing its s
 msgstr "Auf dem Smartphone scrollt die Kriterientabelle seitwärts, statt ihre Auswahlfelder zusammenzudrücken. Die Bewertungsmails zeigen ihre Liste vor dem Versand und den Einstellungen."
 
 msgid "The \"Variants\" tab of a product recommends to leave \"Default\" on \"Automatic\" (before \"None (first deliverable variant)\"). This preselects the first deliverable variant. A help line above the variants says to fix a variant only for a reason. The checkboxes before \"SKU\", \"Name\" and \"Price\" say what they do: use the variant's own value, otherwise the parent product's. A property column shows only the property's name, with its group as tooltip."
-msgstr "Der Tab „Varianten“ eines Produkts empfiehlt, „Standard“ auf „Automatisch“ zu lassen (vorher „Keine (erste lieferbare Variante)“). Dann ist die erste lieferbare Variante vorausgewählt. Eine Hilfezeile über den Varianten rät, eine Variante nur aus einem bestimmten Grund festzulegen. Die Checkboxen vor „Artikelnummer“, „Name“ und „Preis“ sagen, was sie tun: den eigenen Wert der Variante verwenden, sonst den des Elternprodukts. Eine Eigenschaftsspalte zeigt nur den Namen der Eigenschaft, ihre Gruppe als Tooltip."
+msgstr "Der Tab „Varianten“ eines Produkts empfiehlt, „Standard“ auf „Automatisch“ zu lassen (vorher „Keine (erste lieferbare Variante)“). Dann ist die erste lieferbare Variante vorausgewählt. Eine Hilfezeile über den Varianten rät, eine Variante nur aus einem bestimmten Grund festzulegen. Die Checkboxen vor „Artikelnummer“, „Name“ und „Preis“ sagen, was sie tun: den eigenen Wert der Variante verwenden, sonst den des Basisprodukts. Eine Eigenschaftsspalte zeigt nur den Namen der Eigenschaft, ihre Gruppe als Tooltip."
 
 msgid "New products start with the category variant \"Cheapest prices\". Category pages show a product with variants \"from\" its cheapest price and base price. Existing products keep their setting."
 msgstr "Neue Produkte beginnen mit der Kategorievariante „Günstigste Preise“. Kategorieseiten zeigen ein Produkt mit Varianten „ab“ seinem günstigsten Preis und Grundpreis. Bestehende Produkte behalten ihre Einstellung."
@@ -715,7 +715,7 @@ msgid "Search on PostgreSQL: a migration creates the extension ``unaccent``, whi
 msgstr "Suche auf PostgreSQL: Eine Migration legt die Erweiterung ``unaccent`` an, die die Suche mit ``django.contrib.postgres`` verwendet. Auf einer neuen Datenbank scheiterte die Suche mit „function unaccent(character varying) does not exist“."
 
 msgid "Reviews of a product with variants belong to the product with variants, which rating mails link to. The page of a variant shows the product's reviews and average rating and stores a new review for it. The average rating portlet and ``Product.get_average_rating`` do the same. A migration moves reviews stored on variants to their parent. Before, reviews written from a rating mail never showed on the product page, and reviews written there were stored on the variant shown."
-msgstr "Bewertungen eines Produkts mit Varianten gehören zum Produkt mit Varianten, auf das die Bewertungsmails verlinken. Die Seite einer Variante zeigt die Bewertungen und die Durchschnittsbewertung des Produkts und speichert eine neue Bewertung für das Produkt. Das Portlet für die Durchschnittsbewertung und ``Product.get_average_rating`` tun dasselbe. Eine Migration verschiebt Bewertungen, die an Varianten gespeichert sind, zu ihrem Elternprodukt. Vorher erschienen Bewertungen aus einer Bewertungsmail nie auf der Produktseite, und Bewertungen, die dort geschrieben wurden, landeten bei der angezeigten Variante."
+msgstr "Bewertungen eines Produkts mit Varianten gehören zum Produkt mit Varianten, auf das die Bewertungsmails verlinken. Die Seite einer Variante zeigt die Bewertungen und die Durchschnittsbewertung des Produkts und speichert eine neue Bewertung für das Produkt. Das Portlet für die Durchschnittsbewertung und ``Product.get_average_rating`` tun dasselbe. Eine Migration verschiebt Bewertungen, die an Varianten gespeichert sind, zu ihrem Basisprodukt. Vorher erschienen Bewertungen aus einer Bewertungsmail nie auf der Produktseite, und Bewertungen, die dort geschrieben wurden, landeten bei der angezeigten Variante."
 
 msgid "1.16.0 (2026-12-10)"
 msgstr "1.16.0 (2026-12-10)"
@@ -799,7 +799,7 @@ msgid "``lfs.marketing.utils.get_orders`` takes the shop instead of a number of 
 msgstr "``lfs.marketing.utils.get_orders`` nimmt den Shop statt einer Anzahl von Tagen. Sie liefert die Bestellungen, die nach Wartezeit und Höchstalter des Shops fällig sind."
 
 msgid "Management: the forms fit the screen. On a phone the pages with a list on the left (delivery times, products, orders, ...) show the list above the content. No page scrolls sideways any more. On a wide screen, forms of labels and fields are at most 48rem wide and the units at most 32rem, instead of running over the whole window. Such forms are the shop settings, payment and shipping methods, taxes, SEO, a product's data and so on. The fields of a product form are equally wide. A variant's data keep the parent's values beside the fields. Tables and the editors for the main texts stay wide. Templates can use the CSS classes ``lfs-form-width`` and ``lfs-form-width-narrow`` for this."
-msgstr "Verwaltung: Die Formulare passen auf den Bildschirm. Auf dem Smartphone zeigen die Seiten mit einer Liste links (Lieferzeiten, Produkte, Bestellungen, ...) die Liste über dem Inhalt. Keine Seite scrollt mehr seitwärts. Auf einem breiten Bildschirm sind Formulare aus Beschriftungen und Feldern höchstens 48rem breit und die Einheiten höchstens 32rem, statt über das ganze Fenster zu laufen. Solche Formulare sind die Shop-Einstellungen, Zahlungs- und Versandarten, Steuern, SEO, die Daten eines Produkts und so weiter. Die Felder eines Produktformulars sind gleich breit. Die Daten einer Variante zeigen die Werte des Elternprodukts weiterhin neben den Feldern. Tabellen und die Editoren für die Haupttexte bleiben breit. Templates können dafür die CSS-Klassen ``lfs-form-width`` und ``lfs-form-width-narrow`` verwenden."
+msgstr "Verwaltung: Die Formulare passen auf den Bildschirm. Auf dem Smartphone zeigen die Seiten mit einer Liste links (Lieferzeiten, Produkte, Bestellungen, ...) die Liste über dem Inhalt. Keine Seite scrollt mehr seitwärts. Auf einem breiten Bildschirm sind Formulare aus Beschriftungen und Feldern höchstens 48rem breit und die Einheiten höchstens 32rem, statt über das ganze Fenster zu laufen. Solche Formulare sind die Shop-Einstellungen, Zahlungs- und Versandarten, Steuern, SEO, die Daten eines Produkts und so weiter. Die Felder eines Produktformulars sind gleich breit. Die Daten einer Variante zeigen die Werte des Basisprodukts weiterhin neben den Feldern. Tabellen und die Editoren für die Haupttexte bleiben breit. Templates können dafür die CSS-Klassen ``lfs-form-width`` und ``lfs-form-width-narrow`` verwenden."
 
 msgid "Management: the sections of a form are light cards with their heading inside (class ``lfs-form-section``). Before, they were dark boxes with the heading on the border. Sections that held a single field under a heading that repeated its label are merged. This affects a product's general data, name and URL, its three SEO fields, and the shop's price calculator and delivery time (now under \"General\")."
 msgstr "Verwaltung: Die Abschnitte eines Formulars sind helle Karten mit der Überschrift darin (Klasse ``lfs-form-section``). Vorher waren es dunkle Kästen mit der Überschrift auf dem Rahmen. Abschnitte mit nur einem Feld unter einer Überschrift, die dessen Beschriftung wiederholte, sind zusammengelegt. Das betrifft die allgemeinen Daten, den Namen und die URL eines Produkts, seine drei SEO-Felder sowie Preiskalkulator und Lieferzeit des Shops (jetzt unter „Allgemein“)."
@@ -965,7 +965,7 @@ msgid "Management: on the \"Topseller\" and \"Featured\" pages, the categories t
 msgstr "Verwaltung: Auf den Seiten „Topseller“ und „Herausgestellte Produkte“ lassen sich die Kategorien, nach denen man die Produkte filtert, nach Namen durchsuchen (Tom Select). Jede Kategorie zeigt den Pfad ihrer übergeordneten Kategorien. Die Seite liest sie mit einer Abfrage statt mit einer pro Kategorie."
 
 msgid "Management: on the \"Topseller\" and \"Featured\" pages, the products are sorted by the name the shop shows. So variants that take their parent's name follow their parent instead of standing at the top. An icon tells the kind of product, and variants show their options. Variants right under their parent are indented, in the list too."
-msgstr "Verwaltung: Auf den Seiten „Topseller“ und „Herausgestellte Produkte“ sind die Produkte nach dem Namen sortiert, den der Shop zeigt. So folgen Varianten, die den Namen ihres Elternprodukts übernehmen, ihrem Elternprodukt, statt oben zu stehen. Ein Symbol zeigt die Art des Produkts, und Varianten zeigen ihre Optionen. Varianten direkt unter ihrem Elternprodukt sind eingerückt, auch in der Liste."
+msgstr "Verwaltung: Auf den Seiten „Topseller“ und „Herausgestellte Produkte“ sind die Produkte nach dem Namen sortiert, den der Shop zeigt. So folgen Varianten, die den Namen ihres Basisprodukts übernehmen, ihrem Basisprodukt, statt oben zu stehen. Ein Symbol zeigt die Art des Produkts, und Varianten zeigen ihre Optionen. Varianten direkt unter ihrem Basisprodukt sind eingerückt, auch in der Liste."
 
 msgid "Shop: several displayed values of one property are shown in one line, separated by commas, in the order of the options (e.g. \"DIN Richtung: links, rechts\"). This holds for the product page, the cart and the order mail. Before, each value had a line of its own. ``Product.get_displayed_properties()`` returns one entry per property and group with the joined value and reads the options with one query."
 msgstr "Shop: Mehrere angezeigte Werte einer Eigenschaft erscheinen in einer Zeile, durch Kommas getrennt, in der Reihenfolge der Optionen (z. B. „DIN Richtung: links, rechts“). Das gilt für die Produktseite, den Warenkorb und die Bestellmail. Vorher hatte jeder Wert eine eigene Zeile. ``Product.get_displayed_properties()`` liefert einen Eintrag je Eigenschaft und Gruppe mit dem zusammengefügten Wert und liest die Optionen mit einer Abfrage."
@@ -1001,7 +1001,7 @@ msgid "Management: saving the topsellers or featured products with unknown or re
 msgstr "Verwaltung: Das Speichern der Topseller oder herausgestellten Produkte mit unbekannten oder doppelten Produkt-IDs wird als Ganzes abgelehnt, statt sie zu überspringen oder einen Serverfehler zu verursachen."
 
 msgid "A variant whose parent product no longer exists counts as inactive. Before, the topseller and featured pages failed with a server error when one was in the list."
-msgstr "Eine Variante, deren Elternprodukt nicht mehr existiert, gilt als inaktiv. Vorher scheiterten die Seiten für Topseller und herausgestellte Produkte mit einem Serverfehler, wenn eine solche in der Liste stand."
+msgstr "Eine Variante, deren Basisprodukt nicht mehr existiert, gilt als inaktiv. Vorher scheiterten die Seiten für Topseller und herausgestellte Produkte mit einem Serverfehler, wenn eine solche in der Liste stand."
 
 msgid "Management: saving accessories or related products is refused as a whole, instead of skipping entries, when it holds unknown or repeated products, the product itself or a quantity that is not above 0."
 msgstr "Verwaltung: Das Speichern von Zubehör oder zugehörigen Produkten wird als Ganzes abgelehnt, statt Einträge zu überspringen, wenn es unbekannte oder doppelte Produkte, das Produkt selbst oder eine Menge von höchstens 0 enthält."
@@ -1127,7 +1127,7 @@ msgid "Management: on the \"Topseller\" and \"Featured Products\" pages, adding 
 msgstr "Verwaltung: Auf den Seiten „Topseller“ und „Herausgestellte Produkte“ aktualisiert das Hinzufügen oder Entfernen von Produkten beide Listen sofort. Ein hinzugefügtes Produkt verlässt die Produktliste, ein entferntes kehrt zurück. Die Produktliste behält ihre Suche und ihren Kategoriefilter. Vorher änderte sich nur die rechte Liste, bis man die Seite neu lud."
 
 msgid "Removing a topseller failed with a server error when the product was a variant whose parent product no longer exists. Such a variant now counts as having no categories."
-msgstr "Das Entfernen eines Topsellers scheiterte mit einem Serverfehler, wenn das Produkt eine Variante war, deren Elternprodukt nicht mehr existiert. Eine solche Variante gilt jetzt als Variante ohne Kategorien."
+msgstr "Das Entfernen eines Topsellers scheiterte mit einem Serverfehler, wenn das Produkt eine Variante war, deren Basisprodukt nicht mehr existiert. Eine solche Variante gilt jetzt als Variante ohne Kategorien."
 
 msgid "1.10.0 (2026-12-06)"
 msgstr "1.10.0 (2026-12-06)"
@@ -1564,7 +1564,7 @@ msgid "1.3.0 (2026-12-03)"
 msgstr "1.3.0 (2026-12-03)"
 
 msgid "The tracking snapshots for analytics add-ons (product, item list, cart, order) give each line the ``category``. That is the name of the product's first category; for a variant, that of its parent. lfs-gtm 1.1 sends it to GA4 as ``item_category``."
-msgstr "Die Tracking-Schnappschüsse für Analytics-Add-ons (Produkt, Artikelliste, Warenkorb, Bestellung) geben jeder Zeile die ``category`` mit. Das ist der Name der ersten Kategorie des Produkts, bei einer Variante der ihres Elternprodukts. lfs-gtm 1.1 sendet ihn als ``item_category`` an GA4."
+msgstr "Die Tracking-Schnappschüsse für Analytics-Add-ons (Produkt, Artikelliste, Warenkorb, Bestellung) geben jeder Zeile die ``category`` mit. Das ist der Name der ersten Kategorie des Produkts, bei einer Variante der ihres Basisprodukts. lfs-gtm 1.1 sendet ihn als ``item_category`` an GA4."
 
 msgid "``get_price_filters`` also returns ``lower`` and ``upper``, the price range of the products that the other filters leave. So a price slider can widen a set price filter again."
 msgstr "``get_price_filters`` liefert auch ``lower`` und ``upper``, die Preisspanne der Produkte, die die anderen Filter übrig lassen. So kann ein Preisschieberegler einen gesetzten Preisfilter wieder erweitern."
@@ -1998,7 +1998,7 @@ msgid "0.7.8 (2013-05-20)"
 msgstr "0.7.8 (2013-05-20)"
 
 msgid "Bugfix: variants of inactive parents are excluded."
-msgstr "Fehlerbehebung: Varianten inaktiver Elternprodukte sind ausgeschlossen."
+msgstr "Fehlerbehebung: Varianten inaktiver Basisprodukte sind ausgeschlossen."
 
 msgid "Bugfix: fixes issue #13 in lfs_theme."
 msgstr "Fehlerbehebung: behebt Issue #13 in lfs_theme."
@@ -2292,10 +2292,10 @@ msgid "Bugfix: fixed ``get_base_price_net``; issue #161."
 msgstr "Fehlerbehebung: ``get_base_price_net`` korrigiert; Issue #161."
 
 msgid "Bugfix: variants show only the active base price value of their parent."
-msgstr "Fehlerbehebung: Varianten zeigen nur den aktiven Grundpreiswert ihres Elternprodukts."
+msgstr "Fehlerbehebung: Varianten zeigen nur den aktiven Grundpreiswert ihres Basisprodukts."
 
 msgid "Bugfix: variants take the price calculator of their parent."
-msgstr "Fehlerbehebung: Varianten übernehmen den Preiskalkulator ihres Elternprodukts."
+msgstr "Fehlerbehebung: Varianten übernehmen den Preiskalkulator ihres Basisprodukts."
 
 msgid "Added: Chinese translations (Frank Feng)."
 msgstr "Hinzugefügt: chinesische Übersetzungen (Frank Feng)."
