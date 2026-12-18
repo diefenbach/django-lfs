@@ -12,8 +12,13 @@ the actions of the group ``Footer`` in the footer:
 
 #. Go to "Shop" / "Actions" and click "Add action".
 
-#. Enter the "Title" (the text of the link) and the "Link". The link is a path of the shop such as
-   ``/page/about-us/``, a full URL, or a ``mailto:`` link. Select the "Group" ``Footer`` and add the action.
+#. Enter the text of the link under "Title". Enter its target under "Link":
+
+   * a path of the shop such as ``/page/about-us/``
+   * a full URL
+   * a ``mailto:`` link
+
+   Select the "Group" ``Footer`` and add the action.
 
 #. Check "Active" and click "Save". Only active actions are shown.
 

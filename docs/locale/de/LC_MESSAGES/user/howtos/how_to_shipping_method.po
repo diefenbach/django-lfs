@@ -41,7 +41,7 @@ msgid ""
 "method\" in the dialog. The \"Data\" tab of the new shipping method "
 "opens."
 msgstr ""
-"Den „Namen“ eingeben, zum Beispiel ``Parcel``, und im Dialog auf "
+"Den „Namen“ eingeben, zum Beispiel ``Paket``, und im Dialog auf "
 "„Versandart hinzufügen“ klicken. Der Tab „Daten“ der neuen Versandart "
 "öffnet sich."
 
