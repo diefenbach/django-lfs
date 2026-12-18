@@ -6,7 +6,8 @@
 Shop Settings
 =============
 
-The page "Shop" > "Shop settings" holds the settings of the shop.
+The shop settings hold what applies to the whole shop, for example its name, its e-mail addresses and its order
+numbers. They are changed under "Shop" > "Shop settings".
 
 .. _preferences_tabs:
 
@@ -187,10 +188,16 @@ Return days
     The days a customer has to return a product. ``0`` means no returns.
 
 Return fees
-    "Free return" or "Customer pays the return".
+    Who pays the return:
+
+    * "Free return"
+    * "Customer pays the return"
 
 Return method
-    "By mail" or "In store".
+    How the product is returned:
+
+    * "By mail"
+    * "In store"
 
 Return policy page
     Path or URL of the page with the return policy, e.g. ``/page/return-policy/``. Without it the shop publishes no
@@ -271,8 +278,12 @@ Units tab
 ---------
 
 This tab holds the units of the shop, such as ``pcs.``, ``Paket``, ``qm`` or ``lfm``. The product forms offer them
-in the order of this list. They are used for the price unit, the quantity field unit, the packing unit and the base
-price unit of a product.
+in the order of this list. A product uses them for:
+
+* the price unit
+* the quantity field unit
+* the packing unit
+* the base price unit
 
 Add
     Type the name into the empty field below the list and click "Add" (or press Enter). The new unit appears at the

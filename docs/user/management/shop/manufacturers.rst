@@ -6,7 +6,9 @@
 Manufacturers
 =============
 
-The page "Catalog" > "Manufacturers" manages the manufacturers of the products.
+Manufacturers are the companies that make the products, for example a furniture maker. A product can have one
+manufacturer. The shop shows a page for each manufacturer. Manufacturers are added and changed under "Catalog" >
+"Manufacturers".
 
 On the left are all manufacturers, searchable by name. On the right is the selected manufacturer with its tabs.
 
