@@ -42,6 +42,9 @@ msgstr "Auf der Dankeseite und der Bestellseite des Kunden zeigen Rabatte ein Pr
 msgid "On the cart page, discounts show a tag icon where the products show their image."
 msgstr "Auf der Warenkorbseite zeigen Rabatte ein Preisschild-Symbol, wo die Produkte ihr Bild zeigen."
 
+msgid "On the cart page and in the cart overview of the checkout, the voucher shows a ticket icon, like discounts, shipping and payment show theirs."
+msgstr "Auf der Warenkorbseite und in der Warenkorbübersicht der Kasse zeigt der Gutschein ein Ticket-Symbol, so wie Rabatte, Versand und Zahlung ihres zeigen."
+
 msgid "1.19.4 (2026-12-17)"
 msgstr "1.19.4 (2026-12-17)"
 

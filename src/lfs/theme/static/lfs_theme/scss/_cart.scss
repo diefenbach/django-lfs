@@ -210,11 +210,6 @@ $cart-image-desktop: 120px;
     .cart-item-name {
       flex: 1 0 0;
     }
-
-    // Discount and voucher names start where the product names do.
-    .cart-option-label {
-      margin-left: calc(#{$cart-image-desktop} + var(--bs-gutter-x));
-    }
   }
 }
 
@@ -235,7 +230,7 @@ $cart-image-desktop: 120px;
   background-color: white;
 }
 
-// Discount, shipping and payment rows of the cart and the checkout cart: an icon where the product rows have their
+// Discount, voucher, shipping and payment rows of the cart and the checkout cart: an icon where the product rows have their
 // image.
 .checkout-cart-icon {
     font-size: 2rem;

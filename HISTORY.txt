@@ -17,6 +17,8 @@ Changed
   show a truck and a card.
 * On the thank-you page and the customer's order page, discounts show a tag icon instead of the image placeholder.
 * On the cart page, discounts show a tag icon where the products show their image.
+* On the cart page and in the cart overview of the checkout, the voucher shows a ticket icon, like discounts,
+  shipping and payment show theirs.
 
 1.19.4 (2026-12-17)
 ===================
