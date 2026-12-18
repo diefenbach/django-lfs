@@ -1,4 +1,4 @@
-"""Shop start page: the featured products, else the top sellers, as cards under a heading."""
+"""Shop start page: the featured products, else the top sellers, as cards under a heading in a grid that fits them."""
 
 import re
 from html.parser import HTMLParser
@@ -10,6 +10,7 @@ from django.urls import reverse
 
 from lfs.catalog.models import Product
 from lfs.marketing.models import FeaturedProduct, Topseller
+from lfs.theme.tests.test_product_cards import Cards, with_portlets
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
@@ -93,3 +94,38 @@ def test_start_page_without_featured_products_and_top_sellers_shows_no_heading(c
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
 
     assert home_cards(client) == ([], [])
+
+
+def start_page_columns(client) -> list[str]:
+    """Return the grid classes of the start page's card columns, each card's as one sorted string."""
+    cards = Cards()
+    cards.feed(client.get(reverse("lfs_shop_view")).content.decode())
+    return [" ".join(sorted(column)) for column in cards.columns]
+
+
+@pytest.mark.parametrize(
+    ("slots", "count", "classes"),
+    [
+        ((), 1, "col-6"),
+        ((), 2, "col-6"),
+        ((), 3, "col-6 col-lg-4"),
+        ((), 4, "col-6 col-lg-4 col-xl-3"),
+        (("Right",), 2, "col-6"),
+        (("Right",), 3, "col-6 col-xl-4"),
+        (("Right",), 4, "col-6 col-xl-4"),
+        (("Left", "Right"), 2, "col-6"),
+        (("Left", "Right"), 3, "col-6"),
+        (("Left", "Right"), 4, "col-6"),
+    ],
+)
+def test_start_page_grid_has_no_more_columns_than_products_and_the_portlet_columns_allow(
+    client, topseller, slots, count, classes
+):
+    """With fewer products than a row holds part of the row stayed empty and the cards looked narrow; between both
+    portlet columns more than two cards in a row are too narrow."""
+    with_portlets(*slots)
+    for position in range(count):
+        product = Product.objects.create(name=f"Board {position}", slug=f"board-{position}", active=True, price=10)
+        FeaturedProduct.objects.create(product=product, position=position)
+
+    assert start_page_columns(client) == [classes] * count

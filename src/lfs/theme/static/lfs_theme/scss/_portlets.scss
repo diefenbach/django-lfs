@@ -20,6 +20,13 @@
   }
 }
 
+// Below xl both slots stand above the content (the right one last): a clear gap before the content starts.
+@include down(xl) {
+  aside:last-of-type > .portlet:last-child {
+    margin-bottom: 20px;
+  }
+}
+
 // The title is the card's header: a band across the full width, closed off by a line, matching the footer.
 .portlet > .portlet-header {
   margin: -12px -16px 12px;
