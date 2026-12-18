@@ -38,6 +38,33 @@ The built documentation is in `docs/_build/html/index.html`.
 `make html` must finish without warnings; `sphinx-build -W` checks that. The site at https://docs.django-lfs.com is
 built from this folder.
 
+## Writing Style
+
+The documentation has to read well in both languages: no word-for-word translations, no endless sentences. Both
+languages follow these rules.
+
+English (the source):
+
+- Short sentences, one thought per sentence, at most one subordinate clause. No chains of semicolons and colons; use
+  two sentences or a bullet list instead.
+- Plain, direct wording. Instructions are in the imperative ("Run `clean_file_titles` again."), everything else is
+  impersonal; no chains of "you".
+- Buttons, menus, tabs and fields are named exactly as the English management interface shows them (the templates in
+  `src/lfs/manage` and their msgids), in "quotes".
+- Upgrade notes and similar pages: first what changes for shop owners and managers, then a separate paragraph that
+  starts with **For themes and add-ons:** for templates, APIs, settings and tests.
+- Keep every fact, version number, command, setting, template path and link. Do not drop information and do not add
+  new claims. Keep the RST structure, labels, `:ref:`/`:doc:`/`:term:` targets and code blocks working.
+
+Example (upgrade notes):
+
+> All management dialogs now share the same buttons: "Cancel" on the left, the main action on the right, named after
+> what it does. Some labels changed: … **For themes and add-ons:** delete dialogs extend
+> `manage/snippets/delete_dialog.html`; other dialogs include their buttons with `manage/snippets/dialog_buttons.html`
+> (see Dialogs). Update tests that look for the old labels.
+
+The rules for the German translation follow in [German style](#german-style).
+
 ## German Translation
 
 The whole documentation is also available in German. English stays the source; the German texts live in one `.po`
@@ -82,15 +109,42 @@ The German build is meant to be served under `/de/` next to the English one (`ht
 the switch "English / Deutsch" at the top of every page (`_templates/breadcrumbs.html`) links to the same page in the
 other language. Building it into `docs/_build/html/de` as above makes the switch work locally too.
 
+### German style
+
+- Write German, do not translate word by word. Carry over the meaning of a paragraph; the order of the sentences may
+  differ from the English.
+- Short sentences as in English, and lists where the English has lists.
+- No "Sie". Write impersonally with "man" or in the passive ("Danach führt man `clean_file_titles` aus.", "Tests, die
+  nach den alten Beschriftungen suchen, müssen angepasst werden.").
+- Buttons, menus, tabs and fields are named exactly as the German management interface shows them
+  (`src/lfs/core/locale/de/LC_MESSAGES/django.po`, `msgctxt "manage"`), in „…“. English stays only where the
+  interface itself is English, for example data and code.
+- Use the fixed terms of the glossary below, without variants.
+- Code, template paths, commands and settings stay code and are not translated.
+
+Examples (upgrade notes):
+
+> Hat ein Benutzer sein Dashboard angepasst, bleibt sein Layout erhalten. Die Kachel „Nicht vorrätig“ bleibt dort
+> eine Zelle groß. Man kann sie im Modus „Anpassen“ vergrößern oder mit „Standard“ das Standardlayout wiederherstellen
+> (siehe Dashboard).
+
+> Eine neue Migration verlängert den Titel eines Produktanhangs von 60 auf 100 Zeichen. Nach `python manage.py migrate`
+> führt man `clean_file_titles` erneut aus, zuerst mit `--dry-run`. So werden die Titel vervollständigt, die vorher
+> bei 60 Zeichen abgeschnitten wurden.
+
 ### Glossary
 
 The German texts use the terms of the German management interface (`src/lfs/core/locale/de/LC_MESSAGES/django.po`), so
-readers find the menu entries and buttons; they address the reader with "Sie".
+readers find the menu entries and buttons. They address nobody directly: no "Sie", but "man" or the passive.
 
 | English | German |
 | --- | --- |
 | Management interface | Verwaltung |
 | Site actions | Schaltflächen der Seite |
+| Shop manager | Shop-Manager (never "Shop-Verwalter") |
+| Tab | Tab (never "Reiter") |
+| Breadcrumbs | Navigationspfad (not "Brotkrümelnavigation") |
+| Button | Schaltfläche |
 | Product / Variant / Configurable product | Produkt / Variante / Konfigurierbares Produkt |
 | Product with variants / Base (product) | Produkt mit Varianten / Basisprodukt |
 | Subtype | Produktart |
@@ -133,7 +187,7 @@ The terms in `glossary.rst` stay English in the German glossary (only their defi
 `:term:` links resolve the term's text; a German paragraph links with its own label, e.g.
 ``:term:`Shop-Manager <shop manager>` ``.
 
-Button and field names in ``…`` are given as the German interface shows them. Names that have no German
+Button and field names in „…“ are given as the German interface shows them. Names that have no German
 translation in the interface and example data (``Linen napkin``, ``Colour``) stay English.
 
 ## Theme
