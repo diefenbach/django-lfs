@@ -8,6 +8,7 @@ Changed
 
 * On the product cards of the start page, the categories and the search results, the base price and the packing
   price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them.
+* On the start page, the shop text sits closer under the product cards (24 instead of 48 pixels).
 
 1.19.4 (2026-12-17)
 ===================

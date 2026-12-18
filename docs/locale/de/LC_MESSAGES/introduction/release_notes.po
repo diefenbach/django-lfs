@@ -30,6 +30,9 @@ msgstr "1.19.5 (unveröffentlicht)"
 msgid "On the product cards of the start page, the categories and the search results, the base price and the packing price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them."
 msgstr "Auf den Produktkarten der Startseite, der Kategorien und der Suchergebnisse stehen Grundpreis und Preis der Verpackungseinheit näher unter dem Preis, und der MwSt.-Hinweis (``*inkl. MwSt. zzgl. Versand``) hat etwas mehr Abstand darüber."
 
+msgid "On the start page, the shop text sits closer under the product cards (24 instead of 48 pixels)."
+msgstr "Auf der Startseite steht der Shop-Text näher unter den Produktkarten (24 statt 48 Pixel)."
+
 msgid "1.19.4 (2026-12-17)"
 msgstr "1.19.4 (2026-12-17)"
 
