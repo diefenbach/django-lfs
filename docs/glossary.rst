@@ -7,7 +7,7 @@ Glossary
     :sorted:
 
     BSD-License
-        LFS is distributed under the BSD-License, which is a permissive free
+        LFS is distributed under the BSD-License. It is a permissive free
         software license. See also: http://en.wikipedia.org/wiki/BSD_licenses
 
     Django
@@ -27,8 +27,8 @@ Glossary
         The person who buys goods from the shop.
 
     Shop manager
-        The person who puts content into the shop, such as products, categories,
-        shipping methods and the like.
+        The person who puts content into the shop: products, categories,
+        shipping methods and more.
 
     Shop owner
         The person who sells goods in the shop.
@@ -38,9 +38,9 @@ Glossary
         Slots are displayed to the left and right of the main content.
 
     Static Block
-        A static block is a piece of HTML that is managed in a central
-        place and can be reused by several content objects, such as the
-        shop, a category, a product or a page.
+        A static block is a piece of HTML that is managed in one central
+        place. Several content objects can reuse it, such as the shop, a
+        category, a product or a page.
 
     Templates
         Templates are used to structure the content of a category or product.
