@@ -9,11 +9,15 @@ Reviews
 Overview
 ========
 
-Customers can review the products of the shop.
+With reviews, customers tell others what they think of a product. A review
+consists of:
 
-A review consists of a score of 1 to 5 stars and any text. LFS calculates the
-average rating of a product automatically. The product view and the
-:ref:`average rating portlet <portlets_concepts_average_rating>` show it.
+* a score of 1 to 5 stars
+* any text
+
+LFS calculates the average rating of a product automatically. The product page
+and the :ref:`average rating portlet <portlets_concepts_average_rating>` show
+it.
 
 The reviews of a product with variants belong to the product itself, not to its
 variants:
@@ -26,9 +30,11 @@ variants:
 A logged-in customer can review a product only once. An anonymous customer can
 review it once per session.
 
-Shop administrators can control how reviews are handled, for example whether
-reviews are moderated or which fields are required. See :ref:`settings
-<settings_reviews>` for more.
+Shop administrators control in the :ref:`settings <settings_reviews>` how
+reviews are handled, for example:
+
+* whether reviews are moderated
+* which fields are required
 
 When a review has been written, the shop sends two e-mails from its sender
 address:

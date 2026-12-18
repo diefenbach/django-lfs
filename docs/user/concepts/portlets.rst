@@ -9,10 +9,11 @@ Portlets
 Overview
 ========
 
-A portlet is a piece of any information. It can be assigned to any object, such
-as the shop, products, categories and pages. Portlets are displayed in
-:term:`slots`. A slot can have any number of portlets. LFS ships with a left and
-a right slot and several default portlets.
+A portlet is a box of information in the sidebar of the shop, for example the
+cart, a filter or the top sellers. It can be assigned to the shop, products,
+categories and pages. Portlets are displayed in :term:`slots`. A slot can have
+any number of portlets. LFS ships with a left and a right slot and several
+default portlets.
 
 By default, portlets are inherited from parent objects. Parent portlets can also
 be blocked per slot.
@@ -22,9 +23,16 @@ The default theme shows a slot as a sidebar only if it has portlets.
 shop has no sidebars until portlets are added, for example the filter (see
 :doc:`/user/howtos/how_to_filters`).
 
-Some portlets list products: Featured Products, For Sale, Latest Products,
-Recent Products, Related Products and Topseller. In the default theme they show
-one row per product:
+Some portlets list products:
+
+* Featured Products
+* For Sale
+* Latest Products
+* Recent Products
+* Related Products
+* Topseller
+
+In the default theme they show one row per product:
 
 * a small image, or a neutral placeholder for a product without one;
 * the name, in at most two lines;

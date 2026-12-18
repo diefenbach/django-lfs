@@ -9,8 +9,12 @@ Page
 Overview
 ========
 
-A page is a simple piece of HTML within the shop. Use pages for landing pages or
-for other information for customers, such as the terms and conditions.
+A page is a simple piece of HTML for information that is not a product, for
+example:
+
+* the terms and conditions
+* a landing page for a campaign
+* information about shipping
 
 The :ref:`pages portlet <portlets_concepts_pages>` lists the pages
 automatically. :doc:`Actions <actions>` can also link to a page.
