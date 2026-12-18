@@ -11,21 +11,20 @@ This section describes the concept of shipping methods.
 Overview
 ========
 
-You can add as many :doc:`shipping methods </user/howtos/how_to_shipping_method>`
-as you want.
+A shop can have any number of :doc:`shipping methods
+</user/howtos/how_to_shipping_method>`.
 
-All *valid* shipping methods are displayed for selection to the shop customer. A
-shipping method is valid if all :doc:`criteria <criteria>` of the shipping
-method are true.
+The customer can choose from all *valid* shipping methods. A shipping method is
+valid if all of its :doc:`criteria <criteria>` are true.
 
-Shipping methods can have many prices which are, as the payment method itself,
-also dependent on criteria. The first price which is valid - all of its criteria
-are true - is the current price for the shipping method. If no price is valid
-the default price is taken (from the ``Data`` tab).
+A shipping method can have several prices. As with payment methods, each price
+depends on criteria. The first valid price is the current price of the shipping
+method. A price is valid if all of its criteria are true. If no price is valid,
+LFS takes the default price from the "Data" tab.
 
-Shipping methods have also a :doc:`delivery time
-</user/concepts/delivery_times>` which decides how long the delivery will take
-if a certain shipping method is selected by the customer.
+Each shipping method also has a :doc:`delivery time
+</user/concepts/delivery_times>`. It states how long the delivery takes when
+the customer selects this shipping method.
 
 See also
 ========

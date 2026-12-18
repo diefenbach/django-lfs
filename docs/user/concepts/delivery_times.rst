@@ -11,38 +11,44 @@ This section describes the concepts of delivery times.
 Overview
 ========
 
-The delivery times of single products and the cart is calculated automatically
-by LFS. Delivery times are :doc:`managed centrally
-</user/management/shop/delivery_times>` and :doc:`are assigned to LFS' shipping
-methods </user/management/shop/shipping_methods>`, that means they are generally
-dependent on the first valid or the selected shipping method of a customer, if
-this is not explicitly overwritten for a product (see below).
+LFS calculates the delivery times of single products and of the cart
+automatically. Delivery times are :doc:`managed centrally
+</user/management/shop/delivery_times>` and :doc:`assigned to shipping methods
+</user/management/shop/shipping_methods>`.
+
+So a delivery time generally depends on the customer's first valid or selected
+shipping method. A product can override this explicitly (see below).
 
 Products
 ========
 
-To get the delivery time for a single product (to display it within the product
-page), LFS calculates the first valid shipping method for the product and the
-customer (all :doc:`criteria </user/concepts/criteria>` are true) and takes its
-assigned delivery time. It's also possible to override this mechanism for single
-products with a :ref:`manually delivery time <products_management_stock>`.
+The product page shows the delivery time of the product. To get it, LFS
+determines the first valid shipping method for the product and the customer. A
+shipping method is valid if all of its :doc:`criteria </user/concepts/criteria>`
+are true. LFS takes the delivery time assigned to this shipping method.
+
+A single product can override this with a :ref:`manual delivery time
+<products_management_stock>`.
 
 Cart
 ====
 
-To identify the delivery time for the total cart (to display it within the cart
-and the checkout page), LFS takes the shipping method the customer has currently
-selected and calculates on base of that the maximum delivery time of all
-products within the cart. The result can different from the selected shipping
-method as also in this case the manual delivery times of products are taken into
-account. Additionally the default delivery time is used if the selected shipping
-method for are product within the cart is not valid.
+The cart and the checkout page show the delivery time of the whole cart. LFS
+takes the shipping method the customer has currently selected. Based on it, LFS
+calculates the maximum delivery time of all products in the cart.
+
+The result can differ from the delivery time of the selected shipping method:
+
+* the manual delivery times of products count here too;
+* if the selected shipping method is not valid for a product in the cart, LFS
+  uses the default delivery time.
 
 Miscellaneous
 =============
 
-Additionally the :ref:`internal delivery time <products_management_stock>` (shop
-owner orders product) can be added to the delivery time for the customer.
+The :ref:`internal delivery time <products_management_stock>` can be added to
+the delivery time for the customer. It is the time the shop owner needs to
+order the product.
 
 See also
 ========

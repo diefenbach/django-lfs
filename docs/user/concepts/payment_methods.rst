@@ -11,16 +11,15 @@ This section describes the concept of payment methods.
 Overview
 ========
 
-You can add as many payment methods as you want.
+A shop can have any number of payment methods.
 
-All valid payment methods are displayed for selection to the shop customer. A
-payment method is valid if all :doc:`criteria <criteria>` of the payment method
-are true.
+The customer can choose from all valid payment methods. A payment method is
+valid if all of its :doc:`criteria <criteria>` are true.
 
-Payment methods can have many prices which are, as the payment method itself,
-also dependent of criteria. The first price which is valid - all of its criteria
-are true - is the current price for the payment method. If no price is valid the
-default price is taken (from the ``Data`` tab).
+A payment method can have several prices. Like the payment method itself, each
+price depends on criteria. The first valid price is the current price of the
+payment method. A price is valid if all of its criteria are true. If no price
+is valid, LFS takes the default price from the "Data" tab.
 
 See Also
 ========
