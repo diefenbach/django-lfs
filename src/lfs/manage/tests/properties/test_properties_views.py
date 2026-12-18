@@ -416,6 +416,12 @@ class TestOptions:
         red.refresh_from_db()
         assert (red.name, red.price) == ("Dark red", 2.5)
 
+    def test_an_option_price_is_rounded_half_up_to_cents(self, manager, colour):
+        """Prices round half up everywhere; a float went through Django's half-even rounding to 12.34."""
+        self.save(manager, colour, {"new_option_name": "Blue", "new_option_price": "12.345"})
+
+        assert str(colour.options.get().price) == "12.35"
+
     def test_deletes_an_option_with_its_values_after_the_confirmation(self, manager, colour):
         red = PropertyOption.objects.create(property=colour, name="Red", position=10)
         PropertyOption.objects.create(property=colour, name="Green", position=20)
@@ -449,6 +455,8 @@ class TestOptions:
         [
             {"new_option_name": " ", "new_option_price": "1"},
             {"new_option_name": "Blue", "new_option_price": "cheap"},
+            {"new_option_name": "Blue", "new_option_price": "nan"},
+            {"new_option_name": "Blue", "new_option_price": "1e20"},
             {"new_option_name": ["Blue", "Green"], "new_option_price": "1"},
             {"remove_option": "red", "confirmed": "1"},
         ],
