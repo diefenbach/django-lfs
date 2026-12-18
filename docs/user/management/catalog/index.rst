@@ -2,7 +2,7 @@
 Catalog
 =======
 
-This section describes the management interfaces of the ``Catalog`` menu.
+This section describes the pages of the "Catalog" menu.
 
 .. toctree::
    :maxdepth: 3

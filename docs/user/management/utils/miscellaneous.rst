@@ -5,19 +5,19 @@ Tools
 .. image:: /images/manage_miscellaneous.png
    :alt: The tools page
 
-Utilities for repairs (``Utils / Tools``); normally you never need them. Click ``Execute`` beside a
+"System" > "Tools" offers utilities for repairs. Normally they are never needed. Click "Execute" beside a
 utility to run it.
 
-Clear Cache
-    LFS caches categories, products and more, and removes outdated entries itself. If the shop still shows old
+Clear cache
+    LFS caches categories, products and more. It removes outdated entries itself. If the shop still shows old
     content, clear the whole cache here.
 
-Set Category Levels
+Set category levels
     Recalculates the level of every category from its position in the category tree.
 
-Reindex Topseller
+Reindex topsellers
     Clears the topsellers and calculates them again from the orders.
 
-Update Effective Prices
-    Saves the current price, or the for sale price when it applies, of every product as its effective price,
-    which LFS uses to sort and filter by price.
+Update effective prices
+    Saves the effective price of every product. This is the current price, or the for sale price when it applies.
+    LFS sorts and filters by price with the effective price.

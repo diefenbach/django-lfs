@@ -2,7 +2,7 @@
 Sales
 =====
 
-This section describes the management interfaces of the ``Sales`` menu.
+This section describes the pages of the "Sales" menu.
 
 .. toctree::
    :maxdepth: 2

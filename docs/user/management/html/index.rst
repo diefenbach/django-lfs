@@ -2,7 +2,7 @@
 Content
 =======
 
-This section describes the management interfaces of the ``Content`` menu.
+This section describes the pages of the "Content" menu.
 
 .. toctree::
    :maxdepth: 2
