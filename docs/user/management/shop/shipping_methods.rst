@@ -6,7 +6,8 @@
 Shipping methods
 ================
 
-The page "Shop" > "Shipping methods" manages the shipping methods of the shop.
+Shipping methods are the ways an order reaches the customer, for example by parcel service or for pickup. Customers
+choose one in the checkout. Shipping methods are added and changed under "Shop" > "Shipping methods".
 
 On the left are all shipping methods in alphabetical order. On the right is the selected shipping method with its
 tabs.
@@ -66,7 +67,10 @@ Delivery time
     The delivery time of the shipping method, see :doc:`delivery_times`.
 
 Price calculator
-    Whether the price includes the tax ("Price includes tax") or excludes it ("Price excludes tax").
+    Whether the price includes the tax:
+
+    * "Price includes tax": the price includes the tax.
+    * "Price excludes tax": the tax is added to the price.
 
 As soon as a field changes, "Save" and "Cancel" appear at the bottom of the screen. "Save" saves the changes,
 "Cancel" discards them.

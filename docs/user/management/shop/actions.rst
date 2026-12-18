@@ -6,8 +6,8 @@
 Actions
 =======
 
-The page "Shop" > "Actions" manages the :ref:`actions <actions_concepts>`. These are the links of the shop's menus, e.g.
-in the footer.
+:ref:`Actions <actions_concepts>` are the links in the menus of the shop, for example "Imprint" in the footer. They
+are added and changed under "Shop" > "Actions".
 
 On the left are all actions, by group. On the right is the selected action.
 
@@ -46,7 +46,11 @@ Title
     The title of the action, displayed in the shop.
 
 Link
-    The target of the action: a path of the shop (e.g. ``/page/imprint/``), a full URL, or a ``mailto:`` link.
+    The target of the action, one of:
+
+    * a path of the shop, e.g. ``/page/imprint/``
+    * a full URL
+    * a ``mailto:`` link
 
 As soon as a field changes, "Save" and "Cancel" appear at the bottom of the screen. "Save" saves the changes,
 "Cancel" discards them.

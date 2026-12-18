@@ -6,8 +6,8 @@
 Product Taxes
 =============
 
-The page "Shop" > "Product taxes" manages the product taxes. These are the tax rates selected for products, shipping
-methods and payment methods.
+Product taxes are the tax rates the shop charges, for example 19 % for most goods. Each product, shipping method and
+payment method gets one of them. They are added and changed under "Shop" > "Product taxes".
 
 On the left are all product taxes with their rate and description, lowest rate first. On the right is the selected
 tax.
@@ -23,8 +23,15 @@ Delete product tax
 
     .. warning::
 
-        The tax is removed from all products, shipping methods, payment methods, discounts and vouchers that use
-        it. They have no tax afterwards. Assign another tax to them before deleting it.
+        The tax is removed from everything that uses it:
+
+        * products
+        * shipping methods
+        * payment methods
+        * discounts
+        * vouchers
+
+        They have no tax afterwards. Assign another tax to them before deleting it.
 
 View in shop
     Opens the shop in a new tab.

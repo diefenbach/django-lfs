@@ -6,7 +6,8 @@
 Delivery times
 ==============
 
-The page "Shop" > "Delivery times" manages the delivery times of the shop.
+Delivery times tell customers how long it takes until an order arrives, for example 1 to 3 days. They are added and
+changed under "Shop" > "Delivery times".
 
 On the left are all delivery times, shortest first. The search finds them by min, max, unit and description. On
 the right is the selected delivery time.
@@ -39,7 +40,12 @@ Max
     The maximal delivery time.
 
 Unit
-    The unit of the delivery time: "hours", "days", "weeks" or "months".
+    The unit of the delivery time, one of:
+
+    * "hours"
+    * "days"
+    * "weeks"
+    * "months"
 
 Description
     A short description for internal use only.

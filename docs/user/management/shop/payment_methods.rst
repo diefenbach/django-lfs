@@ -6,7 +6,8 @@
 Payment methods
 ================
 
-The page "Shop" > "Payment methods" manages the payment methods of the shop.
+Payment methods are the ways customers pay, for example by PayPal, prepayment or invoice. Customers choose one in the
+checkout. Payment methods are added and changed under "Shop" > "Payment methods".
 
 On the left are all payment methods in alphabetical order. On the right is the selected payment method with its
 tabs.
@@ -68,7 +69,11 @@ Module
     cash on delivery.
 
 Type
-    Which fields the customer fills in during checkout: "Plain" (none), "Bank" (bank account) or "Credit Card".
+    Which fields the customer fills in during checkout:
+
+    * "Plain": none
+    * "Bank": a bank account
+    * "Credit Card": a credit card
 
 As soon as a field changes, "Save" and "Cancel" appear at the bottom of the screen. "Save" saves the changes,
 "Cancel" discards them.

@@ -7,8 +7,8 @@
 Customer Taxes
 ==============
 
-The page "Shop" > "Customer taxes" manages the customer taxes. A customer tax is a tax rate that applies instead of the
-product tax when its criteria are met, for instance for customers from another country.
+A customer tax replaces the product tax for certain customers, for example for customers from another country. It
+applies when its criteria are met. Customer taxes are added and changed under "Shop" > "Customer taxes".
 
 On the left are all customer taxes with their rate, lowest rate first. On the right is the selected customer tax
 with its tabs.
@@ -62,8 +62,7 @@ Criteria tab
    :alt: The Criteria tab of a customer tax with a country criterion
 
 The customer tax applies when all its criteria are met, e.g. a "Country" criterion for the countries it is valid
-for.
-To add a criterion:
+for. To add a criterion:
 
 #. Click "Add criterion".
 #. Select the type, operator and value of the criterion.
