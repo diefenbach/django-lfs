@@ -8,6 +8,11 @@ Changed
 
 * On the product cards of the start page, the categories and the search results, the base price and the packing
   price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them.
+* The start page gives its product cards no more columns than there are products, so two or three featured products
+  fill the row instead of leaving part of it empty; between a left and a right portlet column it shows at most two
+  cards in a row, as the product lists do.
+* On phones and tablets the product page has a gap between the image and the box with the price and the cart
+  button, and the portlets above the content end with a gap before it.
 
 1.19.4 (2026-12-17)
 ===================
