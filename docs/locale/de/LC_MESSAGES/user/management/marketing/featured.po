@@ -71,7 +71,7 @@ msgid "The section on the left offers the products:"
 msgstr "Der Abschnitt links bietet die Produkte an:"
 
 msgid "The search finds them by name."
-msgstr "Die Suche findet sie nach Namen."
+msgstr "Man kann nach dem Namen suchen."
 
 msgid ""
 "A category filter limits them to one category. The categories can be "

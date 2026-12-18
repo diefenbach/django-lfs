@@ -172,7 +172,7 @@ msgid ""
 "Lists the vouchers of the group. The search finds them by number. A "
 "filter shows them by usage:"
 msgstr ""
-"Listet die Gutscheine der Gruppe auf. Die Suche findet sie nach Nummer. "
+"Listet die Gutscheine der Gruppe auf. Man kann nach der Nummer suchen. "
 "Ein Filter zeigt sie nach Nutzung:"
 
 msgid "\"All vouchers\""
