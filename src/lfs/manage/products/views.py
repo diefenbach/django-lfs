@@ -59,8 +59,8 @@ from .forms import (
     VariantDataForm,
 )
 from lfs.core.signals import category_changed, product_changed
-from lfs.core.money import to_quantity
-from lfs.core.utils import atof
+from lfs.core.money import round_money, to_quantity
+from lfs.core.utils import atodecimal
 from lfs.manage import utils as manage_utils
 from lfs.caching.listeners import update_product_cache
 from lfs.marketing import product_lists
@@ -1122,10 +1122,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
                     price_val = request.POST.get(f"price-{vid}")
                     if price_val is not None:
-                        try:
-                            variant.price = abs(atof(str(price_val)))
-                        except (TypeError, ValueError):
-                            variant.price = 0.0
+                        variant.price = _variant_price(price_val)
 
                     variant.save()
 
@@ -1406,6 +1403,17 @@ class ProductRelatedProductsView(ProductListTabView):
     def save(self, product: Product, product_ids: list[int]) -> None:
         """Store the related products."""
         product_lists.save_set(product.related_products, product_ids)
+
+
+def _variant_price(value: str) -> Decimal:
+    """The price of a variant as typed in the Variants tab, without sign and rounded half up to cents; 0.00 for what
+    is no number or does not fit the price field."""
+    field = Product._meta.get_field("price")
+    try:
+        price = round_money(abs(atodecimal(value)))
+    except (ArithmeticError, ValueError):
+        return Decimal("0.00")
+    return price if price < Decimal(10) ** (field.max_digits - field.decimal_places) else Decimal("0.00")
 
 
 def _quantity(value: str | None) -> Decimal:

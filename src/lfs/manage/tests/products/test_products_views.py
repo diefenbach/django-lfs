@@ -901,6 +901,20 @@ class TestVariantsTab:
         assert product.default_variant_id == stored.id
         assert messages_of(response) == ["Variants have been saved."]
 
+    @pytest.mark.parametrize(
+        "price, stored", [("12.345", "12.35"), ("-3", "3.00"), ("abc", "0.00"), ("nan", "0.00"), ("1e20", "0.00")]
+    )
+    def test_a_variant_price_is_stored_rounded_half_up_and_what_is_no_price_as_zero(
+        self, manager, product, price, stored
+    ):
+        """Prices round half up to cents everywhere; a float went through Django's half-even rounding instead."""
+        row = variant(product, "variant", 10)
+
+        self.save(manager, product, {"variant": row.id, f"variant-{row.id}": "1", f"price-{row.id}": price})
+
+        row.refresh_from_db()
+        assert str(row.price) == stored
+
     def test_saving_none_removes_the_chosen_default_variant(self, manager, product):
         """The radio "None" in the column Default posts an empty value: the shop then shows the first deliverable
         variant again."""
