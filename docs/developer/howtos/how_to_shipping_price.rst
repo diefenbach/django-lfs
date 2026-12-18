@@ -2,22 +2,19 @@
 How to add your own shipping price calculator
 =============================================
 
-In this how-to you will learn how to add your own shipping price calculator.
+This how-to adds an own shipping price calculator.
 
 Create an application
 =====================
 
-First you need to create a default Django application (or use an existing one)
-to put your plugin in. If you do not know how to do this, please
-refer to the excellent `Django tutorial
-<http://docs.djangoproject.com/en/dev/intro/tutorial01/>`_.
+First create a default Django application for the plugin, or use an existing one. The excellent `Django tutorial
+<http://docs.djangoproject.com/en/dev/intro/tutorial01/>`_ shows how.
 
 
 Implement the ``ShippingMethodPriceCalculator`` class
 ======================================================
 
-The main part of the plugin is a class that must provide a certain
-API.
+The main part of the plugin is a class that must provide a certain API.
 
 Create the class
 ----------------
@@ -35,8 +32,7 @@ Create a class that inherits from ``lfs.plugins.ShippingMethodPriceCalculator``:
 Add the ``get_price_net`` and ``get_price_gross`` methods
 ----------------------------------------------------------
 
-LFS calls these methods to display the shipping price or to calculate
-the total price of the cart or order.
+LFS calls these methods to display the shipping price, or to calculate the total price of the cart or order.
 
 .. code-block:: python
 
@@ -50,7 +46,7 @@ the total price of the cart or order.
 The complete plugin
 ===================
 
-Here are all the pieces put together into the complete plugin:
+All pieces put together give the complete plugin:
 
 .. code-block:: python
 
@@ -64,40 +60,37 @@ Here are all the pieces put together into the complete plugin:
         def get_price_gross(self):
             return 11.0 * ((100 + self.shipping_method.tax.rate) / 100)
 
-Plug in your price calculator
-=============================
+Plug in the price calculator
+============================
 
-Now that the code is ready, you can plug in your shipping method price
-calculator:
+With the code ready, plug in the shipping method price calculator:
 
-#. Add the class to the :ref:`LFS_SHIPPING_METHOD_PRICE_CALCULATORS
-   <settings_lfs_shipping_price_calculators>` setting.
+#. Add the class to the :ref:`LFS_SHIPPING_METHOD_PRICE_CALCULATORS <settings_lfs_shipping_price_calculators>`
+   setting.
 
-#. If you are using models (which is completely up to you), add the application
-   to ``INSTALLED_APPS`` and run ``python manage.py migrate``.
+#. If the plugin uses models, add the application to ``INSTALLED_APPS`` and run ``python manage.py migrate``. Models
+   are optional.
 
-#. :doc:`Add a new shipping method </user/howtos/how_to_shipping_method>` and
-   select your price calculator in the field ``Price calculator``.
+#. :doc:`Add a new shipping method </user/howtos/how_to_shipping_method>`. Select the price calculator in the field
+   "Price calculator".
 
 #. Save the shipping method.
 
 Further hints
 =============
 
-* Within the ``ShippingMethodPriceCalculator`` the current request and the
-  shipping method are available as instance variables::
+* Within the ``ShippingMethodPriceCalculator``, the current request and the shipping method are available as
+  instance variables::
 
     self.request
     self.shipping_method
 
-* Through the ``request`` you have access to the current cart (in case you need
-  it)::
+* The ``request`` gives access to the current cart, if needed::
 
     from lfs.cart.utils import get_cart
     cart = get_cart(self.request)
 
-* Through the ``request`` you have access to the current customer (in case you need
-  it)::
+* The ``request`` gives access to the current customer, if needed::
 
     from lfs.customer.utils import get_customer
     customer = get_customer(self.request)

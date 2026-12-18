@@ -4,22 +4,18 @@
 How to add your own addresses
 =============================
 
-In this how-to you will learn how to add your own addresses to LFS, or rather,
-how to adapt the address fields to your needs.
+This how-to adds own addresses to LFS. More precisely, it adapts the address fields to the needs of a shop.
 
 Create an Application
 =====================
 
-First you need to create a default :term:`Django` application (or use an
-existing one) to put your plugin in. If you do not know how to do
-this, please refer to the excellent `Django tutorial
-<http://docs.djangoproject.com/en/dev/intro/tutorial01/>`_.
+First create a default :term:`Django` application for the plugin, or use an existing one. The excellent `Django
+tutorial <http://docs.djangoproject.com/en/dev/intro/tutorial01/>`_ shows how.
 
 Implement the Address Model
 ===========================
 
-The main part of the application is an address model that must inherit
-from the ``BaseAddress`` class.
+The main part of the application is an address model. It must inherit from the ``BaseAddress`` class.
 
 .. code-block:: python
 
@@ -38,22 +34,18 @@ from the ``BaseAddress`` class.
         mobile = models.CharField(_("Mobile"), blank=True, max_length=20)
         email = models.EmailField(_("E-Mail"), blank=True, null=True, max_length=50)
 
-In this case we add an extra field ``mobile`` to the default address of LFS. In
-general, you can add as many fields as you need.
+This example adds an extra field ``mobile`` to the default address of LFS. Any number of fields can be added.
 
-The only LFS-specific things you have to take care of are two attributes:
-``values_before_postal`` and ``values_after_postal``. They define the fields
-that are displayed before and after the postal address fields. This is used
-when the address is displayed in LFS, e.g. in the orders or the customer
-management interface. If you add a ``+`` at the end of a field name, there is
-no ``div`` around the value. This way you can display fields in one row.
+Only two attributes are specific to LFS: ``values_before_postal`` and ``values_after_postal``. They define the fields
+that are displayed before and after the postal address fields. LFS uses them when it displays the address, e.g. in the
+orders or the customer management interface. A ``+`` at the end of a field name leaves out the ``div`` around the
+value. This way, fields can be displayed in one row.
 
 Implement the Address Form
 ==========================
 
-Another important part is the form that is displayed to the customer when
-they need to enter their address. To make things easier, you should
-inherit from ``AddressBaseForm``:
+Another important part is the form in which the customer enters the address. To make things easier, inherit from
+``AddressBaseForm``:
 
 .. code-block:: python
 
@@ -74,19 +66,17 @@ inherit from ``AddressBaseForm``:
         class Meta(AddressBaseForm.Meta):
             model = MyAddress
 
-The only LFS-specific things you have to take care of are two attributes:
-``fields_before_postal`` and ``fields_after_postal``. They define the fields
-that are displayed before and after the postal address fields. This is used
-when the form is displayed in LFS, e.g. on the checkout page or in
-the ``my addresses`` section.
+Only two attributes are specific to LFS: ``fields_before_postal`` and ``fields_after_postal``. They define the fields
+that are displayed before and after the postal address fields. LFS uses them when it displays the form, e.g. on the
+checkout page or in the ``my addresses`` section.
 
 Plug in the Components
 ======================
 
-Now that the code is ready, you can plug in your own address:
+With the code ready, plug in the own address:
 
-#. Add your application to settings.INSTALLED_APPS (before ``*LFS_APPS`` if
-   you override the default templates)::
+#. Add the application to settings.INSTALLED_APPS. If it overrides the default templates, add it before
+   ``*LFS_APPS``::
 
      INSTALLED_APPS = [
           ...
@@ -97,35 +87,31 @@ Now that the code is ready, you can plug in your own address:
 
      LFS_ADDRESS_MODEL = "my_addresses.models.MyAddress"
 
-#. Add the forms to the :ref:`LFS_INVOICE_ADDRESS_FORM <settings_addresses>` and
-   :ref:`LFS_SHIPPING_ADDRESS_FORM <settings_addresses>` settings::
+#. Add the forms to the :ref:`LFS_INVOICE_ADDRESS_FORM <settings_addresses>` and :ref:`LFS_SHIPPING_ADDRESS_FORM
+   <settings_addresses>` settings::
 
      LFS_INVOICE_ADDRESS_FORM = "my_addresses.forms.MyAddressForm"
      LFS_SHIPPING_ADDRESS_FORM = "my_addresses.forms.MyAddressForm"
 
-#. As the address is a new model, create and apply the migration of your app::
+#. The address is a new model. So create and apply the migration of the app::
 
      $ python manage.py makemigrations my_addresses
      $ python manage.py migrate
 
-#. Restart the shop. The address is now displayed to the shop
-   users, for instance on the checkout page.
+#. Restart the shop. The address is now displayed to the shop users, for instance on the checkout page.
 
 Good to Know
 ============
 
-* You can provide different templates to render the addresses. By default LFS
-  tries to get the specific template (``address_view.html``). If it doesn't
-  exist, it tries to get one of the specific templates
+* Different templates can render the addresses. By default, LFS tries to get the specific template
+  (``address_view.html``). If it doesn't exist, LFS tries to get one of the specific templates
   (``invoice_address_view.html`` or ``shipping_address_view.html``).
 
-* You can provide different templates to render the address forms. By default
-  LFS tries to get the specific template (``address_form.html``). If it
-  doesn't exist, it tries to get one of the specific templates
+* Different templates can render the address forms. By default, LFS tries to get the specific template
+  (``address_form.html``). If it doesn't exist, LFS tries to get one of the specific templates
   (``invoice_address_form.html`` or ``shipping_address_form.html``).
 
-* By default LFS automatically updates the default addresses to the values of
-  the last order. You can change this behaviour by setting
+* By default, LFS automatically updates the default addresses to the values of the last order. To change this, set
   ``LFS_AUTO_UPDATE_DEFAULT_ADDRESSES`` to False.
 
 See Also
