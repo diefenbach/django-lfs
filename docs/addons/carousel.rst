@@ -23,21 +23,24 @@ Then run ``python manage.py migrate``.
 Usage
 =====
 
-Under ``Shop / Shop settings`` the add-on adds the tab ``Carousel``:
+The add-on adds the tab "Carousel" under "Shop / Shop settings":
 
 .. image:: /images/addon_carousel.png
    :alt: The Carousel tab of the shop preferences
 
-#. Under ``Upload New Items``, select one or more images and click ``Upload Images``.
-#. Under ``Carousel Items``, enter the ``Title``, ``Text``, ``URL`` and ``Position`` of each item and click ``Update
-   Items``; select items and click ``Delete Selected`` to remove them.
+#. Under "Upload New Items", select one or more images and click "Upload Images".
+#. Under "Carousel Items", enter the "Title", "Text", "URL" and "Position" of each item and click "Update Items".
+#. To remove items, select them and click "Delete Selected".
 
-The default theme shows each item as a card with the image on the left and the title and text on the right (on
-phones the image above the text); arrows and bullets below the cards change the item, and the items change on their
-own every five seconds unless the visitor points at the carousel, uses it with the keyboard or has asked the
-browser for reduced motion. Images are never cropped, so text in an image stays readable. Spacing from the editor
-(empty paragraphs and line breaks at the start or end of the text) is left out; a link in a heading of the text is
-shown as a button.
+The default theme shows each item as a card:
 
-Only users with the permission to manage the shop can change the carousel. The default theme shows it on the start page;
-your own theme uses ``{% load lfs_carousel_tags %}`` and ``{% carousel_show shop %}``.
+* The image is on the left, the title and text on the right. On phones the image is above the text.
+* Arrows and bullets below the cards change the item.
+* The items change on their own every five seconds. They stop when the visitor points at the carousel or uses it with
+  the keyboard, and when the browser asks for reduced motion.
+* Images are never cropped, so text in an image stays readable.
+* Spacing from the editor is left out: empty paragraphs and line breaks at the start or end of the text.
+* A link in a heading of the text is shown as a button.
+
+Only users with the permission to manage the shop can change the carousel. The default theme shows it on the start
+page. Your own theme uses ``{% load lfs_carousel_tags %}`` and ``{% carousel_show shop %}``.
