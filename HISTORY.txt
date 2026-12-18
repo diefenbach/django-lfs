@@ -4,6 +4,11 @@ HISTORY
 1.19.5 (unreleased)
 ===================
 
+Added
+
+* The thank-you page shows the customer's message to the shop ("Your message to us") below the addresses, when the
+  customer wrote one.
+
 Changed
 
 * On the product cards of the start page, the categories and the search results, the base price and the packing
