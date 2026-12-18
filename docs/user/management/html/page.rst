@@ -6,19 +6,19 @@
 Pages
 =====
 
-This section describes the management interface for pages (``HTML / Pages``), e.g. imprint, terms and
-conditions, or about us.
+This section describes the page "Content" > "Pages". Pages are, for example, the imprint, the terms and conditions,
+or about us.
 
-On the left are all pages (searchable by title), on the right the selected page with its tabs.
+On the left are all pages, searchable by title. On the right is the selected page with its tabs.
 
 Site Actions
 ============
 
-Add Page
-    Adds a page with its ``Title`` and ``Slug``. The slug is filled from the title while you type it; once you
-    change the slug yourself, it stays as you wrote it.
+Add page
+    Adds a page with its "Title" and "Slug". The slug is filled in from the title while typing. Once the slug has
+    been changed by hand, it stays as written.
 
-Delete Page
+Delete page
     Deletes the selected page, after a confirmation.
 
 View in shop
@@ -26,15 +26,17 @@ View in shop
 
 .. note::
 
-    The shop lists pages by their position. The position is not part of the management interface; change
-    it in Django's admin (``/admin/``, ``Page / Pages``).
+    The shop lists pages by their position. The position is not part of the management interface. Change it in
+    Django's admin (``/admin/``, ``Page / Pages``).
 
 Root
 ====
 
-The first entry of the list, ``Root``, is the root of all pages. It has only the ``Portlets`` tab: its portlets
-are inherited by all pages; it cannot be deleted. The root is the page with an empty slug, which LFS creates when the shop is set up. A shop
-without it (for example after an import) has no ``Root`` entry; its pages inherit the portlets of the shop.
+The first entry of the list, ``Root``, is the root of all pages. It has only the "Portlets" tab. All pages inherit
+its portlets. It cannot be deleted.
+
+The root is the page with an empty slug, which LFS creates when the shop is set up. A shop without it (for example
+after an import) has no ``Root`` entry. Its pages inherit the portlets of the shop.
 
 .. _pages_management_tabs:
 
@@ -78,11 +80,11 @@ Text
 .. index:: pair: File; Downloadable
 
 File
-    A file for download. Drop it on the upload area or click it to choose one; it is stored with ``Save``. If a
-    file has been uploaded, the page shows a download link below the text.
+    A file for download. Drop it on the upload area, or click the area to choose a file. The file is stored with
+    "Save". If a file has been uploaded, the page shows a download link below the text.
 
-As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
-changes, ``Cancel`` discards them.
+As soon as a field changes, "Save" and "Cancel" appear at the bottom of the screen. "Save" saves the changes,
+"Cancel" discards them.
 
 .. _pages_management_seo:
 
@@ -94,8 +96,8 @@ SEO tab
 .. image:: /images/manage_page_seo.png
    :alt: The SEO tab of a page
 
-This tab is used to optimize the page for search engines. As soon as you change a field, ``Save`` and ``Cancel``
-appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
+This tab optimizes the page for search engines. As soon as a field changes, "Save" and "Cancel" appear at the
+bottom of the screen. "Save" saves the changes, "Cancel" discards them.
 
 Meta title
     Displayed in the title tag of the page. The default is ``<title>``, the title of the page.
@@ -108,7 +110,7 @@ Meta keywords
 
 .. note::
 
-    You can use these placeholders in the fields:
+    These placeholders can be used in the fields:
 
     <title>
         The title of the page.
@@ -126,12 +128,12 @@ Portlets tab
 .. image:: /images/manage_page_portlets.png
    :alt: The Portlets tab of a page
 
-This tab is used to assign :term:`portlets` to the page.
+This tab assigns :term:`portlets` to the page.
 
 Blocked parent slots
-    By default a page inherits the portlets of the root. To block them, check the slots and click ``Save``.
+    By default a page inherits the portlets of the root. To block them, check the slots and click "Save".
 
-To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.
+To add, edit, delete and sort portlets, see :ref:`Managing portlets <portlets_concepts_manage>`.
 
 See Also
 ========
