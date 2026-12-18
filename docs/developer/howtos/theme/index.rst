@@ -132,6 +132,13 @@ A theme that overrides ``lfs/catalog/categories/product/default.html`` or ``lfs/
 loading page by page as long as its list has ``data-product-list``, its products ``data-list-page`` and
 ``data-product-id``, and it includes ``load_more.html`` at the end of the list.
 
+The number of products shows as a pill (``.lfs-list-total``): on a category from ``lfs/catalog/list_total.html``
+(context ``pagination_data``), beside the description, level with its last line on the right (on phones below the
+text, on the left) in the row ``.list-intro``; a category without description (or with only empty markup) shows it
+beside the heading in ``.list-heading``, as the search and the manufacturers do. When the filter changes the list,
+``lfs_theme/js/portlets.js`` writes the new number into the first ``.lfs-list-total`` of the page and hides it while
+the list is empty.
+
 Both lists and the start page show the VAT note below each card's price with
 ``lfs/catalog/price_disclaimer.html``, which expects the card's product as ``product``: ``*inc. VAT`` or ``*exc.
 VAT`` by the product's ``price_includes_tax``, linked to the shop's ``shipping_costs_page`` (``SHOP`` in the context)

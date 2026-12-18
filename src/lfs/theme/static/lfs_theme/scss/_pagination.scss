@@ -30,6 +30,22 @@
     }
 }
 
+// A category's description with the number of products on the right, level with its last line; on phones the
+// pill goes below the text, on the left.
+.list-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    @media (min-width: 768px) {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        column-gap: 1.5rem;
+    }
+}
+
 .lfs-list-total {
     padding: 2px 12px;
     border: 1px solid $theme-border;
