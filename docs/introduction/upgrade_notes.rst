@@ -7,12 +7,12 @@ Upgrade notes
 This page describes the changes you should know about when upgrading LFS to a newer version. The full list of
 changes is in the :doc:`release_notes`.
 
-Upgrading from 1.18 to 2.0
+Upgrading from 1.19 to 2.0
 ==========================
 
 #. LFS rounds amounts to cents when it calculates them, not only when it shows them (see :doc:`/developer/money`): the
    unit price, each line, shipping, payment, each discount and the voucher, half up; totals and the tax of an order are
-   the sums of these rounded amounts. Amounts of new orders can therefore differ by a cent from what 1.18 calculated
+   the sums of these rounded amounts. Amounts of new orders can therefore differ by a cent from what 1.19 calculated
    for the same cart, for example with net prices, percentage vouchers and discounts, fractional quantities or packing
    units. Orders placed before the upgrade keep their stored amounts and are shown as before.
 #. Amounts are ``Decimal``, rounded to cents (see :doc:`/developer/money`): the prices of ``Product`` and of the
@@ -35,7 +35,7 @@ Upgrading from 1.18 to 2.0
    * **Products, shipping, payment, vouchers, discounts, price criteria and tax rates** are converted by the database.
      Before, the migration checks that every value fits its new field without rounding. If one does not, for example
      a price with three decimal places, it stops and names the field and the IDs, such as ``catalog.Product.price:
-     1 value has more decimal places than 2 ... (ids 7)``. Correct these values (with LFS 1.18 in the management
+     1 value has more decimal places than 2 ... (ids 7)``. Correct these values (with LFS 1.19 in the management
      interface, or in the database) and run ``migrate`` again; nothing has been changed until then.
    * Base price amounts with more than six decimal places (``0.4681647`` packages per m²) are rounded to six; the base
      price changes by less than a millionth.
