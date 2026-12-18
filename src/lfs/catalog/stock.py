@@ -7,6 +7,7 @@ dashboard and add-ons compute their figures with these functions, so they agree.
 
 import datetime
 from collections.abc import Iterable
+from decimal import Decimal
 from typing import TypedDict
 
 from django.db.models import Case, Count, Max, Q, When
@@ -32,7 +33,7 @@ class ShelfWarmer(TypedDict):
 
     product_id: int
     name: str
-    stock: float
+    stock: Decimal
     last_sold: datetime.datetime | None
 
 
@@ -42,7 +43,7 @@ class StockProduct(TypedDict):
 
     product_id: int
     name: str
-    stock: float
+    stock: Decimal
 
 
 class StockVariant(TypedDict):
@@ -50,7 +51,7 @@ class StockVariant(TypedDict):
 
     product_id: int
     options: str
-    stock: float
+    stock: Decimal
 
 
 class StockVariants(TypedDict):

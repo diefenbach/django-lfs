@@ -1865,7 +1865,7 @@ class Product(models.Model):
         """
         return self._cheapest_variant(lambda variant: variant.get_base_price_net(None, amount=sys.maxsize))
 
-    def _cheapest_variant(self, price_of: "Callable[[Product], float]") -> "Product | None":
+    def _cheapest_variant(self, price_of: "Callable[[Product], Decimal]") -> "Product | None":
         """The first of ``_variants_to_show`` with the lowest ``price_of``; a price of 0 (no price) does not count."""
         prices = [(price, variant) for variant in self._variants_to_show() if (price := price_of(variant)) != 0]
         return min(prices, key=lambda pair: pair[0], default=(None, None))[1]
