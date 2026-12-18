@@ -9,7 +9,7 @@ Rating Mails
 .. image:: /images/manage_rating_mails.png
    :alt: The rating mails page
 
-This page invites customers to review the products they bought ("Sales" > "Rating mails").
+The page "Sales" > "Rating mails" invites customers to review the products they bought.
 
 An order is due for a rating mail when both are true:
 

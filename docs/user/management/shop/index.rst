@@ -2,7 +2,7 @@
 Shop
 ====
 
-This section describes the pages of the "Shop" menu.
+The "Shop" menu holds these pages:
 
 .. toctree::
    :maxdepth: 2

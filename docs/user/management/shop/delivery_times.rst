@@ -6,7 +6,7 @@
 Delivery times
 ==============
 
-This section describes the page "Shop" > "Delivery times".
+The page "Shop" > "Delivery times" manages the delivery times of the shop.
 
 On the left are all delivery times, shortest first. The search finds them by min, max, unit and description. On
 the right is the selected delivery time.

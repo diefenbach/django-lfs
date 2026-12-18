@@ -4,7 +4,7 @@
 Reviews
 =======
 
-This section describes the page "Sales" > "Reviews". It manages the product reviews of customers.
+The page "Sales" > "Reviews" manages the product reviews of customers.
 
 List
 ====

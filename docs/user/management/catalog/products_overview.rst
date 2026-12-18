@@ -6,9 +6,9 @@
 Products Overview
 =================
 
-This section describes the page "Catalog" > "Product overview". It is a table of all products, the newest first,
-with "Image", "Name", "SKU", "Product type", "Categories", "Price", "Stock" and "Status". Variants are not listed.
-They are on the :ref:`Variants tab <products_management_variants>` of their product.
+The page "Catalog" > "Product overview" is a table of all products, the newest first, with "Image", "Name", "SKU",
+"Product type", "Categories", "Price", "Stock" and "Status". Variants are not listed. They are on the :ref:`Variants tab
+<products_management_variants>` of their product.
 
 .. image:: /images/manage_products_overview.png
    :alt: The products overview with the filter on the left

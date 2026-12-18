@@ -2,7 +2,7 @@
 Marketing
 =========
 
-This section describes the pages of the "Marketing" menu.
+The "Marketing" menu holds these pages:
 
 .. toctree::
    :maxdepth: 2

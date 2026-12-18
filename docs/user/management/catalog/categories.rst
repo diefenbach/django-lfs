@@ -6,7 +6,7 @@
 Categories
 ==========
 
-This section describes the page "Catalog" > "Categories".
+The page "Catalog" > "Categories" manages the categories of the shop.
 
 On the left is the tree of all categories. On the right is the selected category with its tabs.
 

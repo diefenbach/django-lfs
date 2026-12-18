@@ -7,8 +7,8 @@
 Customer Taxes
 ==============
 
-This section describes the page "Shop" > "Customer taxes". A customer tax is a tax rate that applies instead of
-the product tax when its criteria are met, for instance for customers from another country.
+The page "Shop" > "Customer taxes" manages the customer taxes. A customer tax is a tax rate that applies instead of the
+product tax when its criteria are met, for instance for customers from another country.
 
 On the left are all customer taxes with their rate, lowest rate first. On the right is the selected customer tax
 with its tabs.

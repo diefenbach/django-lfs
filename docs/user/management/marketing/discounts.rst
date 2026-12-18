@@ -6,8 +6,8 @@
 Discounts
 =========
 
-This section describes the page "Marketing" > "Discounts". Discounts are price reductions the cart gets
-automatically when their criteria are met.
+The page "Marketing" > "Discounts" manages the discounts. Discounts are price reductions the cart gets automatically
+when their criteria are met.
 
 Site Actions
 ============

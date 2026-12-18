@@ -6,7 +6,7 @@
 Products
 ========
 
-This section describes the page "Catalog" > "Products".
+The page "Catalog" > "Products" manages the products of the shop.
 
 On the left is the list of all products. On the right is the selected product with its tabs.
 

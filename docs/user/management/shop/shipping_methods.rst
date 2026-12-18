@@ -6,7 +6,7 @@
 Shipping methods
 ================
 
-This section describes the page "Shop" > "Shipping methods".
+The page "Shop" > "Shipping methods" manages the shipping methods of the shop.
 
 On the left are all shipping methods in alphabetical order. On the right is the selected shipping method with its
 tabs.

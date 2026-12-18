@@ -4,7 +4,7 @@
 Orders
 ======
 
-This section describes the page "Sales" > "Orders".
+The page "Sales" > "Orders" manages the orders of the shop.
 
 List
 ====

@@ -889,7 +889,7 @@ msgid ""
 "<catalog/products>` and :doc:`Categories <catalog/categories>`, the most "
 "used areas of the management interface."
 msgstr ""
-"Links zu :doc:`Bestellungen <customer/orders>`, :doc:`Produkte "
+"Links zu :doc:`Bestellungen <customer/orders>`, :doc:`Produkten "
 "<catalog/products>` und :doc:`Kategorien <catalog/categories>`, den "
 "meistgenutzten Bereichen der Verwaltung."
 

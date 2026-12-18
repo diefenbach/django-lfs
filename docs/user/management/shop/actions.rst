@@ -6,8 +6,8 @@
 Actions
 =======
 
-This section describes the page "Shop" > "Actions". :ref:`Actions <actions_concepts>` are the links of the
-shop's menus, e.g. in the footer.
+The page "Shop" > "Actions" manages the :ref:`actions <actions_concepts>`. These are the links of the shop's menus, e.g.
+in the footer.
 
 On the left are all actions, by group. On the right is the selected action.
 

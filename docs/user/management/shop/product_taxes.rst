@@ -6,8 +6,8 @@
 Product Taxes
 =============
 
-This section describes the page "Shop" > "Product taxes". Product taxes are the tax rates selected for products,
-shipping methods and payment methods.
+The page "Shop" > "Product taxes" manages the product taxes. These are the tax rates selected for products, shipping
+methods and payment methods.
 
 On the left are all product taxes with their rate and description, lowest rate first. On the right is the selected
 tax.

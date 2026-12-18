@@ -4,8 +4,8 @@
 Customers
 =========
 
-This section describes the page "Sales" > "Customers". LFS creates a customer for every visitor who puts something
-into the cart. Registered customers have a user account.
+The page "Sales" > "Customers" manages the customers. LFS creates a customer for every visitor who puts something into
+the cart. Registered customers have a user account.
 
 List
 ====

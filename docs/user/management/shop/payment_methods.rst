@@ -6,7 +6,7 @@
 Payment methods
 ================
 
-This section describes the page "Shop" > "Payment methods".
+The page "Shop" > "Payment methods" manages the payment methods of the shop.
 
 On the left are all payment methods in alphabetical order. On the right is the selected payment method with its
 tabs.

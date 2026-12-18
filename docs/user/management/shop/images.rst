@@ -6,9 +6,8 @@
 Images
 ======
 
-This section describes the page "Content" > "Images". It manages the :ref:`global images
-<images_concepts_global_images>`. These are images that the text editors insert anywhere in the shop, e.g. into
-pages, static blocks or descriptions.
+The page "Content" > "Images" manages the :ref:`global images <images_concepts_global_images>`. These are images that
+the text editors insert anywhere in the shop, e.g. into pages, static blocks or descriptions.
 
 .. _global_images_management_list:
 

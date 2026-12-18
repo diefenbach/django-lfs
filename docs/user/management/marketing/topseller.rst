@@ -7,9 +7,9 @@ Topseller
 .. image:: /images/manage_topseller.png
    :alt: The topseller page
 
-This section describes the page "Marketing" > "Topsellers". LFS determines the topsellers from the orders. Here,
-products of one's own choice can be added to them, e.g. for a new shop without orders yet. The shop lists the
-topsellers chosen here, in this order, on its page ``/topseller/``.
+The page "Marketing" > "Topsellers" manages the topsellers. LFS determines the topsellers from the orders. Here,
+products of one's own choice can be added to them, e.g. for a new shop without orders yet. The shop lists the topsellers
+chosen here, in this order, on its page ``/topseller/``.
 
 Select products
     Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it.

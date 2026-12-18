@@ -6,8 +6,8 @@
 Vouchers
 ========
 
-This section describes the page "Marketing" > "Voucher groups". Vouchers are created in voucher groups, e.g. one
-group per campaign.
+The page "Marketing" > "Voucher groups" manages the vouchers. Vouchers are created in voucher groups, e.g. one group per
+campaign.
 
 Site actions
 ============

@@ -6,7 +6,7 @@
 Properties
 ==========
 
-This section describes the page "Catalog" > "Properties".
+The page "Catalog" > "Properties" manages the properties of the products.
 
 On the left are all properties in alphabetical order. On the right is the selected property with its tabs. Each
 property in the list shows:

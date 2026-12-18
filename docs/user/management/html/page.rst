@@ -6,8 +6,8 @@
 Pages
 =====
 
-This section describes the page "Content" > "Pages". Pages are, for example, the imprint, the terms and conditions,
-or about us.
+The page "Content" > "Pages" manages the pages of the shop, for example the imprint, the terms and conditions, or about
+us.
 
 On the left are all pages, searchable by title. On the right is the selected page with its tabs.
 

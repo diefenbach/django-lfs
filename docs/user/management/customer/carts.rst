@@ -4,8 +4,7 @@
 Carts
 =====
 
-This section describes the page "Sales" > "Carts". It shows the carts of customers that have not (yet) become
-orders.
+The page "Sales" > "Carts" shows the carts of customers that have not (yet) become orders.
 
 List
 ====

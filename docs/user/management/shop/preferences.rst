@@ -6,7 +6,7 @@
 Shop Settings
 =============
 
-This section describes the settings of the shop ("Shop" > "Shop settings").
+The page "Shop" > "Shop settings" holds the settings of the shop.
 
 .. _preferences_tabs:
 

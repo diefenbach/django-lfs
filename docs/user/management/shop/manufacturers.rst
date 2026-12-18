@@ -6,7 +6,7 @@
 Manufacturers
 =============
 
-This section describes the page "Catalog" > "Manufacturers".
+The page "Catalog" > "Manufacturers" manages the manufacturers of the products.
 
 On the left are all manufacturers, searchable by name. On the right is the selected manufacturer with its tabs.
 

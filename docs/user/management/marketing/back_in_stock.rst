@@ -6,7 +6,7 @@
 Back-in-stock notifications
 ===========================
 
-This page shows the customers who wait for a product ("Marketing" > "Back-in-stock notifications").
+The page "Marketing" > "Back-in-stock notifications" shows the customers who wait for a product.
 
 How it works in the shop:
 

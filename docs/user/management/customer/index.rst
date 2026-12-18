@@ -2,7 +2,7 @@
 Sales
 =====
 
-This section describes the pages of the "Sales" menu.
+The "Sales" menu holds these pages:
 
 .. toctree::
    :maxdepth: 2

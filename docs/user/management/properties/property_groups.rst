@@ -6,7 +6,7 @@
 Property Groups
 ===============
 
-This section describes the page "Catalog" > "Property groups". A property group bundles properties. Products get
+The page "Catalog" > "Property groups" manages the property groups. A property group bundles properties. Products get
 the properties of the groups they belong to.
 
 On the left are all property groups in alphabetical order, each with its number of properties and of products. On
