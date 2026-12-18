@@ -7,8 +7,8 @@ Topseller
 .. image:: /images/manage_topseller.png
    :alt: The topseller page
 
-The page "Marketing" > "Topsellers" manages the topsellers. LFS determines the topsellers from the orders. Here,
-products of one's own choice can be added to them, e.g. for a new shop without orders yet. The shop lists the topsellers
+Topsellers are the products that sell best. LFS determines them from the orders. Under "Marketing" > "Topsellers",
+products of one's own choice are added to them, e.g. for a new shop without orders yet. The shop lists the topsellers
 chosen here, in this order, on its page ``/topseller/``.
 
 Select products

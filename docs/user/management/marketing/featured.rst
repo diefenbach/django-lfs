@@ -4,7 +4,8 @@
 Featured Products
 =================
 
-The page "Marketing" > "Featured products" manages the featured products. They are shown prominently:
+Featured products are products the shop shows prominently, for example new arrivals. They are chosen under
+"Marketing" > "Featured products". They appear here:
 
 - The start page of the default theme shows the first four active ones. If there are fewer than a row holds, the
   cards on the start page get wider and fill the row.

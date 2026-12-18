@@ -6,8 +6,8 @@
 Vouchers
 ========
 
-The page "Marketing" > "Voucher groups" manages the vouchers. Vouchers are created in voucher groups, e.g. one group per
-campaign.
+Vouchers are codes that customers enter in the cart to pay less, for example 10 € or 10 % off. They are created in
+voucher groups under "Marketing" > "Voucher groups", e.g. one group per campaign.
 
 Site actions
 ============
@@ -68,7 +68,10 @@ Add new vouchers
         The period in which the vouchers can be redeemed.
 
     Type
-        "Absolute" or "Percentage".
+        One of:
+
+        - "Absolute": the value is an amount.
+        - "Percentage": the value is a percentage.
 
     Effective from
         The minimum price of the products in the cart (without shipping and payment) from which the vouchers can be
@@ -85,8 +88,11 @@ Add new vouchers
         also takes the highest one that does not sum up. The customer gets the higher of the two.
 
 Existing vouchers
-    Lists the vouchers of the group. The search finds them by number. A filter shows them by usage ("All vouchers",
-    "Used vouchers", "Unused vouchers").
+    Lists the vouchers of the group. The search finds them by number. A filter shows them by usage:
+
+    - "All vouchers"
+    - "Used vouchers"
+    - "Unused vouchers"
 
     To delete vouchers, select them and click "Delete selected vouchers". A dialog says how many vouchers will be
     deleted and how many of them have already been used. The vouchers are deleted only after clicking "Delete
@@ -106,12 +112,12 @@ Existing vouchers
     Status
         The first one that applies:
 
-        - "Inactive";
-        - "Not valid yet" (before the start date);
-        - "Expired" (after the end date);
-        - "Used up" (the uses have reached the limit);
-        - "Reserved" (the uses left are reserved by customers right now, see below);
-        - "Valid".
+        - "Inactive"
+        - "Not valid yet": before the start date
+        - "Expired": after the end date
+        - "Used up": the uses have reached the limit
+        - "Reserved": the uses left are reserved by customers right now, see below
+        - "Valid"
 
     Uses
         How often the voucher has been redeemed in orders, and its limit (``∞`` without limit).

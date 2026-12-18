@@ -6,8 +6,8 @@
 Discounts
 =========
 
-The page "Marketing" > "Discounts" manages the discounts. Discounts are price reductions the cart gets automatically
-when their criteria are met.
+Discounts are price reductions the cart gets automatically when their criteria are met, for example 5 % off from a
+cart price of 100 €. They are added and changed under "Marketing" > "Discounts".
 
 Site Actions
 ============
@@ -49,7 +49,10 @@ Value
     The value of the discount, an amount or a percentage depending on "Type".
 
 Type
-    "Absolute" (an amount) or "Percentage" (of the price of the products in the cart).
+    One of:
+
+    - "Absolute": the value is an amount.
+    - "Percentage": the value is a percentage of the price of the products in the cart.
 
 Tax
     The tax included in the discount (optional).

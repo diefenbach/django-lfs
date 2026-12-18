@@ -6,7 +6,8 @@
 Back-in-stock notifications
 ===========================
 
-The page "Marketing" > "Back-in-stock notifications" shows the customers who wait for a product.
+When a product is sold out, customers can ask for a mail as soon as it is back. "Marketing" > "Back-in-stock
+notifications" shows the customers who wait for a product.
 
 How it works in the shop:
 
@@ -29,11 +30,16 @@ The sidebar holds:
 
 Filter
     Search the product name and the e-mail address. A variant is also found by its product's name. Choose a state:
-    "Waiting" (confirmed, not yet notified), "Unconfirmed" or "Notified". "Apply" keeps the filter until "Reset" is
+
+    - "Waiting": confirmed, not yet notified
+    - "Unconfirmed"
+    - "Notified"
+
+    "Apply" keeps the filter until "Reset" is
     clicked.
 
 Back-in-stock notifications
-    Whether the notifications are switched on ("On") or off ("Off"). "Shop settings" leads to the preferences where
+    Shows "On" or "Off": whether the notifications are switched on. "Shop settings" leads to the preferences where
     they are switched.
 
 The list shows each notification, the newest first. Click a column heading to sort by it (see

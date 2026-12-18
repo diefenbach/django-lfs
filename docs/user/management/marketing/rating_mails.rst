@@ -9,7 +9,8 @@ Rating Mails
 .. image:: /images/manage_rating_mails.png
    :alt: The rating mails page
 
-The page "Sales" > "Rating mails" invites customers to review the products they bought.
+Rating mails ask customers, some days after their order, to review the products they bought. Under "Sales" >
+"Rating mails", these mails are sent and looked up.
 
 An order is due for a rating mail when both are true:
 
@@ -29,16 +30,22 @@ The page has two tabs:
     The orders without a rating mail, the earliest due first. Each row shows:
 
     - the order number,
-    - the date and time of the order's last change of state ("Status changed"),
-    - the date and time the mail is due ("Due on"). This is the "Rating mail delay" later, or "now" for the orders
+    - "Status changed": the date and time of the order's last change of state,
+    - "Due on": the date and time the mail is due. This is the "Rating mail delay" later, or "now" for the orders
       that are due.
     - customer, e-mail address and total.
 
     Only the orders shown as "now" get a mail on sending. The others wait until they are due.
 
 "Sent"
-    The rating mails sent, the newest first, with the time they were sent, the order number, the customer and the
-    total. Click a column heading to sort by it (see :doc:`/user/management/lists`). A star in the "Review" column
+    The rating mails sent, the newest first. Each row shows:
+
+    - the time the mail was sent,
+    - the order number,
+    - the customer,
+    - the total.
+
+    Click a column heading to sort by it (see :doc:`/user/management/lists`). A star in the "Review" column
     shows that the customer wrote a review after the mail, with the same e-mail address. Click the star to open the
     review.
 
@@ -63,8 +70,13 @@ Sending
     sent stay due and get their mail with the next sending.
 
 Settings
-    In the sidebar, below "Sending". Shows the shop's settings for rating mails: "Delay", "Maximum age" and "Order
-    states". "Order states" shows "none, no mails are sent" when no state is chosen. "Change settings" opens the
+    In the sidebar, below "Sending". Shows the shop's settings for rating mails:
+
+    - "Delay"
+    - "Maximum age"
+    - "Order states"
+
+    "Order states" shows "none, no mails are sent" when no state is chosen. "Change settings" opens the
     shop's preferences at these fields.
 
 To send the due mails every day without opening this page, run the command ``lfs_send_rating_mails`` by cron (see
