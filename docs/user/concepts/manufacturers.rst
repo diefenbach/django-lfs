@@ -11,16 +11,18 @@ This section describes the concepts of manufacturers.
 Overview
 ========
 
-Manufacturers are bound directly to the :doc:`products <products>` that are sold at the shop.
+Manufacturers are assigned directly to the :doc:`products <products>` the shop
+sells.
 
-Every manufacturer can have zero or more products assigned. Each product can have zero or one manufacturer.
+A manufacturer can have any number of products, including none. A product has
+at most one manufacturer.
 
-There is a page that lists all the manufacturers defined in the system. In order to use it
-at your shop you have to add new :doc:`action <actions>` pointing to **/manufacturers** url.
-From this page, users can dig deeper to see all the products from the specific manufacturer.
+One page lists all manufacturers of the shop. To show it in the shop, add an
+:doc:`action <actions>` that points to the URL **/manufacturers**. From this
+page, customers can open a manufacturer and see all of its products.
 
-Please see the description of the :doc:`Manufacturers Management Interface </user/management/shop/manufacturers>`
-in order to see more details of the information manufacturers provide.
+The :doc:`Manufacturers Management Interface </user/management/shop/manufacturers>`
+describes which information a manufacturer provides.
 
 See Also
 ========

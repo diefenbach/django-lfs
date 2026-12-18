@@ -11,17 +11,18 @@ This section describes the different product types of LFS.
 Overview
 ========
 
-Products are the most essential content object of LFS. They are goods which are
-sold to customers. LFS' products manage a lot of data
-which are relevant for an online shop. Please see the :doc:`product management
-interface reference </user/management/catalog/products>` to see all available
-data fields in detail.
+Products are the most essential content object of LFS. They are the goods the
+shop sells to customers. A product manages a lot of data that matters for an
+online shop. The :doc:`product management interface reference
+</user/management/catalog/products>` describes all data fields in detail.
 
 .. _product_types_label:
 
-LFS provides three types of products: default products, configurable products and products with variants. The
-type is chosen when the product is added (``Product type``) and can be changed later on the product's
-:ref:`Data tab <products_management_data>` (``Product type``). They are described in more detail in the following sections.
+LFS has three types of products: default products, configurable products and
+products with variants. The type is chosen when the product is added ("Product
+type"). It can be changed later on the product's :ref:`"Data" tab
+<products_management_data>` ("Product type"). The following sections describe
+the types in more detail.
 
 .. index:: single: Product; Default
 
@@ -30,8 +31,8 @@ type is chosen when the product is added (``Product type``) and can be changed l
 Default Product
 ===============
 
-This is the simple and straightforward product of LFS. All other product types
-are based on the default product. It handles a lot of information like:
+This is the simple, straightforward product of LFS. All other product types are
+based on it. It handles a lot of information, for example:
 
     * General descriptions
     * Prices, base prices and units
@@ -44,7 +45,7 @@ are based on the default product. It handles a lot of information like:
     * :ref:`Portlets <portlets_concepts>`
     * :ref:`Properties <properties_concepts>`
 
-Each of this is described in more detail throughout this documentation.
+The rest of this documentation describes each of them in more detail.
 
 .. index:: single: Product; Configurable
 
@@ -53,11 +54,12 @@ Each of this is described in more detail throughout this documentation.
 Configurable Product
 ====================
 
-A configurable product is a product with several properties and options from
-which a customer can or needs to choose. For instance a property ``Color`` and
-its options ``red``, ``yellow`` and ``green``. The selected options of the
-properties can change the total price of the product, which is calculated by the
-base price plus the prices of the selected options.
+A configurable product has several properties with options. The customer can or
+must choose from them. An example is a property ``Color`` with the options
+``red``, ``yellow`` and ``green``.
+
+The selected options can change the total price of the product. The total price
+is the base price plus the prices of the selected options.
 
 .. seealso::
 
@@ -70,20 +72,19 @@ base price plus the prices of the selected options.
 Product with Variants
 =====================
 
-A ``product with variants`` is a product from which the customer can choose out
-of an arbitrary amount of similar variants. It consists out of two parts: the
-base and the variants.
+With a *product with variants*, the customer chooses from any number of similar
+variants. It consists of two parts: the base and the variants.
 
 Base
 ----
 
-The base can't be sold to customers, but it serves as a container for the
-variants and provides default data, which can be inherited from the variants.
+The base cannot be sold to customers. It serves as a container for the variants
+and provides default data that the variants can inherit.
 
-To create variants for a base :doc:`global <properties>` and :doc:`local
-properties <local_properties>` are used, e.g. the property ``Color`` and its
-options ``red``, ``yellow`` and ``green``. Each variant of a base belongs to a
-unique combination of options of all properties of a base.
+The variants of a base are created from :doc:`global <properties>` and
+:doc:`local properties <local_properties>`, for example the property ``Color``
+with the options ``red``, ``yellow`` and ``green``. Each variant stands for a
+unique combination of options of all properties of the base.
 
 .. index:: single: Product; Variant
 
@@ -92,9 +93,9 @@ unique combination of options of all properties of a base.
 Variant
 -------
 
-The variants can be sold to a customer. Each variant is a discrete product with
-its own data, e.g. own price, name and SKU. By default the variants inherit all
-data from the base. This data can be overwritten per variant and field.
+Variants can be sold to customers. Each variant is a separate product with its
+own data, for example its own price, name and SKU. By default, a variant
+inherits all data from the base. Each field can be overridden per variant.
 
 .. seealso::
 
