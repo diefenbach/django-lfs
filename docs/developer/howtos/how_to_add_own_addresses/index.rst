@@ -4,7 +4,7 @@
 How to add your own addresses
 =============================
 
-This how-to adds own addresses to LFS. More precisely, it adapts the address fields to the needs of a shop.
+Own addresses adapt the address fields of LFS to the needs of a shop.
 
 Create an Application
 =====================

@@ -2,7 +2,7 @@
 How to create a theme
 =====================
 
-This how-to changes the look of a shop: its templates and its CSS.
+A theme changes the look of a shop: its templates and its CSS.
 
 The storefront of LFS comes from its default theme, the app ``lfs.theme``. It is part of ``LFS_APPS``. Its templates
 are under ``templates/lfs/``, its static files under ``static/lfs_theme/``.

@@ -4,7 +4,7 @@
 Changing models
 ===============
 
-This section describes how to change the models of LFS while developing LFS itself.
+While developing LFS itself, every change to a model of LFS needs a migration.
 
 LFS uses Django's migrations. See `Migrations <https://docs.djangoproject.com/en/5.2/topics/migrations/>`_ in
 Django's documentation.

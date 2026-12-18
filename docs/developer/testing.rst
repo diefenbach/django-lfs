@@ -4,7 +4,7 @@
 Testing LFS
 ===========
 
-This section describes how to run the tests of LFS. Set up the checkout first (see :doc:`developing`).
+The tests run in a checkout of LFS. Set it up first (see :doc:`developing`).
 
 Overview
 ========

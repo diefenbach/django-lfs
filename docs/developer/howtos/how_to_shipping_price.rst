@@ -2,8 +2,6 @@
 How to add your own shipping price calculator
 =============================================
 
-This how-to adds an own shipping price calculator.
-
 Create an application
 =====================
 

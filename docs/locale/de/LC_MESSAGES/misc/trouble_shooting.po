@@ -63,8 +63,8 @@ msgstr "Die Verwaltung beginnt bei ``/manage/dashboard/``."
 
 msgid "See :doc:`/introduction/installation` for all settings LFS needs."
 msgstr ""
-"Alle Einstellungen, die LFS braucht, stehen in "
-":doc:`/introduction/installation`."
+"Alle Einstellungen, die LFS braucht, stehen in der "
+":doc:`Installationsanleitung </introduction/installation>`."
 
 msgid "The Shop"
 msgstr "Der Shop"

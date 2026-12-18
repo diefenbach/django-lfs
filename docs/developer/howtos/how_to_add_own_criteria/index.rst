@@ -2,9 +2,7 @@
 How to add your own criteria
 ============================
 
-This how-to adds an own criterion to LFS.
-
-For this criterion, the :term:`shop manager` enters a SKU. An operator decides whether the criterion is valid when the
+In the example criterion, the :term:`shop manager` enters a SKU. An operator decides whether the criterion is valid when the
 product with the entered SKU is in the cart, or when it is not.
 
 :download:`Download the example application <product_criterion.tar.gz>` here.

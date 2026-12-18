@@ -4,7 +4,7 @@
 How to add a custom product pricing module
 ==========================================
 
-This how-to writes an own price calculator: logged-in customers pay 10 % less.
+The example below is a price calculator under which logged-in customers pay 10 % less.
 
 A price calculator decides how LFS calculates the price of a product from the price entered in the management
 interface. LFS ships with two calculators:

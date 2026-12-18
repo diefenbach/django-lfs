@@ -8,8 +8,8 @@ Overview
 ========
 
 An action group is a list of links (actions) that a theme shows in one place, for instance in the footer or in a
-sidebar. LFS creates one group, ``Footer``. It is the only group the default theme shows. This how-to adds an own
-group and shows its actions in a theme.
+sidebar. LFS creates one group, ``Footer``. It is the only group the default theme shows. The steps below add an
+own group and show its actions in a theme.
 
 The work is split three ways:
 

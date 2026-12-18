@@ -10,7 +10,7 @@ LFS defines its own signals in ``lfs.core.signals``. A project or add-on connect
 what happens in the shop. For instance, it sends a mail when an order is paid, or clears its own caches when a
 product changes.
 
-This page lists every signal with the moment LFS sends it, the sender and the keyword arguments.
+Each signal below comes with the moment LFS sends it, its sender and its keyword arguments.
 
 Connecting a receiver
 =====================

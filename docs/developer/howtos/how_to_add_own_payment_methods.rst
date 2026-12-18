@@ -2,8 +2,6 @@
 How to add your own payment processor
 =====================================
 
-This how-to adds an own payment processor.
-
 Create an application
 =====================
 

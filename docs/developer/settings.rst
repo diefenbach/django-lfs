@@ -6,7 +6,7 @@
 Settings
 ========
 
-These are the settings specific to LFS. Set them in the project's settings module. Every setting is optional. LFS
+LFS has the following settings of its own. Set them in the project's settings module. Every setting is optional. LFS
 uses its default when the project does not set it.
 
 ``lfs.settings.DEFAULTS`` holds all defaults. LFS reads each setting with ``lfs.settings.lfs_setting()`` when it uses

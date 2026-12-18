@@ -59,8 +59,8 @@ msgstr ""
 
 msgid "A checkout set up as described in :doc:`/developer/developing`."
 msgstr ""
-"Ein Checkout, eingerichtet wie in :doc:`/developer/developing` "
-"beschrieben."
+"Ein Checkout, eingerichtet wie unter :doc:`LFS entwickeln "
+"</developer/developing>` beschrieben."
 
 msgid "Update and translate the catalog of django-lfs"
 msgstr "Den Katalog von django-lfs aktualisieren und übersetzen"

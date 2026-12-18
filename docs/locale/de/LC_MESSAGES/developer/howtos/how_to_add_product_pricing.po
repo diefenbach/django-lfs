@@ -23,11 +23,11 @@ msgstr "Ein eigenes Preismodul für Produkte hinzufügen"
 
 #, python-format
 msgid ""
-"This how-to writes an own price calculator: logged-in customers pay 10 % "
-"less."
+"The example below is a price calculator under which logged-in customers "
+"pay 10 % less."
 msgstr ""
-"Diese Anleitung schreibt einen eigenen Preiskalkulator: Angemeldete Kunden"
-" zahlen 10 % weniger."
+"Das Beispiel unten ist ein Preiskalkulator, bei dem angemeldete Kunden 10 "
+"% weniger zahlen."
 
 msgid ""
 "A price calculator decides how LFS calculates the price of a product from "

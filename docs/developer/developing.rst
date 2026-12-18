@@ -4,7 +4,7 @@
 Developing LFS
 ==============
 
-This section describes how to work on LFS itself. To build a shop with LFS, see :doc:`/introduction/installation`.
+To work on LFS itself, set up a checkout as below. To build a shop with LFS, see :doc:`/introduction/installation`.
 
 Requirements: git, Python 3.12 or newer, and `uv <https://docs.astral.sh/uv/>`_.
 

@@ -2,8 +2,6 @@
 How to add your own templates
 =============================
 
-This how-to adds own templates for categories and products.
-
 General
 =======
 
