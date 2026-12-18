@@ -6,17 +6,17 @@
 Actions
 =======
 
-This section describes the management interface for :ref:`actions <actions_concepts>` (``Shop / Actions``): the
-links of the shop's menus, e.g. in the footer.
+This section describes the page "Shop" > "Actions". :ref:`Actions <actions_concepts>` are the links of the
+shop's menus, e.g. in the footer.
 
-On the left are all actions, by group; on the right the selected action.
+On the left are all actions, by group. On the right is the selected action.
 
 Site Actions
 ============
 
 Add action
-    Opens a dialog to add an action: its ``Title``, ``Link`` and ``Group`` (``Footer`` for the footer, or a group
-    a developer has added for the theme).
+    Opens a dialog to add an action with its "Title", "Link" and "Group". The group is "Footer" for the footer, or a
+    group a developer has added for the theme.
 
 Delete action
     Deletes the selected action, after a confirmation.
@@ -26,7 +26,7 @@ View in shop
 
 Sort actions
     Drag an action in the list on the left to its new position, also into the other group. The new order is stored
-    at once. If that fails, an error message appears and the list shows the stored order again.
+    at once. If that fails, an error message appears, and the list shows the stored order again.
 
 Search
     Filters the list by title.
@@ -48,8 +48,8 @@ Title
 Link
     The target of the action: a path of the shop (e.g. ``/page/imprint/``), a full URL, or a ``mailto:`` link.
 
-As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
-changes, ``Cancel`` discards them.
+As soon as a field changes, "Save" and "Cancel" appear at the bottom of the screen. "Save" saves the changes,
+"Cancel" discards them.
 
 See also
 ========
