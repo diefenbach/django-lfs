@@ -522,7 +522,7 @@ msgid ""
 "parent's tax rate."
 msgstr ""
 "Gibt den gespeicherten Steuersatz des Produkts zurück. Bei einer Variante "
-"gibt sie den Steuersatz des Elternprodukts zurück."
+"gibt sie den Steuersatz ihres Basisprodukts zurück."
 
 msgid "Returns True if the stored price includes tax, otherwise False."
 msgstr ""

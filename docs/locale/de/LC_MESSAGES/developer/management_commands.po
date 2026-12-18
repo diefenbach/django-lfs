@@ -289,7 +289,7 @@ msgid ""
 msgstr ""
 "Wird von ``lfs_cleanup`` nicht ausgeführt. Löscht die Varianten, deren "
 "Produkt gelöscht wurde. Vor LFS 1.19.0 blieben beim Löschen eines Produkts"
-" seine Varianten ohne Elternprodukt zurück. Heute werden sie mitgelöscht."
+" seine Varianten ohne Basisprodukt zurück. Heute werden sie mitgelöscht."
 
 msgid ""
 "The variants are deleted like any product, with their images, attachments "
