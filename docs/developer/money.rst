@@ -55,8 +55,16 @@ The database fields are ``Decimal`` too (``DecimalField``):
 Measures that are no money and are not multiplied with money stay floats: weight, height, length and width of
 products and their criteria, the limits and steps of properties, the steps of filters and delivery times.
 
+A quantity a customer or a form sends is read with ``Product.get_clean_quantity_value(quantity)``: it returns a
+``Decimal`` with six decimal places (``Decimal("2.500000")``), a whole number for products with an integer quantity
+field, and 1 for anything that is no finite number or too large for a quantity.
+
 A field holds what you assign until the object is read again: assign ``Decimal`` amounts, not floats, or the next
 calculation with the unsaved object fails. Aggregates such as ``Sum("price")`` return ``Decimal``.
+
+The structured data of the product page (JSON-LD for search engines) shows the gross price the customer pays, the
+sale price while a product is on sale, also for products whose prices are net: Google Merchant compares it with the
+price in the checkout. Themes take it from the template tag ``{% offer_price product %}`` of ``lfs_seo_tags``.
 
 Where a number is needed, convert on purpose: analytics snapshots (``lfs.cart.utils.cart_items_to_tracking_snapshot``,
 ``lfs.order.utils.order_to_tracking_snapshot``) give ``float(round_money(amount))``, because analytics expect
@@ -105,6 +113,19 @@ The helpers
 The template filters ``currency`` and ``decimal_l10n`` round a ``Decimal`` half up; a float, for example from a
 calculation of your own, first loses its noise like in ``round_money`` (``0.05 * 10 * 1.19`` is shown as 0.60). The
 filter ``quantity`` shows a ``Decimal`` quantity without trailing zeros (``2.500000`` as 2.5).
+
+The amounts of a cart item are calculated once per request
+==========================================================
+
+``CartItem.get_unit_amounts`` and ``get_line_amounts``, and so every price of a cart item and the totals of the cart,
+are calculated once per request for each stored state of the item (its amount and modification date) and kept on the
+request (``request._lfs_cart_item_amounts``). The cart, its totals, the checkout and the order ask for them many
+times, and each calculation asks the price calculator, the tax rate and the selected options.
+
+The cache only notices a change of the item itself. Code that changes anything else the amounts depend on within a
+request, such as the customer's country or tax, the price or tax of a product or the price of an option, and then
+asks the same cart item again gets the amounts calculated first; the customer's tax rate is kept per request the
+same way. Delete ``request._lfs_cart_item_amounts`` after such a change, or calculate in the next request.
 
 Code that sends an amount to a payment provider should send the amount of the order or the cart as it is (for
 example ``round_money(order.price)``), not recalculate it from the lines.

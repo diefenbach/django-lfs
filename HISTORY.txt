@@ -32,6 +32,21 @@ Changed
   quantity as 2, not 2.0.
 * The numbers of a configurable product's price formula count as written (``1.15 * 0.1`` is 0.115).
 * The cart calculates the prices of each item once per request instead of for every amount it shows.
+* ``Product.get_clean_quantity_value`` returns a ``Decimal`` with six decimal places instead of a float or int, and
+  reads every digit typed.
+* The structured data of the product page (JSON-LD) shows the gross price for products whose prices are net, as Google
+  Merchant expects the price the customer pays; before, it showed the net price.
+* The voucher value and the minimum cart price of new vouchers take at most two decimal places; prices of variants
+  and options entered in the management are rounded half up to cents (12.345 is stored as 12.35, not 12.34).
+* The demo orders of ``lfs_seed`` are rounded like orders of the shop, so their totals match their lines.
+
+Fixed
+
+* Adding a product to the cart, changing a quantity in the cart and the packing calculation no longer fail for a
+  quantity of 1e300 (or nan and inf in the packing calculation); like other input that is no number it counts as 1.
+* Saving accessories refuses quantities that round to 0 or are too large for the field instead of storing them.
+* The Variants tab stores a price that is no number or too large as 0, and the Data tab of a property refuses such an
+  option price, instead of failing.
 
 1.19.5 (unreleased)
 ===================
