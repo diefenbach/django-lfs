@@ -6,7 +6,8 @@
 Categories
 ==========
 
-The page "Catalog" > "Categories" manages the categories of the shop.
+Categories sort the products of the shop, for example "Tables" and "Chairs" under "Furniture". Customers find the
+products through them. Categories are added and changed under "Catalog" > "Categories".
 
 On the left is the tree of all categories. On the right is the selected category with its tabs.
 
@@ -115,8 +116,12 @@ View tab
    :alt: The View tab of a category
 
 Category template
-    Decides whether the category page displays the products of the category ("Category with products") or its
-    subcategories ("Category with subcategories"). A theme can provide more templates.
+    Decides what the category page displays:
+
+    * "Category with products": the products of the category
+    * "Category with subcategories": its subcategories
+
+    A theme can provide more templates.
 
 Show all products
     If checked, the category page also displays the products of all subcategories. Otherwise it displays only the

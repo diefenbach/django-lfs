@@ -6,9 +6,19 @@
 Products Overview
 =================
 
-The page "Catalog" > "Product overview" is a table of all products, the newest first, with "Image", "Name", "SKU",
-"Product type", "Categories", "Price", "Stock" and "Status". Variants are not listed. They are on the :ref:`Variants tab
-<products_management_variants>` of their product.
+The product overview shows all products of the shop in one table, to find and compare them quickly. It is under
+"Catalog" > "Product overview". The newest products come first. The table has these columns:
+
+* "Image"
+* "Name"
+* "SKU"
+* "Product type"
+* "Categories"
+* "Price"
+* "Stock"
+* "Status"
+
+Variants are not listed. They are on the :ref:`Variants tab <products_management_variants>` of their product.
 
 .. image:: /images/manage_products_overview.png
    :alt: The products overview with the filter on the left
@@ -18,14 +28,14 @@ Filter
 
 The filter on the left shows only the products that match all its fields:
 
-Name ("Filter by name...")
-    Products whose name or short description contains the entered text.
+Name
+    The field "Filter by name...". Products whose name or short description contains the entered text.
 
 SKU
     Products whose SKU contains the entered text.
 
 Product type
-    "Standard", "Product with variants" or "Configurable product".
+    One of "Standard", "Product with variants" and "Configurable product".
 
 Price calculator
     Products with the selected price calculator. For the shop's default price calculator, this includes the products
@@ -58,9 +68,8 @@ Click "Apply" to filter and "Reset" to show all products again. A select set to 
 Actions
 =======
 
-Click a row or the eye ("Edit product") to open the product in the :ref:`product management
-<products_management>`. A product is deleted there. The arrow out of a box ("View in shop") opens the product in the
-shop, in a new tab. Click a column heading to sort by it (see :doc:`/user/management/lists`).
+Click a row or the eye "Edit product" to open the product in the :ref:`product management <products_management>`. A
+product is deleted there. The arrow out of a box, "View in shop", opens the product in the shop, in a new tab. Click a column heading to sort by it (see :doc:`/user/management/lists`).
 
 The number above the table counts all products the filter finds. The table shows 50 products at first and loads more
 on scrolling down.
