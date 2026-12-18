@@ -6,9 +6,12 @@
 Cookie consent
 ==============
 
-LFS asks visitors for their consent to analytics and advertising cookies. It uses a banner and a settings dialog
-(``lfs.cookie_consent``, part of ``LFS_APPS``). The choice is stored in the cookie ``cookie-consent``. Scripts learn
-it from the browser event ``lfs:consent-changed``. The banner loads no tracking itself.
+The cookie banner asks visitors whether the shop may use analytics and advertising cookies. It consists of a banner
+and a settings dialog (``lfs.cookie_consent``, part of ``LFS_APPS``).
+
+* The choice is stored in the cookie ``cookie-consent``.
+* Scripts learn it from the browser event ``lfs:consent-changed``.
+* The banner loads no tracking itself.
 
 When the banner is shown
 ========================
@@ -84,8 +87,13 @@ Field           Type     Meaning
 ``timestamp``   number   When the choice was made, in milliseconds (``Date.now()``)
 =============== ======== ==========================================================
 
-Some scripts may start after the page has loaded: ``async`` scripts, scripts injected by a tag manager or loaded with
-htmx. They miss the event of the page load. Such a script reads ``window.lfsConsent`` first and then listens for
+Some scripts may start after the page has loaded:
+
+* ``async`` scripts,
+* scripts injected by a tag manager,
+* scripts loaded with htmx.
+
+They miss the event of the page load. Such a script reads ``window.lfsConsent`` first and then listens for
 changes. Both happen in the same step, so no change is lost:
 
 .. code-block:: javascript

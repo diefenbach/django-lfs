@@ -2,6 +2,12 @@
 API
 ===
 
+The API is the code a project or add-on builds on to extend LFS:
+
+* plug-ins: own criteria, order number generators, payment processors and price calculators,
+* the figures of the shop, such as revenue and stock,
+* the building blocks of the management interface.
+
 Plug-ins
 ========
 

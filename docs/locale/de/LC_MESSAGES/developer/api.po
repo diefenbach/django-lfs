@@ -21,6 +21,22 @@ msgstr ""
 msgid "API"
 msgstr "API"
 
+msgid "The API is the code a project or add-on builds on to extend LFS:"
+msgstr "Auf der API baut ein Projekt oder Add-on auf, um LFS zu erweitern:"
+
+msgid ""
+"plug-ins: own criteria, order number generators, payment processors and "
+"price calculators,"
+msgstr ""
+"Plug-ins: eigene Kriterien, Bestellnummern-Generatoren, "
+"Zahlungsprozessoren und Preiskalkulatoren,"
+
+msgid "the figures of the shop, such as revenue and stock,"
+msgstr "die Kennzahlen des Shops, etwa Umsatz und Lagerbestand,"
+
+msgid "the building blocks of the management interface."
+msgstr "die Bausteine der Verwaltung."
+
 msgid "Plug-ins"
 msgstr "Plug-ins"
 
@@ -748,7 +764,7 @@ msgstr ""
 "alle zurück. Jedes ist ``{\"product_id\", \"name\", \"stock\"}``. Sie sind"
 " nach Bestand sortiert, der geringste zuerst, dann nach Name und in der "
 "Reihenfolge der Varianten. Eine Variante wird mit ihren Optionen benannt "
-"(``Shirt – Size M``)."
+"(``Shirt – Größe M``)."
 
 #, python-brace-format
 msgid ""
@@ -1262,9 +1278,9 @@ msgid ""
 "(``manage/snippets/image_field.html``)."
 msgstr ""
 "Es gibt keine zweispaltigen Formulare. Eine Variante zeigt den Wert ihres "
-"Basisprodukts unter ihrem Feld (``manage/snippets/inherited_value.html``). Das "
-"aktuelle Bild einer Kategorie oder eines Herstellers steht über seinem "
-"Upload-Feld (``manage/snippets/image_field.html``)."
+"Basisprodukts unter ihrem Feld (``manage/snippets/inherited_value.html``)."
+" Das aktuelle Bild einer Kategorie oder eines Herstellers steht über "
+"seinem Upload-Feld (``manage/snippets/image_field.html``)."
 
 msgid ""
 "Data tables, lists, pickers and grids take the full width of the content. "

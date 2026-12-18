@@ -6,9 +6,9 @@
 Signals
 =======
 
-LFS defines its own signals in ``lfs.core.signals``. A project or add-on connects a receiver to them to react to
-what happens in the shop. For instance, it sends a mail when an order is paid, or clears its own caches when a
-product changes.
+Signals let a project or add-on react to what happens in the shop. For instance, it sends a mail when an order is
+paid, or clears its own caches when a product changes. LFS defines its signals in ``lfs.core.signals``. A receiver
+connects to them.
 
 Each signal below comes with the moment LFS sends it, its sender and its keyword arguments.
 

@@ -22,11 +22,22 @@ msgid "Management commands"
 msgstr "Management-Befehle"
 
 msgid ""
-"LFS provides these management commands. Run them with ``python manage.py "
-"<command>``."
+"Management commands do the work of a shop that runs outside the browser:"
 msgstr ""
-"LFS bringt diese Management-Befehle mit. Man ruft sie mit ``python "
-"manage.py <command>`` auf."
+"Management-Befehle erledigen die Arbeiten eines Shops, die außerhalb des "
+"Browsers laufen:"
+
+msgid "setting up a shop,"
+msgstr "einen Shop einrichten,"
+
+msgid "sending rating mails,"
+msgstr "Bewertungsmails senden,"
+
+msgid "cleaning up the database."
+msgstr "die Datenbank aufräumen."
+
+msgid "Run them with ``python manage.py <command>``."
+msgstr "Man ruft sie mit ``python manage.py <command>`` auf."
 
 msgid "Setup"
 msgstr "Einrichtung"
@@ -365,15 +376,27 @@ msgstr "cleanup_orphaned_criteria"
 
 msgid ""
 "Not run by ``lfs_cleanup``. Deletes the criteria whose owner has been "
-"deleted. Before LFS 1.19.0, these deletions left their criteria behind: a "
-"shipping or payment method, one of their prices, a discount or a customer "
-"tax. Now the criteria are deleted with their owner."
+"deleted. Before LFS 1.19.0, deleting one of these owners left its criteria"
+" behind:"
 msgstr ""
 "Wird von ``lfs_cleanup`` nicht ausgeführt. Löscht die Kriterien, deren "
-"Besitzer gelöscht wurde. Vor LFS 1.19.0 blieben beim Löschen folgender "
-"Objekte deren Kriterien zurück: einer Versand- oder Zahlungsart, eines "
-"ihrer Preise, eines Rabatts oder einer Kundensteuer. Heute werden die "
-"Kriterien mit ihrem Besitzer gelöscht."
+"Besitzer gelöscht wurde. Vor LFS 1.19.0 blieben beim Löschen eines dieser "
+"Besitzer seine Kriterien zurück:"
+
+msgid "a shipping or payment method,"
+msgstr "eine Versand- oder Zahlungsart,"
+
+msgid "one of their prices,"
+msgstr "einer ihrer Preise,"
+
+msgid "a discount,"
+msgstr "ein Rabatt,"
+
+msgid "a customer tax."
+msgstr "eine Kundensteuer."
+
+msgid "Now the criteria are deleted with their owner."
+msgstr "Heute werden die Kriterien mit ihrem Besitzer gelöscht."
 
 msgid ""
 "Criteria of living owners are left alone. So are the criteria of a model "

@@ -6,7 +6,13 @@
 Management commands
 ===================
 
-LFS provides these management commands. Run them with ``python manage.py <command>``.
+Management commands do the work of a shop that runs outside the browser:
+
+* setting up a shop,
+* sending rating mails,
+* cleaning up the database.
+
+Run them with ``python manage.py <command>``.
 
 Setup
 =====
@@ -143,9 +149,15 @@ clean_file_titles
         $ python manage.py clean_file_titles
 
 cleanup_orphaned_criteria
-    Not run by ``lfs_cleanup``. Deletes the criteria whose owner has been deleted. Before LFS 1.19.0, these deletions
-    left their criteria behind: a shipping or payment method, one of their prices, a discount or a customer tax. Now
-    the criteria are deleted with their owner.
+    Not run by ``lfs_cleanup``. Deletes the criteria whose owner has been deleted. Before LFS 1.19.0, deleting one of
+    these owners left its criteria behind:
+
+    * a shipping or payment method,
+    * one of their prices,
+    * a discount,
+    * a customer tax.
+
+    Now the criteria are deleted with their owner.
 
     Criteria of living owners are left alone. So are the criteria of a model that is not installed, e.g. of an add-on
     removed from ``INSTALLED_APPS``: their owners cannot be checked.
