@@ -24,6 +24,12 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when you upgrade is in :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
+msgid "1.19.5 (unreleased)"
+msgstr "1.19.5 (unveröffentlicht)"
+
+msgid "On the product cards of the start page, the categories and the search results, the base price and the packing price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them."
+msgstr "Auf den Produktkarten der Startseite, der Kategorien und der Suchergebnisse stehen Grundpreis und Preis der Verpackungseinheit näher unter dem Preis, und der MwSt.-Hinweis (``*inkl. MwSt. zzgl. Versand``) hat etwas mehr Abstand darüber."
+
 msgid "1.19.4 (2026-12-17)"
 msgstr "1.19.4 (2026-12-17)"
 
