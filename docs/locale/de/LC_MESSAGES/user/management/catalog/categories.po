@@ -347,7 +347,7 @@ msgstr ""
 "Kategorie; dieser Bereich ist als Ablageziel markiert. Sie landen oben, "
 "markiert mit „Neu“. Auch Varianten lassen sich einer Kategorie zuordnen. "
 "Sie folgen eingerückt unter ihrem Basisprodukt und zeigen ihre Optionen, "
-"z. B. ``Colour: Red``."
+"z. B. ``Farbe: rot``."
 
 msgid "Remove products"
 msgstr "Produkte entfernen"

@@ -261,7 +261,7 @@ msgstr ""
 "Rabatts; dieser Bereich ist als Ablageziel markiert. Sie landen oben, "
 "markiert mit „Neu“. Auch Varianten lassen sich hinzufügen. Sie folgen "
 "eingerückt unter ihrem Basisprodukt und zeigen ihre Optionen, z. B. "
-"``Colour: Red``."
+"``Farbe: rot``."
 
 msgid "Remove products"
 msgstr "Produkte entfernen"
