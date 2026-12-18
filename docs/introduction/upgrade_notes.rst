@@ -4,8 +4,8 @@
 Upgrade notes
 =============
 
-This page lists what to know and to do when upgrading LFS to a newer version. Each version first describes what
-changes for shop owners and shop managers. A paragraph **For themes and add-ons** follows for templates, code,
+When upgrading LFS to a newer version, note the following. Each version first lists what changes for shop owners and
+shop managers. A paragraph **For themes and add-ons** follows for templates, code,
 settings and tests. The full list of changes is in the :doc:`release_notes`.
 
 Upgrading from 1.20.0 to 1.20.1

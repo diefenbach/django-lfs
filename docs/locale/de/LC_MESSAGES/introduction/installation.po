@@ -70,7 +70,7 @@ msgid "To add a value of the project's own, extend the constant instead of chang
 msgstr "Einen eigenen Wert ergänzt man, indem man die Konstante erweitert, statt sie zu ändern, zum Beispiel ``\"context_processors\": [*LFS_CONTEXT_PROCESSORS, \"myshop.context_processors.extra\"]``."
 
 msgid "LFS has defaults for its own settings (price calculators, units, criteria, ...). Set only those that should differ, for example ``LFS_CURRENCY = \"EUR\"``. :ref:`settings_reviews` describes the review settings, :doc:`/developer/settings` all others."
-msgstr "LFS hat Standardwerte für seine eigenen Einstellungen (Preiskalkulatoren, Einheiten, Kriterien, ...). Man setzt nur die, die abweichen sollen, zum Beispiel ``LFS_CURRENCY = \"EUR\"``. Die Einstellungen für Bewertungen beschreibt :ref:`settings_reviews`, alle anderen :doc:`/developer/settings`."
+msgstr "LFS hat Standardwerte für seine eigenen Einstellungen (Preiskalkulatoren, Einheiten, Kriterien, ...). Man setzt nur die, die abweichen sollen, zum Beispiel ``LFS_CURRENCY = \"EUR\"``. Die Einstellungen für Bewertungen stehen unter :ref:`settings_reviews`, alle anderen unter :doc:`/developer/settings`."
 
 msgid "Replace ``myshop/urls.py`` with the URLs of the shop, the management interface (``manage/``), the reviews and Django's admin::"
 msgstr "``myshop/urls.py`` durch die URLs des Shops, der Verwaltung (``manage/``), der Bewertungen und von Djangos Admin ersetzen::"
@@ -217,4 +217,4 @@ msgid "What's next?"
 msgstr "Wie geht es weiter?"
 
 msgid "Continue with :doc:`getting_started`. To upgrade an existing shop, read the :doc:`upgrade_notes` first. If something does not work, see :doc:`/misc/trouble_shooting`."
-msgstr "Weiter geht es mit den :doc:`ersten Schritten <getting_started>`. Wer einen bestehenden Shop aktualisiert, liest zuerst die :doc:`upgrade_notes`. Wenn etwas nicht funktioniert, hilft :doc:`/misc/trouble_shooting`."
+msgstr "Weiter geht es mit den :doc:`ersten Schritten <getting_started>`. Wer einen bestehenden Shop aktualisiert, liest zuerst die :doc:`Upgrade-Hinweise <upgrade_notes>`. Wenn etwas nicht funktioniert, hilft die :doc:`Fehlerbehebung </misc/trouble_shooting>`."

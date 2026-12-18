@@ -4,8 +4,7 @@
 Production
 ==========
 
-This page describes how to run a shop with LFS on a server and how to update it. It starts from the project of
-:doc:`installation`. Read every secret and everything that differs between the development computer and the server
+To run a shop with LFS on a server and to update it, start from the project of :doc:`installation`. Read every secret and everything that differs between the development computer and the server
 from environment variables (``os.environ``). Then the same code runs in both places, and no key ends up in the
 repository.
 

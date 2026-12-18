@@ -4,8 +4,8 @@
 Getting Started
 ===============
 
-This page describes the first steps after the installation (see :doc:`/introduction/installation`). It leads from an
-empty shop to a first product that customers can buy.
+After the installation (see :doc:`/introduction/installation`), these steps lead from an empty shop to a first product
+that customers can buy.
 
 ``lfs_init`` has already created the shop with:
 
