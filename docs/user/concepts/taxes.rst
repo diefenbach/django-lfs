@@ -6,12 +6,9 @@
 Taxes
 =====
 
-This section describes how LFS calculates taxes.
-
 .. Note::
 
-      If taxes do not differ between customers, the rest of this section can
-      safely be ignored.
+      If taxes do not differ between customers, nothing here needs attention.
 
 Overview
 ========

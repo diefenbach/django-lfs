@@ -6,8 +6,6 @@
 Page
 ====
 
-This section describes the pages of LFS.
-
 Overview
 ========
 

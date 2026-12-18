@@ -6,8 +6,6 @@
 Properties
 ==========
 
-This section describes the concepts of properties.
-
 Overview
 ========
 

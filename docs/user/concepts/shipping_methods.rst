@@ -6,8 +6,6 @@
 Shipping Methods
 ================
 
-This section describes the concept of shipping methods.
-
 Overview
 ========
 

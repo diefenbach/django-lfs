@@ -6,15 +6,13 @@
 Products
 ========
 
-This section describes the different product types of LFS.
-
 Overview
 ========
 
 Products are the most essential content object of LFS. They are the goods the
 shop sells to customers. A product manages a lot of data that matters for an
-online shop. The :doc:`product management interface reference
-</user/management/catalog/products>` describes all data fields in detail.
+online shop. All data fields in detail: see the :doc:`product management
+interface reference </user/management/catalog/products>`.
 
 .. _product_types_label:
 
@@ -44,8 +42,6 @@ based on it. It handles a lot of information, for example:
     * SEO Data
     * :ref:`Portlets <portlets_concepts>`
     * :ref:`Properties <properties_concepts>`
-
-The rest of this documentation describes each of them in more detail.
 
 .. index:: single: Product; Configurable
 

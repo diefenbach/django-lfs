@@ -6,8 +6,6 @@
 Delivery Times
 ==============
 
-This section describes the concepts of delivery times.
-
 Overview
 ========
 

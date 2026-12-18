@@ -6,8 +6,6 @@
 Actions
 =======
 
-This section describes the concepts of actions.
-
 Overview
 ========
 

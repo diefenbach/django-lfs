@@ -6,7 +6,7 @@
 How To Manage Payment Methods
 =============================
 
-This how-to sets up cash on delivery: only for customers in Germany, and with a
+Set up cash on delivery: only for customers in Germany, and with a
 fee of 3.50.
 
 Edit the payment method

@@ -6,8 +6,6 @@
 Local Properties
 ================
 
-This section describes the concept of local properties.
-
 Overview
 ========
 

@@ -6,8 +6,6 @@
 Static Blocks
 =============
 
-This section describes the concept of static blocks.
-
 Overview
 ========
 

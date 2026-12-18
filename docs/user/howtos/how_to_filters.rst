@@ -4,7 +4,7 @@
 How To Add Product Filters
 ==========================
 
-This how-to lets customers filter the kitchen textiles by colour. In the end,
+Let customers filter the kitchen textiles by colour. In the end,
 the category page shows a filter with the price range and the colours. Each
 colour shows the number of its products.
 

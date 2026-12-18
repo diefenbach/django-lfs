@@ -4,7 +4,7 @@
 How To Setup PayPal
 ===================
 
-This how-to connects the shop to PayPal with the add-on lfs-paypal (2.x). The
+Connect the shop to PayPal with the add-on lfs-paypal (2.x). The
 customer pays on PayPal's page and comes back to the shop. The shop then creates
 the order.
 

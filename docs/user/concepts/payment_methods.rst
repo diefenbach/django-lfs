@@ -6,8 +6,6 @@
 Payment Methods
 ===============
 
-This section describes the concept of payment methods.
-
 Overview
 ========
 

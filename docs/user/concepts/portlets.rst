@@ -6,9 +6,6 @@
 Portlets
 ========
 
-This section describes the concept of portlets in general and the default
-portlets in detail.
-
 Overview
 ========
 
@@ -123,7 +120,7 @@ Remove a portlet
 Default Portlets
 ================
 
-This section describes all default portlets of LFS with their settings.
+LFS ships with the following default portlets.
 
 .. index:: Average Rating Portlet
    single: Portlet; Average Rating

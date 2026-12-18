@@ -6,8 +6,6 @@
 Manufacturers
 =============
 
-This section describes the concepts of manufacturers.
-
 Overview
 ========
 
@@ -21,8 +19,8 @@ One page lists all manufacturers of the shop. To show it in the shop, add an
 :doc:`action <actions>` that points to the URL **/manufacturers**. From this
 page, customers can open a manufacturer and see all of its products.
 
-The :doc:`Manufacturers Management Interface </user/management/shop/manufacturers>`
-describes which information a manufacturer provides.
+The information a manufacturer provides: see the :doc:`Manufacturers Management
+Interface </user/management/shop/manufacturers>`.
 
 See Also
 ========

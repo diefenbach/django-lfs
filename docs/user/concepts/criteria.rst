@@ -6,8 +6,6 @@
 Criteria
 ========
 
-This section describes the concepts of criteria.
-
 Overview
 ========
 
@@ -16,7 +14,7 @@ display information based on the current situation. Examples are the products
 in the cart or the country the products are delivered to.
 
 A criterion has a value and an operator. Both decide whether the criterion is
-true or false. The section "Criteria" below describes this in more detail.
+true or false. Details follow under "Criteria" below.
 
 Criteria are used within:
 
@@ -36,7 +34,7 @@ true.
 Criteria
 ========
 
-This section describes the types of criteria and their operators.
+LFS has the following types of criteria.
 
 Cart Price
 ----------

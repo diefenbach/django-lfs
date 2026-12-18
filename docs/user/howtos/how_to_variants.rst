@@ -4,7 +4,7 @@
 How To Add a Product with Variants
 ==================================
 
-This how-to adds a linen napkin in three colours: one product with three
+Add a linen napkin in three colours: one product with three
 variants. The customer selects a colour.
 
 Add the product

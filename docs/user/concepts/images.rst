@@ -6,8 +6,6 @@
 Images
 ======
 
-This section describes the concepts of images.
-
 .. _images_concepts_global_images:
 
 Overview

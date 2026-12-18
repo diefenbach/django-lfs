@@ -6,8 +6,6 @@
 Marketing
 =========
 
-This section describes the marketing features of LFS.
-
 .. _marketing_concepts_accessories:
 
 Accessories
@@ -53,8 +51,8 @@ discount applies only if at least one of them is in the cart:
 * a percentage discount takes its share of the price of these cart items.
 
 The customer sees the discount with its name as an item of the cart and of the
-order. :ref:`marketing_concepts_sums_up` describes how several discounts and a
-voucher add up.
+order. How several discounts and a voucher add up: see
+:ref:`marketing_concepts_sums_up`.
 
 .. _marketing_concepts_featured_products:
 

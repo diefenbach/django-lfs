@@ -6,8 +6,6 @@
 Categories
 ==========
 
-This section describes the concepts of categories.
-
 Overview
 ========
 
@@ -77,8 +75,8 @@ Within both groups, deliverable products come before products that are not
 deliverable. Otherwise the shop's default sorting applies. "Relevance" in the
 sorting of the search page returns to this order.
 
-The :doc:`Category Management Interface </user/management/catalog/categories>`
-describes the information of a category in more detail.
+Details on the information of a category: see the :doc:`Category Management
+Interface </user/management/catalog/categories>`.
 
 See Also
 ========

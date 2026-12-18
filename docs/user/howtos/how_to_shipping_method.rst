@@ -6,8 +6,7 @@
 How To Manage Shipping Methods
 ==============================
 
-This how-to adds a shipping method, restricts it with criteria and gives it a
-second price. Parcels up to 30 kg cost 4.90. From a cart price of 50, shipping
+Add a shipping method, restrict it with criteria and give it a second price. Parcels up to 30 kg cost 4.90. From a cart price of 50, shipping
 is free.
 
 Add the shipping method

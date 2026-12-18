@@ -6,8 +6,6 @@
 Reviews
 =======
 
-This section describes the reviews of LFS.
-
 Overview
 ========
 

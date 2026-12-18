@@ -4,7 +4,7 @@
 How To Add a Configurable Product
 =================================
 
-This how-to adds a linen cushion that customers order in three sizes. The bigger
+Add a linen cushion that customers order in three sizes. The bigger
 sizes cost more.
 
 Unlike a product with variants, a configurable product is one product. The
