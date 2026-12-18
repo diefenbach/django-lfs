@@ -9,15 +9,18 @@ Categories
 Overview
 ========
 
-Categories structure the :doc:`products <products>` of the shop.
+Categories sort the :doc:`products <products>` of the shop into groups, for
+example "Garden furniture" with the subcategories "Tables" and "Chairs".
 
 A category has one parent category or none. This builds the category tree,
 which is the main navigation of the shop. A category without a parent category
 is a top-level category.
 
-A category can have any number of products and subcategories. The selected
-template decides which of them are displayed ("Category with products" or
-"Category with subcategories").
+A category can have any number of products and subcategories. The template
+decides which of them the category page shows:
+
+* "Category with products"
+* "Category with subcategories"
 
 A category can have several :doc:`portlets <portlets>`. By default, it inherits
 the portlets of its parent category. Top-level categories inherit them from the

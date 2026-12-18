@@ -9,10 +9,10 @@ Properties
 Overview
 ========
 
-Properties add custom data fields to products, for example ``Color``, ``Size``
-or ``Weight``. A property is created once in the :ref:`Properties management
-interface <properties_management>`. Any number of products can use it. Its
-value is entered per product.
+Properties describe products with data fields of their own, for example
+``Color``, ``Size`` or ``Weight``. A property is created once in the
+:ref:`Properties management interface <properties_management>`. Any number of
+products can use it. Its value is entered per product.
 
 Depending on its setup, a property serves one or more of these purposes:
 

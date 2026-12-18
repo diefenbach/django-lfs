@@ -9,17 +9,17 @@ Local Properties
 Overview
 ========
 
-A local property belongs to a single :ref:`product with variants
-<products_concepts_product_with_variants>`. It is used only to create the
-variants of this product. It suits a choice that only this product has, for
-example the motifs of one poster. As a :doc:`global property
-</user/concepts/properties>`, such a choice would only clutter the list.
+A local property is a choice that only one :ref:`product with variants
+<products_concepts_product_with_variants>` has, for example the motifs of one
+poster. LFS creates the variants of this product from it. As a :doc:`global
+property </user/concepts/properties>`, such a choice would only clutter the
+list.
 
 Create a local property on the :ref:`"Variants" tab
 <products_management_variants>` of the product:
 
-#. Enter its name and click "Add property".
-#. Add its options with "Add option", separated by commas.
+#. Enter its name under "New property name" and click "Add property".
+#. Enter its options, separated by commas, and click "Add option".
 #. Click "Save".
 
 LFS then creates the variants from its options. It uses the options alone or

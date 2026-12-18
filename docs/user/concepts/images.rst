@@ -11,24 +11,28 @@ Images
 Overview
 ========
 
-LFS has two kinds of images: product images and global images.
+Images show products and illustrate texts. LFS has two kinds of images:
+
+* product images
+* global images
 
 Product images
 ==============
 
-Product images belong to a single product. They are managed in the
-:ref:`"Images" tab <products_management_images>` of the product. The product's
-detail view shows them automatically. The category overview shows the first
-image.
+Product images belong to a single product. They are managed on the
+:ref:`"Images" tab <products_management_images>` of the product.
+
+* The product page shows all of them automatically.
+* The category page shows the first one.
 
 Global images
 ==============
 
-Global images are managed in a :doc:`central place
-</user/management/shop/images>`. They can be embedded in any :term:`WYSIWYG`
-text field within LFS, for example in a :doc:`page </user/concepts/pages>`.
+Global images are stored in a :doc:`central place
+</user/management/shop/images>`. Any :term:`WYSIWYG` text field in LFS can show
+them, for example the text of a :doc:`page </user/concepts/pages>`.
 
-To embed one, click the image button of the :term:`WYSIWYG` editor. Select the
+To insert one, click the image button of the :term:`WYSIWYG` editor. Select the
 image in the dialog and click "Insert" (see :ref:`global_images_management_insert`).
 
 
