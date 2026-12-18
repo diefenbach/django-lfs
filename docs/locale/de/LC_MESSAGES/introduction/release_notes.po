@@ -24,6 +24,12 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when you upgrade is in :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
+msgid "1.20.1 (unreleased)"
+msgstr "1.20.1 (unveröffentlicht)"
+
+msgid "Headings (h1-h3) no longer have a negative letter-spacing, as in the Höhne shops."
+msgstr "Überschriften (h1-h3) haben keinen negativen Buchstabenabstand mehr, wie in den Höhne-Shops."
+
 msgid "1.20.0 (2026-12-18)"
 msgstr "1.20.0 (2026-12-18)"
 

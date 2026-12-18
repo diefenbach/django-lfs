@@ -1,6 +1,13 @@
 HISTORY
 =======
 
+1.20.1 (unreleased)
+===================
+
+Changed
+
+* Headings (h1-h3) no longer have a negative letter-spacing, as in the Höhne shops.
+
 1.20.0 (2026-12-18)
 ===================
 
