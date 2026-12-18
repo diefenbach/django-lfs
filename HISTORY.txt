@@ -1,6 +1,15 @@
 HISTORY
 =======
 
+1.20.1 (unreleased)
+===================
+
+Changed
+
+* The theme's header is spaced like the Höhne shop themes: the shop name pushes the search field and the icons to the
+  right, the icons sit 1rem after the search button on wide screens, and below the desktop menu the menu button and
+  the search field are 0.75rem apart.
+
 1.20.0 (2026-12-18)
 ===================
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:38+0100\n"
+"POT-Creation-Date: 2026-12-18 17:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -24,11 +24,23 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when you upgrade is in :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
+msgid "1.20.1 (unreleased)"
+msgstr "1.20.1 (unveröffentlicht)"
+
+msgid "Changed"
+msgstr "Geändert"
+
+msgid "The theme's header is spaced like the Höhne shop themes: the shop name pushes the search field and the icons to the right, the icons sit 1rem after the search button on wide screens, and below the desktop menu the menu button and the search field are 0.75rem apart."
+msgstr "Der Kopfbereich des Themes hat die Abstände der Höhne-Shop-Themes: der Shopname schiebt das Suchfeld und die Symbole nach rechts, auf breiten Bildschirmen stehen die Symbole 1rem hinter dem Such-Button, und unterhalb des Desktop-Menüs liegen Menü-Button und Suchfeld 0,75rem auseinander."
+
 msgid "1.20.0 (2026-12-18)"
 msgstr "1.20.0 (2026-12-18)"
 
 msgid "Added"
 msgstr "Hinzugefügt"
+
+msgid "The thank-you page shows the customer's message to the shop (\"Your message to us\") below the addresses, when the customer wrote one."
+msgstr "Die Dankeseite zeigt die Nachricht des Kunden an den Shop (\"Ihre Nachricht an uns\") unter den Adressen, wenn der Kunde eine geschrieben hat."
 
 msgid "``lfs.order.figures.get_sales_summary()`` returns the revenue, tax, number of orders and average order value of a period and of the same period a year earlier in one query; the dashboard's revenue tiles use it."
 msgstr "``lfs.order.figures.get_sales_summary()`` gibt Umsatz, Steuer, Anzahl der Bestellungen und durchschnittlichen Bestellwert eines Zeitraums und desselben Zeitraums ein Jahr zuvor mit einer Abfrage zurück; die Umsatzkacheln des Dashboards nutzen sie."
@@ -39,26 +51,8 @@ msgstr "``lfs.catalog.product_filters.filter_products()`` filtert Produkte wie d
 msgid "``lfs.catalog.guest_prices.get_guest_prices()`` returns the gross prices of a product as a guest in the shop's default country sees them, for code that runs without a request of the shop."
 msgstr "``lfs.catalog.guest_prices.get_guest_prices()`` gibt die Bruttopreise eines Produkts zurück, wie ein Gast im Standardland des Shops sie sieht, für Code, der ohne Request des Shops läuft."
 
-msgid "Changed"
-msgstr "Geändert"
-
 msgid "On the product cards of the start page, the categories and the search results, the base price and the packing price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them."
 msgstr "Auf den Produktkarten der Startseite, der Kategorien und der Suchergebnisse stehen Grundpreis und Preis der Verpackungseinheit näher unter dem Preis, und der MwSt.-Hinweis (``*inkl. MwSt. zzgl. Versand``) hat etwas mehr Abstand darüber."
-
-msgid "On the start page, the shop text sits closer under the product cards (24 instead of 48 pixels)."
-msgstr "Auf der Startseite steht der Shop-Text näher unter den Produktkarten (24 statt 48 Pixel)."
-
-msgid "The start page gives its product cards no more columns than there are products, so two or three featured products fill the row instead of leaving part of it empty; between a left and a right portlet column it shows at most two cards in a row, as the product lists do."
-msgstr "Die Startseite gibt ihren Produktkarten nicht mehr Spalten, als es Produkte gibt, so füllen zwei oder drei herausgestellte Produkte die Reihe, statt einen Teil davon leer zu lassen; zwischen einer linken und einer rechten Portlet-Spalte zeigt sie höchstens zwei Karten in einer Reihe, wie die Produktlisten."
-
-msgid "On phones and tablets the product page has a gap between the image and the box with the price and the cart button, and the portlets above the content end with a gap before it."
-msgstr "Auf Handys und Tablets hat die Produktseite einen Abstand zwischen dem Bild und dem Kasten mit dem Preis und dem Warenkorb-Button, und die Portlets über dem Inhalt enden mit einem Abstand davor."
-
-msgid "``lfs.order.figures.get_top_products()`` also returns the SKU and the gross revenue of each product, and ``lfs.catalog.stock.get_shelf_warmers()`` takes a ``limit`` (``None`` for all shelf warmers)."
-msgstr "``lfs.order.figures.get_top_products()`` gibt auch die Artikelnummer und den Bruttoumsatz jedes Produkts zurück, und ``lfs.catalog.stock.get_shelf_warmers()`` nimmt ein ``limit`` an (``None`` für alle Ladenhüter)."
-
-msgid "The thank-you page shows the customer's message to the shop (\"Your message to us\") below the addresses, when the customer wrote one."
-msgstr "Die Dankeseite zeigt die Nachricht des Kunden an den Shop (\"Ihre Nachricht an uns\") unter den Adressen, wenn der Kunde eine geschrieben hat."
 
 msgid "In the cart overview of the checkout, discounts show a tag icon in front of their name, like shipping and payment show a truck and a card."
 msgstr "In der Warenkorbübersicht der Kasse zeigen Rabatte ein Preisschild-Symbol vor ihrem Namen, so wie Versand und Zahlung einen Lastwagen und eine Karte zeigen."
@@ -74,6 +68,18 @@ msgstr "Auf der Warenkorbseite und in der Warenkorbübersicht der Kasse zeigt de
 
 msgid "On the check-and-pay page, the applied voucher shows as a chip beside the input: a ticket icon, the code and a quiet remove button that turns red on hover."
 msgstr "Auf der Seite \"Prüfen und bezahlen\" erscheint der eingelöste Gutschein als Chip neben dem Eingabefeld: ein Ticket-Symbol, der Code und ein dezenter Button zum Entfernen, der beim Darüberfahren rot wird."
+
+msgid "On the start page, the shop text sits closer under the product cards (24 instead of 48 pixels)."
+msgstr "Auf der Startseite steht der Shop-Text näher unter den Produktkarten (24 statt 48 Pixel)."
+
+msgid "The start page gives its product cards no more columns than there are products, so two or three featured products fill the row instead of leaving part of it empty; between a left and a right portlet column it shows at most two cards in a row, as the product lists do."
+msgstr "Die Startseite gibt ihren Produktkarten nicht mehr Spalten, als es Produkte gibt, so füllen zwei oder drei herausgestellte Produkte die Reihe, statt einen Teil davon leer zu lassen; zwischen einer linken und einer rechten Portlet-Spalte zeigt sie höchstens zwei Karten in einer Reihe, wie die Produktlisten."
+
+msgid "On phones and tablets the product page has a gap between the image and the box with the price and the cart button, and the portlets above the content end with a gap before it."
+msgstr "Auf Handys und Tablets hat die Produktseite einen Abstand zwischen dem Bild und dem Kasten mit dem Preis und dem Warenkorb-Button, und die Portlets über dem Inhalt enden mit einem Abstand davor."
+
+msgid "``lfs.order.figures.get_top_products()`` also returns the SKU and the gross revenue of each product, and ``lfs.catalog.stock.get_shelf_warmers()`` takes a ``limit`` (``None`` for all shelf warmers)."
+msgstr "``lfs.order.figures.get_top_products()`` gibt auch die Artikelnummer und den Bruttoumsatz jedes Produkts zurück, und ``lfs.catalog.stock.get_shelf_warmers()`` nimmt ein ``limit`` an (``None`` für alle Ladenhüter)."
 
 msgid "1.19.4 (2026-12-17)"
 msgstr "1.19.4 (2026-12-17)"
@@ -2812,3 +2818,4 @@ msgstr "Erste öffentliche Beta-Version"
 
 #~ msgid "1.19.5 (unreleased)"
 #~ msgstr "1.19.5 (unveröffentlicht)"
+
