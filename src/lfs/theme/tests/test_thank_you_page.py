@@ -9,6 +9,7 @@ from django.urls import reverse
 from django.utils import translation
 
 from lfs.addresses.models import Address
+from lfs.catalog.models import Product
 from lfs.order.models import Order, OrderItem
 from lfs.payment.models import PaymentMethod
 from lfs.shipping.models import ShippingMethod
@@ -172,3 +173,23 @@ def test_discounts_carry_a_tag_icon_and_items_without_image_the_image_placeholde
     assert 'class="bi bi-tag"' in item_image(html, "Vorkasserabatt")
     assert 'class="bi bi-image"' in item_image(html, "Rosenstock")
     assert "bi-tag" not in item_image(html, "Rosenstock")
+
+
+def test_an_item_whose_product_was_deleted_keeps_the_image_placeholder(client, order):
+    """Deleting a product empties the item's product, as a discount has none; only the negative price tells them
+    apart."""
+    product = Product.objects.create(name="Gießkanne", slug="giesskanne", price=19.0)
+    OrderItem.objects.create(
+        order=order,
+        product=product,
+        product_name="Gießkanne",
+        product_amount=1,
+        product_price_gross=19.0,
+        price_gross=19.0,
+    )
+    product.delete()
+
+    html = thank_you_page(client, order)
+
+    assert 'class="bi bi-image"' in item_image(html, "Gießkanne")
+    assert "bi-tag" not in item_image(html, "Gießkanne")
