@@ -36,9 +36,6 @@ msgstr "Die Startseite gibt ihren Produktkarten nicht mehr Spalten, als es Produ
 msgid "On phones and tablets the product page has a gap between the image and the box with the price and the cart button, and the portlets above the content end with a gap before it."
 msgstr "Auf Handys und Tablets hat die Produktseite einen Abstand zwischen dem Bild und dem Kasten mit dem Preis und dem Warenkorb-Button, und die Portlets über dem Inhalt enden mit einem Abstand davor."
 
-msgid "The start page leaves 24px instead of 48px between the product cards and the shop text, the theme's usual gap."
-msgstr "Die Startseite lässt zwischen den Produktkarten und dem Shop-Text 24px statt 48px Abstand, den üblichen Abstand des Themes."
-
 msgid "1.19.4 (2026-12-17)"
 msgstr "1.19.4 (2026-12-17)"
 

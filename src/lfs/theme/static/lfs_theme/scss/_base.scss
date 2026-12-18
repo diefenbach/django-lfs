@@ -278,11 +278,6 @@ li > p:last-child {
   }
 }
 
-// Start page: 24px between the product cards and the shop text, the theme's base gap (as #content's padding-top).
-.shop-text {
-  margin-top: 24px;
-}
-
 // One look for checkboxes and radios everywhere (checkout, filter, accessories): 20 px, a border of 4.5:1 instead of
 // Bootstrap's light grey (1.3:1), Bootstrap's green when checked.
 .form-check-input {
