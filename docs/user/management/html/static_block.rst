@@ -6,8 +6,9 @@
 Static Blocks
 =============
 
-The page "Content" > "Static blocks" manages the :term:`static blocks <Static Block>`. These are pieces of HTML that can
-be shown on the start page, on categories and on products.
+:term:`Static blocks <Static Block>` are pieces of HTML that appear in several places of the shop, for example a
+note on shipping above the products of a category. They can be shown on the start page, on categories and on
+products. They are added and changed under "Content" > "Static blocks".
 
 On the left are all static blocks, searchable by name. On the right is the selected static block with its tabs.
 

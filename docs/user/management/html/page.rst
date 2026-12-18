@@ -6,8 +6,8 @@
 Pages
 =====
 
-The page "Content" > "Pages" manages the pages of the shop, for example the imprint, the terms and conditions, or about
-us.
+Pages hold the texts of the shop that are not about products, for example the imprint, the terms and conditions or
+"About us". They are added and changed under "Content" > "Pages".
 
 On the left are all pages, searchable by title. On the right is the selected page with its tabs.
 
