@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 20:38+0100\n"
+"POT-Creation-Date: 2026-12-18 20:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language-Team: German\n"
@@ -126,8 +126,20 @@ msgstr "„Benachrichtigung löschen“ und „Ausgewählte Gutscheine löschen�
 msgid "\"Apply\" instead of \"Search\" in the product filter."
 msgstr "„Anwenden“ statt „Suchen“ im Produktfilter."
 
-msgid "Some other texts changed: \"Reset Filters\" is \"Reset filters\". The colour mode \"System\" is \"Auto\". The label of the products' name filter is \"Filter by name\". The title of adding a subcategory is \"Add subcategory to “…”\"."
-msgstr "Weitere Texte haben sich geändert: Aus „Reset Filters“ wurde „Filter zurücksetzen“. Der Farbmodus „System“ heißt „Automatisch“. Der Namensfilter der Produkte heißt „Nach Name filtern“. Der Titel beim Hinzufügen einer Unterkategorie lautet „Unterkategorie zu „…“ hinzufügen“."
+msgid "Some other texts changed:"
+msgstr "Weitere Texte haben sich geändert:"
+
+msgid "\"Reset Filters\" is \"Reset filters\"."
+msgstr "Aus „Reset Filters“ wurde „Filter zurücksetzen“."
+
+msgid "The colour mode \"System\" is \"Auto\"."
+msgstr "Der Farbmodus „System“ heißt „Automatisch“."
+
+msgid "The label of the products' name filter is \"Filter by name\"."
+msgstr "Der Namensfilter der Produkte heißt „Nach Name filtern“."
+
+msgid "The title of adding a subcategory is \"Add subcategory to “…”\"."
+msgstr "Der Titel beim Hinzufügen einer Unterkategorie lautet „Unterkategorie zu „…“ hinzufügen“."
 
 msgid "A default variant that is inactive is now passed over by the shop. The shop shows the first deliverable active variant instead, as without a default variant. Before, the product page preselected the inactive variant and showed its price, although it could not be put into the cart. The \"Variants\" tab no longer saves an inactive variant as default variant. It warns about one saved before. Choose \"Automatic\" (before \"None (first deliverable variant)\") or an active variant there."
 msgstr "Eine inaktive Standardvariante übergeht der Shop jetzt. Er zeigt stattdessen die erste lieferbare aktive Variante, wie ohne Standardvariante. Bisher wählte die Produktseite die inaktive Variante vor und zeigte ihren Preis, obwohl sie nicht in den Warenkorb gelegt werden konnte. Der Tab „Varianten“ speichert keine inaktive Variante mehr als Standardvariante. Vor einer früher gespeicherten warnt er. Dort wählt man „Automatisch“ (bisher „None (first deliverable variant)“) oder eine aktive Variante."
@@ -138,14 +150,80 @@ msgstr "Neue Produkte starten mit der Kategorievariante „Cheapest prices“. K
 msgid "The global images moved in the menu from \"Catalog\" to \"Content\". They work like a product's images. The trash button of an image marks it, and \"Select all\" marks all. \"Save\" opens the delete dialog, which names the texts that still show the images. The upload is below the list, and the upload tab is gone. Tell the shop managers."
 msgstr "Die globalen Bilder stehen im Menü nicht mehr unter „Katalog“, sondern unter „Inhalt“. Sie funktionieren wie die Bilder eines Produkts. Die Papierkorb-Schaltfläche eines Bildes markiert es, „Alle auswählen“ markiert alle. „Speichern“ öffnet den Löschdialog. Er nennt die Texte, die die Bilder noch zeigen. Das Hochladen steht unter der Liste, der Tab zum Hochladen ist weg. Das sollte man den Shop-Managern sagen."
 
-msgid "Where saving deletes the marked objects, the management now says \"Delete\" and \"Will be deleted\" instead of \"Remove\" and \"Will be removed\". This applies to the files of products and static blocks (their dialog says \"Save and delete\"), portlets, prices of shipping and payment methods, units, property options and criteria (\"Delete criterion\"). \"Remove\" stays where only a link or an assignment goes away. The criteria operators say \"Less than or equal to\" and \"Greater than or equal to\" (German „Kleiner oder gleich“, „Größer oder gleich“, „Gleich“, „Enthält“)."
-msgstr "Wo Speichern die markierten Objekte löscht, sagt die Verwaltung jetzt „Löschen“ und „Wird gelöscht“ statt „Entfernen“ und „Wird entfernt“. Das betrifft die Dateien von Produkten und statischen Blöcken (ihr Dialog sagt „Speichern und löschen“), Portlets, Preise von Versand- und Zahlungsarten, Einheiten, Optionen von Eigenschaften und Kriterien („Kriterium löschen“). „Entfernen“ bleibt dort, wo nur eine Verknüpfung oder Zuordnung wegfällt. Die Operatoren der Kriterien heißen „Less than or equal to“ und „Greater than or equal to“ (deutsch „Kleiner oder gleich“, „Größer oder gleich“, „Gleich“, „Enthält“)."
+msgid "Where saving deletes the marked objects, the management now says \"Delete\" and \"Will be deleted\" instead of \"Remove\" and \"Will be removed\". This applies to:"
+msgstr "Wo Speichern die markierten Objekte löscht, sagt die Verwaltung jetzt „Löschen“ und „Wird gelöscht“ statt „Entfernen“ und „Wird entfernt“. Das betrifft:"
 
-msgid "The English texts of the management are in sentence case (\"Add product\", \"Delete static block\", \"Start date\", \"Topsellers\"). The portlet types are called \"Average rating\", \"Delivery time\", \"Recent products\", \"Related products\", \"Topsellers\" and \"For sale\"."
-msgstr "Die englischen Texte der Verwaltung schreiben nur das erste Wort groß („Add product“, „Delete static block“, „Start date“, „Topsellers“). Die Portlet-Typen heißen „Durchschnittliche Bewertung“, „Lieferzeit“, „Kürzlich angesehene Produkte“, „Zugehörige Produkte“, „Topseller“ und „Im Angebot“."
+msgid "the files of products and static blocks (their dialog says \"Save and delete\"),"
+msgstr "die Dateien von Produkten und statischen Blöcken (ihr Dialog sagt „Speichern und löschen“),"
 
-msgid "Some labels of the forms changed: \"Product type\" (before \"Subtype\" and \"Type\"), \"Manufacturer SKU\", \"Sender email\", \"Notification emails\", \"Confirm terms and conditions\", \"Amount per packing unit\", \"Active packing unit\", \"Last order number\". In German they are „Meta-Titel“, „Meta-Beschreibung“ and „Meta-Keywords“. Tell the shop managers. In the English management, \"Payment Failed\" and \"Payment Flagged\" are \"Payment failed\" and \"Payment flagged\"."
-msgstr "Einige Beschriftungen der Formulare haben sich geändert: „Produktart“ (englisch bisher „Subtype“ und „Type“), „Artikelnummer des Herstellers“, „Absender-E-Mail“, „Benachrichtigungsadressen“, „AGB bestätigen“, „Anzahl pro Verpackungseinheit“, „Verpackungseinheit aktivieren“ und „Letzte Bestellnummer“. Neu auf Deutsch sind „Meta-Titel“, „Meta-Beschreibung“ und „Meta-Keywords“. Das sollte man den Shop-Managern sagen. In der englischen Verwaltung heißen „Payment Failed“ und „Payment Flagged“ jetzt „Payment failed“ und „Payment flagged“."
+msgid "portlets,"
+msgstr "Portlets,"
+
+msgid "prices of shipping and payment methods,"
+msgstr "Preise von Versand- und Zahlungsarten,"
+
+msgid "units,"
+msgstr "Einheiten,"
+
+msgid "property options,"
+msgstr "Optionen von Eigenschaften,"
+
+msgid "criteria (\"Delete criterion\")."
+msgstr "Kriterien („Kriterium löschen“)."
+
+msgid "\"Remove\" stays where only a link or an assignment goes away. The criteria operators say \"Less than or equal to\" and \"Greater than or equal to\" (German „Kleiner oder gleich“, „Größer oder gleich“, „Gleich“, „Enthält“)."
+msgstr "„Entfernen“ bleibt dort, wo nur eine Verknüpfung oder Zuordnung wegfällt. Die Operatoren der Kriterien heißen „Less than or equal to“ und „Greater than or equal to“ (deutsch „Kleiner oder gleich“, „Größer oder gleich“, „Gleich“, „Enthält“)."
+
+msgid "The English texts of the management are in sentence case (\"Add product\", \"Delete static block\", \"Start date\", \"Topsellers\"). The portlet types are called:"
+msgstr "Die englischen Texte der Verwaltung schreiben nur das erste Wort groß („Add product“, „Delete static block“, „Start date“, „Topsellers“). Die Portlet-Typen heißen:"
+
+msgid "\"Average rating\","
+msgstr "„Durchschnittliche Bewertung“,"
+
+msgid "\"Delivery time\","
+msgstr "„Lieferzeit“,"
+
+msgid "\"Recent products\","
+msgstr "„Kürzlich angesehene Produkte“,"
+
+msgid "\"Related products\","
+msgstr "„Zugehörige Produkte“,"
+
+msgid "\"Topsellers\","
+msgstr "„Topseller“,"
+
+msgid "\"For sale\"."
+msgstr "„Im Angebot“."
+
+msgid "Some labels of the forms changed:"
+msgstr "Einige Beschriftungen der Formulare haben sich geändert:"
+
+msgid "\"Product type\" (before \"Subtype\" and \"Type\"),"
+msgstr "„Produktart“ (englisch bisher „Subtype“ und „Type“),"
+
+msgid "\"Manufacturer SKU\","
+msgstr "„Artikelnummer des Herstellers“,"
+
+msgid "\"Sender email\","
+msgstr "„Absender-E-Mail“,"
+
+msgid "\"Notification emails\","
+msgstr "„Benachrichtigungsadressen“,"
+
+msgid "\"Confirm terms and conditions\","
+msgstr "„AGB bestätigen“,"
+
+msgid "\"Amount per packing unit\","
+msgstr "„Anzahl pro Verpackungseinheit“,"
+
+msgid "\"Active packing unit\","
+msgstr "„Verpackungseinheit aktivieren“,"
+
+msgid "\"Last order number\"."
+msgstr "„Letzte Bestellnummer“."
+
+msgid "In German they are „Meta-Titel“, „Meta-Beschreibung“ and „Meta-Keywords“. Tell the shop managers. In the English management, \"Payment Failed\" and \"Payment Flagged\" are \"Payment failed\" and \"Payment flagged\"."
+msgstr "Neu auf Deutsch sind „Meta-Titel“, „Meta-Beschreibung“ und „Meta-Keywords“. Das sollte man den Shop-Managern sagen. In der englischen Verwaltung heißen „Payment Failed“ und „Payment Flagged“ jetzt „Payment failed“ und „Payment flagged“."
 
 msgid "The action group \"Tabs\" and its actions stay in an existing shop. New shops no longer get them from ``lfs_init``. Delete them in \"Shop / Actions\" and in the Django shell (``ActionGroup.objects.filter(name=\"Tabs\").delete()``). Alternatively, keep the group for a menu of the theme."
 msgstr "Die Aktionsgruppe „Tabs“ und ihre Aktionen bleiben in einem bestehenden Shop erhalten. Neue Shops bekommen sie von ``lfs_init`` nicht mehr. Man löscht sie unter „Shop / Aktionen“ und in der Django-Shell (``ActionGroup.objects.filter(name=\"Tabs\").delete()``). Man kann die Gruppe aber auch für ein Menü des Themes behalten."
@@ -241,7 +319,7 @@ msgid "Upgrading from 1.18.3 to 1.18.4"
 msgstr "Upgrade von 1.18.3 auf 1.18.4"
 
 msgid "The root page of the pages is now the page with the empty slug, no longer the page with the id 1. All pages inherit its portlets. ``lfs_init`` creates it this way, and the management cannot change its slug. If the root page of the shop has another slug, give it the empty one. Otherwise it shows as an ordinary page. For example, in ``python manage.py shell``: ``Page.objects.filter(pk=1).update(slug=\"\")`` (``from lfs.page.models import Page``)."
-msgstr "Die Wurzelseite der Seiten ist jetzt die Seite mit dem leeren Slug, nicht mehr die Seite mit der ID 1. Alle Seiten erben ihre Portlets. ``lfs_init`` legt sie so an, und die Verwaltung kann ihren Slug nicht ändern. Hat die Wurzelseite des Shops einen anderen Slug, gibt man ihr den leeren. Sonst erscheint sie als gewöhnliche Seite. Das geht zum Beispiel in ``python manage.py shell``: ``Page.objects.filter(pk=1).update(slug=\"\")`` (``from lfs.page.models import Page``)."
+msgstr "Die Wurzelseite der Seiten ist jetzt die Seite mit dem leeren Slug, nicht mehr die Seite mit der ID 1. Alle Seiten übernehmen ihre Portlets. ``lfs_init`` legt sie so an, und die Verwaltung kann ihren Slug nicht ändern. Hat die Wurzelseite des Shops einen anderen Slug, gibt man ihr den leeren. Sonst erscheint sie als gewöhnliche Seite. Das geht zum Beispiel in ``python manage.py shell``: ``Page.objects.filter(pk=1).update(slug=\"\")`` (``from lfs.page.models import Page``)."
 
 msgid "**For themes and add-ons:**"
 msgstr "**Für Themes und Add-ons:**"
@@ -350,8 +428,8 @@ msgstr "**django-address-formats:** lfs-postal, das die länderspezifischen Adre
 msgid "Upgrading from 1.16.0 to 1.17.0"
 msgstr "Upgrade von 1.16.0 auf 1.17.0"
 
-msgid "The note ``*inc. VAT`` below the prices links to the \"Shipping costs page\" of the shop settings (tab \"Default values\", :ref:`preferences_default_values`). Without such a page it is plain text. The note appears on category pages, in the search results and on the product page. Before, it linked to the fixed address ``/page/versandkosten``. ``migrate`` adds the field and chooses the page with the slug ``versandkosten`` if the shop has one, so its link stays. Otherwise choose the page in the shop settings."
-msgstr "Der Hinweis ``*inc. VAT`` unter den Preisen verlinkt auf die „Seite mit den Versandkosten“ der Shop-Einstellungen (:ref:`Tab „Standardwerte“ <preferences_default_values>`). Ohne eine solche Seite ist er einfacher Text. Der Hinweis erscheint auf Kategorieseiten, in den Suchergebnissen und auf der Produktseite. Bisher verlinkte er auf die feste Adresse ``/page/versandkosten``. ``migrate`` legt das Feld an und wählt die Seite mit dem Slug ``versandkosten``, wenn der Shop eine hat; ihr Link bleibt also. Andernfalls wählt man die Seite in den Shop-Einstellungen."
+msgid "The note ``*inc. VAT`` below the prices links to the page chosen in the field \"Shipping costs page\" on the :ref:`\"Default values\" tab <preferences_default_values>` of the shop settings. Without such a page it is plain text. The note appears on category pages, in the search results and on the product page. Before, it linked to the fixed address ``/page/versandkosten``. ``migrate`` adds the field and chooses the page with the slug ``versandkosten`` if the shop has one, so its link stays. Otherwise choose the page in this field."
+msgstr "Der Hinweis ``*inc. VAT`` unter den Preisen verlinkt auf die Seite, die im Feld „Seite mit den Versandkosten“ im :ref:`Tab „Standardwerte“ <preferences_default_values>` der Shop-Einstellungen gewählt ist. Ohne eine solche Seite ist er einfacher Text. Der Hinweis erscheint auf Kategorieseiten, in den Suchergebnissen und auf der Produktseite. Bisher verlinkte er auf die feste Adresse ``/page/versandkosten``. ``migrate`` legt das Feld an und wählt die Seite mit dem Slug ``versandkosten``, wenn der Shop eine hat; ihr Link bleibt also. Andernfalls wählt man die Seite in diesem Feld."
 
 msgid "On PostgreSQL ``migrate`` creates the extension ``unaccent`` (migration ``search.0001_unaccent_extension``). The search uses it when ``django.contrib.postgres`` is installed. A database that already has the extension is left as it is. Other databases need nothing. If the database user may not create extensions, the migration fails. Then a database administrator runs ``CREATE EXTENSION unaccent;`` in the shop's database, and ``migrate`` runs again."
 msgstr "Auf PostgreSQL legt ``migrate`` die Erweiterung ``unaccent`` an (Migration ``search.0001_unaccent_extension``). Die Suche verwendet sie, wenn ``django.contrib.postgres`` installiert ist. Eine Datenbank, die die Erweiterung schon hat, bleibt, wie sie ist. Andere Datenbanken brauchen nichts. Darf der Datenbankbenutzer keine Erweiterungen anlegen, scheitert die Migration. Dann führt ein Datenbankadministrator ``CREATE EXTENSION unaccent;`` in der Datenbank des Shops aus, und man startet ``migrate`` erneut."
@@ -419,8 +497,8 @@ msgstr "**Mail zur Bewertung:** Der Link auf die Seite der Bewertung steht als `
 msgid "Upgrading from 1.14.0 to 1.15.0"
 msgstr "Upgrade von 1.14.0 auf 1.15.0"
 
-msgid "Back-in-stock notifications are on after the upgrade. A product that is not deliverable shows a form. There, customers leave their e-mail address, and they get one mail when the product is deliverable again (see :ref:`back_in_stock_management`). The shop stores these addresses. Before going live with the upgrade, do one of the following in the shop settings (:ref:`preferences_shop`):"
-msgstr "Benachrichtigungen bei Lieferbarkeit sind nach dem Upgrade eingeschaltet. Ein Produkt, das nicht lieferbar ist, zeigt ein Formular. Dort hinterlassen Kunden ihre E-Mail-Adresse und bekommen eine Mail, sobald das Produkt wieder lieferbar ist (siehe :ref:`back_in_stock_management`). Der Shop speichert diese Adressen. Bevor das Upgrade live geht, tut man in den Shop-Einstellungen eines von beiden (:ref:`Tab „Daten“ <preferences_shop>`):"
+msgid "Back-in-stock notifications are on after the upgrade. A product that is not deliverable shows a form. There, customers leave their e-mail address, and they get one mail when the product is deliverable again (see :ref:`back_in_stock_management`). The shop stores these addresses. Before going live with the upgrade, do one of the following on the :ref:`\"Data\" tab of the shop settings <preferences_shop>`:"
+msgstr "Benachrichtigungen bei Lieferbarkeit sind nach dem Upgrade eingeschaltet. Ein Produkt, das nicht lieferbar ist, zeigt ein Formular. Dort hinterlassen Kunden ihre E-Mail-Adresse und bekommen eine Mail, sobald das Produkt wieder lieferbar ist (siehe :ref:`back_in_stock_management`). Der Shop speichert diese Adressen. Bevor das Upgrade live geht, tut man im :ref:`Tab „Daten“ der Shop-Einstellungen <preferences_shop>` eines von beiden:"
 
 msgid "Describe the notifications in the privacy policy, and enter its page as \"Privacy policy page\", so the form links to it."
 msgstr "Die Benachrichtigungen in der Datenschutzerklärung beschreiben und deren Seite als „Seite mit der Datenschutzerklärung“ eintragen. Dann verlinkt das Formular darauf."
@@ -431,8 +509,8 @@ msgstr "„Benachrichtigungen bei Lieferbarkeit“ abwählen."
 msgid "Run ``migrate`` for the new table and the two new fields of the shop. ``INSTALLED_APPS`` and the URLs need no change. Add ``cleanup_back_in_stock`` to the cron jobs, or run ``lfs_cleanup``, which includes it (:ref:`management_commands`). It deletes the notifications that were never confirmed within 7 days and those notified more than 30 days ago. State these periods in the privacy policy. The dashboard's new tile \"Waiting for products\" is on by default. A user who customized the dashboard before switches it on under \"Customize\"."
 msgstr "``migrate`` legt die neue Tabelle und die zwei neuen Felder des Shops an. ``INSTALLED_APPS`` und die URLs bleiben unverändert. ``cleanup_back_in_stock`` gehört in die Cronjobs; alternativ führt man ``lfs_cleanup`` aus, das ihn enthält (:ref:`management_commands`). Der Befehl löscht Benachrichtigungen, die nicht innerhalb von 7 Tagen bestätigt wurden, und solche, deren Benachrichtigung mehr als 30 Tage zurückliegt. Diese Fristen nennt man in der Datenschutzerklärung. Die neue Dashboard-Kachel „Warten auf Produkte“ ist standardmäßig eingeschaltet. Wer sein Dashboard vorher angepasst hat, schaltet sie unter „Anpassen“ ein."
 
-msgid "Rating mails go only to orders closed at most 60 days ago (\"Rating mail maximum age (days)\" in the shop settings, :ref:`preferences_shop`). Older closed orders without a rating mail no longer get one and leave the list of the rating mails page. To mail them anyway, raise the maximum age before sending. The delay stays 14 days. ``migrate`` adds both fields to the shop. To send the due mails every day, add ``lfs_send_rating_mails`` to the cron jobs (:ref:`management_commands`)."
-msgstr "Bewertungsmails gehen nur an Bestellungen, die höchstens 60 Tage zuvor abgeschlossen wurden („Höchstalter für Bewertungsmails (Tage)“ im :ref:`Tab „Daten“ der Shop-Einstellungen <preferences_shop>`). Ältere abgeschlossene Bestellungen ohne Bewertungsmail bekommen keine mehr und verschwinden aus der Liste der Seite „Bewertungsmails“. Soll man sie trotzdem anschreiben, erhöht man vor dem Versand das Höchstalter. Die Wartezeit bleibt 14 Tage. ``migrate`` legt beide Felder im Shop an. Damit die fälligen Mails täglich verschickt werden, nimmt man ``lfs_send_rating_mails`` in die Cronjobs auf (:ref:`management_commands`)."
+msgid "Rating mails go only to orders closed at most 60 days ago. The limit is set in the field \"Rating mail maximum age (days)\" on the :ref:`\"Data\" tab of the shop settings <preferences_shop>`. Older closed orders without a rating mail no longer get one and leave the list of the rating mails page. To mail them anyway, raise the maximum age before sending. The delay stays 14 days. ``migrate`` adds both fields to the shop. To send the due mails every day, add ``lfs_send_rating_mails`` to the cron jobs (:ref:`management_commands`)."
+msgstr "Bewertungsmails gehen nur an Bestellungen, die höchstens 60 Tage zuvor abgeschlossen wurden. Die Grenze legt das Feld „Höchstalter für Bewertungsmails (Tage)“ im :ref:`Tab „Daten“ der Shop-Einstellungen <preferences_shop>` fest. Ältere abgeschlossene Bestellungen ohne Bewertungsmail bekommen keine mehr und verschwinden aus der Liste der Seite „Bewertungsmails“. Soll man sie trotzdem anschreiben, erhöht man vor dem Versand das Höchstalter. Die Wartezeit bleibt 14 Tage. ``migrate`` legt beide Felder im Shop an. Damit die fälligen Mails täglich verschickt werden, nimmt man ``lfs_send_rating_mails`` in die Cronjobs auf (:ref:`management_commands`)."
 
 msgid "``lfs_send_rating_mails`` no longer sends a copy of each rating mail to the shop's notification addresses. If the cron job relied on the copy, add ``--bcc`` to it."
 msgstr "``lfs_send_rating_mails`` schickt keine Kopie jeder Bewertungsmail mehr an die Benachrichtigungsadressen des Shops. Hat sich der Cronjob auf die Kopie verlassen, ergänzt man ``--bcc``."
@@ -473,8 +551,8 @@ msgstr "**Google-Merkmal:** ``VARIANT_ASPECTS`` und ``variant_aspect`` aus ``lfs
 msgid "Upgrading from 1.13.0 to 1.14.0"
 msgstr "Upgrade von 1.13.0 auf 1.14.0"
 
-msgid "The units of the products are stored in the database. They are managed on the new \"Units\" tab of the shop settings (:ref:`preferences_units`). The settings ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` and ``LFS_PACKING_UNITS`` are no longer read. Migration ``catalog.0018_seed_units`` takes over their values once, in this order and without duplicates. For a setting the shop did not set, it takes LFS's former default (``l``, ``m``, ``qm``, ``cm``, ``lfm``, ``kg``, ``pcs.``). Every other unit the products use in one of their four unit fields follows, sorted by name. So run ``migrate`` while the settings are still in place, then remove them. The product forms offer one list for all four unit fields. A product keeps a unit that is not in the list. The upgrade does not change products."
-msgstr "Die Einheiten der Produkte stehen in der Datenbank. Man verwaltet sie im neuen Tab „Einheiten“ der Shop-Einstellungen (:ref:`preferences_units`). Die Einstellungen ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` und ``LFS_PACKING_UNITS`` werden nicht mehr gelesen. Die Migration ``catalog.0018_seed_units`` übernimmt ihre Werte einmalig, in dieser Reihenfolge und ohne Doppelte. Für eine Einstellung, die der Shop nicht gesetzt hat, nimmt sie den früheren Standard von LFS (``l``, ``m``, ``qm``, ``cm``, ``lfm``, ``kg``, ``pcs.``). Danach folgt jede weitere Einheit, die Produkte in einem ihrer vier Einheitenfelder verwenden, nach Namen sortiert. Man führt ``migrate`` also aus, solange die Einstellungen noch da sind, und entfernt sie danach. Die Produktformulare bieten eine gemeinsame Liste für alle vier Einheitenfelder. Ein Produkt behält eine Einheit, die nicht in der Liste steht. Das Upgrade ändert keine Produkte."
+msgid "The units of the products are stored in the database. Shop managers add and change them on the new :ref:`\"Units\" tab <preferences_units>` of the shop settings. The settings ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` and ``LFS_PACKING_UNITS`` are no longer read. Migration ``catalog.0018_seed_units`` takes over their values once, in this order and without duplicates. For a setting the shop did not set, it takes LFS's former default (``l``, ``m``, ``qm``, ``cm``, ``lfm``, ``kg``, ``pcs.``). Every other unit the products use in one of their four unit fields follows, sorted by name. So run ``migrate`` while the settings are still in place, then remove them. The product forms offer one list for all four unit fields. A product keeps a unit that is not in the list. The upgrade does not change products."
+msgstr "Die Einheiten der Produkte stehen in der Datenbank. Shop-Manager legen sie im neuen :ref:`Tab „Einheiten“ <preferences_units>` der Shop-Einstellungen an und ändern sie dort. Die Einstellungen ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` und ``LFS_PACKING_UNITS`` werden nicht mehr gelesen. Die Migration ``catalog.0018_seed_units`` übernimmt ihre Werte einmalig, in dieser Reihenfolge und ohne Doppelte. Für eine Einstellung, die der Shop nicht gesetzt hat, nimmt sie den früheren Standard von LFS (``l``, ``m``, ``qm``, ``cm``, ``lfm``, ``kg``, ``pcs.``). Danach folgt jede weitere Einheit, die Produkte in einem ihrer vier Einheitenfelder verwenden, nach Namen sortiert. Man führt ``migrate`` also aus, solange die Einstellungen noch da sind, und entfernt sie danach. Die Produktformulare bieten eine gemeinsame Liste für alle vier Einheitenfelder. Ein Produkt behält eine Einheit, die nicht in der Liste steht. Das Upgrade ändert keine Produkte."
 
 msgid "The search orders its results by relevance until the customer chooses a sorting. Products whose name contains the search term come first, deliverable before not deliverable products, then the order of ``LFS_PRODUCTS_SORTING``."
 msgstr "Die Suche sortiert ihre Ergebnisse nach Relevanz, bis der Kunde eine Sortierung wählt. Zuerst kommen Produkte, deren Name den Suchbegriff enthält, lieferbare vor nicht lieferbaren, danach gilt die Reihenfolge von ``LFS_PRODUCTS_SORTING``."
@@ -544,8 +622,23 @@ msgstr "Kriterien ordnet man per Drag and Drop statt über ein Positionsfeld. En
 msgid "Images and attachments of a product and the files of a static block are sorted by drag and drop."
 msgstr "Bilder und Anhänge eines Produkts und die Dateien eines statischen Blocks sortiert man per Drag and Drop."
 
-msgid "The lists of the management that were split into pages now load more entries while scrolling. These are reviews, orders, customers, carts, products, images, the image browser, the products and properties of a property group, the products of a property, and the lists beside a review, order, customer or cart."
-msgstr "Die Listen der Verwaltung, die in Seiten aufgeteilt waren, laden jetzt beim Scrollen weitere Einträge nach. Das sind Bewertungen, Bestellungen, Kunden, Warenkörbe, Produkte, Bilder, der Bildbrowser, die Produkte und Eigenschaften einer Eigenschaftsgruppe, die Produkte einer Eigenschaft und die Listen neben einer Bewertung, Bestellung, einem Kunden oder Warenkorb."
+msgid "The lists of the management that were split into pages now load more entries while scrolling:"
+msgstr "Die Listen der Verwaltung, die in Seiten aufgeteilt waren, laden jetzt beim Scrollen weitere Einträge nach:"
+
+msgid "reviews, orders, customers, carts, products and images,"
+msgstr "Bewertungen, Bestellungen, Kunden, Warenkörbe, Produkte und Bilder,"
+
+msgid "the image browser,"
+msgstr "der Bildbrowser,"
+
+msgid "the products and properties of a property group,"
+msgstr "die Produkte und Eigenschaften einer Eigenschaftsgruppe,"
+
+msgid "the products of a property,"
+msgstr "die Produkte einer Eigenschaft,"
+
+msgid "the lists beside a review, order, customer or cart."
+msgstr "die Listen neben einer Bewertung, Bestellung, einem Kunden oder Warenkorb."
 
 msgid "The shop has a new page with the top sellers at ``/topseller/``. The link \"All topseller\" below the top seller portlet leads there instead of to the information pages."
 msgstr "Der Shop hat eine neue Seite mit den Topsellern unter ``/topseller/``. Der Link „Alle Topseller“ unter dem Topseller-Portlet führt dorthin statt zu den Informationsseiten."
@@ -700,8 +793,23 @@ msgstr "Gutscheinnummern: Nach zehn abgewiesenen Nummern innerhalb einer Stunde 
 msgid "Sessions stored before the upgrade can no longer be read. Logged-in customers have to log in again, and the filters and sorting they chose are reset. Carts are kept, as they are tied to the session key."
 msgstr "Vor dem Upgrade gespeicherte Sessions lassen sich nicht mehr lesen. Angemeldete Kunden müssen sich neu anmelden, ihre gewählten Filter und Sortierungen werden zurückgesetzt. Warenkörbe bleiben erhalten, weil sie am Session-Schlüssel hängen."
 
-msgid "Registration checks passwords with ``AUTH_PASSWORD_VALIDATORS``. With Django's default validators (as ``startproject`` and lfs-starter set them up), new customers need a password that has at least 8 characters, is not common, is not only numeric and is not similar to their e-mail address. Existing customers are not affected. Without validators, nothing changes."
-msgstr "Die Registrierung prüft Passwörter mit ``AUTH_PASSWORD_VALIDATORS``. Mit den Standard-Validatoren von Django (wie ``startproject`` und lfs-starter sie einrichten) brauchen neue Kunden ein Passwort mit mindestens 8 Zeichen, das nicht verbreitet ist, nicht nur aus Ziffern besteht und ihrer E-Mail-Adresse nicht ähnelt. Bestehende Kunden sind nicht betroffen. Ohne Validatoren ändert sich nichts."
+msgid "Registration checks passwords with ``AUTH_PASSWORD_VALIDATORS``. With Django's default validators (as ``startproject`` and lfs-starter set them up), new customers need a password that:"
+msgstr "Die Registrierung prüft Passwörter mit ``AUTH_PASSWORD_VALIDATORS``. Mit den Standard-Validatoren von Django (wie ``startproject`` und lfs-starter sie einrichten) brauchen neue Kunden ein Passwort, das:"
+
+msgid "has at least 8 characters,"
+msgstr "mindestens 8 Zeichen hat,"
+
+msgid "is not common,"
+msgstr "nicht verbreitet ist,"
+
+msgid "is not only numeric,"
+msgstr "nicht nur aus Ziffern besteht,"
+
+msgid "is not similar to their e-mail address."
+msgstr "ihrer E-Mail-Adresse nicht ähnelt."
+
+msgid "Existing customers are not affected. Without validators, nothing changes."
+msgstr "Bestehende Kunden sind nicht betroffen. Ohne Validatoren ändert sich nichts."
 
 msgid "**For themes and add-ons:** the settings, code and templates below need changes."
 msgstr "**Für Themes und Add-ons:** Die folgenden Einstellungen, Code und Templates müssen angepasst werden."

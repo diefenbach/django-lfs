@@ -109,8 +109,12 @@ Changes for shop owners and shop managers:
    * "Add portlet" and "Apply changes" in the portlet dialogs,
    * "Delete notification" and "Delete selected vouchers" instead of "Delete",
    * "Apply" instead of "Search" in the product filter.
-#. Some other texts changed: "Reset Filters" is "Reset filters". The colour mode "System" is "Auto". The label of the
-   products' name filter is "Filter by name". The title of adding a subcategory is "Add subcategory to “…”".
+#. Some other texts changed:
+
+   * "Reset Filters" is "Reset filters".
+   * The colour mode "System" is "Auto".
+   * The label of the products' name filter is "Filter by name".
+   * The title of adding a subcategory is "Add subcategory to “…”".
 #. A default variant that is inactive is now passed over by the shop. The shop shows the first deliverable active
    variant instead, as without a default variant. Before, the product page preselected the inactive variant and
    showed its price, although it could not be put into the cart. The "Variants" tab no longer saves an inactive
@@ -124,17 +128,39 @@ Changes for shop owners and shop managers:
    button of an image marks it, and "Select all" marks all. "Save" opens the delete dialog, which names the texts that
    still show the images. The upload is below the list, and the upload tab is gone. Tell the shop managers.
 #. Where saving deletes the marked objects, the management now says "Delete" and "Will be deleted" instead of "Remove"
-   and "Will be removed". This applies to the files of products and static blocks (their dialog says "Save and
-   delete"), portlets, prices of shipping and payment methods, units, property options and criteria ("Delete
-   criterion"). "Remove" stays where only a link or an assignment goes away. The criteria operators say "Less than or
+   and "Will be removed". This applies to:
+
+   * the files of products and static blocks (their dialog says "Save and delete"),
+   * portlets,
+   * prices of shipping and payment methods,
+   * units,
+   * property options,
+   * criteria ("Delete criterion").
+
+   "Remove" stays where only a link or an assignment goes away. The criteria operators say "Less than or
    equal to" and "Greater than or equal to" (German „Kleiner oder gleich“, „Größer oder gleich“, „Gleich“,
    „Enthält“).
 #. The English texts of the management are in sentence case ("Add product", "Delete static block", "Start date",
-   "Topsellers"). The portlet types are called "Average rating", "Delivery time", "Recent products", "Related
-   products", "Topsellers" and "For sale".
-#. Some labels of the forms changed: "Product type" (before "Subtype" and "Type"), "Manufacturer SKU", "Sender email",
-   "Notification emails", "Confirm terms and conditions", "Amount per packing unit", "Active packing unit", "Last
-   order number". In German they are „Meta-Titel“, „Meta-Beschreibung“ and „Meta-Keywords“. Tell the shop managers.
+   "Topsellers"). The portlet types are called:
+
+   * "Average rating",
+   * "Delivery time",
+   * "Recent products",
+   * "Related products",
+   * "Topsellers",
+   * "For sale".
+#. Some labels of the forms changed:
+
+   * "Product type" (before "Subtype" and "Type"),
+   * "Manufacturer SKU",
+   * "Sender email",
+   * "Notification emails",
+   * "Confirm terms and conditions",
+   * "Amount per packing unit",
+   * "Active packing unit",
+   * "Last order number".
+
+   In German they are „Meta-Titel“, „Meta-Beschreibung“ and „Meta-Keywords“. Tell the shop managers.
    In the English management, "Payment Failed" and "Payment Flagged" are "Payment failed" and "Payment flagged".
 #. The action group "Tabs" and its actions stay in an existing shop. New shops no longer get them from ``lfs_init``.
    Delete them in "Shop / Actions" and in the Django shell (``ActionGroup.objects.filter(name="Tabs").delete()``).
@@ -420,11 +446,12 @@ and the tracking gets no consent.
 Upgrading from 1.16.0 to 1.17.0
 ===============================
 
-#. The note ``*inc. VAT`` below the prices links to the "Shipping costs page" of the shop settings (tab "Default
-   values", :ref:`preferences_default_values`). Without such a page it is plain text. The note appears on category
+#. The note ``*inc. VAT`` below the prices links to the page chosen in the field "Shipping costs page" on the
+   :ref:`"Default values" tab <preferences_default_values>` of the shop settings. Without such a page it is plain
+   text. The note appears on category
    pages, in the search results and on the product page. Before, it linked to the fixed address
    ``/page/versandkosten``. ``migrate`` adds the field and chooses the page with the slug ``versandkosten`` if the shop
-   has one, so its link stays. Otherwise choose the page in the shop settings.
+   has one, so its link stays. Otherwise choose the page in this field.
 #. On PostgreSQL ``migrate`` creates the extension ``unaccent`` (migration ``search.0001_unaccent_extension``). The
    search uses it when ``django.contrib.postgres`` is installed. A database that already has the extension is left as
    it is. Other databases need nothing. If the database user may not create extensions, the migration fails. Then a
@@ -496,7 +523,7 @@ Upgrading from 1.14.0 to 1.15.0
 #. Back-in-stock notifications are on after the upgrade. A product that is not deliverable shows a form. There,
    customers leave their e-mail address, and they get one mail when the product is deliverable again (see
    :ref:`back_in_stock_management`). The shop stores these addresses. Before going live with the upgrade, do one of
-   the following in the shop settings (:ref:`preferences_shop`):
+   the following on the :ref:`"Data" tab of the shop settings <preferences_shop>`:
 
    * Describe the notifications in the privacy policy, and enter its page as "Privacy policy page", so the form links
      to it.
@@ -507,8 +534,8 @@ Upgrading from 1.14.0 to 1.15.0
    (:ref:`management_commands`). It deletes the notifications that were never confirmed within 7 days and those
    notified more than 30 days ago. State these periods in the privacy policy. The dashboard's new tile "Waiting for
    products" is on by default. A user who customized the dashboard before switches it on under "Customize".
-#. Rating mails go only to orders closed at most 60 days ago ("Rating mail maximum age (days)" in the shop settings,
-   :ref:`preferences_shop`). Older closed orders without a rating mail no longer get one and leave the list of the
+#. Rating mails go only to orders closed at most 60 days ago. The limit is set in the field "Rating mail maximum age
+   (days)" on the :ref:`"Data" tab of the shop settings <preferences_shop>`. Older closed orders without a rating mail no longer get one and leave the list of the
    rating mails page. To mail them anyway, raise the maximum age before sending. The delay stays 14 days. ``migrate``
    adds both fields to the shop. To send the due mails every day, add ``lfs_send_rating_mails`` to the cron jobs
    (:ref:`management_commands`).
@@ -558,8 +585,8 @@ Upgrading from 1.14.0 to 1.15.0
 Upgrading from 1.13.0 to 1.14.0
 ===============================
 
-#. The units of the products are stored in the database. They are managed on the new "Units" tab of the shop settings
-   (:ref:`preferences_units`). The settings ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` and
+#. The units of the products are stored in the database. Shop managers add and change them on the new
+   :ref:`"Units" tab <preferences_units>` of the shop settings. The settings ``LFS_UNITS``, ``LFS_PRICE_UNITS``, ``LFS_BASE_PRICE_UNITS`` and
    ``LFS_PACKING_UNITS`` are no longer read. Migration ``catalog.0018_seed_units`` takes over their values once, in
    this order and without duplicates. For a setting the shop did not set, it takes LFS's former default (``l``, ``m``,
    ``qm``, ``cm``, ``lfm``, ``kg``, ``pcs.``). Every other unit the products use in one of their four unit fields
@@ -621,9 +648,13 @@ Upgrading from 1.11.0 to 1.12.0
 #. Criteria are ordered by drag and drop instead of a position field. Removing a criterion only marks its row until
    the form is saved.
 #. Images and attachments of a product and the files of a static block are sorted by drag and drop.
-#. The lists of the management that were split into pages now load more entries while scrolling. These are reviews,
-   orders, customers, carts, products, images, the image browser, the products and properties of a property group,
-   the products of a property, and the lists beside a review, order, customer or cart.
+#. The lists of the management that were split into pages now load more entries while scrolling:
+
+   * reviews, orders, customers, carts, products and images,
+   * the image browser,
+   * the products and properties of a property group,
+   * the products of a property,
+   * the lists beside a review, order, customer or cart.
 #. The shop has a new page with the top sellers at ``/topseller/``. The link "All topseller" below the top seller
    portlet leads there instead of to the information pages.
 #. The product lists of categories, manufacturers and the search load page by page instead of showing page numbers.
@@ -863,9 +894,14 @@ Shop behaviour
 #. Sessions stored before the upgrade can no longer be read. Logged-in customers have to log in again, and the filters
    and sorting they chose are reset. Carts are kept, as they are tied to the session key.
 #. Registration checks passwords with ``AUTH_PASSWORD_VALIDATORS``. With Django's default validators (as
-   ``startproject`` and lfs-starter set them up), new customers need a password that has at least 8 characters, is not
-   common, is not only numeric and is not similar to their e-mail address. Existing customers are not affected.
-   Without validators, nothing changes.
+   ``startproject`` and lfs-starter set them up), new customers need a password that:
+
+   * has at least 8 characters,
+   * is not common,
+   * is not only numeric,
+   * is not similar to their e-mail address.
+
+   Existing customers are not affected. Without validators, nothing changes.
 
 **For themes and add-ons:** the settings, code and templates below need changes.
 
