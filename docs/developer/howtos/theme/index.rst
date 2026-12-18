@@ -132,7 +132,7 @@ A theme that overrides ``lfs/catalog/categories/product/default.html`` or ``lfs/
 loading page by page as long as its list has ``data-product-list``, its products ``data-list-page`` and
 ``data-product-id``, and it includes ``load_more.html`` at the end of the list.
 
-The number of products shows as a pill (``.lfs-list-total``): on a category from ``lfs/catalog/list_total.html``
+The number of products shows as a pill (``.lfs-list-total``): on a category from ``lfs_theme/list_total.html``
 (context ``pagination_data``), beside the description, level with its last line on the right (on phones below the
 text, on the left) in the row ``.list-intro``; a category without description (or with only empty markup) shows it
 beside the heading in ``.list-heading``, as the search and the manufacturers do. When the filter changes the list,

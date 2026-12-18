@@ -54,14 +54,14 @@
                     <h1 class="first-heading">
                         {{ category.name }}
                     </h1>
-                    {% if not description_text.strip %}{% include "lfs/catalog/list_total.html" %}{% endif %}
+                    {% if not description_text.strip %}{% include "lfs_theme/list_total.html" %}{% endif %}
                 </div>
                 {% if description_text.strip %}
                     <div class="list-intro">
                         <div class="description category-description">
                             {{ category.description|safe }}
                         </div>
-                        {% include "lfs/catalog/list_total.html" %}
+                        {% include "lfs_theme/list_total.html" %}
                     </div>
                 {% endif %}
             {% endwith %}
