@@ -6,7 +6,7 @@ import secrets
 import sys
 import uuid
 from collections.abc import Callable
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal, InvalidOperation
 from typing import TypedDict
 
 from django.contrib.contenttypes.fields import GenericForeignKey
@@ -2161,30 +2161,28 @@ class Product(models.Model):
 
         return None
 
-    def get_clean_quantity_value(self, quantity: object = 1, allow_zero: bool = False) -> float | int:
+    def get_clean_quantity_value(self, quantity: object = 1, allow_zero: bool = False) -> Decimal:
         """
-        Returns the valid quantity based on the product's type of
-        quantity field.
+        Returns the valid quantity based on the product's type of quantity field, as a Decimal to six places
+        (``QUANTITY_STEP``); a product with an integer quantity field gets whole numbers.
 
-        Input that is no finite number (text, nan, inf, or a number too large for a float such as 1e400) counts
-        as 1.
+        Input that is no finite number (text, nan, inf, or a number too large for any quantity such as 1e300)
+        counts as 1.
         """
         try:
-            quantity = abs(core_utils.atof(str(quantity)))
-        except (TypeError, ValueError):
-            quantity = 1.0
+            value = abs(core_utils.atodecimal(quantity))
+            value = to_quantity(value) if value.is_finite() else Decimal(1)
+        except (TypeError, ValueError, InvalidOperation):
+            value = Decimal(1)
 
-        if not math.isfinite(quantity):
-            quantity = 1.0
-
-        if not allow_zero:
-            quantity = 1 if quantity <= 0 else quantity
+        if not allow_zero and value <= 0:
+            value = Decimal(1)
 
         type_of_quantity_field = self.get_type_of_quantity_field()
         if type_of_quantity_field == QUANTITY_FIELD_INTEGER or lfs_setting("LFS_FORCE_INTEGER_QUANTITY"):
-            quantity = int(quantity)
+            value = value.to_integral_value(rounding=ROUND_DOWN)
 
-        return quantity
+        return to_quantity(value)
 
     def get_clean_quantity(self, quantity=1):
         """

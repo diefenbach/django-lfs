@@ -496,6 +496,28 @@ class TestStockAndQuantities:
 
         assert {given: product.get_clean_quantity(given) for given in values} == values
 
+    @pytest.mark.parametrize(
+        "field, given, expected",
+        [
+            (QUANTITY_FIELD_INTEGER, "2.7", "2.000000"),
+            (QUANTITY_FIELD_DECIMAL_1, "2.5", "2.500000"),
+            (QUANTITY_FIELD_DECIMAL_2, "-0.25", "0.250000"),
+            (QUANTITY_FIELD_DECIMAL_2, "A", "1.000000"),
+        ],
+    )
+    def test_a_clean_quantity_is_a_decimal_to_six_places(self, shirt, field, given, expected):
+        """Callers multiply the quantity with Decimal prices, which fails with a float."""
+        product = make_own(shirt.product, type_of_quantity_field=field)
+
+        quantity = product.get_clean_quantity_value(given)
+
+        assert (type(quantity), str(quantity)) == (Decimal, expected)
+
+    def test_a_clean_quantity_keeps_digits_a_float_loses(self, shirt):
+        product = make_own(shirt.product, type_of_quantity_field=QUANTITY_FIELD_DECIMAL_2)
+
+        assert product.get_clean_quantity_value("0.1234564999999999999") == Decimal("0.123456")
+
 
 class TestDeletingFiles:
     def test_deleting_an_image_deletes_it_and_its_thumbnails(self):
