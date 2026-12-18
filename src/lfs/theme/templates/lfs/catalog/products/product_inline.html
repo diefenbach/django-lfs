@@ -60,11 +60,7 @@
            "@type": "Offer",
             "url": "https://{{ request.get_host|escapejs }}{{ product.get_absolute_url|escapejs }}",
             "priceCurrency": "{% currency_code %}",
-            {% if product.get_for_sale %}
-            "price": "{{ product|get_for_sale_price:request|floatformat:'2u' }}",
-            {% else %}
-            "price": "{{ product|get_price:request|floatformat:'2u' }}",
-            {% endif %}
+            "price": "{% offer_price product %}",
             "availability": "https://schema.org/{% if product.is_deliverable %}InStock{% else %}OutOfStock{% endif %}",
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {
