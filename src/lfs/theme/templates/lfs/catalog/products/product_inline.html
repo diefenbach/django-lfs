@@ -103,13 +103,11 @@
 </script>
 {% endif %}
 
-<h1 class="product-title">
-    {{ product.get_name }}
-</h1>
 <form id="product-form"
         action="{% url 'lfs_product_dispatcher' %}"
         data-url="{% url 'lfs_select_variant_from_properties' %}"
         data-product-url="{{ product.get_absolute_url }}"
+        data-product-title="{{ product.get_name }}"
         method="post">
     {% csrf_token %}
 
