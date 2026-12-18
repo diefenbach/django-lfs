@@ -27,6 +27,9 @@ msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Aktuali
 msgid "1.20.1 (unreleased)"
 msgstr "1.20.1 (unveröffentlicht)"
 
+msgid "Headings (h1-h3) no longer have a negative letter-spacing, as in the Höhne shops."
+msgstr "Überschriften (h1-h3) haben keinen negativen Buchstabenabstand mehr, wie in den Höhne-Shops."
+
 msgid "On category pages the number of products stands beside the category's description, level with its last line on the right (on phones below it, on the left); without a description it stays beside the heading. The filter keeps it up to date in both places."
 msgstr "Auf Kategorieseiten steht die Anzahl der Produkte neben der Beschreibung der Kategorie, rechts auf Höhe ihrer letzten Zeile (auf Smartphones darunter, links); ohne Beschreibung bleibt sie neben der Überschrift. Der Filter hält sie an beiden Stellen aktuell."
 
