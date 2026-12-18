@@ -4,6 +4,15 @@ HISTORY
 1.19.5 (unreleased)
 ===================
 
+Added
+
+* ``lfs.order.figures.get_sales_summary()`` returns the revenue, tax, number of orders and average order value of a
+  period and of the same period a year earlier in one query; the dashboard's revenue tiles use it.
+* ``lfs.catalog.product_filters.filter_products()`` filters products as the management's product list does (search,
+  name, SKU, type, price calculator, stock, status); the product list and the list beside a product use it.
+* ``lfs.catalog.guest_prices.get_guest_prices()`` returns the gross prices of a product as a guest in the shop's
+  default country sees them, for code that runs without a request of the shop.
+
 Changed
 
 * On the product cards of the start page, the categories and the search results, the base price and the packing
@@ -14,6 +23,8 @@ Changed
   cards in a row, as the product lists do.
 * On phones and tablets the product page has a gap between the image and the box with the price and the cart
   button, and the portlets above the content end with a gap before it.
+* ``lfs.order.figures.get_top_products()`` also returns the SKU and the gross revenue of each product, and
+  ``lfs.catalog.stock.get_shelf_warmers()`` takes a ``limit`` (``None`` for all shelf warmers).
 
 1.19.4 (2026-12-17)
 ===================

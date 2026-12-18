@@ -571,24 +571,31 @@ Revenue and orders
     Returns the orders that count as revenue: all orders except those in ``NOT_REVENUE_STATES``. Submitted orders
     and custom states count.
 
+.. py:function:: lfs.order.figures.get_sales_summary(start, end, until=None)
+
+    Returns the figures of the days ``start`` to ``end`` and of the same days a year earlier as ``{"period",
+    "previous_year", "change_percent"}``. ``period`` and ``previous_year`` are ``{"revenue", "tax", "orders",
+    "average_order_value"}``: the gross order prices of ``revenue_orders``, their tax, the number of these orders and
+    their average order value (``None`` without orders). ``change_percent`` is the change of the revenue in whole
+    percent, or ``None`` when the previous year had no revenue. With the datetime ``until`` the period ends at that
+    moment and the previous year at the same moment a year earlier; the dashboard passes the current moment for
+    today, this month and this year.
+
 .. py:function:: lfs.order.figures.get_period_revenue(start, end, until=None)
 
-    Returns the revenue (gross order prices of ``revenue_orders``) of the days ``start`` to ``end`` and of the same
-    days a year earlier as ``{"revenue", "previous", "change"}``; ``change`` is the difference in whole percent, or
-    ``None`` when the previous year had no revenue. With the datetime ``until`` the period ends at that moment and
-    the previous year at the same moment a year earlier; the dashboard passes the current moment for today, this
-    month and this year.
+    Returns the revenue of ``get_sales_summary`` as ``{"revenue", "previous", "change"}``; ``change`` is the
+    difference in whole percent, or ``None`` when the previous year had no revenue.
 
 .. py:function:: lfs.order.figures.get_average_order_value(start, end, until=None)
 
-    Returns the average order value of ``revenue_orders`` of the days ``start`` to ``end`` and of the same days a
-    year earlier as ``{"value", "previous", "change"}``; a period without orders has ``None``. ``until`` works as
-    for ``get_period_revenue``.
+    Returns the average order value of ``get_sales_summary`` as ``{"value", "previous", "change"}``; a period
+    without orders has ``None``.
 
 .. py:function:: lfs.order.figures.get_top_products(start, end, limit=5)
 
     Returns the ``limit`` products sold most (by quantity) in revenue orders of the days ``start`` to ``end``, as
-    ``{"product_id", "name", "quantity"}``, most first and then by name.
+    ``{"product_id", "name", "sku", "quantity", "revenue"}``, most first and then by name; ``name`` and ``sku`` are
+    those the product was sold under, ``revenue`` is the gross price of its order items.
 
 .. py:function:: lfs.order.filters.filter_orders(orders, *, state=None, payment_method_id=None, start=None, end=None, name="")
 
@@ -632,11 +639,32 @@ Only products that manage their stock count; a product with variants counts thro
     ``low_stock(threshold)``) matches, ``{"variants": [{"product_id", "options", "stock"}, ...], "total": n}``: these
     variants, least stock first, and the number of all its variants. The product list filtered by stock shows them.
 
-.. py:function:: lfs.catalog.stock.get_shelf_warmers(days=90)
+.. py:function:: lfs.catalog.stock.get_shelf_warmers(days=90, limit=5)
 
-    Returns the five active products with the most stock that no revenue order of the last ``days`` days contains
+    Returns the ``limit`` (``None``: all) active products with the most stock that no revenue order of the last ``days`` days contains
     and that exist for ``days`` days at least, as ``{"product_id", "name", "stock", "last_sold"}``; ``last_sold`` is
     ``None`` when the product never sold.
+
+Products
+--------
+
+.. py:function:: lfs.catalog.product_filters.filter_products(products, *, query="", name="", sku="", sub_type="", price_calculator="", out_of_stock=False, low_stock_threshold=None, active=None)
+
+    Returns the products of the queryset ``products`` that match every given filter, as the product list of the
+    management does: ``query`` matches the name or the SKU, ``name`` the name or the short description, ``sku`` the
+    SKU (each ignoring case); ``sub_type`` is a product type of ``lfs.catalog.settings``; ``price_calculator`` the
+    dotted path of a price calculator, where the shop's own also matches the products without one. ``out_of_stock``
+    and ``low_stock_threshold`` keep the products out of stock or running low up to that threshold, a product with
+    variants for its variants, as the list filtered by stock shows them. ``active`` is ``True`` or ``False``. A
+    filter that is empty, ``False`` or ``None`` is left open.
+
+.. py:function:: lfs.catalog.guest_prices.get_guest_prices(product)
+
+    Returns the gross prices of ``product`` for one piece as a guest in the shop's default country sees them, as
+    ``{"price", "for_sale", "for_sale_price"}``: the standard price, whether the product is for sale, and the for
+    sale price (``None`` when it is not for sale). A product with variants has the prices of its default variant.
+    It needs no request of the shop, so code without one (an add-on's own process, a management command) gets the
+    prices the price calculator gives a new guest.
 
 Management
 ==========
