@@ -3,6 +3,12 @@
 Project rules for coding agents working on django-lfs. They add to the maintainer's personal conventions and win
 where the two disagree.
 
+## Theme
+
+- The Höhne shop themes (hig, hin, eh) are derived from the default theme in `lfs/theme`. When a change touches the
+  theme (SCSS, templates, theme JavaScript), ask Kai whether to carry it over to the shop themes. On yes, do it in
+  the same round with the same values: one branch and pull request per repository.
+
 ## Documentation
 
 - Every new feature and every change in behaviour updates the documentation in the same pull request:
