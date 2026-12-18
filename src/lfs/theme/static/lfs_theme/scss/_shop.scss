@@ -1,4 +1,5 @@
 @use "colors" as *;
+@use "breakpoints" as *;
 
 .shop {
     /* Responsive adjustments */
@@ -8,4 +9,11 @@
         }
         
     }
+}
+// Below xl the portlets stand above the content and already end with a 20px gap (see _portlets.scss); the heading's
+// mt-5, meant for the space below the carousel, would add 48px on top of it.
+@include down(xl) {
+  .row:has(> aside) > .col > .shop:first-child > .home-products-title:first-child {
+    margin-top: 0 !important;
+  }
 }

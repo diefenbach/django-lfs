@@ -71,7 +71,9 @@ How many cards stand in a row comes from ``{% product_grid_class as grid_class %
 classes of a card. Two cards stand in a row on phones. With no portlet column beside the list there are up to three
 from ``lg`` and four from ``xl``; beside one portlet column (``SlotLeft`` or ``SlotRight``) up to three from ``xl``;
 between both portlet columns two. The format of the category, manufacturer or shop (``Product cols``) does not
-change it. The search, which shows no portlet columns, passes ``beside_portlets=False``.
+change it. The search, which shows no portlet columns, passes ``beside_portlets=False``. The start page passes its
+number of cards (``count=home.products|length``): a row gets no more columns than there are cards, but always two, so
+three featured products fill a row of three instead of leaving a quarter of it empty.
 
 The heading of a list (``.list-heading``) shows the number of products as a pill beside the ``h1``
 (``.lfs-list-total``, from ``pagination.total_text``); ``lfs_theme/js/portlets.js`` updates it when a filter changes

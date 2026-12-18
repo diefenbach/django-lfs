@@ -92,7 +92,7 @@ figure_language_filename = "{root}.{language}{ext}"
 
 # List of directories, relative to source directory, that shouldn't be searched
 # for source files.
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "adr"]
 
 # The reST default role (used for this markup: `text`) to use for all documents.
 # default_role = None

@@ -1,5 +1,5 @@
-"""Revenue and order figures of the shop: the revenue and average order value of a period against the same period a
-year earlier, and the products sold most.
+"""Revenue and order figures of the shop: the revenue, tax, number of orders and average order value of a period
+against the same period a year earlier, and the products sold most.
 
 Periods are calendar days in the shop's time zone (``TIME_ZONE``), both days included. The management dashboard
 and add-ons compute their figures with these functions, so they agree.
@@ -40,12 +40,34 @@ class AverageOrderValue(TypedDict):
     change: int | None
 
 
+class PeriodFigures(TypedDict):
+    """The revenue (gross), its tax and the number of orders of a period, and the average order value (gross), None
+    without orders."""
+
+    revenue: float
+    tax: float
+    orders: int
+    average_order_value: float | None
+
+
+class SalesSummary(TypedDict):
+    """The figures of a period and of the same period a year earlier. ``change_percent`` is the change of the revenue
+    in whole percent, None when the previous year had no revenue."""
+
+    period: PeriodFigures
+    previous_year: PeriodFigures
+    change_percent: int | None
+
+
 class TopProduct(TypedDict):
-    """A product and the quantity sold of it. ``name`` is the name it was sold under."""
+    """A product, the quantity sold of it and the gross revenue of its order items. ``name`` and ``sku`` are the
+    name and SKU it was sold under."""
 
     product_id: int
     name: str
+    sku: str
     quantity: float
+    revenue: float
 
 
 def revenue_orders() -> QuerySet[Order]:
@@ -82,11 +104,9 @@ def _periods(start: datetime.date, end: datetime.date, until: datetime.datetime 
     return this_year, previous_year
 
 
-def get_period_revenue(
-    start: datetime.date, end: datetime.date, until: datetime.datetime | None = None
-) -> PeriodRevenue:
-    """Returns the revenue (gross order prices of ``revenue_orders``) of the days ``start`` to ``end`` and of the
-    same days a year earlier.
+def get_sales_summary(start: datetime.date, end: datetime.date, until: datetime.datetime | None = None) -> SalesSummary:
+    """Returns the revenue (gross order prices of ``revenue_orders``), its tax, the number of orders and the average
+    order value of the days ``start`` to ``end`` and of the same days a year earlier, in one query.
 
     With ``until`` the period ends at that moment and the previous year at the same moment a year earlier, so that
     a period that is not over yet is compared fairly (the dashboard passes the current moment).
@@ -94,36 +114,57 @@ def get_period_revenue(
     this_year, previous_year = _periods(start, end, until)
     sums = revenue_orders().aggregate(
         revenue=Sum("price", filter=this_year, default=0.0),
+        tax_sum=Sum("tax", filter=this_year, default=0.0),
+        orders=Count("id", filter=this_year),
         previous=Sum("price", filter=previous_year, default=0.0),
+        previous_tax=Sum("tax", filter=previous_year, default=0.0),
+        previous_orders=Count("id", filter=previous_year),
     )
     return {
-        "revenue": sums["revenue"],
-        "previous": sums["previous"],
-        "change": percent_change(sums["revenue"], sums["previous"]),
+        "period": _period_figures(sums["revenue"], sums["tax_sum"], sums["orders"]),
+        "previous_year": _period_figures(sums["previous"], sums["previous_tax"], sums["previous_orders"]),
+        "change_percent": percent_change(sums["revenue"], sums["previous"]),
+    }
+
+
+def _period_figures(revenue: float, tax: float, orders: int) -> PeriodFigures:
+    """The figures of a period from its sums; the average order value is None without orders."""
+    return {
+        "revenue": revenue,
+        "tax": tax,
+        "orders": orders,
+        "average_order_value": revenue / orders if orders else None,
+    }
+
+
+def get_period_revenue(
+    start: datetime.date, end: datetime.date, until: datetime.datetime | None = None
+) -> PeriodRevenue:
+    """Returns the revenue of the days ``start`` to ``end`` and of the same days a year earlier, as
+    ``get_sales_summary`` computes it; ``until`` ends both as there."""
+    summary = get_sales_summary(start, end, until)
+    return {
+        "revenue": summary["period"]["revenue"],
+        "previous": summary["previous_year"]["revenue"],
+        "change": summary["change_percent"],
     }
 
 
 def get_average_order_value(
     start: datetime.date, end: datetime.date, until: datetime.datetime | None = None
 ) -> AverageOrderValue:
-    """Returns the average order value of ``revenue_orders`` of the days ``start`` to ``end`` and of the same days a
-    year earlier; ``until`` ends both as in ``get_period_revenue``."""
-    this_year, previous_year = _periods(start, end, until)
-    sums = revenue_orders().aggregate(
-        value=Sum("price", filter=this_year, default=0.0),
-        count=Count("id", filter=this_year),
-        previous=Sum("price", filter=previous_year, default=0.0),
-        previous_count=Count("id", filter=previous_year),
-    )
-    value = sums["value"] / sums["count"] if sums["count"] else None
-    previous = sums["previous"] / sums["previous_count"] if sums["previous_count"] else None
+    """Returns the average order value of the days ``start`` to ``end`` and of the same days a year earlier, as
+    ``get_sales_summary`` computes it; ``until`` ends both as there."""
+    summary = get_sales_summary(start, end, until)
+    value = summary["period"]["average_order_value"]
+    previous = summary["previous_year"]["average_order_value"]
     change = percent_change(value, previous) if value is not None and previous is not None else None
     return {"value": value, "previous": previous, "change": change}
 
 
 def get_top_products(start: datetime.date, end: datetime.date, limit: int = TOP_PRODUCTS) -> list[TopProduct]:
     """Returns the ``limit`` products sold most often (by quantity) in revenue orders of the days ``start`` to
-    ``end``.
+    ``end``, with the gross revenue of their order items.
 
     Products sold in the same quantity are ordered by name. Order items whose product was deleted are left out.
     """
@@ -133,7 +174,18 @@ def get_top_products(start: datetime.date, end: datetime.date, limit: int = TOP_
             order__in=revenue_orders().filter(created__gte=start_dt, created__lt=end_dt), product__isnull=False
         )
         .values("product_id")
-        .annotate(name=Max("product_name"), quantity=Sum("product_amount"))
+        .annotate(
+            name=Max("product_name"), sku=Max("product_sku"), quantity=Sum("product_amount"), revenue=Sum("price_gross")
+        )
         .order_by("-quantity", "name")[:limit]
     )
-    return [{"product_id": r["product_id"], "name": r["name"], "quantity": r["quantity"]} for r in rows]
+    return [
+        {
+            "product_id": r["product_id"],
+            "name": r["name"],
+            "sku": r["sku"],
+            "quantity": r["quantity"],
+            "revenue": r["revenue"],
+        }
+        for r in rows
+    ]

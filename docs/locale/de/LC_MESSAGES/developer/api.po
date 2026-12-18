@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 08:21+0100\n"
+"POT-Creation-Date: 2026-12-18 14:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -386,16 +386,20 @@ msgid "Returns the orders that count as revenue: all orders except those in ``NO
 msgstr "Gibt die Bestellungen zurück, die als Umsatz zählen: alle Bestellungen außer denen in ``NOT_REVENUE_STATES``. Eingereichte Bestellungen und eigene Status zählen mit."
 
 #, python-brace-format
-msgid "Returns the revenue (gross order prices of ``revenue_orders``) of the days ``start`` to ``end`` and of the same days a year earlier as ``{\"revenue\", \"previous\", \"change\"}``; ``change`` is the difference in whole percent, or ``None`` when the previous year had no revenue. With the datetime ``until`` the period ends at that moment and the previous year at the same moment a year earlier; the dashboard passes the current moment for today, this month and this year."
-msgstr "Gibt den Umsatz (Bruttopreise der Bestellungen aus ``revenue_orders``) der Tage ``start`` bis ``end`` und derselben Tage ein Jahr zuvor als ``{\"revenue\", \"previous\", \"change\"}`` zurück; ``change`` ist die Veränderung in ganzen Prozent, oder ``None``, wenn das Vorjahr keinen Umsatz hatte. Mit dem Zeitpunkt ``until`` endet der Zeitraum zu diesem Zeitpunkt und das Vorjahr zum selben Zeitpunkt ein Jahr zuvor; das Dashboard übergibt für heute, diesen Monat und dieses Jahr den aktuellen Zeitpunkt."
+msgid "Returns the figures of the days ``start`` to ``end`` and of the same days a year earlier as ``{\"period\", \"previous_year\", \"change_percent\"}``. ``period`` and ``previous_year`` are ``{\"revenue\", \"tax\", \"orders\", \"average_order_value\"}``: the gross order prices of ``revenue_orders``, their tax, the number of these orders and their average order value (``None`` without orders). ``change_percent`` is the change of the revenue in whole percent, or ``None`` when the previous year had no revenue. With the datetime ``until`` the period ends at that moment and the previous year at the same moment a year earlier; the dashboard passes the current moment for today, this month and this year."
+msgstr "Gibt die Kennzahlen der Tage ``start`` bis ``end`` und derselben Tage ein Jahr zuvor als ``{\"period\", \"previous_year\", \"change_percent\"}`` zurück. ``period`` und ``previous_year`` sind ``{\"revenue\", \"tax\", \"orders\", \"average_order_value\"}``: die Bruttopreise der Bestellungen aus ``revenue_orders``, ihre Steuer, die Anzahl dieser Bestellungen und ihr durchschnittlicher Bestellwert (``None`` ohne Bestellungen). ``change_percent`` ist die Veränderung des Umsatzes in ganzen Prozent, oder ``None``, wenn das Vorjahr keinen Umsatz hatte. Mit dem Zeitpunkt ``until`` endet der Zeitraum zu diesem Zeitpunkt und das Vorjahr zum selben Zeitpunkt ein Jahr zuvor; das Dashboard übergibt für heute, diesen Monat und dieses Jahr den aktuellen Zeitpunkt."
 
 #, python-brace-format
-msgid "Returns the average order value of ``revenue_orders`` of the days ``start`` to ``end`` and of the same days a year earlier as ``{\"value\", \"previous\", \"change\"}``; a period without orders has ``None``. ``until`` works as for ``get_period_revenue``."
-msgstr "Gibt den durchschnittlichen Bestellwert der Bestellungen aus ``revenue_orders`` der Tage ``start`` bis ``end`` und derselben Tage ein Jahr zuvor als ``{\"value\", \"previous\", \"change\"}`` zurück; ein Zeitraum ohne Bestellungen hat ``None``. ``until`` wirkt wie bei ``get_period_revenue``."
+msgid "Returns the revenue of ``get_sales_summary`` as ``{\"revenue\", \"previous\", \"change\"}``; ``change`` is the difference in whole percent, or ``None`` when the previous year had no revenue."
+msgstr "Gibt den Umsatz aus ``get_sales_summary`` als ``{\"revenue\", \"previous\", \"change\"}`` zurück; ``change`` ist die Veränderung in ganzen Prozent, oder ``None``, wenn das Vorjahr keinen Umsatz hatte."
 
 #, python-brace-format
-msgid "Returns the ``limit`` products sold most (by quantity) in revenue orders of the days ``start`` to ``end``, as ``{\"product_id\", \"name\", \"quantity\"}``, most first and then by name."
-msgstr "Gibt die ``limit`` meistverkauften Produkte (nach Menge) in Umsatz-Bestellungen der Tage ``start`` bis ``end`` als ``{\"product_id\", \"name\", \"quantity\"}`` zurück, die meistverkauften zuerst, dann nach Name."
+msgid "Returns the average order value of ``get_sales_summary`` as ``{\"value\", \"previous\", \"change\"}``; a period without orders has ``None``."
+msgstr "Gibt den durchschnittlichen Bestellwert aus ``get_sales_summary`` als ``{\"value\", \"previous\", \"change\"}`` zurück; ein Zeitraum ohne Bestellungen hat ``None``."
+
+#, python-brace-format
+msgid "Returns the ``limit`` products sold most (by quantity) in revenue orders of the days ``start`` to ``end``, as ``{\"product_id\", \"name\", \"sku\", \"quantity\", \"revenue\"}``, most first and then by name; ``name`` and ``sku`` are those the product was sold under, ``revenue`` is the gross price of its order items."
+msgstr "Gibt die ``limit`` meistverkauften Produkte (nach Menge) in Umsatz-Bestellungen der Tage ``start`` bis ``end`` als ``{\"product_id\", \"name\", \"sku\", \"quantity\", \"revenue\"}`` zurück, die meistverkauften zuerst, dann nach Name; ``name`` und ``sku`` sind Name und Artikelnummer, unter denen das Produkt verkauft wurde, ``revenue`` ist der Bruttopreis seiner Bestellpositionen."
 
 msgid "Returns the orders of the queryset ``orders`` that match every given filter, as the order list of the management does: ``state`` is a state code or ``\"open\"`` for all open states (``lfs.order.settings.OPEN_ORDER_STATES``), ``start`` and ``end`` are days, and ``name`` matches the customer's first or last name. A filter that is ``None`` or empty is left open."
 msgstr "Gibt die Bestellungen des Querysets ``orders`` zurück, die zu allen angegebenen Filtern passen, wie es die Bestellliste der Verwaltung tut: ``state`` ist ein Statuscode oder ``\"open\"`` für alle offenen Status (``lfs.order.settings.OPEN_ORDER_STATES``), ``start`` und ``end`` sind Tage, und ``name`` passt auf den Vor- oder Nachnamen des Kunden. Ein Filter, der ``None`` oder leer ist, bleibt offen."
@@ -424,8 +428,18 @@ msgid "Returns, for each of the products ``product_ids`` with a variant that ``r
 msgstr "Gibt für jedes der Produkte ``product_ids`` mit einer Variante, auf die ``rule`` (``out_of_stock()`` oder ``low_stock(threshold)``) zutrifft, ``{\"variants\": [{\"product_id\", \"options\", \"stock\"}, ...], \"total\": n}`` zurück: diese Varianten, der geringste Bestand zuerst, und die Zahl aller seiner Varianten. Die nach Bestand gefilterte Produktliste zeigt sie."
 
 #, python-brace-format
-msgid "Returns the five active products with the most stock that no revenue order of the last ``days`` days contains and that exist for ``days`` days at least, as ``{\"product_id\", \"name\", \"stock\", \"last_sold\"}``; ``last_sold`` is ``None`` when the product never sold."
-msgstr "Gibt die fünf aktiven Produkte mit dem höchsten Bestand zurück, die in keiner Umsatz-Bestellung der letzten ``days`` Tage vorkommen und seit mindestens ``days`` Tagen existieren, als ``{\"product_id\", \"name\", \"stock\", \"last_sold\"}``; ``last_sold`` ist ``None``, wenn das Produkt nie verkauft wurde."
+msgid "Returns the ``limit`` (``None``: all) active products with the most stock that no revenue order of the last ``days`` days contains and that exist for ``days`` days at least, as ``{\"product_id\", \"name\", \"stock\", \"last_sold\"}``; ``last_sold`` is ``None`` when the product never sold."
+msgstr "Gibt die ``limit`` (``None``: alle) aktiven Produkte mit dem höchsten Bestand zurück, die in keiner Umsatz-Bestellung der letzten ``days`` Tage vorkommen und seit mindestens ``days`` Tagen existieren, als ``{\"product_id\", \"name\", \"stock\", \"last_sold\"}``; ``last_sold`` ist ``None``, wenn das Produkt nie verkauft wurde."
+
+msgid "Products"
+msgstr "Produkte"
+
+msgid "Returns the products of the queryset ``products`` that match every given filter, as the product list of the management does: ``query`` matches the name or the SKU, ``name`` the name or the short description, ``sku`` the SKU (each ignoring case); ``sub_type`` is a product type of ``lfs.catalog.settings``; ``price_calculator`` the dotted path of a price calculator, where the shop's own also matches the products without one. ``out_of_stock`` and ``low_stock_threshold`` keep the products out of stock or running low up to that threshold, a product with variants for its variants, as the list filtered by stock shows them. ``active`` is ``True`` or ``False``. A filter that is empty, ``False`` or ``None`` is left open."
+msgstr "Gibt die Produkte des Querysets ``products`` zurück, die zu allen angegebenen Filtern passen, wie es die Produktliste der Verwaltung tut: ``query`` passt auf den Namen oder die Artikelnummer, ``name`` auf den Namen oder die Kurzbeschreibung, ``sku`` auf die Artikelnummer (jeweils ohne Rücksicht auf Groß- und Kleinschreibung); ``sub_type`` ist ein Produkttyp aus ``lfs.catalog.settings``; ``price_calculator`` der Pfad eines Preiskalkulators, wobei der des Shops auch die Produkte ohne eigenen trifft. ``out_of_stock`` und ``low_stock_threshold`` behalten die Produkte, die nicht vorrätig sind oder deren Bestand bis zu diesem Schwellenwert knapp wird, ein Produkt mit Varianten wegen seiner Varianten, so wie die nach Bestand gefilterte Liste sie zeigt. ``active`` ist ``True`` oder ``False``. Ein Filter, der leer, ``False`` oder ``None`` ist, bleibt offen."
+
+#, python-brace-format
+msgid "Returns the gross prices of ``product`` for one piece as a guest in the shop's default country sees them, as ``{\"price\", \"for_sale\", \"for_sale_price\"}``: the standard price, whether the product is for sale, and the for sale price (``None`` when it is not for sale). A product with variants has the prices of its default variant. It needs no request of the shop, so code without one (an add-on's own process, a management command) gets the prices the price calculator gives a new guest."
+msgstr "Gibt die Bruttopreise von ``product`` für ein Stück zurück, wie ein Gast im Standardland des Shops sie sieht, als ``{\"price\", \"for_sale\", \"for_sale_price\"}``: den Standardpreis, ob das Produkt im Angebot ist, und den Angebotspreis (``None``, wenn es nicht im Angebot ist). Ein Produkt mit Varianten hat die Preise seiner Standard-Variante. Die Funktion braucht keinen Request des Shops, so erhält Code ohne einen (der eigene Prozess eines Add-ons, ein Management-Befehl) die Preise, die der Preiskalkulator einem neuen Gast gibt."
 
 msgid "Management"
 msgstr "Verwaltung"

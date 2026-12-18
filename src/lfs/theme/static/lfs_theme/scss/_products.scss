@@ -74,6 +74,11 @@
     border-radius: 0.5rem;
     background-color: $theme-surface;
     padding: 24px;
+
+    // Stacked below the image (below lg): the same gap as between the box and the tabs.
+    @include down(lg) {
+      margin-top: 20px;
+    }
   }
 
   // After a variant change the box glows briefly in the accent colour, so the eye finds the new price.
