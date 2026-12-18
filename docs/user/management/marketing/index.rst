@@ -2,7 +2,8 @@
 Marketing
 =========
 
-The "Marketing" menu holds these pages:
+The "Marketing" menu holds what helps to sell more: highlighted products, vouchers, discounts and notifications. It has
+these pages:
 
 .. toctree::
    :maxdepth: 2

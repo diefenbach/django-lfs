@@ -7,8 +7,12 @@ Environment
 
 "System" > "Environment" shows what the shop runs on. This helps to report a problem or to check an update.
 
-The four tiles at the top show the versions of LFS, Django and Python. The fourth tile shows the database and the
-version of its server.
+The four tiles at the top show:
+
+* the version of LFS
+* the version of Django
+* the version of Python
+* the database and the version of its server
 
 Below, the installed apps are listed in three groups, each sorted by name:
 
@@ -22,6 +26,8 @@ Apps in project
 Other packages
     Every other installed app.
 
-Each app shows the package that provides it and the package's version, e.g. ``lfs-paypal`` for ``lfs_paypal``.
+Each app shows the package that provides it and the package's version, e.g. the package ``lfs-paypal`` for the app
+``lfs_paypal``.
 
-"Copy for support" copies all of this as plain text to the clipboard. Paste it into a support request or an issue.
+To ask for help, click "Copy for support". It copies all of this as plain text to the clipboard. Paste it into a
+support request or an issue.

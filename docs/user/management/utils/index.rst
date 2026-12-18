@@ -2,7 +2,7 @@
 System
 ======
 
-The "System" menu holds these pages:
+The "System" menu holds technical pages for repairs and support. It has these pages:
 
 .. toctree::
    :maxdepth: 2

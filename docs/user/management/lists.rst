@@ -4,15 +4,24 @@
 Lists and values
 ================
 
-All lists of the management interface work the same way. Every value has one format, wherever it is shown.
+All lists of the management interface work the same way. So once one list is known, all of them are. Every value has
+one format, wherever it is shown.
 
 Lists
 =====
 
 Order
-    Every list shows the newest entries first. The main lists can be ordered by a click on a column header. These
-    are the orders, customers, carts, reviews, products, back-in-stock notifications and the sent rating mails. A
-    second click reverses the order, and an arrow beside the header shows it.
+    Every list shows the newest entries first. A click on a column header orders these lists by that column:
+
+    * orders
+    * customers
+    * carts
+    * reviews
+    * products
+    * back-in-stock notifications
+    * sent rating mails
+
+    A second click reverses the order. An arrow beside the header shows it.
 
     The order is kept while working: in the list beside an entry's page and on the way back to the list. The orders
     waiting for a rating mail keep their own order: the first due comes first.

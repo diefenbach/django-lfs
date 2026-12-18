@@ -2,7 +2,7 @@
 Sales
 =====
 
-The "Sales" menu holds these pages:
+The "Sales" menu holds what customers do in the shop: their orders, carts and reviews. It has these pages:
 
 .. toctree::
    :maxdepth: 2

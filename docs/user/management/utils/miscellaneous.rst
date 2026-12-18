@@ -5,8 +5,8 @@ Tools
 .. image:: /images/manage_miscellaneous.png
    :alt: The tools page
 
-"System" > "Tools" offers utilities for repairs. Normally they are never needed. Click "Execute" beside a
-utility to run it.
+"System" > "Tools" offers utilities that repair the shop's data. A running shop normally never needs them. To
+run one, click "Execute" beside it.
 
 Clear cache
     LFS caches categories, products and more. It removes outdated entries itself. If the shop still shows old

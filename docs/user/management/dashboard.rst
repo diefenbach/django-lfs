@@ -20,10 +20,17 @@ Shop name
     cut; point at it to see it in full.
 
 Menus
-    The "Dashboard" and the areas of the management interface, always in this order: "Catalog", "Sales",
-    "Marketing", "Content", "Shop" and "System". Within an area, the items are sorted alphabetically in the
-    language of the management interface. Each item has the same name as the first item of the heading of the
-    page it opens.
+    The "Dashboard" and the areas of the management interface, always in this order:
+
+    * "Catalog"
+    * "Sales"
+    * "Marketing"
+    * "Content"
+    * "Shop"
+    * "System"
+
+    Within an area, the items are sorted alphabetically in the language of the management interface. Each item has
+    the same name as the first item of the heading of the page it opens.
 
 Help
     A question mark at the right edge. It opens the page of this documentation that describes the current page,
@@ -231,20 +238,27 @@ Greeting
     city. It is fetched at most every half hour. Without a city, or when the service does not answer, the tile shows
     no weather.
 
-    Under "To check today" there is one line for each kind of task: orders to process, reviews to moderate, rating
-    mails due and products out of stock. These are the same figures as in the tiles below. Click a line to see what
-    it counts:
+    Under "To check today" there is one line for each kind of task. Click a line to see what it counts:
 
-    - the order list filtered by "Open orders",
-    - the inactive reviews,
-    - the rating mails,
-    - the product list filtered by "Out of stock".
+    - orders to process: the order list filtered by "Open orders",
+    - reviews to moderate: the inactive reviews,
+    - rating mails due: the rating mails,
+    - products out of stock: the product list filtered by "Out of stock".
+
+    These are the same figures as in the tiles below.
 
     This replaces the filter set there before.
 
 Open orders
-    The number of orders in each state that still needs work: "Submitted", "Paid", "Prepared", "Payment failed" and
-    "Payment flagged". Sent, closed and canceled orders are done and not counted. Custom order states are not
+    The number of orders in each state that still needs work:
+
+    * "Submitted"
+    * "Paid"
+    * "Prepared"
+    * "Payment failed"
+    * "Payment flagged"
+
+    Sent, closed and canceled orders are done and not counted. Custom order states are not
     counted either. Click a state to see the order list filtered by that state, or "Show open orders" for all of
     them. This replaces the filter set there before.
 
@@ -268,9 +282,15 @@ Due rating mails
     of today for the sent mails. "Show rating mails" leads to :ref:`Rating Mails <rating_mails_management>`.
 
 Which orders count as revenue
-    All orders except canceled ones and those whose payment failed or was flagged. Submitted orders count, because
-    orders paid by prepayment or invoice stay submitted until the money arrives or the goods are sent. The revenue
-    of an order is its total: gross, with shipping and payment costs. All figures below use this rule.
+    All orders except these:
+
+    * canceled orders
+    * orders whose payment failed
+    * orders whose payment was flagged
+
+    Submitted orders count, because orders paid by prepayment or invoice stay submitted until the money arrives or
+    the goods are sent. The revenue of an order is its total: gross, with shipping and payment costs. All figures
+    below use this rule.
 
 Revenue today, this month, this year
     The revenue so far. Below it is the revenue of the same period of the previous year, up to the same moment

@@ -2,7 +2,8 @@
 Shop
 ====
 
-The "Shop" menu holds these pages:
+The "Shop" menu holds what applies to the whole shop, such as its settings, shipping, payment and taxes. It has these
+pages:
 
 .. toctree::
    :maxdepth: 2
