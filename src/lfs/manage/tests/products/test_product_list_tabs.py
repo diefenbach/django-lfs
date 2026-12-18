@@ -296,7 +296,7 @@ class TestSave:
         assert response.status_code == 400
         assert picked(tab, host) == (["Lamp", "Chair"] if tab == "accessories" else ["Chair", "Lamp"])
 
-    @pytest.mark.parametrize("quantity", ["0", "-1", "abc", "", "nan", "inf", None])
+    @pytest.mark.parametrize("quantity", ["0", "-1", "abc", "", "nan", "inf", "1e30", "0.0000001", None])
     def test_invalid_quantities_are_refused(self, manager, host, quantity):
         lamp, chair = product("Lamp"), product("Chair")
         pick("accessories", host, lamp)

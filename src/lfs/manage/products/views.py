@@ -1,5 +1,5 @@
-import math
 import uuid
+from decimal import Decimal
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple, TypedDict
 from urllib.parse import parse_qs, urlencode, urlparse
 
@@ -18,6 +18,7 @@ from django.views.generic import RedirectView, TemplateView, UpdateView, CreateV
 
 from lfs.catalog.models import (
     Product,
+    ProductAccessories,
     Category,
     Image,
     ProductAttachment,
@@ -58,6 +59,7 @@ from .forms import (
     VariantDataForm,
 )
 from lfs.core.signals import category_changed, product_changed
+from lfs.core.money import to_quantity
 from lfs.core.utils import atof
 from lfs.manage import utils as manage_utils
 from lfs.caching.listeners import update_product_cache
@@ -1406,10 +1408,15 @@ class ProductRelatedProductsView(ProductListTabView):
         product_lists.save_set(product.related_products, product_ids)
 
 
-def _quantity(value: str | None) -> float:
-    """The quantity of an accessory as sent by the form. Raises ``ValueError`` unless it is a number above 0."""
-    quantity = float(value or "nan")
-    if not math.isfinite(quantity) or quantity <= 0:
+def _quantity(value: str | None) -> Decimal:
+    """The quantity of an accessory as sent by the form, to six places. Raises ``ValueError`` unless it is a number
+    above 0 that fits the quantity field."""
+    field = ProductAccessories._meta.get_field("quantity")
+    try:
+        quantity = to_quantity(Decimal(value or "nan"))
+    except (ArithmeticError, ValueError) as error:
+        raise ValueError(f"Invalid quantity: {value!r}") from error
+    if not 0 < quantity < Decimal(10) ** (field.max_digits - field.decimal_places):
         raise ValueError(f"Invalid quantity: {value!r}")
     return quantity
 
