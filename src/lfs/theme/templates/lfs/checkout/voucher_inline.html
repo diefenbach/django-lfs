@@ -22,11 +22,15 @@
         </span>        
     </div>
     {% if voucher_number %}
-        <div class="col-12 col-md-6 mt-3 mt-md-0 d-flex align-items-center gap-2">
-            <span>{% trans 'Your voucher code' %}: {{ voucher_number }}</span>
-            <button type="button" data-url="{% url 'lfs_delete_voucher' %}" class="delete-voucher btn btn-link p-0 align-baseline" aria-label="{% trans 'Remove voucher' %}">
-                <i class="bi bi-trash3-fill text-danger" aria-hidden="true"></i>
-            </button>
+        <div class="col-12 col-md-6 mt-3 mt-md-0 align-self-start d-flex align-items-center voucher-current">
+            <span class="voucher-chip">
+                <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+                <span class="visually-hidden">{% trans 'Your voucher code' %}:</span>
+                <span class="voucher-chip-code">{{ voucher_number }}</span>
+                <button type="button" data-url="{% url 'lfs_delete_voucher' %}" class="delete-voucher" aria-label="{% trans 'Remove voucher' %}">
+                    <i class="bi bi-trash3-fill" aria-hidden="true"></i>
+                </button>
+            </span>
         </div>
     {% endif %}    
 </div>    

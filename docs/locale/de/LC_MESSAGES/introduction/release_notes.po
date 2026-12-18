@@ -45,6 +45,9 @@ msgstr "Auf der Warenkorbseite zeigen Rabatte ein Preisschild-Symbol, wo die Pro
 msgid "On the cart page and in the cart overview of the checkout, the voucher shows a ticket icon, like discounts, shipping and payment show theirs."
 msgstr "Auf der Warenkorbseite und in der Warenkorbübersicht der Kasse zeigt der Gutschein ein Ticket-Symbol, so wie Rabatte, Versand und Zahlung ihres zeigen."
 
+msgid "On the check-and-pay page, the applied voucher shows as a chip beside the input: a ticket icon, the code and a quiet remove button that turns red on hover."
+msgstr "Auf der Seite \"Prüfen und bezahlen\" erscheint der eingelöste Gutschein als Chip neben dem Eingabefeld: ein Ticket-Symbol, der Code und ein dezenter Button zum Entfernen, der beim Darüberfahren rot wird."
+
 msgid "1.19.4 (2026-12-17)"
 msgstr "1.19.4 (2026-12-17)"
 

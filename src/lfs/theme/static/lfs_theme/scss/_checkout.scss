@@ -205,3 +205,46 @@ body.checkout main {
   padding-bottom: 3rem;
 }
 
+// The applied voucher code beside the input: a chip with ticket icon, code and a quiet remove button, as high as the
+// input so it centres on the Apply button.
+.voucher-current {
+  min-height: calc(1.5em + 0.75rem + 2px);
+}
+
+.voucher-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.75rem;
+  background: $theme-surface;
+  border: 1px solid $theme-border;
+  border-radius: 999px;
+
+  > .bi {
+    color: $theme-muted;
+  }
+}
+
+.voucher-chip-code {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.delete-voucher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: $theme-muted;
+
+  &:hover,
+  &:focus-visible {
+    color: $theme-danger;
+    background: rgba($theme-danger, 0.1);
+  }
+}

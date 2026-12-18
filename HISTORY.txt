@@ -19,6 +19,8 @@ Changed
 * On the cart page, discounts show a tag icon where the products show their image.
 * On the cart page and in the cart overview of the checkout, the voucher shows a ticket icon, like discounts,
   shipping and payment show theirs.
+* On the check-and-pay page, the applied voucher shows as a chip beside the input: a ticket icon, the code and a
+  quiet remove button that turns red on hover.
 
 1.19.4 (2026-12-17)
 ===================
