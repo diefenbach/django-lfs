@@ -48,7 +48,8 @@ Add the product
 ===============
 
 #. Go to "Catalog" / "Products" and click "Add product". Select the "Product type" "Configurable product". Enter
-   the "Name" ``Linen cushion`` and the "Slug", and click "Add product". The product type cannot be changed later.
+   the "Name" ``Linen cushion`` and the "Slug", and click "Add product". The product type can be changed later on the "Data" tab
+   ("Product type").
 
 #. On the "Data" tab, enter the price of the smallest size (``24.90``) and select the "Tax". Check "Active" and
    click "Save" at the bottom of the screen.

@@ -22,26 +22,37 @@ shipping method. A product can override this explicitly (see below).
 Products
 ========
 
-The product page shows the delivery time of the product. To get it, LFS
-determines the first valid shipping method for the product and the customer. A
-shipping method is valid if all of its :doc:`criteria </user/concepts/criteria>`
-are true. LFS takes the delivery time assigned to this shipping method.
+A product's own :ref:`manual delivery time <products_management_stock>` always
+wins.
 
-A single product can override this with a :ref:`manual delivery time
-<products_management_stock>`.
+Otherwise the product page shows the delivery time of the first valid shipping
+method for the product and the customer. A shipping method is valid if all of
+its :doc:`criteria </user/concepts/criteria>` are true.
 
 Cart
 ====
 
 The cart and the checkout page show the delivery time of the whole cart. LFS
-takes the shipping method the customer has currently selected. Based on it, LFS
-calculates the maximum delivery time of all products in the cart.
+determines the delivery time of each product in the cart and takes the maximum.
 
-The result can differ from the delivery time of the selected shipping method:
+For each product, LFS proceeds as follows:
 
-* the manual delivery times of products count here too;
-* if the selected shipping method is not valid for a product in the cart, LFS
-  uses the default delivery time.
+#. If the product has a manual delivery time, LFS takes it.
+#. Otherwise, if the shipping method the customer has selected is valid for the
+   product, LFS takes the delivery time of this shipping method.
+#. Otherwise LFS takes the delivery time of the default shipping method. This is
+   the first valid shipping method.
+
+So the result can differ from the delivery time of the selected shipping
+method.
+
+Default delivery time
+=====================
+
+Sometimes none of these shipping methods has a delivery time. Then LFS uses the
+shop's default delivery time: "Delivery time" on the "Default Values" tab of the
+shop settings. If that is empty too, LFS uses 1-2 days. This applies to the
+product page and to the cart.
 
 Miscellaneous
 =============
