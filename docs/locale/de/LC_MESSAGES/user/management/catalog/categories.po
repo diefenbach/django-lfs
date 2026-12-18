@@ -458,7 +458,7 @@ msgid ""
 "By default the category inherits the portlets of its parent category. To "
 "block them, check the slots and click \"Save\"."
 msgstr ""
-"Standardmäßig erbt eine Kategorie die Portlets ihrer übergeordneten "
+"Standardmäßig übernimmt eine Kategorie die Portlets ihrer übergeordneten "
 "Kategorie. Um sie zu blockieren, kreuzt man die Slots an und klickt auf "
 "„Speichern“."
 

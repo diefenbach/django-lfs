@@ -533,7 +533,7 @@ msgid ""
 "pages inherit them unless they block them."
 msgstr ""
 "Mit diesem Tab weist man dem Shop :term:`Portlets <portlets>` zu. "
-"Kategorien, Produkte und Seiten erben sie, sofern sie sie nicht "
+"Kategorien, Produkte und Seiten übernehmen sie, sofern sie sie nicht "
 "blockieren."
 
 msgid ""
