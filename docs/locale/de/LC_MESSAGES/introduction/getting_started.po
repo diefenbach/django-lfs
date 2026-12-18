@@ -130,7 +130,7 @@ msgid "Go to \"Catalog / Categories\" and click \"Add top category\"."
 msgstr "Zu „Katalog / Kategorien“ gehen und auf „Hauptkategorie hinzufügen“ klicken."
 
 msgid "Enter a \"Name\" and a \"Slug\". The slug is the category's part of the URL, for instance ``chairs``."
-msgstr "Einen „Name“ und einen „Slug“ eingeben. Der Slug ist der Teil der URL für die Kategorie, etwa ``chairs``."
+msgstr "Einen „Name“ und einen „Slug“ eingeben. Der Slug ist der Teil der URL für die Kategorie, etwa ``stuehle``."
 
 msgid "Click \"Add category\". The \"Data\" tab of the new category opens."
 msgstr "Auf „Kategorie hinzufügen“ klicken. Der Tab „Daten“ der neuen Kategorie öffnet sich."

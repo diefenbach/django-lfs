@@ -4,6 +4,9 @@
 Installation
 ============
 
+There are two ways to start with LFS: try the demo image with Docker, or install LFS in a Django project for a real
+shop.
+
 Try LFS with Docker
 ===================
 
