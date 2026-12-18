@@ -6,6 +6,8 @@ HISTORY
 
 Added
 
+* The thank-you page shows the customer's message to the shop ("Your message to us") below the addresses, when the
+  customer wrote one.
 * ``lfs.order.figures.get_sales_summary()`` returns the revenue, tax, number of orders and average order value of a
   period and of the same period a year earlier in one query; the dashboard's revenue tiles use it.
 * ``lfs.catalog.product_filters.filter_products()`` filters products as the management's product list does (search,
@@ -17,6 +19,14 @@ Changed
 
 * On the product cards of the start page, the categories and the search results, the base price and the packing
   price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them.
+* In the cart overview of the checkout, discounts show a tag icon in front of their name, like shipping and payment
+  show a truck and a card.
+* On the thank-you page and the customer's order page, discounts show a tag icon instead of the image placeholder.
+* On the cart page, discounts show a tag icon where the products show their image.
+* On the cart page and in the cart overview of the checkout, the voucher shows a ticket icon, like discounts,
+  shipping and payment show theirs.
+* On the check-and-pay page, the applied voucher shows as a chip beside the input: a ticket icon, the code and a
+  quiet remove button that turns red on hover.
 * On the start page, the shop text sits closer under the product cards (24 instead of 48 pixels).
 * The start page gives its product cards no more columns than there are products, so two or three featured products
   fill the row instead of leaving part of it empty; between a left and a right portlet column it shows at most two

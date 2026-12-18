@@ -57,6 +57,24 @@ msgstr "Auf Handys und Tablets hat die Produktseite einen Abstand zwischen dem B
 msgid "``lfs.order.figures.get_top_products()`` also returns the SKU and the gross revenue of each product, and ``lfs.catalog.stock.get_shelf_warmers()`` takes a ``limit`` (``None`` for all shelf warmers)."
 msgstr "``lfs.order.figures.get_top_products()`` gibt auch die Artikelnummer und den Bruttoumsatz jedes Produkts zurück, und ``lfs.catalog.stock.get_shelf_warmers()`` nimmt ein ``limit`` an (``None`` für alle Ladenhüter)."
 
+msgid "The thank-you page shows the customer's message to the shop (\"Your message to us\") below the addresses, when the customer wrote one."
+msgstr "Die Dankeseite zeigt die Nachricht des Kunden an den Shop (\"Ihre Nachricht an uns\") unter den Adressen, wenn der Kunde eine geschrieben hat."
+
+msgid "In the cart overview of the checkout, discounts show a tag icon in front of their name, like shipping and payment show a truck and a card."
+msgstr "In der Warenkorbübersicht der Kasse zeigen Rabatte ein Preisschild-Symbol vor ihrem Namen, so wie Versand und Zahlung einen Lastwagen und eine Karte zeigen."
+
+msgid "On the thank-you page and the customer's order page, discounts show a tag icon instead of the image placeholder."
+msgstr "Auf der Dankeseite und der Bestellseite des Kunden zeigen Rabatte ein Preisschild-Symbol statt des Bildplatzhalters."
+
+msgid "On the cart page, discounts show a tag icon where the products show their image."
+msgstr "Auf der Warenkorbseite zeigen Rabatte ein Preisschild-Symbol, wo die Produkte ihr Bild zeigen."
+
+msgid "On the cart page and in the cart overview of the checkout, the voucher shows a ticket icon, like discounts, shipping and payment show theirs."
+msgstr "Auf der Warenkorbseite und in der Warenkorbübersicht der Kasse zeigt der Gutschein ein Ticket-Symbol, so wie Rabatte, Versand und Zahlung ihres zeigen."
+
+msgid "On the check-and-pay page, the applied voucher shows as a chip beside the input: a ticket icon, the code and a quiet remove button that turns red on hover."
+msgstr "Auf der Seite \"Prüfen und bezahlen\" erscheint der eingelöste Gutschein als Chip neben dem Eingabefeld: ein Ticket-Symbol, der Code und ein dezenter Button zum Entfernen, der beim Darüberfahren rot wird."
+
 msgid "1.19.4 (2026-12-17)"
 msgstr "1.19.4 (2026-12-17)"
 
