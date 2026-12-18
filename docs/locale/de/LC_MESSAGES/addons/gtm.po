@@ -22,15 +22,30 @@ msgid "Google Tag Manager (lfs-gtm)"
 msgstr "Google Tag Manager (lfs-gtm)"
 
 msgid ""
-"Loads the Google Tag Manager container of the shop with Google Consent "
-"Mode v2. It pushes these e-commerce events of the shop to the "
-"``dataLayer``: ``view_item_list``, ``view_item``, ``add_to_cart``, "
-"``begin_checkout`` and ``purchase``."
+"lfs-gtm reports what visitors do in the shop to Google Tag Manager, for "
+"instance viewing a product or buying it. It loads the shop's Google Tag "
+"Manager container with Google Consent Mode v2. It pushes these e-commerce "
+"events of the shop to the ``dataLayer``:"
 msgstr ""
-"Lädt den Google-Tag-Manager-Container des Shops mit Google Consent Mode "
-"v2. Das Add-on schreibt diese E-Commerce-Ereignisse des Shops in den "
-"``dataLayer``: ``view_item_list``, ``view_item``, ``add_to_cart``, "
-"``begin_checkout`` und ``purchase``."
+"lfs-gtm meldet Google Tag Manager, was Besucher im Shop tun, zum Beispiel "
+"ein Produkt ansehen oder kaufen. Es lädt den Google-Tag-Manager-Container "
+"des Shops mit Google Consent Mode v2. Diese E-Commerce-Ereignisse des "
+"Shops schreibt es in den ``dataLayer``:"
+
+msgid "``view_item_list``"
+msgstr "``view_item_list``"
+
+msgid "``view_item``"
+msgstr "``view_item``"
+
+msgid "``add_to_cart``"
+msgstr "``add_to_cart``"
+
+msgid "``begin_checkout``"
+msgstr "``begin_checkout``"
+
+msgid "``purchase``"
+msgstr "``purchase``"
 
 msgid "Installation"
 msgstr "Installation"

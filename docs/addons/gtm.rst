@@ -4,9 +4,15 @@
 Google Tag Manager (lfs-gtm)
 ============================
 
-Loads the Google Tag Manager container of the shop with Google Consent Mode v2. It pushes these e-commerce events of
-the shop to the ``dataLayer``: ``view_item_list``, ``view_item``, ``add_to_cart``, ``begin_checkout`` and
-``purchase``.
+lfs-gtm reports what visitors do in the shop to Google Tag Manager, for instance viewing a product or buying it. It
+loads the shop's Google Tag Manager container with Google Consent Mode v2. It pushes these e-commerce events of the
+shop to the ``dataLayer``:
+
+* ``view_item_list``
+* ``view_item``
+* ``add_to_cart``
+* ``begin_checkout``
+* ``purchase``
 
 Installation
 ============

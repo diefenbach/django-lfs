@@ -4,7 +4,7 @@
 Carousel (lfs-carousel)
 =======================
 
-A slider of images with a title, text and link on the start page of the shop.
+The carousel shows changing images on the start page of the shop, each with a title, a text and a link.
 
 Installation
 ============
@@ -36,11 +36,14 @@ The default theme shows each item as a card:
 
 * The image is on the left, the title and text on the right. On phones the image is above the text.
 * Arrows and bullets below the cards change the item.
-* The items change on their own every five seconds. They stop when the visitor points at the carousel or uses it with
-  the keyboard, and when the browser asks for reduced motion.
+* The items change on their own every five seconds. They stop:
+
+  * while the visitor points at the carousel or uses it with the keyboard,
+  * when the browser asks for reduced motion.
+
 * Images are never cropped, so text in an image stays readable.
 * Spacing from the editor is left out: empty paragraphs and line breaks at the start or end of the text.
 * A link in a heading of the text is shown as a button.
 
 Only users with the permission to manage the shop can change the carousel. The default theme shows it on the start
-page. Your own theme uses ``{% load lfs_carousel_tags %}`` and ``{% carousel_show shop %}``.
+page. An own theme uses ``{% load lfs_carousel_tags %}`` and ``{% carousel_show shop %}``.
