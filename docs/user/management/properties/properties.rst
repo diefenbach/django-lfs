@@ -6,36 +6,40 @@
 Properties
 ==========
 
-This section describes the management interface for properties (``Properties / Properties``).
+This section describes the page "Catalog" > "Properties".
 
-On the left are all properties in alphabetical order, on the right the selected property with its tabs. Each
+On the left are all properties in alphabetical order. On the right is the selected property with its tabs. Each
 property in the list shows:
 
 * its name and, when it differs, its title, which customers read. Properties with the same title, such as several
-  sizes, are told apart by their name;
-* its field type: ``Text``, ``Number`` or ``Select``;
-* an icon for each use that is switched on: ``For variants``, ``Filterable``, ``Configurable`` and ``Display on
-  product`` (point at an icon to see its name);
-* the number of property groups it is in and the number of products that have it through these groups, e.g.
+  sizes, are told apart by their name.
+* its field type: "Text", "Number" or "Select".
+* an icon for each use that is switched on: "For variants", "Filterable", "Configurable" and "Display on product".
+  Point at an icon to see its name.
+* the number of property groups it is in, and the number of products that have it through these groups, e.g.
   ``2 groups · 37 products``. A product in several of these groups counts once.
 
-The search finds properties by name and title. The filter below it shows only the properties with one use, those of
-one field type, or those without products: in no property group, or only in groups without products. Search and
-filter stay while you move between properties and tabs.
+The search finds properties by name and title. The filter below it shows only some properties:
+
+- those with one use,
+- those of one field type,
+- those without products, that is in no property group or only in groups without products.
+
+Search and filter stay while moving between properties and tabs.
 
 Site Actions
 ============
 
-Add Property
+Add property
     Adds a property.
 
-Delete Property
+Delete property
     Deletes the selected property, after a confirmation.
 
     .. warning::
 
-        All values assigned to products for this property get lost, and so do the values of this property stored
-        with the items of existing orders.
+        All values assigned to products for this property get lost. The same happens to the values of this property
+        stored with the items of existing orders.
 
 .. _properties_management_tabs:
 
@@ -59,23 +63,24 @@ Data tab
    :alt: The Data tab of a property
 
 Name
-    The unique name of the property, used in the management interface to select it.
+    The unique name of the property. The management interface uses it to select the property.
 
 Title
     The title of the property, displayed to customers.
 
 Unit
-    The unit of the property, e.g. ``cm`` or ``kg``. It is displayed after the value; LFS does not calculate with
-    it.
+    The unit of the property, e.g. ``cm`` or ``kg``. It is displayed after the value. LFS does not calculate with it.
 
 For variants
     If checked, the property can be used to create variants. Only select fields can be used for variants.
 
 Google attribute
-    What the values of the property are for Google: ``Size``, ``Color``, ``Material``, ``Pattern`` or ``None``. LFS
-    writes the structured data (schema.org) of a product with variants with it: Google learns that the variants differ
-    by size, colour, material or pattern, and the value of each variant. A property with ``None`` only names the
-    variant there. The title does not matter, so a property titled ``Abmessung (B x H)`` can be a size.
+    What the values of the property are for Google: "Size", "Color", "Material", "Pattern" or "None".
+
+    LFS uses it to write the structured data (schema.org) of a product with variants. So Google learns that the
+    variants differ by size, colour, material or pattern, and the value of each variant. A property with "None"
+    only names the variant there. The title does not matter, so a property titled ``Abmessung (B x H)`` can be a
+    size.
 
 Filterable
     If checked, the property is offered in the filter of the shop.
@@ -89,28 +94,32 @@ Required
 Display on product
     If checked, the property is displayed on the product page.
 
-As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
-changes, ``Cancel`` discards them.
+As soon as a field changes, "Save" and "Cancel" appear at the bottom of the screen. "Save" saves the changes,
+"Cancel" discards them.
 
 .. _properties_management_field_type:
 
 Field Type
 ^^^^^^^^^^
 
-The section ``Field type`` of the ``Data`` tab:
+The section "Field type" of the "Data" tab:
 
 Type
-    ``Text field``, ``Float field`` (a number) or ``Select field``. See :ref:`Properties in general
+    "Text field", "Float field" (a number) or "Select field". See :ref:`Properties in general
     <properties_concepts_types>`. Changing the type deletes all values of the property on products.
 
 Select field
     Options
-        Shown once the property is saved as a select field. Type the ``Name`` and ``Price`` of a new option and click
-        ``Add`` (or press Enter); it is added at the end, marked ``New``. Change the name or price of an option in its
-        row. The trash button marks an option ``Will be deleted``; click it again (``Undo``) to keep the option.
-        Options are saved with the property's ``Save``, and ``Cancel`` brings back the stored ones. When options are
-        deleted, ``Save`` first asks in a dialog that names each option with the number of products that have it as
-        their value; ``Save and delete`` saves.
+        Shown once the property is saved as a select field.
+
+        - To add an option, type its "Name" and "Price" and click "Add" (or press Enter). It is added at the end,
+          marked "New".
+        - Change the name or price of an option in its row.
+        - The trash button marks an option "Will be deleted". Click it again ("Undo") to keep the option.
+
+        Options are saved with the property's "Save". "Cancel" brings back the stored ones. When options are
+        deleted, "Save" first asks in a dialog. The dialog names each option with the number of products that have
+        it as their value. "Save and delete" saves.
 
         .. warning::
 
@@ -124,14 +133,14 @@ Select field
 
 Float field
     Decimal places, Min, Max, Step
-        The number of decimal places and the range and step of the values customers can enter.
+        The number of decimal places, and the range and step of the values customers can enter.
 
     Step type
-        ``Automatic``, ``Fixed step`` or ``Manual steps``. The setting is stored, but the filter of the shop does not
-        use it, nor ``Step``: for a float field the filter always offers one range (``From`` and ``To``) from the
-        smallest to the largest value.
+        "Automatic", "Fixed step" or "Manual steps". The setting is stored, but the filter of the shop uses neither
+        it nor "Step". For a float field, the filter always offers one range ("From" and "To") from the smallest to
+        the largest value.
 
-The settings of the type chosen in ``Type`` are shown right away; they are stored when you save the property.
+The settings of the type chosen in "Type" are shown right away. They are stored when the property is saved.
 
 .. _properties_management_property_groups:
 
@@ -143,21 +152,22 @@ Property Groups tab
 .. image:: /images/manage_property_property_groups.png
    :alt: The Property Groups tab of a property
 
-This tab puts the property into property groups and takes it out of them: the other property groups on the left
-(searchable by name), the groups of the property on the right. Rows are selected as on the :ref:`Products tab of a
-property group <property_groups_management_products>`; a double click opens the group.
+This tab puts the property into property groups and takes it out of them. On the left are the other property
+groups, searchable by name. On the right are the groups of the property. Rows are selected as on the
+:ref:`Products tab of a property group <property_groups_management_products>`. A double click opens the group.
 
 Add to groups
-    Drag groups from the left into the groups of the property. They are marked ``New``; in each of them the property
+    Drag groups from the left into the groups of the property. They are marked "New". In each of them the property
     comes last.
 
 Remove from groups
-    Drag groups of the property to the left. They are marked ``Will be removed``.
+    Drag groups of the property to the left. They are marked "Will be removed".
 
 Save
-    Changes take effect only with ``Save``; ``Cancel`` brings back the stored groups. When the property is removed
-    from groups, ``Save`` first asks in a dialog that names each group with the number of products that lose their
-    value for the property there; ``Save and remove`` saves.
+    Changes take effect only with "Save". "Cancel" brings back the stored groups.
+
+    When the property is removed from groups, "Save" first asks in a dialog. The dialog names each group with the
+    number of products that lose their value for the property there. "Save and remove" saves.
 
     .. warning::
 
@@ -174,7 +184,7 @@ Products tab
    :alt: The Products tab of a property
 
 The products that have the property through their property groups, each with these groups, and their number. More
-products load while you scroll down. Click a product to manage it.
+products load on scrolling down. Click a product to manage it.
 
 See also
 =========
