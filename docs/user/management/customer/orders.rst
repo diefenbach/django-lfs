@@ -4,7 +4,8 @@
 Orders
 ======
 
-The page "Sales" > "Orders" manages the orders of the shop.
+Every purchase in the shop becomes an order. Under "Sales" > "Orders", the orders are checked, their state is
+changed and the confirmation is sent again.
 
 List
 ====
@@ -12,23 +13,49 @@ List
 .. image:: /images/manage_orders.png
    :alt: The list of orders with the filter on the left
 
-The list shows all orders, the newest first, with "Order number", "Customer", "Created", "Total" and "State".
+The list shows all orders, the newest first, with these columns:
+
+* "Order number"
+* "Customer"
+* "Created"
+* "Total"
+* "State"
+
 Click a column heading to sort by it. Click an order to see its details (see :doc:`/user/management/lists`).
 
 The management interface shows an order by its order number. This is the number the customer knows from the order
-mail. It appears in the lists, the breadcrumb, the dialogs, the dashboard, the rating mails and on the customer's
-page. An order from before order numbers existed has none. It is shown by its internal ID instead, also without
+mail. It appears in these places:
+
+* the lists
+* the breadcrumb
+* the dialogs
+* the dashboard
+* the rating mails
+* the customer's page
+
+An order from before order numbers existed has none. It is shown by its internal ID instead, also without
 ``#``.
 
 The number beside the heading counts all orders the filter finds. More orders load on scrolling down.
 
 Filter
-    Filter by customer name (first or last name) or order number, by "State" and by payment method. Filter by the
-    day an order was created with "Created from" and "Created until", or with the buttons "Today", "Week" and
-    "Month".
+    Filter the orders by:
 
-    The state "Open orders" shows the orders that still need work: "Submitted", "Paid", "Prepared", "Payment
-    failed" and "Payment flagged". Click "Apply" to filter and "Reset" to show all orders again.
+    * customer name (first or last name) or order number
+    * "State"
+    * payment method
+    * the day an order was created, with "Created from" and "Created until", or with the buttons "Today", "Week"
+      and "Month"
+
+    The state "Open orders" shows the orders that still need work:
+
+    * "Submitted"
+    * "Paid"
+    * "Prepared"
+    * "Payment failed"
+    * "Payment flagged"
+
+    Click "Apply" to filter and "Reset" to show all orders again.
 
 Details
 =======
@@ -54,8 +81,16 @@ Orders
     "Orders" in the heading leads back to the list.
 
 Change state
-    Select the new "State" and click "Change". The states are "Submitted", "Paid", "Prepared", "Sent", "Closed",
-    "Canceled", "Payment failed" and "Payment flagged".
+    Select the new "State" and click "Change". The states are:
+
+    * "Submitted"
+    * "Paid"
+    * "Prepared"
+    * "Sent"
+    * "Closed"
+    * "Canceled"
+    * "Payment failed"
+    * "Payment flagged"
 
 Resend order
     Sends the order confirmation to the customer again. A dialog shows the address it goes to. The mail is sent only

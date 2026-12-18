@@ -4,7 +4,8 @@
 Carts
 =====
 
-The page "Sales" > "Carts" shows the carts of customers that have not (yet) become orders.
+A cart holds the products a customer has picked in the shop. "Sales" > "Carts" shows the carts that have not (yet)
+become orders.
 
 List
 ====
@@ -12,8 +13,16 @@ List
 .. image:: /images/manage_carts.png
    :alt: The list of carts
 
-The list shows the carts with "Cart ID", "Customer" (or "Anonymous"), "Products", "Items", "Total" and "Modified",
-the last modified first. Click a column heading to sort by it. Click a cart to see its details. A cart is deleted on
+The list shows the carts, the last modified first, with these columns:
+
+* "Cart ID"
+* "Customer", or "Anonymous"
+* "Products"
+* "Items"
+* "Total"
+* "Modified"
+
+Click a column heading to sort by it. Click a cart to see its details. A cart is deleted on
 its page (see :doc:`/user/management/lists`).
 
 The number beside the heading counts all carts the filter finds. More carts load on scrolling down.

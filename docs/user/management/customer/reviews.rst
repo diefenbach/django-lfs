@@ -4,7 +4,8 @@
 Reviews
 =======
 
-The page "Sales" > "Reviews" manages the product reviews of customers.
+Customers can review products with a rating and a comment. Under "Sales" > "Reviews", these reviews are published,
+hidden or deleted.
 
 List
 ====
@@ -12,7 +13,15 @@ List
 .. image:: /images/manage_reviews.png
    :alt: The list of reviews
 
-The list shows the reviews with "ID", "Customer", "Product", "Rating", "Active" and "Created", the newest first.
+The list shows the reviews, the newest first, with these columns:
+
+* "ID"
+* "Customer"
+* "Product"
+* "Rating"
+* "Active"
+* "Created"
+
 Click a column heading to sort by it. Click a review to see the details. A review is deleted on its page (see
 :doc:`/user/management/lists`).
 

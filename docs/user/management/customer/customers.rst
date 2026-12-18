@@ -4,8 +4,9 @@
 Customers
 =========
 
-The page "Sales" > "Customers" manages the customers. LFS creates a customer for every visitor who puts something into
-the cart. Registered customers have a user account.
+Customers are the people who shop in the shop. LFS creates a customer for every visitor who puts something into the
+cart. Registered customers have a user account. Under "Sales" > "Customers", each customer can be looked up with
+addresses, orders and cart.
 
 List
 ====
@@ -13,8 +14,16 @@ List
 .. image:: /images/manage_customers.png
    :alt: The list of customers
 
-The list shows the customers with "ID", "Customer", "Email", number of "Orders", "Cart total" and "Date joined", the
-newest first. Click a column heading to sort by it. Click a customer to see the details (see
+The list shows the customers, the newest first, with these columns:
+
+* "ID"
+* "Customer"
+* "Email"
+* "Orders", the number of orders
+* "Cart total"
+* "Date joined"
+
+Click a column heading to sort by it. Click a customer to see the details (see
 :doc:`/user/management/lists`).
 
 The number beside the heading counts all customers the filter finds. More customers load on scrolling down.
