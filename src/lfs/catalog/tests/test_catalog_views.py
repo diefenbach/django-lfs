@@ -224,6 +224,12 @@ class TestPacking:
 
         assert (response.context["packs"], response.context["real_quantity"]) == (1, 2)
 
+    @pytest.mark.parametrize("quantity", ["nan", "inf", "1e300"])
+    def test_a_quantity_that_is_no_finite_number_counts_as_one(self, client, tiles, quantity):
+        response = client.post(reverse("lfs_calculate_packing", args=[tiles.pk]), {"quantity": quantity})
+
+        assert (response.context["packs"], response.context["real_quantity"]) == (1, 2)
+
 
 class TestFileDownload:
     def test_delivers_the_stored_file_as_attachment_named_after_its_title(self, client):

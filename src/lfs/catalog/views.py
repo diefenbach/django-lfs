@@ -39,7 +39,7 @@ from lfs.catalog.settings import CONTENT_PRODUCTS
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_DEFAULT
 from lfs.catalog.settings import SELECT
 from lfs.catalog.settings import SORTING_MAP
-from lfs.core.utils import PRODUCT_LIST_HEADER, LazyEncoder, Pagination, atof, lfs_pagination
+from lfs.core.utils import PRODUCT_LIST_HEADER, LazyEncoder, Pagination, lfs_pagination
 from lfs.core.templatetags import lfs_tags
 from lfs.manufacturer.models import Manufacturer
 from lfs.shipping.utils import get_product_delivery_time
@@ -80,7 +80,7 @@ def select_variant(request: HttpRequest) -> HttpResponse:
 def calculate_packing(
     request: HttpRequest,
     product_id: str,
-    quantity: float | None = None,
+    quantity: Decimal | int | None = None,
     with_properties: bool = False,
     as_string: bool = False,
     template_name: str = "lfs/catalog/packing_result.html",
@@ -93,10 +93,8 @@ def calculate_packing(
     product = lfs_get_object_or_404(Product, pk=product_id)
 
     if quantity is None:
-        try:
-            quantity = atof(request.POST.get("quantity"))
-        except (AttributeError, TypeError, ValueError):
-            quantity = 1
+        # As the cart reads it when the product is added: what is no finite number counts as 1.
+        quantity = product.get_clean_quantity_value(request.POST.get("quantity"), allow_zero=True)
 
     packing_amount, packing_unit = product.get_packing_info()
 
