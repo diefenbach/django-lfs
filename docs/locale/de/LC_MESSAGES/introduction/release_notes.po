@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 14:02+0100\n"
+"POT-Creation-Date: 2026-12-18 14:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -24,8 +24,8 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when you upgrade is in :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Aktualisieren zu tun ist, steht in den :doc:`upgrade_notes`."
 
-msgid "1.19.5 (unreleased)"
-msgstr "1.19.5 (unveröffentlicht)"
+msgid "1.20.0 (2026-12-18)"
+msgstr "1.20.0 (2026-12-18)"
 
 msgid "Added"
 msgstr "Hinzugefügt"
@@ -45,14 +45,14 @@ msgstr "Geändert"
 msgid "On the product cards of the start page, the categories and the search results, the base price and the packing price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them."
 msgstr "Auf den Produktkarten der Startseite, der Kategorien und der Suchergebnisse stehen Grundpreis und Preis der Verpackungseinheit näher unter dem Preis, und der MwSt.-Hinweis (``*inkl. MwSt. zzgl. Versand``) hat etwas mehr Abstand darüber."
 
+msgid "On the start page, the shop text sits closer under the product cards (24 instead of 48 pixels)."
+msgstr "Auf der Startseite steht der Shop-Text näher unter den Produktkarten (24 statt 48 Pixel)."
+
 msgid "The start page gives its product cards no more columns than there are products, so two or three featured products fill the row instead of leaving part of it empty; between a left and a right portlet column it shows at most two cards in a row, as the product lists do."
 msgstr "Die Startseite gibt ihren Produktkarten nicht mehr Spalten, als es Produkte gibt, so füllen zwei oder drei herausgestellte Produkte die Reihe, statt einen Teil davon leer zu lassen; zwischen einer linken und einer rechten Portlet-Spalte zeigt sie höchstens zwei Karten in einer Reihe, wie die Produktlisten."
 
 msgid "On phones and tablets the product page has a gap between the image and the box with the price and the cart button, and the portlets above the content end with a gap before it."
 msgstr "Auf Handys und Tablets hat die Produktseite einen Abstand zwischen dem Bild und dem Kasten mit dem Preis und dem Warenkorb-Button, und die Portlets über dem Inhalt enden mit einem Abstand davor."
-
-msgid "On the start page, the shop text sits closer under the product cards (24 instead of 48 pixels)."
-msgstr "Auf der Startseite steht der Shop-Text näher unter den Produktkarten (24 statt 48 Pixel)."
 
 msgid "``lfs.order.figures.get_top_products()`` also returns the SKU and the gross revenue of each product, and ``lfs.catalog.stock.get_shelf_warmers()`` takes a ``limit`` (``None`` for all shelf warmers)."
 msgstr "``lfs.order.figures.get_top_products()`` gibt auch die Artikelnummer und den Bruttoumsatz jedes Produkts zurück, und ``lfs.catalog.stock.get_shelf_warmers()`` nimmt ein ``limit`` an (``None`` für alle Ladenhüter)."
@@ -2792,3 +2792,5 @@ msgstr "Erste öffentliche Beta-Version"
 #~ msgid "1.18.6 (unreleased)"
 #~ msgstr "1.18.6 (unveröffentlicht)"
 
+#~ msgid "1.19.5 (unreleased)"
+#~ msgstr "1.19.5 (unveröffentlicht)"
