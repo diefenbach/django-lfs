@@ -6,7 +6,8 @@
 Products
 ========
 
-The page "Catalog" > "Products" manages the products of the shop.
+Products are the goods the shop sells, for example a T-shirt or a table. Under "Catalog" > "Products" they are added
+and edited with all their data: descriptions, prices, images, variants, stock data and more.
 
 On the left is the list of all products. On the right is the selected product with its tabs.
 
@@ -14,10 +15,16 @@ Product List
 ============
 
 Filter
-    Shows only products that match the filter: the entered name and SKU, the selected product type, price calculator
-    and status. With "Out of stock" or "Low stock" it shows only the products that are out of stock or running low,
-    as in the :ref:`product overview <products_overview_management_interface>`. Click "Apply" to filter and "Reset"
-    to show all products again.
+    Shows only products that match the filter:
+
+    * the entered name and SKU
+    * the selected product type
+    * the selected price calculator
+    * the selected status
+
+    With "Out of stock" or "Low stock" it shows only the products that are out of stock or running low, as in the
+    :ref:`product overview <products_overview_management_interface>`. Click "Apply" to filter and "Reset" to show all
+    products again.
 
     The list keeps its filter while moving from product to product. The filter is independent of the filter of the
     product overview ("Catalog" > "Product overview") and of the links of the dashboard.
@@ -258,8 +265,8 @@ Change images
     Change the "Title" or the "Alt text" (the text for screen readers and search engines).
 
 Delete images
-    Click the trash button of an image. It is marked "Will be deleted". Click again ("Undo") to keep it. "Select
-    all" marks all images. While all are marked, the button says "Deselect all" and takes the marks back.
+    Click the trash button of an image. It is marked "Will be deleted". To keep it, click the button again, now
+    "Undo". "Select all" marks all images. While all are marked, the button says "Deselect all" and takes the marks back.
 
 Nothing is stored before clicking "Save" at the bottom of the screen. "Cancel" brings back the stored images. If
 images are marked for deletion, LFS asks before deleting them. "Save and delete" saves and deletes them for good.
@@ -302,7 +309,8 @@ Change attachments
     Change the "Title" or the "Description".
 
 Delete attachments
-    Click the trash button of an attachment. It is marked "Will be deleted". Click again ("Undo") to keep it.
+    Click the trash button of an attachment. It is marked "Will be deleted". To keep it, click the button again, now
+    "Undo".
 
 As on the Images tab, "Save" stores the changes, and "Cancel" brings back the stored attachments. Deleting
 attachments is confirmed with "Save and delete".
@@ -339,8 +347,8 @@ Order
     order of their columns in the list of variants. The order of the variants is the order on the product page.
 
 Remove
-    The trash button marks a property, an option or a variant "Will be removed". Clicking it again ("Undo") takes the
-    mark back. "Save" then lists what it deletes and asks for confirmation ("Save and remove").
+    The trash button marks a property, an option or a variant "Will be removed". Clicking it again, now "Undo", takes
+    the mark back. "Save" then lists what it deletes and asks for confirmation with "Save and remove".
 
     A property is deleted with its options. Its variants stay, but lose their value for it. Something added on the
     page and not saved yet is taken out at once.
