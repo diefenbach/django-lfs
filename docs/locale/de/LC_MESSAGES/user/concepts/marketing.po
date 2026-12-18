@@ -224,7 +224,7 @@ msgstr ""
 "Die Verkäufe werden aus den Bestellungen gezählt. LFS aktualisiert sie "
 "nicht von selbst. Um sie neu zu zählen, führt man „Topseller neu "
 "berechnen“ unter :doc:`Werkzeuge </user/management/utils/miscellaneous>` "
-"aus. Verkäufe von Varianten zählen für ihr Produkt."
+"aus. Verkäufe von Varianten zählen für ihr Basisprodukt."
 
 msgid ""
 "In the :doc:`Topseller management interface "
