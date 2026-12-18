@@ -8,6 +8,8 @@ Changed
 
 * On the product cards of the start page, the categories and the search results, the base price and the packing
   price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them.
+* In the cart overview of the checkout, discounts show a tag icon in front of their name, like shipping and payment
+  show a truck and a card.
 
 1.19.4 (2026-12-17)
 ===================

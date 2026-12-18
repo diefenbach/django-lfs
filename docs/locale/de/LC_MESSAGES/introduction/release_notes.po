@@ -30,6 +30,9 @@ msgstr "1.19.5 (unveröffentlicht)"
 msgid "On the product cards of the start page, the categories and the search results, the base price and the packing price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them."
 msgstr "Auf den Produktkarten der Startseite, der Kategorien und der Suchergebnisse stehen Grundpreis und Preis der Verpackungseinheit näher unter dem Preis, und der MwSt.-Hinweis (``*inkl. MwSt. zzgl. Versand``) hat etwas mehr Abstand darüber."
 
+msgid "In the cart overview of the checkout, discounts show a tag icon in front of their name, like shipping and payment show a truck and a card."
+msgstr "In der Warenkorbübersicht der Kasse zeigen Rabatte ein Preisschild-Symbol vor ihrem Namen, so wie Versand und Zahlung einen Lastwagen und eine Karte zeigen."
+
 msgid "1.19.4 (2026-12-17)"
 msgstr "1.19.4 (2026-12-17)"
 
