@@ -7,6 +7,7 @@ from django.urls import reverse
 from reviews.models import Review
 
 from lfs.catalog.models import Product
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE
 
 pytestmark = pytest.mark.django_db
 
@@ -38,9 +39,14 @@ class TestList:
         rows = manager.get(LIST).context["reviews_with_data"]
 
         assert [(r["product_name"], r["user_display"], r["rating_display"]) for r in rows] == [
-            ("Chair", "Anna", "★★★"),
             ("N/A", "Anonymous", ""),
+            ("Chair", "Anna", "★★★"),
         ]
+
+    def test_shows_the_newest_reviews_first(self, manager):
+        review("Anna"), review("Bob"), review("Carl")
+
+        assert listed(manager) == ["Carl", "Bob", "Anna"]
 
     def test_filters_by_name_and_state(self, manager):
         review("Anna")
@@ -51,7 +57,7 @@ class TestList:
 
         assert manager.session["review-filters"] == {"name": "ann", "active": "1"}
         assert response["Location"] == LIST
-        assert messages_of(response) == ["Review filters have been applied"]
+        assert messages_of(response) == ["Review filters have been applied."]
         assert listed(manager) == ["Anna"]
 
     def test_an_emptied_filter_is_removed(self, manager):
@@ -92,11 +98,11 @@ class TestList:
         assert by_name_reversed == ["Carl", "Bob", "Anna"]
         assert by_product == ["Carl", "Bob", "Anna"]
 
-    def test_shows_30_reviews_per_page(self, manager):
-        for i in range(32):
+    def test_shows_a_list_page_of_reviews_per_page(self, manager):
+        for i in range(LIST_PAGE_SIZE + 2):
             review(f"Reviewer {i}")
 
-        assert len(listed(manager)) == 30
+        assert len(listed(manager)) == LIST_PAGE_SIZE
         assert len(listed(manager, page=2)) == 2
 
 
@@ -109,6 +115,13 @@ class TestReview:
         assert (context["review"], context["review_data"]["product_name"]) == (anna, "Chair")
         assert context["state_form"].initial == {"active": "0"}
 
+    def test_the_reviews_beside_it_are_newest_first(self, manager):
+        anna, bob = review("Anna"), review("Bob")
+
+        page = manager.get(reverse("lfs_manage_review", kwargs={"id": anna.id})).context["reviews_page"]
+
+        assert list(page.object_list) == [bob, anna]
+
     def test_an_unknown_review_is_not_found(self, manager):
         assert manager.get(reverse("lfs_manage_review", kwargs={"id": 99999})).status_code == 404
 
@@ -120,7 +133,7 @@ class TestReview:
 
         assert Review.objects.get(pk=anna.pk).active is active
         assert response["Location"] == reverse("lfs_manage_review", kwargs={"id": anna.id})
-        assert messages_of(response) == ["Review state has been updated"]
+        assert messages_of(response) == ["Review state has been updated."]
 
     def test_an_invalid_state_is_refused(self, manager):
         anna = review("Anna", active=True)

@@ -80,3 +80,36 @@ cleanup_back_in_stock
     that runs all cleanup commands every night at 3 o'clock::
 
         0 3 * * * cd /path/to/shop && python manage.py lfs_cleanup
+
+cleanup_orphaned_variants
+    Not run by ``lfs_cleanup``. Deletes the variants whose product has been deleted: before LFS 1.19.0, deleting a
+    product left its variants behind without a parent; now they are deleted with it. The variants are deleted like
+    any product, with their images, attachments and cart items; orders keep their items. The command lists each
+    variant (id, SKU, name); ``--dry-run`` only lists them::
+
+        $ python manage.py cleanup_orphaned_variants --dry-run
+        $ python manage.py cleanup_orphaned_variants
+
+clean_file_titles
+    Not run by ``lfs_cleanup``. Gives the files of static blocks and the attachments of products uploaded before LFS
+    1.19.0 the readable title a new upload gets (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``, see
+    ``display_title``). It changes only titles that are still the file name: empty, the name of the stored file, or
+    ending with its extension. It also completes titles that were cut to 50 characters when they were stored
+    (``MW_Bauplan_20``, ``MW Bauplan 20`` or ``MW_Bauplan_2021.pd`` give ``MW Bauplan 2021``): a title that is the
+    start, but not the whole, of the file name, compared in any case and with underscores as spaces. The suffix
+    Django adds to a name already taken (``_aB3xY9z`` or ``_2`` before the extension) does not count as part of the
+    name. Titles written by hand stay as they are. New titles are cut to 100 characters, the length of the field. The
+    command lists each change (id, old and new title) and prints the counts; ``--dry-run`` only lists them::
+
+        $ python manage.py clean_file_titles --dry-run
+        $ python manage.py clean_file_titles
+
+cleanup_orphaned_criteria
+    Not run by ``lfs_cleanup``. Deletes the criteria whose owner has been deleted: before LFS 1.19.0, deleting a
+    shipping or payment method, one of their prices, a discount or a customer tax left its criteria behind; now they
+    are deleted with it. Criteria of living owners are left alone, and so are the criteria of a model that is not
+    installed (an add-on removed from ``INSTALLED_APPS``), as their owners cannot be checked. The command prints the
+    number of orphaned criteria per kind of owner and the total; ``--dry-run`` only counts them::
+
+        $ python manage.py cleanup_orphaned_criteria --dry-run
+        $ python manage.py cleanup_orphaned_criteria

@@ -10,9 +10,9 @@
             <i class="bi bi-images fs-1 text-muted"></i>
             <p class="text-muted mt-2">
                 {% if query %}
-                    {% trans "No images found matching your search." %}
+                    {% translate "No images found matching your search." context "manage" %}
                 {% else %}
-                    {% trans "No images available." %}
+                    {% translate "No images available." context "manage" %}
                 {% endif %}
             </p>
         </div>

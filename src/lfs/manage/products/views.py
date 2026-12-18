@@ -7,13 +7,13 @@ from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.db import transaction
-from django.db.models import Count, OuterRef, Q, QuerySet, Subquery
+from django.db.models import Count, Max, OuterRef, Q, QuerySet, Subquery
 from django.db.models.functions import Coalesce
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import RedirectView, TemplateView, UpdateView, CreateView, DeleteView, FormView, View
 
 from lfs.catalog.models import (
@@ -36,9 +36,11 @@ from lfs.catalog.settings import (
     PROPERTY_VALUE_TYPE_DEFAULT,
     PROPERTY_VALUE_TYPE_DISPLAY,
 )
+from lfs.catalog import stock
 from lfs.manage.portlets.views import PortletsInlineView
 from lfs.manage.dashboard.tiles import get_low_stock_threshold
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE, LoadOnScrollMixin, get_page, is_rows_request
 from lfs.manage.mixins import DirectDeleteMixin
 from lfs.manage.product_lists import offered_products
 from lfs.manage.products.services import ProductFilterService
@@ -66,8 +68,19 @@ from lfs.core.signals import product_removed_property_group
 PRODUCT_LIST_FILTERS = "product-filters"
 PRODUCT_PAGE_FILTERS = "product-page-filters"
 
-# The product list beside the product pages (the sidebar) loads this many products at a time.
-SIDEBAR_PAGE_SIZE = 50
+# The columns the product list can be ordered by; the newest product comes first.
+PRODUCT_ORDERING = ListOrdering(
+    "product",
+    {
+        "name": "name",
+        "sku": "sku",
+        "price": "price",
+        "stock": "stock_amount",
+        "active": "active",
+        "creation_date": "creation_date",
+    },
+    default="creation_date",
+)
 
 
 def _sidebar_slice(products: "QuerySet[Product]", start: int, stop: int, next_page: int) -> Dict[str, Any]:
@@ -98,11 +111,19 @@ class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
         product_filters = self.request.session.get(PRODUCT_LIST_FILTERS, {})
 
         # Filter products
-        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT).order_by("-creation_date", "-id")
-        filtered_products = filter_service.filter_products(
-            queryset, product_filters, low_stock_threshold=get_low_stock_threshold(self.request.user)
+        threshold = get_low_stock_threshold(self.request.user)
+        queryset = Product.objects.exclude(sub_type=PRODUCT_VARIANT)
+        filtered_products = PRODUCT_ORDERING.apply(
+            filter_service.filter_products(queryset, product_filters, low_stock_threshold=threshold),
+            self.request.session,
         )
-        products_page = get_page(self.request, filtered_products, 22)
+        products_page = get_page(self.request, filtered_products, LIST_PAGE_SIZE)
+        stock_filter = _stock_filter(product_filters, threshold)
+        stock_variants = (
+            stock.get_stock_variants(stock_filter["rule"], [product.pk for product in products_page])
+            if stock_filter
+            else {}
+        )
 
         # Enrich products with data
         products_with_data = []
@@ -114,6 +135,7 @@ class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
                 "stock": product.stock_amount if product.manage_stock_amount else None,
                 "active": product.active,
                 "sub_type_display": PRODUCT_TYPE_LOOKUP.get(product.sub_type, product.sub_type),
+                "stock_variants": stock_variants.get(product.pk),
             }
             products_with_data.append(product_data)
 
@@ -131,13 +153,55 @@ class ProductListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
 
         ctx.update(
             {
+                **PRODUCT_ORDERING.context(self.request.session),
                 "products_page": products_page,
                 "products_with_data": products_with_data,
                 "product_filters": product_filters,
                 "filter_form": filter_form,
+                "stock_summary": _stock_summary(stock_filter, products_page.paginator.count)
+                if stock_filter and not is_rows_request(self.request)
+                else None,
             }
         )
         return ctx
+
+
+class _StockFilter(TypedDict):
+    kind: str
+    rule: Q
+    threshold: int
+
+
+class _StockSummary(TypedDict):
+    kind: str
+    articles: int
+    products: int
+    threshold: int
+
+
+def _stock_filter(product_filters: object, threshold: int) -> Optional[_StockFilter]:
+    """The stock rule of the product list's stock filter (``out`` or ``low`` up to ``threshold``), None without."""
+    kind = product_filters.get("stock") if isinstance(product_filters, dict) else None
+    if kind == "out":
+        return {"kind": kind, "rule": stock.out_of_stock(), "threshold": threshold}
+    if kind == "low":
+        return {"kind": kind, "rule": stock.low_stock(threshold), "threshold": threshold}
+    return None
+
+
+def _stock_summary(stock_filter: _StockFilter, products: int) -> _StockSummary:
+    """The line above the list filtered by stock: the articles (products and variants) the filter matches, counted as
+    the dashboard's stock tiles count them, in the ``products`` of the list."""
+    if stock_filter["kind"] == "out":
+        articles = stock.count_out_of_stock() or 0
+    else:
+        articles = stock.count_low_stock(stock_filter["threshold"])
+    return {
+        "kind": stock_filter["kind"],
+        "articles": articles,
+        "products": products,
+        "threshold": stock_filter["threshold"],
+    }
 
 
 class ManageProductsView(PermissionRequiredMixin, RedirectView):
@@ -165,24 +229,24 @@ class ProductCreateView(PermissionRequiredMixin, CreateView):
     def form_valid(self, form):
         """Saves the product and redirects."""
         product = form.save()
-        messages.success(self.request, _("Product has been added."))
+        messages.success(self.request, pgettext_lazy("manage", "Product has been added."))
         response = HttpResponse()
         response["HX-Redirect"] = reverse("lfs_manage_product_data", kwargs={"id": product.id})
         return response
 
 
 CORE_TAB_LABELS = {
-    "data": _("Data"),
-    "categories": _("Categories"),
-    "images": _("Images"),
-    "attachments": _("Attachments"),
-    "variants": _("Variants"),
-    "properties": _("Properties"),
-    "accessories": _("Accessories"),
-    "related": _("Related products"),
-    "stock": _("Stock"),
-    "seo": _("SEO"),
-    "portlets": _("Portlets"),
+    "data": pgettext_lazy("manage", "Data"),
+    "categories": pgettext_lazy("manage", "Categories"),
+    "images": pgettext_lazy("manage", "Images"),
+    "attachments": pgettext_lazy("manage", "Attachments"),
+    "variants": pgettext_lazy("manage", "Variants"),
+    "properties": pgettext_lazy("manage", "Properties"),
+    "accessories": pgettext_lazy("manage", "Accessories"),
+    "related": pgettext_lazy("manage", "Related products"),
+    "stock": pgettext_lazy("manage", "Stock"),
+    "seo": pgettext_lazy("manage", "SEO"),
+    "portlets": pgettext_lazy("manage", "Portlets"),
 }
 
 
@@ -392,7 +456,7 @@ class ProductDataView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
             self.object = self.get_object()
             return self.render_to_response(self.get_context_data(form=form, type_change_unconfirmed=True))
         response = super().form_valid(form)
-        messages.success(self.request, _("Product data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Product data has been saved."))
         return response
 
     def _type_change_needs_confirmation(self, form: ProductDataForm | VariantDataForm) -> bool:
@@ -422,7 +486,7 @@ class ProductDataView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
             url = reverse("lfs_manage_product_data", kwargs={"id": product.parent_id})
 
         product.delete()
-        messages.success(request, _("Product has been deleted."))
+        messages.success(request, pgettext_lazy("manage", "Product has been deleted."))
         return HttpResponseRedirect(url)
 
     def get(self, request, *args, **kwargs):
@@ -467,7 +531,7 @@ class ProductStockView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, _("Product stock data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Product stock data has been saved."))
         return response
 
     def get_success_url(self) -> str:
@@ -486,7 +550,7 @@ class ProductSEOView(PermissionRequiredMixin, ProductTabMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, _("SEO data has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "SEO data has been saved."))
         return response
 
     def get_success_url(self) -> str:
@@ -565,7 +629,7 @@ class ProductCategoriesView(PermissionRequiredMixin, ProductTabMixin, TemplateVi
         for c in product.categories.all():
             category_changed.send(c)
 
-        messages.success(self.request, _("Categories have been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Categories have been saved."))
         return self.get(self.request, *args, **kwargs)
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
@@ -590,7 +654,7 @@ class ProductImagesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
             product.active_images = bool(request.POST.get("active_images"))
             product.save()
             product_changed.send(product, request=request)
-            messages.success(self.request, _("Active images has been updated."))
+            messages.success(self.request, pgettext_lazy("manage", "Images have been saved."))
             return self.get(request, *args, **kwargs)
 
         if request.FILES.getlist("files[]"):
@@ -604,15 +668,17 @@ class ProductImagesView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
                 image.save()
 
             product_changed.send(product, request=request)
-            messages.success(self.request, _("Images have been added."))
+            messages.success(self.request, pgettext_lazy("manage", "Images have been added."))
             return self.get(request, *args, **kwargs)
 
         if request.POST.get("action") == "update":
             if manage_utils.save_sorted_items(product.images.all(), request.POST, {"title": 100, "alt": 255}):
                 product_changed.send(product, request=request)
-                messages.success(self.request, _("Images have been updated."))
+                messages.success(self.request, pgettext_lazy("manage", "Images have been saved."))
             else:
-                messages.error(self.request, _("Deleting files must be confirmed. Nothing has been saved."))
+                messages.error(
+                    self.request, pgettext_lazy("manage", "Deleting files must be confirmed. Nothing has been saved.")
+                )
 
         return self.get(request, *args, **kwargs)
 
@@ -628,24 +694,30 @@ class ProductAttachmentsView(PermissionRequiredMixin, ProductTabMixin, TemplateV
         product = self.get_product()
 
         if request.FILES.getlist("files[]"):
-            for file_content in request.FILES.getlist("files[]"):
-                att = ProductAttachment(product=product, title=file_content.name[:50])
+            # New attachments come after the stored ones, titled readably after their names.
+            last = product.attachments.aggregate(last=Max("position"))["last"] or 0
+            for offset, file_content in enumerate(request.FILES.getlist("files[]"), start=1):
+                att = ProductAttachment(
+                    product=product, title=manage_utils.upload_title(file_content.name, 100), position=last + offset
+                )
                 att.file.save(file_content.name, file_content, save=True)
             # Refresh positions
             for i, a in enumerate(product.attachments.all()):
                 a.position = (i + 1) * 10
                 a.save()
             product_changed.send(product, request=request)
-            messages.success(self.request, _("Attachments have been added."))
+            messages.success(self.request, pgettext_lazy("manage", "Attachments have been added."))
             return self.get(request, *args, **kwargs)
 
         if request.POST.get("action") == "update":
             attachments = product.attachments.all()
-            if manage_utils.save_sorted_items(attachments, request.POST, {"title": 50, "description": None}):
+            if manage_utils.save_sorted_items(attachments, request.POST, {"title": 100, "description": None}):
                 product_changed.send(product, request=request)
-                messages.success(self.request, _("Attachment has been updated."))
+                messages.success(self.request, pgettext_lazy("manage", "Attachments have been saved."))
             else:
-                messages.error(self.request, _("Deleting files must be confirmed. Nothing has been saved."))
+                messages.error(
+                    self.request, pgettext_lazy("manage", "Deleting files must be confirmed. Nothing has been saved.")
+                )
 
         return self.get(request, *args, **kwargs)
 
@@ -773,15 +845,43 @@ def _property_columns(
 
 
 def _undeliverable_default_variant(product: Product) -> Product | None:
-    """The chosen default variant if it is not deliverable while category pages show the default variant (``Default``,
-    which an unset category variant shows as, or ``Cheapest prices``, which shows its name, image and
-    deliverability): the shop then shows the product as not deliverable. Otherwise None."""
+    """The chosen default variant if it is active but not deliverable while category pages show the default variant
+    (``Default``, which an unset category variant shows as, or ``Cheapest prices``, which shows its name, image and
+    deliverability): the shop then shows the product as not deliverable. Otherwise None; the shop passes over an
+    inactive default variant (see ``_inactive_default_variant``)."""
     variant = product.default_variant
     if product.category_variant not in (CATEGORY_VARIANT_DEFAULT, None, CATEGORY_VARIANT_CHEAPEST_PRICES):
         return None
-    if variant is None or variant.is_deliverable():
+    if variant is None or not variant.active or variant.is_deliverable():
         return None
     return variant
+
+
+def _inactive_default_variant(product: Product) -> Product | None:
+    """The chosen default variant if it is inactive (saved before the tab refused it, or by an import): the shop
+    passes over it and shows the first deliverable variant, as with "Automatic". Otherwise None."""
+    variant = product.default_variant
+    return variant if variant is not None and not variant.active else None
+
+
+def _makes_default_variant_inactive(request: HttpRequest, product: Product, removed_variant_ids: List[int]) -> bool:
+    """Whether saving the posted Variants tab would leave the product with an inactive default variant: the chosen
+    one (radio ``default_variant``; the stored one if none is posted, as a disabled radio is not) is inactive after
+    the save, by its posted Active checkbox or, if its row is not posted, as stored. A stored default variant that is
+    inactive already is left alone, so that it does not block saving anything else; the tab warns about it."""
+    key = request.POST.get("default_variant")
+    if key == "" or (key is None and product.default_variant_id is None):
+        return False
+    key = key if key is not None else str(product.default_variant_id)
+    if key.startswith("new-"):
+        return key in request.POST.getlist("variant") and not request.POST.get(f"active-{key}")
+    variant = product.variants.exclude(pk__in=removed_variant_ids).filter(pk__in=_ids([key])).first()
+    if variant is None:
+        return False
+    active = bool(request.POST.get(f"active-{key}")) if f"variant-{key}" in request.POST else variant.active
+    if active:
+        return False
+    return not (variant.pk == product.default_variant_id and not variant.active)
 
 
 class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView):
@@ -816,7 +916,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                         pg.products.remove(product.pk)
                         product_removed_property_group.send(sender=pg, product=product)
             update_product_cache(product)
-            messages.success(self.request, _("Property groups have been updated."))
+            messages.success(self.request, pgettext_lazy("manage", "Property groups have been saved."))
             return self.get(request, *args, **kwargs)
 
         if action == "preview_variants":
@@ -831,7 +931,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
         try:
             combinations = _variant_combinations(request, product)
         except ValueError:
-            messages.error(request, _("Invalid option."))
+            messages.error(request, pgettext_lazy("manage", "Invalid option."))
             combinations = []
         staged = {value for key, value in request.POST.items() if key.startswith("new_variant_options-") and value}
         props_dicts = product.get_variants_properties()
@@ -870,7 +970,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
             return render(request, "manage/products/tabs/_variant_rows.html", {"variants": rows})
         # Nothing to add: the answer is only the message, at the end of the page.
         if combinations or not list(messages.get_messages(request)):
-            messages.info(request, _("No variants have been added."))
+            messages.info(request, pgettext_lazy("manage", "No variants have been added."))
         response = HttpResponse(render_to_string("manage/snippets/messages.html", request=request))
         response["HX-Retarget"] = "body"
         response["HX-Reswap"] = "beforeend"
@@ -882,8 +982,9 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
         the category variant and the display type. Properties, options and variants added on the page (keys
         ``new-<...>``) are created, all in one transaction; then the tab is loaded again.
 
-        Removing variants, local properties or options must be ``confirmed``; without it nothing is saved and the tab
-        is shown with an error message.
+        Removing variants, local properties or options must be ``confirmed``, and the default variant must stay
+        active (see ``_makes_default_variant_inactive``); otherwise nothing is saved and the tab is shown with an
+        error message.
         """
         local_rels = list(
             ProductsPropertiesRelation.objects.filter(product=product, property__local=True).select_related("property")
@@ -900,7 +1001,18 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
         if (removed_properties or removed_options.exists() or removed_variants.exists()) and not request.POST.get(
             "confirmed"
         ):
-            messages.error(request, _("Removing must be confirmed. Nothing has been saved."))
+            messages.error(request, pgettext_lazy("manage", "Removing must be confirmed. Nothing has been saved."))
+            return self.get(request, *args, **kwargs)
+
+        if _makes_default_variant_inactive(request, product, removed_variant_ids):
+            messages.error(
+                request,
+                pgettext_lazy(
+                    "manage",
+                    "Only an active variant can be the default variant. Choose “Automatic” or an active variant. "
+                    "Nothing has been saved.",
+                ),
+            )
             return self.get(request, *args, **kwargs)
 
         with transaction.atomic():
@@ -1015,7 +1127,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
                     variant.save()
 
-            # default variant; the radio "None" posts "": the shop shows the first deliverable variant
+            # default variant; the radio "Automatic" posts "": the shop shows the first deliverable variant
             dv = request.POST.get("default_variant")
             if dv in rows:
                 product.default_variant = rows[dv]
@@ -1102,7 +1214,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 category_variant_form.save()
 
         product_changed.send(product)
-        messages.success(request, _("Variants have been saved."))
+        messages.success(request, pgettext_lazy("manage", "Variants have been saved."))
         return HttpResponseRedirect(reverse("lfs_manage_product_variants", kwargs={"id": product.pk}))
 
     def get_context_data(self, **kwargs) -> Dict[str, Any]:
@@ -1152,6 +1264,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
                 "variants": variants,
                 "default_variant_id": product.default_variant_id,
                 "undeliverable_default_variant": _undeliverable_default_variant(product),
+                "inactive_default_variant": _inactive_default_variant(product),
                 "all_properties": props_dicts,
                 "local_properties": product.get_local_properties(),
                 "display_type_form": DisplayTypeForm(instance=product),
@@ -1249,11 +1362,11 @@ class ProductAccessoriesView(ProductListTabView):
     tab_name = "accessories"
     help_anchor = "products-management-accessories"
     switch = "active_accessories"
-    switch_label = _("Active accessories")
-    title = _("Accessories")
+    switch_label = pgettext_lazy("manage", "Active accessories")
+    title = pgettext_lazy("manage", "Accessories")
     icon = "bi-check-circle"
-    help = _("Accessories are products that can be purchased together with this product.")
-    updated = _("Accessories have been updated.")
+    help = pgettext_lazy("manage", "Accessories are products that can be purchased together with this product.")
+    updated = pgettext_lazy("manage", "Accessories have been saved.")
     quantities = True
 
     def listed(self, product: Product) -> list[Product]:
@@ -1277,11 +1390,11 @@ class ProductRelatedProductsView(ProductListTabView):
     tab_name = "related"
     help_anchor = "products-management-related-products"
     switch = "active_related_products"
-    switch_label = _("Active related products")
-    title = _("Related Products")
+    switch_label = pgettext_lazy("manage", "Active related products")
+    title = pgettext_lazy("manage", "Related products")
     icon = "bi-link"
-    help = _("Related products are shown to customers who view this product.")
-    updated = _("Related products have been updated.")
+    help = pgettext_lazy("manage", "Related products are shown to customers who view this product.")
+    updated = pgettext_lazy("manage", "Related products have been saved.")
     unordered = True
 
     def listed(self, product: Product) -> list[Product]:
@@ -1511,9 +1624,9 @@ def _property_values_context(
 
     # One section per property group, with a card for each use that has properties in the group.
     uses = [
-        (PROPERTY_VALUE_TYPE_DEFAULT, _("Default values"), configurables),
-        (PROPERTY_VALUE_TYPE_FILTER, _("Filter values"), filterables),
-        (PROPERTY_VALUE_TYPE_DISPLAY, _("Displayed values"), displayables),
+        (PROPERTY_VALUE_TYPE_DEFAULT, pgettext_lazy("manage", "Default values"), configurables),
+        (PROPERTY_VALUE_TYPE_FILTER, pgettext_lazy("manage", "Filter values"), filterables),
+        (PROPERTY_VALUE_TYPE_DISPLAY, pgettext_lazy("manage", "Displayed values"), displayables),
     ]
     sections = []
     # Each card has a slot for every property of the group that any card shows, in the group's order, empty where
@@ -1581,7 +1694,9 @@ class ProductPropertiesView(PermissionRequiredMixin, ProductTabMixin, TemplateVi
         wanted = PropertyGroup.objects.filter(pk__in=[i for i in request.POST.getlist("groups") if i.isdigit()])
         removed = product.property_groups.exclude(pk__in=wanted)
         if removed.exists() and not request.POST.get("confirmed"):
-            messages.error(request, _("Removing a property group must be confirmed. Nothing has been saved."))
+            messages.error(
+                request, pgettext_lazy("manage", "Removing a property group must be confirmed. Nothing has been saved.")
+            )
             return HttpResponseRedirect(tab_url)
 
         with transaction.atomic():
@@ -1594,7 +1709,7 @@ class ProductPropertiesView(PermissionRequiredMixin, ProductTabMixin, TemplateVi
                 self._save_values(request, product, {group.id for group in wanted})
 
         update_product_cache(product)
-        messages.success(request, _("Properties have been updated."))
+        messages.success(request, pgettext_lazy("manage", "Properties have been saved."))
         return HttpResponseRedirect(tab_url)
 
     def _save_values(self, request: HttpRequest, product: Product, group_ids: Set[int]) -> None:
@@ -1703,18 +1818,21 @@ class ProductDeleteConfirmView(PermissionRequiredMixin, TemplateView):
     permission_required = "core.manage_shop"
 
     def get_context_data(self, **kwargs):
+        """Adds the product and the number of its variants, which are deleted with it."""
         context = super().get_context_data(**kwargs)
-        context["product"] = get_object_or_404(Product, pk=self.kwargs["id"])
+        product = get_object_or_404(Product, pk=self.kwargs["id"])
+        context["product"] = product
+        context["variant_count"] = product.variants.count()
         return context
 
 
 class ProductDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequiredMixin, DeleteView):
-    """Deletes product with passed id."""
+    """Deletes product with passed id, and with it its variants."""
 
     model = Product
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Product has been deleted.")
+    success_message = pgettext_lazy("manage", "Product has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_products_list")
@@ -1776,12 +1894,19 @@ class ApplyProductFiltersView(PermissionRequiredMixin, FormView):
 
     def form_invalid(self, form):
         """Handle invalid form - redirect back with error."""
-        messages.error(self.request, _("Invalid filter data."))
+        messages.error(self.request, pgettext_lazy("manage", "Invalid filter data."))
         if "id" in self.kwargs:
             url = reverse("lfs_manage_product_data", kwargs={"id": self.kwargs["id"]})
         else:
             url = reverse("lfs_manage_products_list")
         return HttpResponseRedirect(_url_with_search_query(self.request, url))
+
+
+class SetProductOrderingView(SetListOrderingView):
+    """Orders the product list by a column."""
+
+    list_ordering = PRODUCT_ORDERING
+    list_url_name = "lfs_manage_products_list"
 
 
 class ResetProductFiltersView(PermissionRequiredMixin, RedirectView):

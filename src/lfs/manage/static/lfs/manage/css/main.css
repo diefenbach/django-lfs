@@ -435,6 +435,10 @@
   z-index: 1035;
 }
 
+table:has(> tbody.criteria) {
+  min-width: 40rem;
+}
+
 .criteria > tr > td {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
@@ -475,6 +479,12 @@
   overflow-y: auto;
 }
 
+@media (min-width: 768px) {
+  .row > .lfs-sidebar {
+    flex: 0 0 auto;
+    width: clamp(15rem, 22vw, 22rem);
+  }
+}
 @media (max-width: 767.98px) {
   .scrollable-content {
     height: auto;
@@ -500,6 +510,19 @@
   max-width: 32rem;
 }
 
+.table-responsive {
+  position: relative;
+}
+
+@media (min-width: 1920px) {
+  .row.lfs-image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  }
+  .row.lfs-image-grid > * {
+    width: auto;
+  }
+}
 .padding-bottom-100 {
   padding-bottom: 100px;
 }
@@ -572,6 +595,54 @@
 
 .dropdown-item:not(.active) .lfs-theme-check {
   visibility: hidden;
+}
+
+.lfs-message {
+  position: fixed;
+  top: 4.25rem;
+  right: 1rem;
+  z-index: 1050;
+  max-width: calc(100vw - 2rem);
+}
+
+@media (max-width: 767.98px) {
+  .lfs-manage-footer.fixed-bottom {
+    position: static;
+  }
+  .lfs-action-bar {
+    bottom: 1rem;
+  }
+}
+.lfs-page-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.lfs-page-actions > .dropdown-menu {
+  padding: 0.5rem;
+  min-width: 14rem;
+}
+.lfs-page-actions > .dropdown-menu.show {
+  display: grid;
+  gap: 0.5rem;
+}
+.lfs-page-actions > .dropdown-menu > .btn {
+  text-align: start;
+}
+@media (min-width: 992px) {
+  .lfs-page-actions > .dropdown-menu {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
 }
 
 .lfs-portlets .portlet-slot-empty {
@@ -852,6 +923,17 @@ tr.is-removed > td > .input-group + [data-removed-badge] {
   opacity: 1;
 }
 
+.lfs-item-remove.btn-outline-secondary {
+  --bs-btn-color: var(--bs-secondary-color);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-danger);
+  --bs-btn-hover-bg: var(--bs-danger-bg-subtle);
+  --bs-btn-hover-border-color: var(--bs-danger);
+  --bs-btn-active-color: var(--bs-danger);
+  --bs-btn-active-bg: var(--bs-danger-bg-subtle);
+  --bs-btn-active-border-color: var(--bs-danger);
+}
+
 [data-sortable-items] [data-item] {
   cursor: grab;
 }
@@ -867,7 +949,11 @@ tr.is-removed > td > .input-group + [data-removed-badge] {
 [data-sortable-items] [data-item].is-removed img,
 [data-sortable-items] [data-item].is-removed input,
 [data-sortable-items] [data-item].is-removed textarea,
-[data-sortable-items] [data-item].is-removed .bi-file-earmark {
+[data-sortable-items] [data-item].is-removed .bi-file-earmark,
+.images-list [data-item].is-removed img,
+.images-list [data-item].is-removed input,
+.images-list [data-item].is-removed textarea,
+.images-list [data-item].is-removed .bi-file-earmark {
   opacity: 0.5;
 }
 

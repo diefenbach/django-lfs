@@ -1,14 +1,16 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags %}
+{% load i18n static crispy_forms_tags lfs_manage_tags %}
+
+{% block title %}{{ shipping_method.name }} – {% translate "Shipping methods" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/shop/shipping_methods.html{% endblock %}
 
 {% block content %}
     <div class="lfs-shipping">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% trans "Shipping Methods" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Shipping methods" context "manage" %}</div>
                     <div class="list-group">
                         {% for sm in shipping_methods %}
                             <a class="list-group-item list-group-item-action {% if shipping_method.id == sm.id %}active{% endif %}"
@@ -16,48 +18,27 @@
                                 {{ sm.name }}
                             </a>
                         {% empty %}
-                            <div class="text-muted small">{% trans "No shipping methods found." %}</div>
+                            <div class="text-muted small">{% translate "No shipping methods found." context "manage" %}</div>
                         {% endfor %}
                     </div>
                 </div>                            
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+            <main class="col-12 col-md p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="d-flex justify-content-between fw-semibold">
-                        <nav aria-label="Breadcrumb" class="me-2">
-                            <ol class="breadcrumb mb-0 small">
-                                <li class="breadcrumb-item">{% translate "Shipping" %}</li>
-                                <li class="breadcrumb-item active" aria-current="page">{{ shipping_method.name }}</li>
-                            </ol>
-                        </nav>                                
-                        <div class="site-actions mb-2" id="site-actions">
-                            <button class="btn btn-sm btn-outline-primary me-2"
-                                    hx-get="{% url 'lfs_manage_add_shipping_method' %}"
-                                    hx-target="#modal-body-lg"
-                                    hx-trigger="click"
-                                    hx-swap="innerHTML">
-                                <i class="bi bi-plus-circle-fill"></i>
-                                {% trans 'Add Shipping Method' %}
-                            </button>
-                            <a class="btn btn-sm btn-outline-danger me-2"
-                               hx-get="{% url 'lfs_manage_delete_shipping_method_confirm' shipping_method.id %}"
-                               hx-target="#modal-body-lg"
-                               hx-trigger="click"
-                               hx-swap="innerHTML"
-                               href="#">
-                                <i class="bi bi-trash"></i>
-                                {% trans 'Delete Shipping Method' %}
-                            </a>
-                        </div>
-                    </div>
+                    {% translate "Shipping methods" context "manage" as header_section %}
+                    {% url 'lfs_manage_add_shipping_method' as header_add_url %}
+                    {% translate "Add shipping method" context "manage" as header_add_label %}
+                    {% url 'lfs_manage_delete_shipping_method_confirm' shipping_method.id as header_delete_url %}
+                    {% translate "Delete shipping method" context "manage" as header_delete_label %}
+                    {% page_header section=header_section title=shipping_method.name add_url=header_add_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label %}{% endpage_header %}
 
                     <ul class="nav nav-tabs" id="shippingTabs" role="tablist" hx-swap-oob="true">
                         {% for key, url in tabs %}
                             <li class="nav-item">
                                 <a class="nav-link {% if active_tab == key %}active{% endif %}" 
                                     href="{{ url }}">
-                                    {% if key == "data" %}{% trans "Data" %}{% elif key == "criteria" %}{% trans "Criteria" %}{% elif key == "prices" %}{% trans "Prices" %}{% endif %}
+                                    {% if key == "data" %}{% translate "Data" context "manage" %}{% elif key == "criteria" %}{% translate "Criteria" context "manage" %}{% elif key == "prices" %}{% translate "Prices" context "manage" %}{% endif %}
                                 </a>
                             </li>
                         {% endfor %}

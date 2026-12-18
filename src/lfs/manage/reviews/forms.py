@@ -1,23 +1,25 @@
 from django import forms
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 
 class ReviewFilterForm(forms.Form):
     """Form for filtering reviews."""
 
     name = forms.CharField(
-        label=_("Name"),
+        label=pgettext_lazy("manage", "Name"),
         max_length=100,
         required=False,
-        widget=forms.TextInput(attrs={"class": "form-control form-control-sm", "placeholder": _("Filter by name...")}),
+        widget=forms.TextInput(
+            attrs={"class": "form-control form-control-sm", "placeholder": pgettext_lazy("manage", "Filter by name...")}
+        ),
     )
 
     active = forms.ChoiceField(
-        label=_("Active"),
+        label=pgettext_lazy("manage", "Active"),
         choices=[
-            ("", _("All")),
-            ("1", _("Active")),
-            ("0", _("Inactive")),
+            ("", pgettext_lazy("manage", "All")),
+            ("1", pgettext_lazy("manage", "Active")),
+            ("0", pgettext_lazy("manage", "Inactive")),
         ],
         required=False,
         widget=forms.Select(attrs={"class": "form-select form-select-sm"}),
@@ -28,10 +30,10 @@ class ReviewStateForm(forms.Form):
     """Form for changing review state."""
 
     active = forms.ChoiceField(
-        label=_("Active"),
+        label=pgettext_lazy("manage", "Active"),
         choices=[
-            ("1", _("Yes")),
-            ("0", _("No")),
+            ("1", pgettext_lazy("manage", "Yes")),
+            ("0", pgettext_lazy("manage", "No")),
         ],
         widget=forms.Select(attrs={"class": "form-select form-select-sm"}),
     )

@@ -52,4 +52,9 @@ urlpatterns = [
         lfs.manage.orders.views.ChangeOrderStateView.as_view(),
         name="lfs_manage_change_order_state",
     ),
+    path(
+        "orders/set-ordering/<str:ordering>/",
+        lfs.manage.orders.views.SetOrderOrderingView.as_view(),
+        name="lfs_manage_set_order_ordering",
+    ),
 ]

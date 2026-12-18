@@ -131,7 +131,7 @@ def test_clicking_a_portlet_type_adds_it_at_the_end_to_be_edited_before_saving(
     dialog = manager_page.get_by_role("dialog")
     expect(dialog.get_by_label("Title")).to_have_value("Text")
     dialog.get_by_label("Title").fill("Newsletter")
-    dialog.get_by_role("button", name="Apply").click()
+    dialog.get_by_role("button", name="Apply changes").click()
     expect(added).to_contain_text("Newsletter")
     save_pill(manager_page).get_by_role("button", name="Save").click()
 
@@ -147,7 +147,7 @@ def test_manager_edits_a_portlet_and_saves(manager_page: Page, imprint: ShopPage
     dialog = manager_page.get_by_role("dialog")
     expect(dialog.get_by_label("Title")).to_have_value("Contact")
     dialog.get_by_label("Title").fill("Write to us")
-    dialog.get_by_role("button", name="Apply").click()
+    dialog.get_by_role("button", name="Apply changes").click()
 
     expect(contact).to_contain_text("Write to us")
     expect(contact).to_contain_text("Changed")
@@ -188,12 +188,12 @@ def test_manager_removes_a_portlet_and_confirms_at_save(manager_page: Page, impr
     manager_page.goto(reverse("lfs_manage_page_portlets", kwargs={"id": imprint.id}))
     contact = left_slot(manager_page).locator(".portlet-item").nth(1)
 
-    contact.get_by_role("button", name="Remove").click()
-    expect(contact).to_contain_text("Will be removed")
+    contact.get_by_role("button", name="Delete").click()
+    expect(contact).to_contain_text("Will be deleted")
     contact.get_by_role("button", name="Undo").click()
-    expect(contact.get_by_text("Will be removed")).to_be_hidden()
+    expect(contact.get_by_text("Will be deleted")).to_be_hidden()
     expect(save_pill(manager_page)).to_be_hidden()
-    contact.get_by_role("button", name="Remove").click()
+    contact.get_by_role("button", name="Delete").click()
     save_pill(manager_page).get_by_role("button", name="Save").click()
 
     dialog = manager_page.get_by_role("dialog")
@@ -302,7 +302,7 @@ def test_text_portlet_is_written_in_the_text_editor_and_shown_formatted_in_the_s
     dialog = manager_page.get_by_role("dialog")
     expect(dialog.locator(".tox-tinymce")).to_be_visible()
     write_bold(dialog, "Call us")
-    dialog.get_by_role("button", name="Apply").click()
+    dialog.get_by_role("button", name="Apply changes").click()
     expect(contact).to_contain_text("Changed")
 
     # Opened again, the dialog has an editor again, with the text applied before.
@@ -333,7 +333,7 @@ def test_added_text_portlet_is_written_in_the_text_editor(manager_page: Page, im
     dialog = manager_page.get_by_role("dialog")
     dialog.get_by_label("Title").fill("Newsletter")
     write_bold(dialog, "Sign up")
-    dialog.get_by_role("button", name="Apply").click()
+    dialog.get_by_role("button", name="Apply changes").click()
     expect(added).to_contain_text("Newsletter")
     save_pill(manager_page).get_by_role("button", name="Save").click()
 
@@ -370,7 +370,7 @@ def test_link_dialog_of_the_text_editor_takes_input_in_the_portlet_dialog(
     dialog.locator(".tox-tinymce").get_by_role("button", name="Insert/edit link").click()
     manager_page.locator(".tox-dialog").get_by_label("URL").press_sequentially("https://example.com/contact")
     manager_page.locator(".tox-dialog").get_by_role("button", name="Save").click()
-    dialog.get_by_role("button", name="Apply").click()
+    dialog.get_by_role("button", name="Apply changes").click()
     expect(contact).to_contain_text("Changed")
     save_pill(manager_page).get_by_role("button", name="Save").click()
 

@@ -1,5 +1,6 @@
 # django imports
 from django import forms
+from django.utils.translation import pgettext_lazy
 from django.conf import settings
 from django.core.cache import cache
 from django.template.loader import render_to_string
@@ -49,3 +50,4 @@ class PagesForm(forms.ModelForm):
     class Meta:
         model = PagesPortlet
         exclude = ()
+        labels = {"title": pgettext_lazy("manage", "Title")}

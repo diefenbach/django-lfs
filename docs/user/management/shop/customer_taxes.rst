@@ -7,7 +7,7 @@
 Customer Taxes
 ==============
 
-This section describes the management interface for customer taxes (``Shop / Customer Taxes``): tax rates that
+This section describes the management interface for customer taxes (``Shop / Customer taxes``): tax rates that
 apply instead of the product tax when their criteria are met, for instance for customers from another country.
 
 On the left are all customer taxes with their rate, lowest rate first; on the right the selected customer tax with
@@ -20,7 +20,7 @@ Add Customer Tax
     Opens a dialog to add a customer tax with its ``Rate`` and ``Description``.
 
 Delete Customer Tax
-    Deletes the selected customer tax, after a confirmation.
+    Deletes the selected customer tax, after a confirmation. Its criteria are deleted as well.
 
 .. _customer_taxes_management_tabs:
 
@@ -65,7 +65,7 @@ The customer tax applies when all its criteria are met, e.g. a ``Country`` crite
 Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom of the
 screen. Values with several choices, such as countries, are ticked as checkboxes; above a list of more than eight
 values, a search field filters it. Drag a row by its handle to change the order of the criteria; with the keyboard,
-focus the handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be removed`` (click
+focus the handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be deleted`` (click
 it again to keep it). Nothing changes before ``Save``; ``Cancel`` discards all changes.
 
 See also

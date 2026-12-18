@@ -8,28 +8,28 @@ The confirming button submits the tab's form (form_id, #product-list-form by def
 back to the page with the changes still staged.
 {% endcomment %}
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% if mode == "options" %}{% trans "Remove options" %}{% elif mode == "groups" %}{% trans "Remove property from groups" %}{% elif mode == "properties" %}{% trans "Remove properties" %}{% else %}{% trans "Remove products" %}{% endif %}
+    {% if mode == "options" %}{% translate "Delete options" context "manage" %}{% elif mode == "groups" %}{% translate "Remove property from groups" context "manage" %}{% elif mode == "properties" %}{% translate "Remove properties" context "manage" %}{% else %}{% translate "Remove products" context "manage" %}{% endif %}
 </h5>
 
 <p>
     {% if mode == "options" %}
-        {% blocktrans %}These options of “{{ name }}” will be deleted when saving:{% endblocktrans %}
+        {% blocktranslate context "manage" %}These options of “{{ name }}” will be deleted when saving:{% endblocktranslate %}
     {% elif mode == "groups" %}
-        {% blocktrans %}“{{ name }}” will be removed from these groups when saving:{% endblocktrans %}
+        {% blocktranslate context "manage" %}“{{ name }}” will be removed from these groups when saving:{% endblocktranslate %}
     {% elif mode == "properties" %}
-        {% blocktrans %}These properties will be removed from “{{ name }}” when saving:{% endblocktrans %}
+        {% blocktranslate context "manage" %}These properties will be removed from “{{ name }}” when saving:{% endblocktranslate %}
     {% else %}
-        {% blocktrans %}These products will be removed from “{{ name }}” when saving:{% endblocktrans %}
+        {% blocktranslate context "manage" %}These products will be removed from “{{ name }}” when saving:{% endblocktranslate %}
     {% endif %}
 </p>
 <ul>
     {% if mode == "products" and many %}
         <li>
-            {% blocktrans count counter=items|length %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktrans %} –
+            {% blocktranslate context "manage" count counter=items|length %}{{ counter }} product{% plural %}{{ counter }} products{% endblocktranslate %} –
             {% if with_values %}
-                <span class="text-danger">{% blocktrans count counter=with_values %}{{ counter }} of them loses its values for the properties of this group{% plural %}{{ counter }} of them lose their values for the properties of this group{% endblocktrans %}</span>
+                <span class="text-danger">{% blocktranslate context "manage" count counter=with_values %}{{ counter }} of them loses its values for the properties of this group{% plural %}{{ counter }} of them lose their values for the properties of this group{% endblocktranslate %}</span>
             {% else %}
-                {% trans "none of them has values for the properties of this group" %}
+                {% translate "none of them has values for the properties of this group" context "manage" %}
             {% endif %}
         </li>
     {% else %}
@@ -38,36 +38,32 @@ back to the page with the changes still staged.
                 <strong>{{ item_name }}</strong> –
                 {% if mode == "options" %}
                     {% if count %}
-                        <span class="text-danger">{% blocktrans count counter=count %}{{ counter }} product loses this option as its value{% plural %}{{ counter }} products lose this option as their value{% endblocktrans %}</span>
+                        <span class="text-danger">{% blocktranslate context "manage" count counter=count %}{{ counter }} product loses this option as its value{% plural %}{{ counter }} products lose this option as their value{% endblocktranslate %}</span>
                     {% else %}
-                        {% trans "no products have it as their value" %}
+                        {% translate "no products have it as their value" context "manage" %}
                     {% endif %}
                 {% elif mode == "products" %}
                     {% if count %}
-                        <span class="text-danger">{% trans "loses its values for the properties of this group" %}</span>
+                        <span class="text-danger">{% translate "loses its values for the properties of this group" context "manage" %}</span>
                     {% else %}
-                        {% trans "has no values for the properties of this group" %}
+                        {% translate "has no values for the properties of this group" context "manage" %}
                     {% endif %}
                 {% elif count %}
                     <span class="text-danger">
                         {% if mode == "groups" %}
-                            {% blocktrans count counter=count %}{{ counter }} product loses its value for “{{ name }}”{% plural %}{{ counter }} products lose their value for “{{ name }}”{% endblocktrans %}
+                            {% blocktranslate context "manage" count counter=count %}{{ counter }} product loses its value for “{{ name }}”{% plural %}{{ counter }} products lose their value for “{{ name }}”{% endblocktranslate %}
                         {% else %}
-                            {% blocktrans count counter=count %}{{ counter }} product loses its value for it{% plural %}{{ counter }} products lose their value for it{% endblocktrans %}
+                            {% blocktranslate context "manage" count counter=count %}{{ counter }} product loses its value for it{% plural %}{{ counter }} products lose their value for it{% endblocktranslate %}
                         {% endif %}
                     </span>
                 {% else %}
-                    {% trans "no products have a value for it" %}
+                    {% translate "no products have a value for it" context "manage" %}
                 {% endif %}
             </li>
         {% endfor %}
     {% endif %}
 </ul>
-<p class="fw-semibold">{% trans "This cannot be undone." %}</p>
+<p class="fw-semibold">{% translate "This cannot be undone." context "manage" %}</p>
 
-<div class="d-flex justify-content-start gap-2">
-    <button type="submit" form="{{ form_id|default:'product-list-form' }}" name="confirmed" value="1" class="btn btn-danger" data-bs-dismiss="modal">
-        <i class="bi bi-save me-1" aria-hidden="true"></i>{% trans "Save and remove" %}
-    </button>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
-</div>
+{% if mode == "options" %}{% translate "Save and delete" context "manage" as label %}{% else %}{% translate "Save and remove" context "manage" as label %}{% endif %}
+{% include "manage/snippets/dialog_buttons.html" with label=label icon="save" danger=True form_id=form_id|default:"product-list-form" confirmed=True only %}

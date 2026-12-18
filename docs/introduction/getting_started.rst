@@ -20,6 +20,11 @@ Log In
 The menu at the top leads to all areas of the management interface: ``Shop``, ``Catalog``, ``Properties``,
 ``HTML``, ``Customers``, ``Marketing`` and ``Utils``.
 
+Adding and deleting happen in dialogs. Their buttons are always in the same order: ``Cancel`` on the left closes the
+dialog without changes, the button on the right says what it does, such as ``Add shipping method`` or ``Delete
+shipping method``. Before something is deleted, the dialog shows what it is, says what happens to the data that
+depends on it, and reminds you that a deletion cannot be undone.
+
 Add Countries
 =============
 
@@ -33,17 +38,17 @@ sell to in Django's admin:
 Enter Shop Preferences
 ======================
 
-#. Go to ``Shop / Preferences``. The ``Data`` tab opens.
+#. Go to ``Shop / Shop settings``. The ``Data`` tab opens.
 
 #. Enter the ``Name``. This is the name of the shop, for instance ``ACME Inc``. It is used in several places,
    e.g. as part of the meta title of all HTML pages.
 
 #. Enter the ``Shop owner``. This is the full name of the shop owner.
 
-#. Enter the ``From e-mail address``. This address is the sender of all e-mails the shop sends, e.g. the order
+#. Enter the ``Sender email``. This address is the sender of all e-mails the shop sends, e.g. the order
    confirmation for the customer.
 
-#. Enter the ``Notification email addresses``. All notifications go to these addresses, for example when an order
+#. Enter the ``Notification emails``. All notifications go to these addresses, for example when an order
    has been submitted.
 
 #. Click ``Save Shop Data``.
@@ -61,16 +66,16 @@ Enter Shop Preferences
 Add Product Taxes
 =================
 
-#. Go to ``Shop / Product Taxes`` and click ``Create Your First Tax``.
+#. Go to ``Shop / Product taxes`` and click ``Create your first product tax``.
 
 #. Enter the ``Rate`` in percent, for instance 19.0.
 
-#. Click ``Add Tax``.
+#. Click ``Add product tax``.
 
 Check the Delivery Time
 =======================
 
-#. Go to ``Shop / Delivery Times``. ``lfs_init`` has created a delivery time of 1 to 2 days.
+#. Go to ``Shop / Delivery times``. ``lfs_init`` has created a delivery time of 1 to 2 days.
 
 #. Change ``Min``, ``Max`` and ``Unit`` if your delivery takes longer, and click ``Save``.
 
@@ -117,7 +122,7 @@ Add Products
 
 #. Go to the ``Images`` tab, choose the images of the product, and click ``Upload images``.
 
-#. Click ``View Product`` to see the product in the shop.
+#. Click ``View in shop`` to see the product in the shop; it opens in a new tab.
 
 Set the Currency
 ================

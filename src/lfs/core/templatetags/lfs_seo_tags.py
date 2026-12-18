@@ -75,8 +75,13 @@ def variant_name(product):
     """
     if not product.is_variant() or product.active_name:
         return product.get_name()
-    properties = ", ".join(f"{prop['title']} {_property_text(prop)}" for prop in product.get_variant_properties())
+    properties = variant_options(product)
     return f"{product.get_name()} – {properties}" if properties else product.get_name()
+
+
+def variant_options(variant):
+    """Return the options that make ``variant`` a variant, e.g. "Länge 2,15 m, Farbe Rot" (empty when it has none)."""
+    return ", ".join(f"{prop['title']} {_property_text(prop)}" for prop in variant.get_variant_properties())
 
 
 @register.filter

@@ -60,9 +60,12 @@ LFS_PRICE_CALCULATORS
     product. LFS ships with the following entries::
 
         LFS_PRICE_CALCULATORS = [
-            ["lfs.gross_price.calculator.GrossPriceCalculator", _("Price includes tax")],
-            ["lfs.net_price.calculator.NetPriceCalculator", _("Price excludes tax")],
+            ["lfs.gross_price.calculator.GrossPriceCalculator", pgettext_lazy("manage", "Price includes tax")],
+            ["lfs.net_price.calculator.NetPriceCalculator", pgettext_lazy("manage", "Price excludes tax")],
         ]
+
+    The names are shown in the management only, so LFS translates them with the context ``manage`` like the
+    management's other texts; give your own names the same context, so the theme's catalog does not change them.
 
     .. seealso::
 
@@ -77,8 +80,8 @@ LFS_SHIPPING_METHOD_PRICE_CALCULATORS
     shipping method. LFS ships with the following entries::
 
         LFS_SHIPPING_METHOD_PRICE_CALCULATORS = [
-            ["lfs.shipping.calculator.GrossShippingMethodPriceCalculator", _('Price includes tax')],
-            ["lfs.shipping.calculator.NetShippingMethodPriceCalculator", _('Price excludes tax')],
+            ["lfs.shipping.calculator.GrossShippingMethodPriceCalculator", pgettext_lazy("manage", "Price includes tax")],
+            ["lfs.shipping.calculator.NetShippingMethodPriceCalculator", pgettext_lazy("manage", "Price excludes tax")],
         ]
 
     .. seealso::
@@ -92,7 +95,8 @@ Miscellaneous
 
 CATEGORY_TEMPLATES / PRODUCT_TEMPLATES
     The templates offered for categories (``View`` tab) and products (``Product template`` on the ``Data`` tab).
-    Each setting replaces LFS's list in ``lfs.settings.DEFAULTS``, so start from a copy of it. See
+    Each setting replaces LFS's list in ``lfs.settings.DEFAULTS``, so start from a copy of it. The names are shown in
+    the management only; LFS translates its own with the context ``manage``. See
     :doc:`/developer/howtos/how_to_add_own_templates`.
 
 LFS_AFTER_ADD_TO_CART

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:22+0100\n"
+"POT-Creation-Date: 2026-12-16 03:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -18,14 +18,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-msgid "Preferences"
-msgstr "Einstellungen"
+msgid "Shop Settings"
+msgstr "Shop-Einstellungen"
 
 msgid ""
-"This section describes the preferences of the shop (``Shop / "
-"Preferences``)."
+"This section describes the settings of the shop (``Shop / Shop "
+"settings``)."
 msgstr ""
-"Dieser Abschnitt beschreibt die Einstellungen des Shops (``Shop / "
+"Dieser Abschnitt beschreibt die Einstellungen des Shops (``Shop / Shop-"
 "Einstellungen``)."
 
 msgid "Tabs"
@@ -106,14 +106,14 @@ msgstr ""
 msgid "E-Mails"
 msgstr "E-Mails"
 
-msgid "From e-mail address"
-msgstr "E-Mail-Adresse Absender"
+msgid "Sender email"
+msgstr "Absender-E-Mail"
 
 msgid "The sender of all e-mails the shop sends."
 msgstr "Der Absender aller E-Mails, die der Shop versendet."
 
-msgid "Notification email addresses"
-msgstr "E-Mail-Adressen Benachrichtigungen"
+msgid "Notification emails"
+msgstr "Benachrichtigungsadressen"
 
 msgid ""
 "The addresses that get the notifications of the shop, e.g. about new "
@@ -131,7 +131,7 @@ msgid "Checkout"
 msgstr "Zur Kasse"
 
 msgid "Checkout type"
-msgstr "Checkouttyp"
+msgstr "Checkout-Typ"
 
 msgid "Anonymous and Authenticated"
 msgstr "Anonym und authentifiziert"
@@ -153,8 +153,8 @@ msgstr "Nur authentifiziert"
 msgid "Customers have to register and log in to check out."
 msgstr "Kunden müssen sich registrieren und anmelden, um zu bestellen."
 
-msgid "Confirm TOC"
-msgstr "AGB Bestätigung"
+msgid "Confirm terms and conditions"
+msgstr "AGB bestätigen"
 
 msgid ""
 "If checked, customers have to confirm the terms and conditions of the "
@@ -241,14 +241,14 @@ msgstr "Google Analytics ID"
 msgid "The Google Analytics ID of the shop."
 msgstr "Die Google-Analytics-ID des Shops."
 
-msgid "Google Analytics Site Tracking"
-msgstr "Google Analytics Site Tracking"
+msgid "Google Analytics site tracking"
+msgstr "Google Analytics Site-Tracking"
 
 msgid "If checked, the shop is tracked with Google Analytics."
 msgstr "Ist dies angehakt, wird der Shop mit Google Analytics erfasst."
 
-msgid "Google Analytics E-Commerce Tracking"
-msgstr "Google Analytics E-Commerce Tracking"
+msgid "Google Analytics e-commerce tracking"
+msgstr "Google Analytics E-Commerce-Tracking"
 
 msgid ""
 "If checked, orders are tracked with the e-commerce feature of Google "
@@ -341,7 +341,7 @@ msgid "Countries"
 msgstr "Länder"
 
 msgid "Default shipping country"
-msgstr "Standard Lieferland"
+msgstr "Standard-Lieferland"
 
 msgid ""
 "Preselected in addresses. It is used to calculate the shipping costs as "
@@ -351,7 +351,7 @@ msgstr ""
 "solange der Kunde kein Land gewählt hat."
 
 msgid "Invoice countries"
-msgstr "Länder Rechnungsadresse"
+msgstr "Länder der Rechnungsadresse"
 
 msgid ""
 "The countries customers can select in the invoice address: check each "
@@ -361,7 +361,7 @@ msgstr ""
 "ankreuzen. Eine lange Liste scrollt."
 
 msgid "Shipping countries"
-msgstr "Länder Lieferadresse"
+msgstr "Länder der Lieferadresse"
 
 msgid ""
 "The countries customers can select in the shipping address: check each "
@@ -432,7 +432,7 @@ msgstr "Tab Bestellnummern"
 msgid "The Order Numbers tab of the preferences"
 msgstr "Der Tab Bestellnummern der Shop-Einstellungen"
 
-msgid "Last Order Number"
+msgid "Last order number"
 msgstr "Letzte Bestellnummer"
 
 #, python-format
@@ -479,7 +479,7 @@ msgid "This tab is used to optimize the start page for search engines."
 msgstr "In diesem Tab optimieren Sie die Startseite für Suchmaschinen."
 
 msgid "Meta title"
-msgstr "Meta Title"
+msgstr "Meta-Titel"
 
 msgid ""
 "Displayed in the title tag of the start page. The default is ``<name>``, "
@@ -489,13 +489,13 @@ msgstr ""
 "Name des Shops."
 
 msgid "Meta description"
-msgstr "Meta Description"
+msgstr "Meta-Beschreibung"
 
 msgid "Displayed in the meta description tag of the start page."
 msgstr "Wird im Meta-Description-Tag der Startseite angezeigt."
 
 msgid "Meta keywords"
-msgstr "Meta Keywords"
+msgstr "Meta-Keywords"
 
 msgid "Displayed in the meta keywords tag of the start page."
 msgstr "Wird im Meta-Keywords-Tag der Startseite angezeigt."
@@ -572,13 +572,13 @@ msgid "Delete"
 msgstr "Löschen"
 
 msgid ""
-"Click the trash button of a unit; it is marked ``Will be removed`` until "
+"Click the trash button of a unit; it is marked ``Will be deleted`` until "
 "you click the button again. A unit that products still use cannot be "
 "deleted: saving is refused with the number of these products, and nothing"
 " is changed. Choose another unit for these products first."
 msgstr ""
 "Klicken Sie auf den Papierkorb einer Einheit; sie ist dann mit ``Wird "
-"entfernt`` markiert, bis Sie den Knopf erneut klicken. Eine Einheit, die "
+"gelöscht`` markiert, bis Sie den Knopf erneut klicken. Eine Einheit, die "
 "noch Produkte verwenden, kann nicht gelöscht werden: Das Speichern wird "
 "mit der Anzahl dieser Produkte abgelehnt, und nichts wird geändert. "
 "Wählen Sie für diese Produkte zuerst eine andere Einheit."
@@ -630,4 +630,13 @@ msgstr ""
 #~ "bearbeitet haben, und sie kann nicht "
 #~ "kleiner als die Nummer der letzten "
 #~ "Bestellung werden."
+
+#~ msgid "Preferences"
+#~ msgstr "Einstellungen"
+
+#~ msgid "From e-mail address"
+#~ msgstr "E-Mail-Adresse Absender"
+
+#~ msgid "Confirm TOC"
+#~ msgstr "AGB Bestätigung"
 

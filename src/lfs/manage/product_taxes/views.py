@@ -4,18 +4,23 @@ from django.db.models import Q
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.forms import modelform_factory
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic.base import TemplateView
 from django.views.generic.edit import UpdateView, DeleteView, CreateView
 
 from lfs.tax.models import Tax
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
-
-
 from django.views.generic.base import RedirectView
+
+TaxForm = modelform_factory(
+    Tax,
+    fields=("rate", "description"),
+    labels={"rate": pgettext_lazy("manage", "Rate"), "description": pgettext_lazy("manage", "Description")},
+)
 
 
 class ManageTaxesView(PermissionRequiredMixin, RedirectView):
@@ -35,7 +40,7 @@ class ManageTaxesView(PermissionRequiredMixin, RedirectView):
 
 class TaxUpdateView(PermissionRequiredMixin, UpdateView):
     model = Tax
-    fields = ("rate", "description")
+    form_class = TaxForm
     template_name = "manage/product_taxes/tax.html"
     permission_required = "core.manage_shop"
     context_object_name = "tax"
@@ -67,7 +72,7 @@ class TaxUpdateView(PermissionRequiredMixin, UpdateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        messages.success(self.request, _("Tax has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Product tax has been saved."))
         return response
 
 
@@ -82,7 +87,7 @@ class TaxCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
     """Provides a modal form to add a new product tax."""
 
     model = Tax
-    fields = ("rate", "description")
+    form_class = TaxForm
     template_name = "manage/product_taxes/add_tax.html"
     permission_required = "core.manage_shop"
 
@@ -106,7 +111,7 @@ class TaxCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView):
 
     def form_valid(self, form):
         super().form_valid(form)
-        messages.success(self.request, _("Tax has been added."))
+        messages.success(self.request, pgettext_lazy("manage", "Product tax has been added."))
         # Always redirect to the created tax to avoid blank HTMX renders
         return HttpResponseRedirect(self.get_success_url())
 
@@ -128,7 +133,7 @@ class TaxDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequiredMi
 
     model = Tax
     permission_required = "core.manage_shop"
-    success_message = _("Tax has been deleted.")
+    success_message = pgettext_lazy("manage", "Product tax has been deleted.")
 
     def get_success_url(self):
         """Return the URL to redirect to after successful deletion."""

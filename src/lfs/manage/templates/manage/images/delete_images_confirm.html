@@ -1,54 +1,41 @@
+{% extends "manage/snippets/delete_dialog.html" %}
 {% load i18n %}
+{% comment %}
+The delete dialog for the images marked on the list of the library (DeleteImagesConfirmView): their number, and the
+texts that still show some of them ("usages", lfs.manage.images.usages), which would show a broken image.
+{% endcomment %}
 
-<h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% trans 'Delete Images' %}
-</h5>
+{% block title %}{% translate "Delete images" context "manage" %}{% endblock %}
+{% block submit_label %}{% translate "Delete images" context "manage" %}{% endblock %}
 
-<div class="alert alert-danger">
-    <i class="bi bi-exclamation-triangle me-2"></i>
-    {% trans 'Are you sure you want to delete the selected images?' %}
-</div>
+{% block dialog %}
+    {% if selected_count %}
+        {{ block.super }}
+    {% else %}
+        <p>{% translate "No images selected" context "manage" %}</p>
+        <div class="d-flex justify-content-end">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% translate "Close" context "manage" %}</button>
+        </div>
+    {% endif %}
+{% endblock %}
 
-<div class="card mb-3">
-    <div class="card-body">
-        <h6 class="card-title">{% trans "Image Details" %}</h6>
-        <dl class="row mb-0">
-            <dt class="col-sm-4">{% trans "Selected Images" %}:</dt>
-            <dd class="col-sm-8">
-                {% if selected_count %}
-                    <span class="badge bg-primary">{{ selected_count }} {% trans 'image' %}{{ selected_count|pluralize }}</span>
-                {% else %}
-                    <span class="text-muted">{% trans 'No images selected' %}</span>
-                {% endif %}
-            </dd>
-        </dl>
-    </div>
-</div>
+{% block question %}{% translate "Are you sure you want to delete the selected images?" context "manage" %}{% endblock %}
 
-{% if selected_count %}
-<div class="alert alert-warning">
-    <i class="bi bi-info-circle me-2"></i>
-    {% trans 'This action cannot be undone. All selected images will be permanently deleted.' %}
-</div>
+{% block details %}
+    <dt class="col-sm-4">{% translate "Images" context "manage" %}</dt>
+    <dd class="col-sm-8">{{ selected_count }}</dd>
+    {% if usages %}
+        <dt class="col-sm-4">{% translate "Used in" context "manage" %}</dt>
+        <dd class="col-sm-8">{% for usage in usages %}{{ usage.label }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
+    {% endif %}
+{% endblock %}
 
-<div class="d-flex justify-content-start gap-2">
-    <form method="post" action="{% url 'lfs_manage_images_delete' %}" class="d-inline">
-        {% csrf_token %}
-        {% for image_id in selected_image_ids %}
-            <input type="hidden" name="images" value="{{ image_id }}">
-        {% endfor %}
-        <button type="submit" class="btn btn-danger">
-            <i class="bi bi-trash me-1"></i>{% trans 'Delete Images' %}
-        </button>
-    </form>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% trans 'Cancel' %}
-    </button>
-</div>
-{% else %}
-<div class="d-flex justify-content-start gap-2">
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% trans 'Close' %}
-    </button>
-</div>
-{% endif %}
+{% block consequences %}{% if usages %}{% translate "These texts will show a missing image instead." context "manage" %}{% endif %}{% endblock %}
+
+{% block action %}{% url 'lfs_manage_images_delete' %}{% endblock %}
+
+{% block form_fields %}
+    {% for image_id in selected_image_ids %}
+        <input type="hidden" name="images" value="{{ image_id }}">
+    {% endfor %}
+{% endblock %}

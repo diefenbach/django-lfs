@@ -8,11 +8,12 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import UpdateView, CreateView, DeleteView, RedirectView, TemplateView
 
 # lfs imports
 from lfs.discounts.models import Discount
+from lfs.discounts.settings import DISCOUNT_TYPE_PERCENTAGE
 from lfs.manage.discounts.forms import DiscountForm
 from lfs.manage.product_lists import offered_products, picked_products
 from lfs.manage.mixins import DirectDeleteMixin, HtmxRedirectMixin
@@ -123,7 +124,7 @@ class DiscountDataView(PermissionRequiredMixin, DiscountTabMixin, UpdateView):
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("Discount has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Discount has been saved."))
         return response
 
 
@@ -144,7 +145,7 @@ class DiscountCriteriaView(PermissionRequiredMixin, DiscountTabMixin, TemplateVi
         discount = self.get_discount()
         discount.save_criteria(request)
 
-        messages.success(self.request, _("Criteria have been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Criteria have been saved."))
 
         # Check if this is an HTMX request
         if request.headers.get("HX-Request"):
@@ -190,7 +191,7 @@ class DiscountProductsView(PermissionRequiredMixin, DiscountTabMixin, TemplateVi
             product_lists.change_set(discount.products, added, removed)
         except product_lists.InvalidIds as error:
             return HttpResponseBadRequest(str(error))
-        messages.success(request, _("The products of the discount have been saved."))
+        messages.success(request, pgettext_lazy("manage", "The products of the discount have been saved."))
         query = {"keep-filters": "1"}
         if request.GET.get("q"):
             query["q"] = request.GET["q"]
@@ -209,12 +210,12 @@ class DiscountProductsView(PermissionRequiredMixin, DiscountTabMixin, TemplateVi
         ctx.update(picked)
         ctx.update(
             {
-                "title": _("Products of this discount"),
+                "title": pgettext_lazy("manage", "Products of this discount"),
                 "icon": "bi-check-circle",
                 "unordered": True,
                 "changes": True,
                 "picked_total": discount.products.count(),
-                "empty_hint": _("Without products the discount applies to the whole cart."),
+                "empty_hint": pgettext_lazy("manage", "Without products the discount applies to the whole cart."),
             }
         )
         return ctx
@@ -232,7 +233,7 @@ class DiscountCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateView)
         """Saves discount and redirects."""
         discount = form.save()
 
-        messages.success(self.request, _("Discount has been created."))
+        messages.success(self.request, pgettext_lazy("manage", "Discount has been added."))
         return HttpResponseRedirect(reverse("lfs_manage_discount", kwargs={"id": discount.id}))
 
     def get_success_url(self):
@@ -246,9 +247,12 @@ class DiscountDeleteConfirmView(PermissionRequiredMixin, TemplateView):
     template_name = "manage/discounts/delete_discount.html"
     permission_required = "core.manage_shop"
 
-    def get_context_data(self, **kwargs):
+    def get_context_data(self, **kwargs: Any) -> Dict[str, Any]:
+        """Add the discount and whether its value is a percentage (else an amount in the shop's currency)."""
         context = super().get_context_data(**kwargs)
-        context["discount"] = get_object_or_404(Discount, pk=self.kwargs["id"])
+        discount = get_object_or_404(Discount, pk=self.kwargs["id"])
+        context["discount"] = discount
+        context["is_percentage"] = discount.type == DISCOUNT_TYPE_PERCENTAGE
         return context
 
 
@@ -258,7 +262,7 @@ class DiscountDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionRequi
     model = Discount
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Discount has been deleted.")
+    success_message = pgettext_lazy("manage", "Discount has been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_discounts")

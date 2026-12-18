@@ -1,19 +1,21 @@
 {% extends "manage/base.html" %}
 {% load i18n static crispy_forms_tags lfs_manage_tags %}
 
+{% block title %}{{ page.title }} – {% translate "Pages" context "manage" %} – {% endblock %}
+
 {% block help_link %}user/management/html/page.html{% endblock %}
 {% block section %}manage-page{% endblock %}
 {% block content %}
     <div class="lfs-pages">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% trans "Pages" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Pages" context "manage" %}</div>
                     <div class="input-group mb-3">
                         <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                         <input type="search" 
                             class="form-control" 
-                            placeholder="{% trans 'Search' %}" 
+                            placeholder="{% translate 'Search' context "manage" %}" 
                             name="q"
                             value="{{ search_query }}"
                             hx-get="{{ request.path }}"
@@ -22,7 +24,7 @@
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
-                            aria-label="{% trans 'Search pages' %}">
+                            aria-label="{% translate 'Search pages' context "manage" %}">
                     </div>
                     <div class="list-group" id="pages-list">
                         {% if root %}
@@ -41,43 +43,15 @@
                 </div>
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+            <main class="col-12 col-md p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="d-flex justify-content-between fw-semibold">
-                        <nav aria-label="Breadcrumb" class="me-2">
-                            <ol class="breadcrumb mb-0 small">
-                                <li class="breadcrumb-item">{% translate "Pages" %}</li>
-                                <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
-                            </ol>
-                        </nav>                                
-                        <div class="site-actions mb-2" id="site-actions">
-                            <button class="btn btn-sm btn-outline-primary me-2" 
-                                hx-get="{% url 'lfs_add_page' %}?came_from={% url 'lfs_manage_page' page.id %}"
-                                hx-target="#modal-body-lg"
-                                hx-trigger="click" 
-                                hx-swap="innerHTML">
-                                <i class="bi bi-plus-circle-fill"></i>
-                                {% trans 'Add Page' %}
-                            </button>
-
-                            {% if not page.is_root %}
-                                <button class="btn btn-sm btn-outline-danger me-2"
-                                    hx-get="{% url 'lfs_delete_page_confirm' page.id %}"
-                                    hx-target="#modal-body-lg"
-                                    hx-trigger="click"
-                                    hx-swap="innerHTML">
-                                    <i class="bi bi-trash"></i>
-                                    {% trans 'Delete Page' %}
-                                </button>
-
-                                <a class="btn btn-sm btn-outline-secondary"
-                                    href="{% url 'lfs_page_view_by_id' page.id %}">
-                                    <i class="bi bi-box-arrow-up-right"></i>
-                                    {% trans 'View Page' %}
-                                </a>
-                            {% endif %}
-                        </div>
-                    </div>
+                    {% url 'lfs_manage_page' page.id as header_page_url %}
+                    {% if not page.is_root %}{% url 'lfs_delete_page_confirm' page.id as header_delete_url %}{% url 'lfs_page_view_by_id' page.id as header_view_url %}{% endif %}
+                    {% translate 'Delete page' context "manage" as header_delete_label %}
+                    {% translate "Pages" context "manage" as header_section %}
+                    {% url 'lfs_add_page' as header_add_url %}
+                    {% translate "Add page" context "manage" as header_add_label %}
+                    {% page_header section=header_section title=page.title add_url=header_add_url|add:"?came_from="|add:header_page_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label view_url=header_view_url %}{% endpage_header %}
 
                     <ul class="nav nav-tabs" id="pageTabs" role="tablist" hx-swap-oob="true">
                         {% for key, url in tabs %}
@@ -108,5 +82,4 @@
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}
     {% include 'manage/snippets/modals/modal-xl.html' %}
-    {% include 'manage/snippets/modals/modal-sm.html' %}
 {% endblock %}

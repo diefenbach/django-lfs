@@ -29,9 +29,386 @@ Changed
   upgrade notes.
 * The filters ``currency`` and ``decimal_l10n`` round a float without its noise (0.05 × 10 × 1.19 shows as 0.60,
   not 0.59); the filter ``quantity`` shows a ``Decimal`` without trailing zeros. The message about the stock shows a
-  quantity as 2, not 2.0, and the management lists tax rates as 19%, not 19.0%.
+  quantity as 2, not 2.0.
 * The numbers of a configurable product's price formula count as written (``1.15 * 0.1`` is 0.115).
 * The cart calculates the prices of each item once per request instead of for every amount it shows.
+
+1.19.5 (unreleased)
+===================
+
+Changed
+
+* On the product cards of the start page, the categories and the search results, the base price and the packing
+  price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them.
+* The start page gives its product cards no more columns than there are products, so two or three featured products
+  fill the row instead of leaving part of it empty; between a left and a right portlet column it shows at most two
+  cards in a row, as the product lists do.
+* On phones and tablets the product page has a gap between the image and the box with the price and the cart
+  button, and the portlets above the content end with a gap before it.
+
+1.19.4 (2026-12-17)
+===================
+
+Changed
+
+* The title of a product attachment holds 100 characters instead of 60, like the title of a static block file; an
+  upload is titled after its file name up to 100 characters, and the management's field takes 100 characters
+  instead of 50. ``clean_file_titles`` completes titles that it cut at 60 characters before (see the upgrade
+  notes).
+
+Fixed
+
+* A product with variants showing ``Variant with the cheapest price`` raised a ``RecursionError`` on its product
+  page, its variants' pages and its categories' pages, and when it was saved, if one of its variants was for sale
+  without a for sale price of its own. Such a variant costs the for sale price entered at the product, no longer
+  the for sale price of the product's default variant.
+
+1.19.3 (2026-12-17)
+===================
+
+Fixed
+
+* The management command ``clean_file_titles`` also completes the titles of static block files and product
+  attachments that were cut to 50 characters when they were stored and end in the middle of a word
+  (``MW_Bauplan_20`` or ``MW_Bauplan_2021.pd`` give ``MW Bauplan 2021``); titles written by hand stay as they are.
+* The upgrade notes for LFS 1.0 name the URL ``lfs_manage_product``, removed in 1.0.0: a theme that still uses it
+  raises ``NoReverseMatch`` and links to ``lfs_manage_product_data`` instead.
+
+1.19.2 (2026-12-17)
+===================
+
+Added
+
+* ``lfs.catalog.stock`` has ``out_of_stock()``, ``get_out_of_stock()``, ``count_out_of_stock()``,
+  ``count_low_stock()`` and ``get_stock_variants()``, so add-ons count and list stock as the dashboard does.
+
+Changed
+
+* The dashboard tile ``Out of stock`` lists the products and variants out of stock (8 rows, each variant on its own
+  with its options, linked to it) instead of showing only their number, and counts them all in its header; it is
+  two columns wide and two rows high by default, and ``Quick links`` two rows high. ``Low stock`` lists 8 rows
+  instead of 10, names a variant with its options and counts them all in its header. Both tiles lead with ``Show
+  all`` to the product list filtered by their stock. Customized dashboards keep their layout (see the upgrade notes).
+* The product list filtered by ``Out of stock`` or ``Low stock`` shows under each product with variants the variants
+  the filter finds (options, stock amount, linked to the variant), how many of its variants these are, and above the
+  list how many articles in how many products the filter finds.
+* Inactive products and variants no longer count as out of stock: in the tile ``Out of stock``, the greeting and the
+  product list's filter.
+* The product list's column of the product type says ``Product type`` (German ``Produktart``) like the product's
+  field and the list's filter; before, it said ``Type`` (``Typ``).
+
+1.19.1 (2026-12-16)
+===================
+
+Fixed
+
+* The ``Only active products`` switch of the pages that pick products into a list (topsellers, featured products, a
+  product's accessories and related products, the products of a category, a manufacturer, a discount or a property
+  group) takes effect when it is switched back on; before, the inactive products stayed in the list.
+* With ``Only active products`` on, these pages no longer offer products they mark ``Inactive``: a variant of an
+  inactive product (or of a product that no longer has variants) and a product with variants none of which is
+  active. ``Product.active_q()`` now covers variants as well, by the same rule as ``Product.is_active()``; the
+  ``For sale`` portlet, which uses it, no longer shows such a variant either.
+
+1.19.0 (2026-12-16)
+===================
+
+Added
+
+* ``ProductAttachment`` and ``File`` (the files of a static block) have the properties ``file_type`` (the upper-case
+  extension of the file name, for instance ``PDF``) and ``file_size`` (the size in bytes, or ``None`` if the file is
+  missing on the storage, logged as a warning), so a theme can show type and size without breaking the page for a
+  missing file. ``file_name`` is the name of the stored file and ``display_title`` the title made readable
+  (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) by the new function ``lfs.catalog.models.readable_file_title``.
+* The management command ``clean_file_titles`` gives files of static blocks and product attachments uploaded before
+  the readable title a new upload gets, where their title is still the file name; ``--dry-run`` lists the changes.
+
+Changed
+
+* The image browser of the text editor loads its images when it opens the first time; before, every management page
+  requested them on load, also pages without a text editor.
+* The management follows one width rule on every page: single-column forms, rich text editors, upload areas, single
+  search fields and small edit tables are at most 48rem wide (before, the data of pages, static blocks, categories,
+  manufacturers, properties, the vouchers, the state of a review and the data of a variant ran over the whole
+  screen, up to 1800 pixels on a wide one), while lists, data tables and grids keep the full width. The list on the
+  left of a page is 22% of the window, at least 15rem and at most 22rem, instead of a quarter of it, and the content
+  takes the rest. A variant shows the value of its product as a grey line under the field (``Base product: …``)
+  instead of beside it, and the current image of a category or manufacturer stands above its upload field instead
+  of below the static blocks. The image library and a product's Images tab show more columns on screens from 1920
+  pixels instead of bigger cards. On a phone the dashboard and the shop's carousel tab no longer scroll sideways.
+* The Prices tab of a shipping or payment method is saved with the save pill, like its Criteria tab: ``Add Price``
+  adds a row on the page instead of storing a price 0.00 at once, the trash button of a price marks it ``Will be
+  removed`` instead of deleting the selected prices at once, and ``Save`` stores all changes in one go; ``Cancel``
+  discards them. Saving checks every row and shows the errors at the rows; before, an invalid price was stored as 0.
+  The buttons ``Update Prices`` and ``Delete Selected`` are gone.
+* Saving the criteria of a shipping or payment method price in its dialog keeps the changes to the prices that are
+  not saved yet: only the criteria beside the price are updated. Before, the Prices tab was loaded again and those
+  changes were lost. A price marked ``Will be removed`` can no longer open its criteria.
+* Deleting a category with sub categories (``Management > Catalog > Categories > Delete Category``) lets the manager
+  choose what happens to them: they move up one level, into the place of the deleted category (the default), or
+  they are deleted with it, nested ones included. Before, they always moved to the top level of the catalog, also
+  when the deleted category was a sub category itself. Products are never deleted.
+* The management shows an order by its order number (``Order number``, without ``#``) wherever it names one: the
+  order list, the list beside an order, the breadcrumb, the delete and resend dialogs, the dashboard, the rating mails
+  and the customer's page. Before, the order list, the list beside an order, the breadcrumb and the dialogs showed the
+  internal ID (``#20831``), which differs from the number the customer knows. An order without a number (from before
+  order numbers existed) is shown by its ID, without ``#``.
+* The ``Waiting`` tab of the rating mails shows when the state of each order changed last (``Status changed``)
+  instead of the order date: the mail is due the ``Rating mail delay`` after that change, not after the order.
+* The date filters of the order, cart and customer lists name the date they filter by: ``Created from`` and
+  ``Created until`` for orders, ``Modified from`` and ``Modified until`` for carts, ``Registered from`` and
+  ``Registered until`` for customers, where a hint says that the date filter only finds registered customers.
+  Before, all three said ``Select start date`` and ``Select end date``.
+* The SEO tabs of products, categories and manufacturers follow the same rules: the meta title is optional (the shop
+  shows the name when it is empty; before, categories and manufacturers required it, and an empty one of a product
+  left the title of its page empty), it holds up to 100 characters (a product's held 80), and the fields come in the
+  order meta title, meta description, meta keywords.
+* The Data tab of a product shows required fields, errors and help texts like the other management forms: required
+  fields carry an asterisk, an error shows at its field with a red border, and the help texts show below the fields.
+* The buttons that open the shop from the management are all called ``View in shop`` and open the shop in a new
+  tab, as their arrow icon promises; before, they were called ``View Page``, ``View Product``, ``View Category``,
+  ``View Manufacturer`` or ``View Shop`` and opened the shop in the same tab. The preview of a static block is called
+  ``Preview`` and shows a window icon instead of the eye, which in the lists stands for the details in the
+  management.
+* The German management uses one term for each thing: ``Versandart`` and ``Zahlungsart`` (before also ``Lieferart``,
+  ``Zahlungsweise`` and ``Bezahlmethode``), ``Produktsteuer`` and ``Kundensteuer`` (before ``MwSt. Produkt``,
+  ``Mehrwertsteuer`` and ``Kunden-Mehrwertsteuer``), ``Kunde`` for the person in lists and dialogs (before
+  ``Benutzer`` or ``Name``), ``Erstellt am``, ``Geändert am`` and ``Status geändert am`` for dates, ``Summe`` for
+  money and ``Anzahl`` for counts and quantities, ``Typ`` instead of ``Art``, and ``E-Mail``. After adding something
+  it says ``… wurde hinzugefügt.`` (before often ``… wurde angelegt.``), after saving ``… wurde gespeichert.``. The
+  English texts that changed with it are in sentence case (``Add shipping method``); the voucher fields ``Kind of``
+  and ``Amount`` are called ``Type`` and ``Quantity``.
+* Each menu item of the management is named like the first item of its page's breadcrumb: ``Shop settings`` (before
+  ``Preferences``), ``Tools`` (before ``Miscellaneous``), ``Voucher groups`` (before ``Vouchers``), ``Featured
+  products`` (before ``Featured``) and ``Topsellers``. The breadcrumb of shipping and payment methods starts with
+  ``Shipping methods`` and ``Payment methods`` (before ``Shipping`` and ``Payment``).
+* The texts of the management have the translation context ``manage`` and are translated by django-lfs's own catalog
+  only. Before, an app installed before ``lfs.core``, such as the default theme or Django's admin, replaced some of
+  them with its own wording for the shop: German ``Letzte Bestellungen`` and ``Wertung`` on the dashboard,
+  ``Empfohlene Produkte`` in the portlet palette, ``E-Mail-Adresse`` in the customer list.
+* Every management page has the same head: a browser title "Object – Area – LFS" (``Imprint – Pages – LFS``; on a
+  list ``Orders – LFS``), before empty on almost every page; a heading that is the breadcrumb from the menu item to
+  the object, now also on the lists of orders, customers, carts, reviews, rating mails, back-in-stock notifications
+  and the product overview, which had none; and the header actions in the order add, delete, ``View in shop``.
+  On a window narrower than 992 pixels they fold into one ``Actions`` menu, so they take one line on a phone; the
+  categories' own ``Actions`` menu is gone. On an order, customer, cart or review the heading leads back to the list,
+  instead of the buttons ``All Orders``, ``All Customers``, ``All Carts`` and ``All Reviews``. Actions, delivery
+  times and product taxes no longer show a tab bar with the single tab ``Data``.
+* The management menu is grouped by task, in a fixed order: ``Catalog`` (with ``Manufacturers``, ``Images``,
+  ``Properties`` and ``Property groups``, before under ``Shop`` and ``Properties``), ``Sales`` (``Orders``,
+  ``Customers``, ``Carts``, ``Reviews`` and ``Rating mails``, before split between ``Customers`` and ``Marketing``),
+  ``Marketing``, ``Content`` (before ``HTML``), ``Shop`` and ``System`` (before ``Utils``). Within a group the items
+  are sorted alphabetically in the language of the management; before, the ``Shop`` menu was sorted by the English
+  names. No item repeats the name of its group any more (``Kunden › Kunden``, ``Werkzeuge › Werkzeuge``).
+* An area of the management without objects shows the same empty state everywhere: an icon, ``No pages`` (``Keine
+  Seiten``) and, where something can be added, ``Add Page`` like the header. Before, they said ``No Pages Found``,
+  ``Manufacturers`` or ``No Static Blocks`` and offered ``Create Your First …``, ``Add Your First …`` or ``Back to
+  Management``. A voucher group without vouchers shows it instead of a blue info box.
+* The management shows each kind of value in one format: date and time in the language's short format without
+  weekday (``14.12.2026 08:50``; before also ``14. Dezember 2026 08:50`` on the order and review pages and
+  ``Mo, 14.12.2026`` on the dashboard), a date alone in the language's short date format (the vouchers showed
+  ``14.12.2026`` in every language), money with the shop's currency (the vouchers and the parent prices of a variant
+  showed ``€``), percentages as ``19 %`` (before ``19.0%``, ``19,0`` and ``5,00 %``; also the tax selects, as
+  ``str()`` of a tax), whole quantities without decimals in the carts, an empty value as ``–`` and the active state as
+  the badge ``Active``/``Inactive``. The cart list shows its products as names instead of a Python list, and the cart
+  page names its customer like the list instead of ``None/…``.
+* The lists of the management follow one set of rules: the newest entries first, 50 entries a page in every list
+  and every sidebar (before 22, 30, 50, 8 or 10), and the orders, carts, products, back-in-stock notifications and
+  sent rating mails can be ordered by their column headers like the customers and reviews. Filter selects offer
+  ``All``, the name fields say ``Filter by name...``, and every filter field has a label for screen readers. The
+  order list shows the ``Total`` and finds an order by its number, the cart list finds a cart by its customer's
+  name. A click on a rating mail's row opens its order. Rows offer no delete button any more (carts, reviews,
+  products): an entry is deleted on its own page; only the back-in-stock notifications, which have no page, keep
+  it. Prices and SKUs are plain text, and the product overview opens the shop with ``View in shop`` in a new tab.
+* The value of a criterion is a number input like the other number fields of the management: the browser shows the
+  number in its language and sends it with a decimal point.
+* All dialogs of the management put ``Cancel`` on the left and the primary button on the right, as in the save pill,
+  and the primary button says what it does: ``Add Voucher Group`` instead of ``Save``, ``Save criteria``, ``Save and
+  move``, ``Add portlet``, ``Apply changes``, ``Delete notification`` and ``Delete selected vouchers`` instead of
+  ``Delete``. The filter cards put ``Reset`` on the left and ``Apply`` on the right; the product filter says
+  ``Apply`` instead of ``Search``.
+* Every delete dialog of the management is built the same way: the title ``Delete …``, the question, the details of
+  what is deleted, a sentence about what happens to dependent data where there is any, and always the note
+  ``This cannot be undone.``, in the large modal. The details show percentages as ``19 %``, an empty value as ``–``
+  and the active state as ``Active`` or ``Inactive`` (before ``Yes`` or ``No``); the notification, order and
+  vouchers dialogs show more details. The delete dialog of the images opened in the small modal with an empty header.
+* A list of orders, customers, carts, reviews or products whose filter matches nothing shows the empty state of the
+  other areas, with ``Reset filters``. Before, it showed a card of its own; and an empty list of orders, customers,
+  carts or reviews without a filter claimed that nothing matched the filter and offered to reset it.
+* The colour mode that follows the system is called ``Auto`` (German ``Automatisch``) in the user menu, so it is no
+  longer named like the menu group ``System``.
+* The name filter of the products is called ``Filter by name`` for screen readers, so a product page has one field
+  called ``Name`` only.
+* An empty Prices or Criteria tab says ``Click “Add Price” to add the first price.`` and ``Click “Add criterion” to
+  add the first criterion.`` (German ``hinzufügen`` instead of ``anlegen``), as the glossary says for adding things.
+* The global images (``Content > Images``, before under ``Catalog``) are deleted like a product's images: the trash
+  button marks an image ``Will be deleted``, ``Select all`` marks all images, and ``Save`` opens the delete dialog.
+  The dialog names the texts that still show the images (``Used in: 2 pages, 1 static block``): pages, static blocks,
+  the descriptions of products, categories, manufacturers, payment and shipping methods, delivery times and taxes,
+  the shop's description and text portlets. Before, images were selected with checkboxes, ``Toggle all`` and
+  ``Delete selected``, and the dialog did not warn. The upload sits below the list, with the same drop zone and
+  button (``Upload images``) as a product's Images tab, which gets ``Select all`` too.
+* Where saving deletes what is marked, the management says ``Delete`` and ``Will be deleted`` (the files of products
+  and static blocks, portlets, prices, units, property options, criteria); ``Remove`` and ``Will be removed`` stay
+  where only a link or an assignment goes away.
+* The criteria operators read naturally: ``Less than or equal to`` and ``Greater than or equal to`` (before ``Less
+  than equal to``), German ``Gleich``, ``Kleiner als``, ``Kleiner oder gleich``, ``Größer als``, ``Größer oder
+  gleich`` and ``Enthält`` (before ``Gleich wie``, ``Weniger als oder gleich wie``, ``Beinhaltet``).
+* The English texts of the management are in sentence case throughout (``Add product``, ``Delete static block``,
+  ``Start date``); ``Topseller Products`` and the portlet ``Product Forsale`` are called ``Topsellers`` and ``For
+  sale``, the portlet types ``Average rating``, ``Delivery time``, ``Recent products`` and ``Related products``.
+* A variant's ``For sale`` field is named like its parent's (German ``Im Angebot``, before ``Im Angebot
+  aktivieren``).
+* An empty Prices tab of a payment method shows the credit card of the payment methods instead of a dollar sign.
+* On a phone the criteria table scrolls sideways instead of squeezing its selects, and the rating mails show their
+  list before sending and the settings.
+
+* The Variants tab of a product recommends leaving ``Default`` on ``Automatic`` (before ``None (first deliverable
+  variant)``), which preselects the first deliverable variant, and fixing a variant only for a reason, as a help line
+  above the variants says. The checkboxes before ``SKU``, ``Name`` and ``Price`` say what they do (use the variant's
+  own value, otherwise the parent product's), and a property column shows only the property's name, its group as
+  tooltip.
+* New products start with the category variant ``Cheapest prices``: category pages show a product with variants
+  "from" its cheapest price and base price. Existing products keep their setting.
+* Without a fixed default variant (``Automatic`` in the column ``Default`` of the Variants tab) the product page opens
+  with the variant the ``Category variant`` chooses: with ``Variant with the cheapest price`` the cheapest deliverable
+  variant, with ``Variant with the cheapest base price`` the one with the cheapest base price, so a customer coming
+  from a category, the search or a search engine sees the variant and price the category page shows, and the cart,
+  the sorting by price and the tracking take that variant too. Before, the product page always opened with the first
+  deliverable variant. ``Default variant`` and ``From prices`` keep it; a default variant checked in the column
+  ``Default`` still wins.
+* The settings of the ``Category variant`` are named for what they show: ``Default variant`` (before ``Default``),
+  ``Variant with the cheapest price`` (``Cheapest price``), ``Variant with the cheapest base price`` (``Cheapest base
+  price``) and ``From prices`` (``Cheapest prices``); a help text below the field says what it decides. The single
+  variants are no longer offered (migration ``catalog.0028`` sets ``Default variant`` where one was chosen); check the
+  variant in the column ``Default`` instead.
+* The labels and help texts of the management's forms, its portlets included, have the translation context
+  ``manage`` like its other texts, so the theme or Django's admin no longer changes their wording; before, they came
+  from the models. Some follow the glossary and sentence case now: ``Product type`` (before ``Subtype`` and
+  ``Type``), ``Manufacturer SKU``, ``Sender email``, ``Notification emails``, ``Confirm terms and conditions``,
+  ``Amount per packing unit``, ``Active packing unit``, ``Last order number``; German ``Meta-Titel``,
+  ``Meta-Beschreibung``, ``Meta-Keywords``, ``Absender-E-Mail``, ``Benachrichtigungsadressen``, ``Lagerbestand
+  verwalten``, ``Artikelnummer des Herstellers``. The product list's filter says ``Produktart`` like the product's
+  field (before ``Produkttyp``). Labels that were wrong or English in German are translated: the checkboxes of a
+  variant's SEO tab (before ``Beschreibung`` and ``Zugewiesene Bilder``), the voucher options (``Number prefix``,
+  ...), the categories portlet's ``Startebene`` and ``Aufklapptiefe`` and the help text of a property group's name.
+* The product page of the default theme lists the files of a product's static block (``Downloads``) like its
+  attachments, one row per file with an icon, and shows for both the type and size of the file (``PDF · 1.2 MB``).
+  Before, the static block files were a plain list of titles and the attachments showed no type or size. A file
+  missing on the storage shows without a size. The rows show the title made readable (``display_title``: without a
+  file extension at its end, underscores as spaces), never the file name.
+* The choices of the management's forms have the translation context ``manage`` too, so the theme or Django's admin
+  no longer changes them: product types, price calculators, templates, the quantity field, the variants display,
+  property types, Google aspects and step types, checkout types, return fees and methods, payment method types,
+  discount and voucher types, delivery time units and the order states. The management names the order states
+  itself (filter, lists, order page, dashboard, rating mails); the shop's order history and mails keep the theme's
+  names. English ``Payment failed`` and ``Payment flagged`` are in sentence case in the management. The product
+  list's filters say ``Alle Produktarten`` (before ``Alle Produkttypen``).
+* The button ``Select all`` of the image library and of a product's Images tab is grey like the other secondary
+  buttons; before, it was red like a delete button, although it only marks the images. Red stays for the badge
+  ``Will be deleted``.
+* While every image of the list is marked, ``Select all`` says ``Deselect all`` and takes the marks back; it says
+  ``Select all`` again as soon as one image is not marked, also after more images were loaded. This holds for the
+  image library and a product's Images tab.
+* The trash buttons that mark a row or item ``Will be deleted`` or ``Will be removed`` are grey until the pointer or
+  the focus is on them, then red; a marked row's button is filled red. This holds for the image library, a product's
+  images, attachments, variants, local properties and their options, and property groups, the files of a static
+  block, the units, the options of a property, the prices and criteria of shipping and payment methods, discounts
+  and other criteria, and the portlets; also for the buttons that take an unsaved new row out again. Before, every
+  trash button was red and drew the eye away from the list. Buttons that open a delete dialog stay red.
+* The Files tab of a static block and the Attachments tab of a product look and work alike, like the Images tab: one
+  card per file with its name, which opens the file in a new tab, its type and size (``PDF · 156.5 KB``), and the
+  labelled fields ``Title`` and ``Description``; a static block's file had no description field before. Files dropped
+  on the upload area ``Upload files``, or chosen by clicking it, are uploaded at once; the buttons ``Upload files``
+  and ``Upload attachments`` are gone. The Files tab no longer offers only images in the file dialog. An uploaded
+  file gets a readable title (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``) instead of its file name, and new
+  attachments come after the stored ones; before, they went to the top of the list.
+
+Fixed
+
+* The errors of the order number form (a format that cannot produce an order number, a next number an order already
+  has) have the translation context ``manage``, so the theme no longer changes them. The default price calculator in
+  the product list's filter is marked ``(default)`` in the management's language (German ``(Standard)``) instead of
+  always in English.
+* A category variant naming a single variant no longer shows that variant on category pages when it is inactive or
+  gone; ``Product.get_variant_for_category`` takes such a value as ``Default variant``.
+* An inactive default variant no longer stands for its product: the product page, category pages and the cart take
+  the first deliverable active variant instead. Before, the product page preselected the inactive variant and showed
+  its price, and adding the product to the cart failed. The Variants tab no longer saves an inactive variant as
+  default variant (its radio is disabled) and warns about one saved before.
+* A product without variants whose category variant is ``Cheapest prices`` (a product switched from "with variants"
+  to standard keeps it) shows its own prices on category pages; before, it showed 0.
+* On a phone the fixed footer of the management covered the end of every page, its last buttons and the save pill;
+  below 768 pixels it now stands below the content.
+* A message of the management (``… has been saved.``) covered the help and the user menu at the top right; it shows
+  below the header now.
+* Icon-only buttons in the lists of orders, customers, carts, reviews and products and on a customer's page have a
+  label for screen readers, and the page links of ``manage/snippets/pagination.html`` keep their ``href`` with htmx,
+  so the keyboard reaches them.
+* Saving a variant with the slug of another product shows that error at the field instead of failing with a server
+  error.
+* The error about a slug that is already taken names the product, category, manufacturer or page in the shop's
+  language (``A product with this slug already exists.``, German ``Ein Produkt mit diesem Slug existiert bereits.``
+  instead of ``Product mit diesem Wert …``).
+* The dialog for deleting a category no longer claims that its sub categories are deleted too, which they were not.
+* Deleting a product with variants deletes its variants as well. Before, they stayed without a product, and the
+  shop failed with a server error when it calculated their price. The new command ``cleanup_orphaned_variants``
+  deletes the variants such deletions left behind.
+* Deleting a shipping or payment method, one of their prices, a discount or a customer tax deletes its criteria as
+  well. Before, they stayed in the database. The new command ``cleanup_orphaned_criteria`` deletes the criteria such
+  deletions left behind.
+* The dialog for deleting a product shows the price with the currency and says how many variants are deleted with
+  the product.
+* The confirmation dialogs before deleting in the management show the real data: the customer's name and the total
+  with currency of an order (before: ``Anonymous`` and a total without currency), the number of items, the total and
+  the creation date in the shop's format of a cart (before: no items and no total), the type of a property and the
+  group of an action as text, the minimum and maximum of a delivery time with its unit (before: always ``Days``), and
+  the value of a discount with ``%`` or the currency. The dialogs of actions and delivery times show their title again.
+* The German management says that a payment method was saved (``Zahlungsart wurde gespeichert.``), not added, when
+  its data is saved.
+* The review list in the management shows the newest reviews first, as the other lists do; before, the oldest came
+  first.
+* The header actions of static blocks, delivery times and product taxes (add, preview) can be reached with
+  the keyboard; before, Tab skipped them. All htmx actions in the headers of the management are buttons now, also
+  the delete actions of actions, customer taxes, discounts, payment and shipping methods and voucher groups, which
+  were links.
+* Icon-only buttons in the category tree, the review list and the image browser have a name for screen readers, and
+  the button that expands a category in the tree is translated (it was always German).
+* ``Anonymous`` (a review without the reviewer's name) and the names of the entries in the lists beside an order,
+  customer, cart and review (``Order #12``) are translated.
+* After deleting a static block, the German management says ``Statischer Block wurde gelöscht.``; before, it said
+  ``Statischer Block wurde hinzugefügt.``.
+* The default theme's German pagination says ``Vorherige Seite`` instead of ``Vorhergende Seite``.
+* The title of the dialog for adding a sub category is translated as a whole: German ``Unterkategorie zu „Garten“
+  hinzufügen`` instead of ``Unterkategorie hinzufügen to Garten``.
+* A drag in the category tree or in the lists that pick products (topsellers, featured products, accessories, the
+  products and properties of a property group, ...) is no longer broken off when the page loads something else
+  meanwhile, such as the image browser, which every management page loads right after it is shown. Before, a
+  category dragged in that moment was not sorted, and dropped products stood in the list without being marked or
+  saved.
+
+Removed
+
+* The template tag ``{% tabs %}`` and its template ``lfs/shop/tabs.html``: the default theme does not show tabs, and the
+  tag found its group by the fixed ID 1. A theme shows the actions of a group with ``{% actions <name> %}``.
+  ``lfs_init`` no longer creates the action group ``Tabs`` with its ``Contact`` action; existing groups and actions
+  stay.
+* The unused small modal of the management, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), which
+  eight pages still included; ``shared.js`` no longer opens it for ``#modal-body-sm``.
+* The upload tab of the global images (``manage/images/upload/``) and its template ``manage/images/tabs/_upload.html``;
+  the upload sits below the list.
+
+1.18.5 (2026-12-15)
+===================
+
+Fixed
+
+* Search engines no longer index the review form (``/reviews/add/...``), which every product page links to. The form
+  and its preview say ``noindex``, and ``robots.txt`` of the default theme allows search engines to fetch the form,
+  so they can see it; before, it blocked them, and they indexed the bare URLs.
+* The rating mails page (``Management > Marketing > Rating mails``) shows the time of day in the column ``Due on``
+  of the waiting orders and in the order date of the sent mails, as it does in the order date of the waiting orders.
+  Before, both showed only the day.
 
 1.18.4 (2026-12-14)
 ===================

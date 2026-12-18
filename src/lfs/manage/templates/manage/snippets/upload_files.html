@@ -1,0 +1,13 @@
+{% load i18n %}
+{% comment %}
+The upload below a list of files (a static block's Files tab, a product's Attachments tab): a drop zone (dropzone.js)
+for one or more files of any type, which uploads them as soon as they are dropped or chosen, without a button
+(data-upload-on-select). The form posts to "action", or to the page itself without one.
+{% endcomment %}
+<hr class="my-4">
+
+<form id="file_upload" method="post" enctype="multipart/form-data"{% if action %} action="{{ action }}"{% endif %}>
+    {% csrf_token %}
+    <label class="form-label" for="file_upload_files">{% translate "Upload files" context "manage" %}</label>
+    <input class="form-control" type="file" id="file_upload_files" name="files[]" multiple data-upload-on-select>
+</form>

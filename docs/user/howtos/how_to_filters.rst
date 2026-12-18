@@ -15,7 +15,7 @@ Add the filter portlet
 
 The filter is a :term:`portlet`. Assigned to the shop, it appears on all categories.
 
-#. Go to ``Shop / Preferences``, tab ``Portlets``.
+#. Go to ``Shop / Shop settings``, tab ``Portlets``.
 
 #. Drag the portlet type ``Filter`` from ``Add new portlet`` into the slot ``Left``. It shows the product filters
    and the price filters by default; to change that, click the pencil beside it.
@@ -25,7 +25,7 @@ The filter is a :term:`portlet`. Assigned to the shop, it appears on all categor
 Add the property
 ================
 
-#. Go to ``Properties / Properties``, click ``Add Property``, and name it ``Colour``.
+#. Go to ``Properties / Properties``, click ``Add property``, and name it ``Colour``.
 
 #. Enter the ``Title`` ``Colour``, check ``Filterable``, select the ``Type`` ``Select field``, and click ``Save`` at
    the bottom of the screen.
@@ -35,7 +35,7 @@ Add the property
 Add the property group
 ======================
 
-#. Go to ``Properties / Property Groups``, click ``Add Property Group``, and name it ``Textiles``.
+#. Go to ``Properties / Property groups``, click ``Add property group``, and name it ``Textiles``.
 
 #. On the ``Properties`` tab select ``Colour`` under ``Available Properties`` and click ``Add to Property Group``.
 

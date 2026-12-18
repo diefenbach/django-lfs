@@ -1,17 +1,19 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags %}
+{% load i18n static crispy_forms_tags lfs_manage_tags %}
+
+{% block title %}{{ action.title }} – {% translate "Actions" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/shop/actions.html{% endblock %}
 {% block content %}
     <div class="lfs-actions">
         <div class="row">
-            <aside class="scrollable-content col-12 col-md-3 bg-body border-end p-4 pt-3">
-                <div class="mb-3 fw-semibold">{% trans "Actions" %}</div>
+            <aside class="scrollable-content col-12 lfs-sidebar bg-body border-end p-4 pt-3">
+                <div class="mb-3 fw-semibold">{% translate "Actions" context "manage" %}</div>
                 <div class="input-group">
                     <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                     <input type="search" 
                            class="form-control" 
-                           placeholder="{% trans 'Search' %}" 
+                           placeholder="{% translate 'Search' context "manage" %}" 
                            name="q"
                            value="{{ search_query }}"
                            hx-get="{{ request.path }}"
@@ -39,55 +41,19 @@
                 </div>
             </aside>
 
-        <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+        <main class="col-12 col-md p-4 pt-3 scrollable-content">
             <div class="padding-bottom-100">
-                <div class="d-flex justify-content-between fw-semibold">
-                    <nav aria-label="Breadcrumb" class="me-2">
-                        <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item">{% translate "Actions" %}</li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ action.title }}</li>
-                        </ol>
-                    </nav>                                
-                    <div class="site-actions mb-2" id="site-actions">
-                        <button class="btn btn-sm btn-outline-primary me-2" 
-                            hx-get="{% url 'lfs_manage_add_action' %}" 
-                            hx-target="#modal-body-lg" 
-                            hx-trigger="click" 
-                            hx-swap="innerHTML" 
-                            id="add-action-btn">
-                            <i class="bi bi-plus-circle-fill"></i>
-                            {% trans 'Add action' %}
-                        </button>
+                {% translate "Actions" context "manage" as header_section %}
+                {% url 'lfs_manage_add_action' as header_add_url %}
+                {% translate "Add action" context "manage" as header_add_label %}
+                {% url 'lfs_manage_delete_action_confirm' action.id as header_delete_url %}
+                {% translate "Delete action" context "manage" as header_delete_label %}
+                {% url 'lfs_shop_view' as header_view_url %}
+                {% page_header section=header_section title=action.title add_url=header_add_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label view_url=header_view_url %}{% endpage_header %}
 
-                        <a class="btn btn-sm btn-outline-danger me-2"
-                           hx-get="{% url 'lfs_manage_delete_action_confirm' action.id %}"
-                           hx-target="#modal-body-sm"
-                           hx-trigger="click"
-                           hx-swap="innerHTML"
-                           href="#">
-                            <i class="bi bi-trash"></i>
-                            {% trans 'Delete action' %}
-                        </a>
 
-                        <a class="btn btn-sm btn-outline-secondary"
-                            href="{% url 'lfs_shop_view' %}">
-                            <i class="bi bi-box-arrow-up-right"></i>
-                            {% trans 'View Shop' %}
-                        </a>
-                    </div>
-                </div>
-
-            <ul class="nav nav-tabs" id="actionTabs" role="tablist" hx-swap-oob="true">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="data-tab" data-bs-toggle="tab" data-bs-target="#data-content" type="button" role="tab" aria-controls="data-content" aria-selected="true">{% trans 'Data' %}</button>
-                </li>
-            </ul>
-            
-            <div class="tab-content border border-top-0 bg-body p-4" id="actionTabsContent">
-                <div class="tab-pane show active" 
-                        id="data-content" 
-                        role="tabpanel" 
-                        aria-labelledby="data-tab">
+            <div class="border bg-body p-4">
+                <div>
                     <form class="lfs-form-width" action="{% url 'lfs_manage_action' action.pk %}" method="post">
                         {% csrf_token %}
                         <input type="hidden" name="q" value="{{ search_query }}" id="search-query" hx-swap-oob="true">
@@ -96,10 +62,10 @@
                     </form>
                 </div>
             </div>
+            </div>
         </main>
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}
-    {% include 'manage/snippets/modals/modal-sm.html' %}
 
     <script>
         window.LFS_SORT_ACTIONS_URL = '{% url "lfs_manage_sort_actions" %}';

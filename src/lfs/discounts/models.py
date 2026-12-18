@@ -1,6 +1,7 @@
 # django imports
 from decimal import Decimal
 
+from django.contrib.contenttypes.fields import GenericRelation
 from django.db import models
 from django.http import HttpRequest
 from django.utils.translation import gettext_lazy as _
@@ -57,6 +58,11 @@ class Discount(models.Model, Criteria):
     sku = models.CharField(_("SKU"), blank=True, max_length=50)
     sums_up = models.BooleanField(_("Sums up"), default=True, help_text=_("Sums up with other discounts/vouchers"))
     products = models.ManyToManyField(Product, verbose_name=_("Products"), related_name="discounts")
+
+    # Deleting the discount deletes its criteria; they are edited through Criteria.
+    criteria_objects = GenericRelation(
+        "criteria.Criterion", content_type_field="content_type", object_id_field="content_id"
+    )
 
     def __str__(self):
         return self.name

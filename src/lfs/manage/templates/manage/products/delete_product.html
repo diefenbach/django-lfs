@@ -1,56 +1,28 @@
-{% load i18n %}
+{% extends "manage/snippets/delete_dialog.html" %}
+{% load i18n lfs_tags lfs_manage_tags %}
 
-<h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
-    {% trans 'Delete Product' %}
-</h5>
+{% block title %}{% translate "Delete product" context "manage" %}{% endblock %}
+{% block submit_label %}{% translate "Delete product" context "manage" %}{% endblock %}
 
-<div class="alert alert-danger">
-    <i class="bi bi-exclamation-triangle me-2"></i>
-    {% trans 'Are you sure you want to delete this product?' %}
-</div>
+{% block question %}{% translate "Are you sure you want to delete this product?" context "manage" %}{% endblock %}
 
-<div class="card mb-3">
-    <div class="card-body">
-        <h6 class="card-title">{% trans "Product Details" %}</h6>
-        <dl class="row mb-0">
-            <dt class="col-sm-4">{% trans "ID" %}:</dt>
-            <dd class="col-sm-8">#{{ product.id }}</dd>
-            
-            <dt class="col-sm-4">{% trans "Name" %}:</dt>
-            <dd class="col-sm-8">{{ product.get_name }}</dd>
-            
-            <dt class="col-sm-4">{% trans "SKU" %}:</dt>
-            <dd class="col-sm-8">{{ product.sku|default:"-" }}</dd>
-            
-            <dt class="col-sm-4">{% trans "Price" %}:</dt>
-            <dd class="col-sm-8">
-                {% if product.price %}
-                    {{ product.price|floatformat:"2g" }} {{ product.currency }}
-                {% else %}
-                    -
-                {% endif %}
-            </dd>
-            
-            <dt class="col-sm-4">{% trans "Active" %}:</dt>
-            <dd class="col-sm-8">
-                {% if product.active %}
-                    <span class="badge bg-success">{% trans "Yes" %}</span>
-                {% else %}
-                    <span class="badge bg-secondary">{% trans "No" %}</span>
-                {% endif %}
-            </dd>
-        </dl>
-    </div>
-</div>
+{% block details %}
+    <dt class="col-sm-4">{% translate "ID" context "manage" %}:</dt>
+    <dd class="col-sm-8">#{{ product.id }}</dd>
 
-<div class="d-flex justify-content-start gap-2">
-    <form method="post" action="{% url 'lfs_manage_delete_product' product.id %}" class="d-inline">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-danger">
-            <i class="bi bi-trash me-1"></i>{% trans 'Delete Product' %}
-        </button>
-    </form>
-    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-        {% trans 'Cancel' %}
-    </button>
-</div>
+    <dt class="col-sm-4">{% translate "Name" context "manage" %}:</dt>
+    <dd class="col-sm-8">{{ product.get_name }}</dd>
+
+    <dt class="col-sm-4">{% translate "SKU" context "manage" %}:</dt>
+    <dd class="col-sm-8">{{ product.sku|or_dash }}</dd>
+
+    <dt class="col-sm-4">{% translate "Price" context "manage" %}:</dt>
+    <dd class="col-sm-8">{% if product.price %}{{ product.price|currency:request }}{% else %}–{% endif %}</dd>
+
+    <dt class="col-sm-4">{% translate "Active" context "manage" %}:</dt>
+    <dd class="col-sm-8">{{ product.active|active_badge }}</dd>
+{% endblock %}
+
+{% block consequences %}{% if variant_count %}{% blocktranslate context "manage" count counter=variant_count %}Its variant will be deleted as well.{% plural %}Its {{ counter }} variants will be deleted as well.{% endblocktranslate %}{% endif %}{% endblock %}
+
+{% block action %}{% url 'lfs_manage_delete_product' product.id %}{% endblock %}

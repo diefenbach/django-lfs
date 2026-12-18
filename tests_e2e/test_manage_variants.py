@@ -153,7 +153,7 @@ def test_manager_creates_variants_from_a_property_group_and_a_local_property(
     manager_page.get_by_label("Add property group").fill("Colours")
     manager_page.locator("#property-group-results").get_by_role("button", name="Colours").click()
     manager_page.get_by_role("button", name="Save", exact=True).click()
-    expect(manager_page.get_by_text("Properties have been updated.")).to_be_visible()
+    expect(manager_page.get_by_text("Properties have been saved.")).to_be_visible()
     expect(manager_page.locator("[data-assigned-property-group]")).to_contain_text("Colours")
 
     manager_page.goto(f"/manage/product/{shirt.id}/variants/")
@@ -306,3 +306,28 @@ def test_removals_are_marked_and_deleted_after_the_confirmation(manager_page: Pa
     expect(manager_page.get_by_text("Variants have been saved.")).to_be_visible()
     assert stored_order(sized_shirt) == (["Size"], ["Shirt S"])
     assert [o.name for o in Property.objects.get(name="Size").options.all()] == ["S", "M"]
+
+
+def test_only_an_active_variant_can_be_chosen_as_default_variant(manager_page: Page, sized_shirt: Product) -> None:
+    """The radio of an inactive variant in the column Default is disabled; checking Active enables it, and
+    unchecking Active of the chosen default moves the choice back to "Automatic"."""
+    manager_page.goto(f"/manage/product/{sized_shirt.id}/variants/")
+    small = variant_rows(manager_page).nth(0)
+    default = small.get_by_role("radio", name="Default")
+    automatic = tab(manager_page).get_by_role("radio", name="Automatic")
+    expect(default).to_be_disabled()
+
+    small.locator(".select-active").check()
+    default.check()
+    small.locator(".select-active").uncheck()
+
+    expect(default).to_be_disabled()
+    expect(automatic).to_be_checked()
+
+    small.locator(".select-active").check()
+    default.check()
+    save(manager_page)
+
+    sized_shirt.refresh_from_db()
+    assert sized_shirt.default_variant.name == "Shirt S"
+    assert sized_shirt.default_variant.active

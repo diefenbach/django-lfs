@@ -3,6 +3,7 @@ import hashlib
 # django imports
 from django.conf import settings
 from django import forms
+from django.utils.translation import pgettext_lazy
 from django.core.cache import cache
 from django.db import models
 from django.template.loader import render_to_string
@@ -87,3 +88,8 @@ class CategoriesPortletForm(forms.ModelForm):
     class Meta:
         model = CategoriesPortlet
         exclude = ()
+        labels = {
+            "title": pgettext_lazy("manage", "Title"),
+            "start_level": pgettext_lazy("manage", "Start level"),
+            "expand_level": pgettext_lazy("manage", "Expand level"),
+        }

@@ -29,6 +29,6 @@ msgid ""
 msgstr ""
 "Kunden bezahlen auf der Seite von PayPal und kehren in den Shop zurück, "
 "der dann die Bestellung anlegt. Installation, Zugangsdaten und die "
-"Zahlungsweise beschreibt :doc:`/user/howtos/how_to_paypal`, die "
+"Zahlungsart beschreibt :doc:`/user/howtos/how_to_paypal`, die "
 "Einstellungen :ref:`settings_paypal`."
 

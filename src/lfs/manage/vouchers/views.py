@@ -8,7 +8,7 @@ from django.forms import Form
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import UpdateView, FormView, CreateView, DeleteView, RedirectView, TemplateView, View
 
 import lfs.core.utils
@@ -107,7 +107,7 @@ class VoucherGroupDataView(PermissionRequiredMixin, VoucherGroupTabMixin, Update
     """View for data tab of a VoucherGroup."""
 
     model = VoucherGroup
-    fields = ["name"]
+    form_class = VoucherGroupAddForm
     tab_name = "data"
     help_anchor = "vouchers-management-data"
     pk_url_kwarg = "id"
@@ -120,7 +120,7 @@ class VoucherGroupDataView(PermissionRequiredMixin, VoucherGroupTabMixin, Update
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("Voucher group has been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Voucher group has been saved."))
         return response
 
 
@@ -165,7 +165,10 @@ class VoucherGroupVouchersView(PermissionRequiredMixin, VoucherGroupTabMixin, Fo
                     counter += 1
 
                 if counter == 100:
-                    messages.error(self.request, _("Unable to create unique Vouchers for the options specified."))
+                    messages.error(
+                        self.request,
+                        pgettext_lazy("manage", "Unable to create unique vouchers for the options specified."),
+                    )
                     break
 
                 Voucher.objects.create(
@@ -184,7 +187,7 @@ class VoucherGroupVouchersView(PermissionRequiredMixin, VoucherGroupTabMixin, Fo
                 created_count += 1
 
             if created_count > 0:
-                messages.success(self.request, _("Vouchers have been created."))
+                messages.success(self.request, pgettext_lazy("manage", "Vouchers have been created."))
 
         return HttpResponseRedirect(self.get_success_url())
 
@@ -253,7 +256,7 @@ class VoucherGroupOptionsView(PermissionRequiredMixin, VoucherGroupTabMixin, Upd
     def form_valid(self, form):
         """Saves and shows success message."""
         response = super().form_valid(form)
-        messages.success(self.request, _("Voucher options have been saved."))
+        messages.success(self.request, pgettext_lazy("manage", "Voucher options have been saved."))
         return response
 
     def get_context_data(self, **kwargs):
@@ -287,7 +290,7 @@ class VoucherGroupCreateView(HtmxRedirectMixin, PermissionRequiredMixin, CreateV
         voucher_group.creator = self.request.user
         voucher_group.save()
 
-        messages.success(self.request, _("Voucher group has been created."))
+        messages.success(self.request, pgettext_lazy("manage", "Voucher group has been added."))
         return HttpResponseRedirect(reverse("lfs_manage_voucher_group", kwargs={"id": voucher_group.id}))
 
     def get_success_url(self):
@@ -341,7 +344,9 @@ class VouchersDeleteView(PermissionRequiredMixin, View):
         count = vouchers.count()
         if count:
             vouchers.delete()
-            messages.success(request, _("%(count)d vouchers have been deleted.") % {"count": count})
+            messages.success(
+                request, pgettext_lazy("manage", "%(count)d vouchers have been deleted.") % {"count": count}
+            )
         return HttpResponseRedirect(reverse("lfs_manage_voucher_group_vouchers", kwargs={"id": voucher_group.id}))
 
 
@@ -363,7 +368,7 @@ class VoucherGroupDeleteView(DirectDeleteMixin, SuccessMessageMixin, PermissionR
     model = VoucherGroup
     pk_url_kwarg = "id"
     permission_required = "core.manage_shop"
-    success_message = _("Voucher group and assigned vouchers have been deleted.")
+    success_message = pgettext_lazy("manage", "Voucher group and assigned vouchers have been deleted.")
 
     def get_success_url(self):
         return reverse("lfs_manage_voucher_groups")

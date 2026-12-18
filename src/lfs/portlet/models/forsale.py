@@ -1,7 +1,7 @@
 from django import forms
 from django.db import models
 from django.template.loader import render_to_string
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 from portlets.models import Portlet
 
@@ -15,7 +15,7 @@ class ForsalePortlet(Portlet):
     class Meta:
         app_label = "portlet"
 
-    name = _("Product Forsale")
+    name = pgettext_lazy("manage", "For sale")
 
     limit = models.IntegerField(_("Limit"), default=5)
     current_category = models.BooleanField(_("Use current category"), default=False)
@@ -59,3 +59,9 @@ class ForsaleForm(forms.ModelForm):
     class Meta:
         model = ForsalePortlet
         exclude = ()
+        labels = {
+            "title": pgettext_lazy("manage", "Title"),
+            "limit": pgettext_lazy("manage", "Limit"),
+            "current_category": pgettext_lazy("manage", "Use current category"),
+            "slideshow": pgettext_lazy("manage", "Slideshow"),
+        }

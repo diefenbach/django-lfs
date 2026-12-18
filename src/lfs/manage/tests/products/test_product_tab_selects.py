@@ -27,13 +27,23 @@ def test_variants_tab_selects_are_styled(client, admin_user, product_with_varian
 
 
 @pytest.mark.django_db
-def test_category_variant_select_still_offers_the_variants(client, admin_user, product_with_variant):
-    parent, variant = product_with_variant
+def test_category_variant_select_offers_the_four_settings_and_no_single_variants(
+    client, admin_user, product_with_variant
+):
+    """Bug: the select listed the product's variants after the four settings; a chosen one was shown on category
+    pages even when it was inactive. The settings are named for what they show."""
+    parent, _ = product_with_variant
     client.force_login(admin_user)
 
     html = client.get(reverse("lfs_manage_product_variants", kwargs={"id": parent.id})).content.decode()
 
-    assert re.search(r'<option value="%s"[^>]*>[^<]*\(' % variant.id, html)
+    select = re.search(r'<select[^>]*name="category_variant".*?</select>', html, re.S)[0]
+    assert re.findall(r'<option value="([^"]*)"[^>]*>([^<]*)</option>', select) == [
+        ("-1", "Default variant"),
+        ("-2", "Variant with the cheapest price"),
+        ("-3", "Variant with the cheapest base price"),
+        ("-4", "From prices"),
+    ]
 
 
 @pytest.mark.django_db

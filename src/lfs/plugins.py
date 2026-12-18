@@ -218,8 +218,9 @@ class PriceCalculator(object):
             product = product.get_default_variant()
 
         if product.get_for_sale():
-            if product.is_variant() and not product.active_for_sale_price:
-                return product.parent.get_for_sale_price(self.request, with_properties)
+            # A variant without a for-sale price of its own costs its parent's stored one (see get_for_sale_price),
+            # never the for-sale price of the parent's default variant: with "Variant with the cheapest price" that
+            # variant is found by these prices, which recursed endlessly.
             return product.get_for_sale_price(self.request, with_properties)
         if product.is_variant() and not product.active_price:
             return round_money(product.parent.price)

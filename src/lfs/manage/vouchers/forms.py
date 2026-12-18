@@ -1,6 +1,7 @@
 from django import forms
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
+from lfs.manage.utils import EMPTY
 from lfs.tax.models import Tax
 from lfs.voucher.models import VoucherGroup
 from lfs.voucher.models import VoucherOptions
@@ -14,6 +15,12 @@ class VoucherOptionsForm(forms.ModelForm):
     class Meta:
         model = VoucherOptions
         exclude = ()
+        labels = {
+            "number_prefix": pgettext_lazy("manage", "Number prefix"),
+            "number_suffix": pgettext_lazy("manage", "Number suffix"),
+            "number_length": pgettext_lazy("manage", "Number length"),
+            "number_letters": pgettext_lazy("manage", "Number letters"),
+        }
 
 
 class VoucherGroupAddForm(forms.ModelForm):
@@ -22,6 +29,7 @@ class VoucherGroupAddForm(forms.ModelForm):
     class Meta:
         model = VoucherGroup
         fields = ("name",)
+        labels = {"name": pgettext_lazy("manage", "Name")}
 
 
 class VoucherGroupForm(forms.ModelForm):
@@ -30,38 +38,45 @@ class VoucherGroupForm(forms.ModelForm):
     class Meta:
         model = VoucherGroup
         fields = ("name", "position")
+        labels = {"name": pgettext_lazy("manage", "Name"), "position": pgettext_lazy("manage", "Position")}
 
 
 class VoucherForm(forms.Form):
     """Form to add a Voucher."""
 
-    amount = forms.IntegerField(label=_("Amount"), required=True, help_text=_("Number of vouchers to create"))
-    value = forms.FloatField(label=_("Value"), required=True)
-    start_date = forms.DateField(label=_("Start date"), required=True)
-    end_date = forms.DateField(label=_("End date"), required=True)
-    kind_of = forms.ChoiceField(label=_("Kind of"), choices=KIND_OF_CHOICES, required=True)
-    effective_from = forms.FloatField(
-        label=_("Effective from"), required=True, help_text=_("Minimum cart price from which the vouchers are valid")
+    amount = forms.IntegerField(
+        label=pgettext_lazy("manage", "Quantity"),
+        required=True,
+        help_text=pgettext_lazy("manage", "Number of vouchers to create"),
     )
-    tax = forms.ChoiceField(label=_("Tax"), required=False)
+    value = forms.FloatField(label=pgettext_lazy("manage", "Value"), required=True)
+    start_date = forms.DateField(label=pgettext_lazy("manage", "Start date"), required=True)
+    end_date = forms.DateField(label=pgettext_lazy("manage", "End date"), required=True)
+    kind_of = forms.ChoiceField(label=pgettext_lazy("manage", "Type"), choices=KIND_OF_CHOICES, required=True)
+    effective_from = forms.FloatField(
+        label=pgettext_lazy("manage", "Effective from"),
+        required=True,
+        help_text=pgettext_lazy("manage", "Minimum cart price from which the vouchers are valid"),
+    )
+    tax = forms.ChoiceField(label=pgettext_lazy("manage", "Tax"), required=False)
     limit = forms.IntegerField(
-        label=_("Limit"),
+        label=pgettext_lazy("manage", "Limit"),
         initial=1,
         required=True,
-        help_text=_("How many times the voucher can be used; 0 for unlimited."),
+        help_text=pgettext_lazy("manage", "How many times the voucher can be used; 0 for unlimited."),
     )
     sums_up = forms.BooleanField(
-        label=_("Sums up"),
+        label=pgettext_lazy("manage", "Sums up"),
         initial=True,
         required=False,
-        help_text=_("Determines if voucher can be summed up with other discounts"),
+        help_text=pgettext_lazy("manage", "Determines if voucher can be summed up with other discounts"),
     )
 
     def __init__(self, *args, **kwargs):
         super(VoucherForm, self).__init__(*args, **kwargs)
 
-        taxes = [["", "---"]]
-        taxes.extend([(t.id, t.rate) for t in Tax.objects.all()])
+        taxes = [("", EMPTY)]
+        taxes.extend([(t.id, str(t)) for t in Tax.objects.all()])
         self.fields["tax"].choices = taxes
         self.fields["start_date"].widget.attrs = {"class": "date-picker"}
         self.fields["end_date"].widget.attrs = {"class": "date-picker"}

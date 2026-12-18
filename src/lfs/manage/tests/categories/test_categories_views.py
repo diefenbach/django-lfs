@@ -1,7 +1,7 @@
 """The category management, tested through real requests as a shop manager: the tree and its search, saving the
 data (including the image), the view settings, SEO, portlets, viewing in the shop, and sorting the tree by drag and
 drop. The Products tab is tested in test_category_products.py, levels of new categories in test_category_level.py,
-deleting in lfs/manage/tests/test_delete_views.py."""
+deleting in test_category_delete.py and lfs/manage/tests/test_delete_views.py."""
 
 import io
 import os
@@ -223,6 +223,19 @@ class TestCategory:
         assert not Category.objects.get(pk=lights.pk).image
         assert not os.path.exists(path)
 
+    def test_shows_the_current_image_with_its_delete_box_above_the_upload_field(self, manager):
+        """In the stack of fields, not below the static blocks: the image and its upload belong together."""
+        lights = category("Lights")
+        url = reverse("lfs_manage_category", kwargs={"id": lights.id})
+        manager.post(url, {"name": "Lights", "slug": "lights", "image": png()})
+
+        html = manager.get(url).content.decode()
+
+        image = html.index(f'src="{Category.objects.get(pk=lights.pk).image.url}"')
+        assert html.index('id="id_exclude_from_navigation"') < image
+        assert image < html.index('name="delete_image"') < html.index('id="id_image"')
+        assert html.index('id="id_image"') < html.index('id="id_static_block_above"')
+
     def test_saves_the_view_settings(self, manager):
         lights = category("Lights")
         url = reverse("lfs_manage_category_view", kwargs={"id": lights.id})
@@ -262,6 +275,16 @@ class TestCategory:
         response = manager.get(reverse("lfs_manage_add_category", kwargs={"parent_id": lights.id}))
 
         assert response.context["parent_name"] == "Lights"
+
+    def test_the_title_of_adding_a_sub_category_is_translated_as_a_whole(self, manager, settings):
+        """The German title said "Unterkategorie hinzufügen to Lights": the "to" was English text in the template."""
+        settings.LANGUAGE_CODE = "de"
+        lights = category("Lights")
+
+        html = manager.get(reverse("lfs_manage_add_category", kwargs={"parent_id": lights.id})).content.decode()
+
+        title = re.search(r'<h5 id="modal-title-lg"[^>]*>(.*?)</h5>', html, re.S).group(1)
+        assert " ".join(title.split()) == "Unterkategorie zu „Lights“ hinzufügen"
 
 
 class TestSort:

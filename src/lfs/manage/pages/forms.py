@@ -1,9 +1,21 @@
-# django imports
+"""Forms to add and edit a page in the management."""
+
 from django.forms import ModelForm
 from django.forms.widgets import ClearableFileInput, TextInput
+from django.utils.translation import pgettext_lazy
 
-# lfs imports
 from lfs.page.models import Page
+
+LABELS = {
+    "active": pgettext_lazy("manage", "Active"),
+    "title": pgettext_lazy("manage", "Title"),
+    "slug": pgettext_lazy("manage", "Slug"),
+    "exclude_from_navigation": pgettext_lazy("manage", "Exclude from navigation"),
+    "short_text": pgettext_lazy("manage", "Short text"),
+    "body": pgettext_lazy("manage", "Text"),
+    "file": pgettext_lazy("manage", "File"),
+}
+ERRORS = {"slug": {"unique": pgettext_lazy("manage", "A page with this slug already exists.")}}
 
 
 class PageForm(ModelForm):
@@ -15,6 +27,8 @@ class PageForm(ModelForm):
         widgets = {
             "file": ClearableFileInput,
         }
+        labels = LABELS
+        error_messages = ERRORS
 
 
 class PageAddForm(ModelForm):
@@ -24,3 +38,5 @@ class PageAddForm(ModelForm):
         model = Page
         fields = ("title", "slug")
         widgets = {"slug": TextInput(attrs={"data-slug-from": "title"})}
+        labels = LABELS
+        error_messages = ERRORS

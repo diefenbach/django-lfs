@@ -12,13 +12,13 @@ In this how-to you add a shipping method, restrict it with criteria, and give it
 Add the shipping method
 =======================
 
-#. Go to ``Shop / Shipping Methods`` and click ``Add Shipping Method``.
+#. Go to ``Shop / Shipping methods`` and click ``Add shipping method``.
 
-#. Enter the ``Name``, e.g. ``Parcel``, and click ``Add Shipping Method`` in the dialog. The ``Data`` tab of the new
+#. Enter the ``Name``, e.g. ``Parcel``, and click ``Add shipping method`` in the dialog. The ``Data`` tab of the new
    shipping method opens.
 
 #. Check ``Active``, enter a ``Description`` for the checkout, select the ``Tax`` and the ``Delivery time``, enter
-   the ``Price`` (``4.90``), and select the ``Price Calculator`` (whether the price includes the tax).
+   the ``Price`` (``4.90``), and select the ``Price calculator`` (whether the price includes the tax).
 
 #. Click ``Save`` at the bottom of the screen.
 
@@ -35,7 +35,7 @@ The shipping method is offered only if all its criteria are met. Here: the weigh
 
 #. Go to the ``Criteria`` tab and click ``Add criterion``. A new row appears.
 
-#. Select the ``Type`` ``Weight``, the ``Operator`` ``Less than equal to``, and enter the ``Value`` ``30``.
+#. Select the ``Type`` ``Weight``, the ``Operator`` ``Less than or equal to``, and enter the ``Value`` ``30``.
 
 #. Click ``Save`` at the bottom of the screen.
 
@@ -56,20 +56,20 @@ criteria are all met replaces the price of the ``Data`` tab. Here: shipping is f
 
 #. Go to the ``Prices`` tab and click ``Add Price``. A new row appears.
 
-#. Enter the ``Price`` ``0`` and the ``Priority`` ``10`` and click ``Update Prices``.
+#. Enter the ``Price`` ``0`` and the ``Priority`` ``10`` and click ``Save``.
 
 #. Click ``Edit Criteria`` beside the price. A dialog opens.
 
    .. image:: /images/howto_shipping_price_criteria.png
       :alt: The dialog with the criteria of a price
 
-#. Click ``Add criterion``, select the ``Type`` ``Cart Price``, the ``Operator`` ``Greater than equal to``, enter
+#. Click ``Add criterion``, select the ``Type`` ``Cart Price``, the ``Operator`` ``Greater than or equal to``, enter
    the ``Value`` ``50``, and click ``Save``.
 
 The Prices tab now shows the criteria beside the price. A cart of 19.50 pays 4.90 for shipping, a cart of 79.00
 nothing.
 
-To delete prices, select them and click ``Delete Selected``.
+To delete a price with its criteria, click its trash button and then ``Save``.
 
 See Also
 ========

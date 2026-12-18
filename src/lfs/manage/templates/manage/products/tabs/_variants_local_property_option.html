@@ -6,7 +6,7 @@ its name and property in the hidden inputs, which products.js fills. The checkbo
 key in the order of the rows.
 {% endcomment %}
 <tr data-sort-item="option-{% if new %}__property__{% else %}{{ key }}{% endif %}" data-removable
-    {% if new %}data-new{% else %}data-remove-label="{% blocktrans with name=option.name property=prop.name %}Option „{{ name }}“ of „{{ property }}“{% endblocktrans %}"{% endif %}>
+    {% if new %}data-new{% else %}data-remove-label="{% blocktranslate context "manage" with name=option.name property=prop.name %}Option „{{ name }}“ of „{{ property }}“{% endblocktranslate %}"{% endif %}>
     <td class="ps-2" style="width: 2rem;">
         <input type="checkbox" name="local_property_option" value="{% if new %}__key__{% else %}{{ option.id }}{% endif %}" checked hidden>
         {% if new %}
@@ -17,23 +17,23 @@ key in the order of the rows.
         {% endif %}
         <button type="button" class="btn btn-sm btn-link text-body-secondary p-0" style="cursor: move;"
                 data-sort-handle="option-{% if new %}__property__{% else %}{{ key }}{% endif %}"
-                title="{% trans 'Drag to move, or press Alt+Arrow up/down' %}"
-                aria-label="{% trans 'Move option (Alt+Arrow up/down)' %}">
+                title="{% translate 'Drag to move, or press Alt+Arrow up/down' context "manage" %}"
+                aria-label="{% translate 'Move option (Alt+Arrow up/down)' context "manage" %}">
             <i class="bi bi-grip-vertical" aria-hidden="true"></i>
         </button>
     </td>
     <td>
         <span data-removable-name>{% if not new %}{{ option.name }}{% endif %}</span>
         {% if new %}
-            <span class="badge text-bg-success ms-2">{% trans "New" %}</span>
+            <span class="badge text-bg-success ms-2">{% translate "New" context "manage" %}</span>
         {% else %}
-            <span class="badge text-bg-danger ms-2" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+            <span class="badge text-bg-danger ms-2" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
         {% endif %}
     </td>
     <td class="text-end pe-2">
-        <button type="button" class="btn btn-sm btn-link text-danger p-0" data-remove-toggle
-                title="{% trans 'Remove' %}" aria-label="{% trans 'Remove' %}"
-                data-label-undo="{% trans 'Undo' %}">
+        <button type="button" class="btn btn-sm btn-outline-secondary lfs-item-remove" data-remove-toggle
+                title="{% translate 'Remove' context "manage" %}" aria-label="{% translate 'Remove' context "manage" %}"
+                data-label-undo="{% translate 'Undo' context "manage" %}">
             <i class="bi bi-trash" aria-hidden="true"></i>
         </button>
     </td>

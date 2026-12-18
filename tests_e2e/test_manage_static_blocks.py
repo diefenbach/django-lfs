@@ -38,7 +38,7 @@ def file_titles(static_block: StaticBlock) -> list[str]:
 
 def test_manager_creates_first_static_block(manager_page: Page, shop) -> None:
     manager_page.goto("/manage/static-blocks")
-    manager_page.get_by_role("button", name="Create Your First Static Block").click()
+    manager_page.get_by_role("button", name="Add Static Block").click()
     dialog = manager_page.get_by_role("dialog")
     dialog.get_by_label("Name").fill("Shipping info")
     dialog.get_by_role("button", name="Add Static Block").click()
@@ -83,7 +83,7 @@ def test_manager_edits_name_and_text_of_static_block(manager_page: Page, static_
 
 def test_manager_deletes_static_block(manager_page: Page, static_block: StaticBlock) -> None:
     manager_page.goto(f"/manage/static-block/{static_block.id}/data")
-    manager_page.get_by_role("link", name="Delete Static Block").click()
+    manager_page.get_by_role("button", name="Delete Static Block").click()
     manager_page.get_by_role("dialog").get_by_role("button", name="Delete Static Block").click()
 
     expect(manager_page.get_by_text("No Static Blocks")).to_be_visible()
@@ -93,14 +93,14 @@ def test_manager_deletes_static_block(manager_page: Page, static_block: StaticBl
 def test_manager_deletes_several_files(manager_page: Page, static_block_with_files: StaticBlock) -> None:
     manager_page.goto(f"/manage/static-block/{static_block_with_files.id}/files/")
     files = manager_page.locator("[data-item]")
-    files.nth(0).get_by_role("button", name="Remove").click()
-    files.nth(2).get_by_role("button", name="Remove").click()
+    files.nth(0).get_by_role("button", name="Delete").click()
+    files.nth(2).get_by_role("button", name="Delete").click()
     manager_page.locator(".lfs-action-bar").get_by_role("button", name="Save", exact=True).click()
     dialog = manager_page.get_by_role("dialog")
     expect(dialog).to_contain_text("Saving deletes the 2 files marked")
-    dialog.get_by_role("button", name="Save and remove").click()
+    dialog.get_by_role("button", name="Save and delete").click()
 
-    expect(manager_page.get_by_text("Files have been updated successfully.")).to_be_visible()
+    expect(manager_page.get_by_text("Files have been saved.")).to_be_visible()
     expect(files).to_have_count(1)
     assert file_titles(static_block_with_files) == ["File 2"]
 
@@ -125,3 +125,20 @@ def test_manager_searches_static_blocks_in_sidebar(manager_page: Page, static_bl
     expect(sidebar.get_by_role("link", name="Returns policy")).to_be_hidden()
     expect(sidebar.get_by_role("link", name="Shipping info")).to_be_visible()
     expect(manager_page).to_have_url(re.compile(r"\?q=Shipping$"))
+
+
+def test_keyboard_reaches_add_static_block_and_opens_its_dialog(manager_page: Page, static_block: StaticBlock) -> None:
+    """A header action that is a link without href is skipped by Tab, so a keyboard user cannot add a block."""
+    manager_page.goto(f"/manage/static-block/{static_block.id}/data")
+    add = manager_page.locator("#site-actions").get_by_text("Add Static Block")
+
+    for _ in range(60):
+        manager_page.keyboard.press("Tab")
+        if add.evaluate("element => element === document.activeElement"):
+            break
+    else:
+        pytest.fail("Tab never reached Add Static Block")
+    manager_page.keyboard.press("Enter")
+
+    dialog = manager_page.get_by_role("dialog")
+    expect(dialog.get_by_role("button", name="Add Static Block")).to_be_visible()

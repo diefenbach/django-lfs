@@ -2,6 +2,7 @@
 from django import forms
 from django.db import models
 from django.template.loader import render_to_string
+from django.utils.translation import pgettext_lazy
 
 # portlets imports
 from portlets.models import Portlet
@@ -14,6 +15,9 @@ import lfs.marketing.utils
 
 class TopsellerPortlet(Portlet):
     """Portlet to display recent visited products."""
+
+    # The name of the portlet type in the management (lfs.manage.portlets.views.portlet_type_name).
+    name = pgettext_lazy("manage", "Topsellers")
 
     limit = models.IntegerField(default=5)
 
@@ -54,3 +58,7 @@ class TopsellerForm(forms.ModelForm):
     class Meta:
         model = TopsellerPortlet
         exclude = ()
+        labels = {
+            "title": pgettext_lazy("manage", "Title"),
+            "limit": pgettext_lazy("manage", "Limit"),
+        }

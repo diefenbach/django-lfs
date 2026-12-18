@@ -14,7 +14,7 @@ property in the list shows:
 * its name and, when it differs, its title, which customers read. Properties with the same title, such as several
   sizes, are told apart by their name;
 * its field type: ``Text``, ``Number`` or ``Select``;
-* an icon for each use that is switched on: ``For Variants``, ``Filterable``, ``Configurable`` and ``Display on
+* an icon for each use that is switched on: ``For variants``, ``Filterable``, ``Configurable`` and ``Display on
   product`` (point at an icon to see its name);
 * the number of property groups it is in and the number of products that have it through these groups, e.g.
   ``2 groups · 37 products``. A product in several of these groups counts once.
@@ -68,7 +68,7 @@ Unit
     The unit of the property, e.g. ``cm`` or ``kg``. It is displayed after the value; LFS does not calculate with
     it.
 
-For Variants
+For variants
     If checked, the property can be used to create variants. Only select fields can be used for variants.
 
 Google attribute
@@ -97,7 +97,7 @@ changes, ``Cancel`` discards them.
 Field Type
 ^^^^^^^^^^
 
-The section ``Field Type`` of the ``Data`` tab:
+The section ``Field type`` of the ``Data`` tab:
 
 Type
     ``Text field``, ``Float field`` (a number) or ``Select field``. See :ref:`Properties in general
@@ -107,10 +107,10 @@ Select field
     Options
         Shown once the property is saved as a select field. Type the ``Name`` and ``Price`` of a new option and click
         ``Add`` (or press Enter); it is added at the end, marked ``New``. Change the name or price of an option in its
-        row. The trash button marks an option ``Will be removed``; click it again (``Undo``) to keep the option.
+        row. The trash button marks an option ``Will be deleted``; click it again (``Undo``) to keep the option.
         Options are saved with the property's ``Save``, and ``Cancel`` brings back the stored ones. When options are
         deleted, ``Save`` first asks in a dialog that names each option with the number of products that have it as
-        their value; ``Save and remove`` saves.
+        their value; ``Save and delete`` saves.
 
         .. warning::
 

@@ -7,19 +7,19 @@ saved; "Remove" unchecks it (marked until saved, with Undo), for a group added o
     data-assigned-property-group="{{ group.id }}"
     {% if new %}data-new{% endif %}>
     <input type="checkbox" name="groups" value="{{ group.id }}" checked hidden>
-    <a href="{% url 'lfs_manage_property_group' group.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% trans 'Edit property group' %}">{{ group.name }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
+    <a href="{% url 'lfs_manage_property_group' group.id %}?next={{ tab_url|urlencode }}" class="link-underline link-underline-opacity-0 link-underline-opacity-100-hover" title="{% translate 'Edit property group' context "manage" %}">{{ group.name }} <i class="bi bi-pencil-square small" aria-hidden="true"></i></a>
     <span class="small text-body-secondary">
-        {% blocktrans count counter=group.property_count %}{{ counter }} property{% plural %}{{ counter }} properties{% endblocktrans %}
+        {% blocktranslate context "manage" count counter=group.property_count %}{{ counter }} property{% plural %}{{ counter }} properties{% endblocktranslate %}
     </span>
     {% if new %}
-        <span class="badge text-bg-success">{% trans "New" %}</span>
+        <span class="badge text-bg-success">{% translate "New" context "manage" %}</span>
     {% endif %}
-    <span class="badge text-bg-danger" data-removed-badge hidden>{% trans "Will be removed" %}</span>
+    <span class="badge text-bg-danger" data-removed-badge hidden>{% translate "Will be removed" context "manage" %}</span>
     <button type="button"
-            class="btn btn-sm btn-outline-danger ms-auto"
+            class="btn btn-sm btn-outline-secondary lfs-item-remove ms-auto"
             data-remove-property-group
-            data-label-undo="{% trans 'Undo' %}">
+            data-label-undo="{% translate 'Undo' context "manage" %}">
         <i class="bi bi-x-lg" aria-hidden="true"></i>
-        <span>{% trans "Remove" %}</span>
+        <span>{% translate "Remove" context "manage" %}</span>
     </button>
 </li>

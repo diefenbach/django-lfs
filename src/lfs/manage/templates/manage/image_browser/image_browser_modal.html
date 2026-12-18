@@ -6,8 +6,8 @@
     <div class="modal-dialog modal-fullscreen-lg-down modal-xl modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="imageBrowserModalLabel">{% trans "Select Image" %}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+                <h5 class="modal-title" id="imageBrowserModalLabel">{% translate "Select image" context "manage" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% translate 'Close' context "manage" %}"></button>
             </div>
             <div class="modal-body">
                 <div class="search-container mb-3">
@@ -21,27 +21,28 @@
                                            id="searchInput" 
                                            name="q" 
                                            class="form-control" 
-                                           placeholder="{% trans 'Search images...' %}"
+                                           placeholder="{% translate 'Search images...' context "manage" %}"
                                            value="{{ query|default:'' }}">
-                                    <button class="btn btn-outline-secondary" type="submit">
+                                    <button class="btn btn-outline-secondary" type="submit" aria-label="{% translate 'Search images' context "manage" %}">
                                         <i class="bi bi-search"></i>
                                     </button>
                                 </div>
                             </form>
                         </div>
                         <button class="btn btn-primary" id="insertBtn" disabled>
-                            <i class="bi bi-check-circle"></i> {% trans "Insert" %}
+                            <i class="bi bi-check-circle"></i> {% translate "Insert" context "manage" %}
                         </button>
                     </div>
                 </div>
 
+                {# The images load when the browser opens the first time, not with every management page. #}
                 <div id="imageContainer" 
                      hx-get="{% url 'tinymce_image_browser' %}" 
-                     hx-trigger="load"
+                     hx-trigger="show.bs.modal from:#imageBrowserModal once"
                      hx-indicator="#loadingIndicator">
                     <div id="loadingIndicator" class="htmx-indicator text-center py-5">
                         <div class="spinner-border" role="status">
-                            <span class="visually-hidden">{% trans "Loading..." %}</span>
+                            <span class="visually-hidden">{% translate "Loading..." context "manage" %}</span>
                         </div>
                     </div>
                 </div>

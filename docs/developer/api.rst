@@ -53,9 +53,9 @@ Criterion
             [
                 [EQUAL, _(u"Equal to")],
                 [LESS_THAN, _(u"Less than")],
-                [LESS_THAN_EQUAL, _(u"Less than equal to")],
+                [LESS_THAN_EQUAL, _(u"Less than or equal to")],
                 [GREATER_THAN, _(u"Greater than")],
-                [GREATER_THAN_EQUAL, _(u"Greater than equal to")],
+                [GREATER_THAN_EQUAL, _(u"Greater than or equal to")],
             ]
 
 
@@ -101,9 +101,9 @@ Criterion
             [
                 [0, _(u"Equal to")],
                 [1, _(u"Less than")],
-                [2, _(u"Less than equal to")],
+                [2, _(u"Less than or equal to")],
                 [3, _(u"Greater than")],
-                [4, _(u"Greater than equal to")],
+                [4, _(u"Greater than or equal to")],
             ]
 
         .. note::
@@ -615,15 +615,35 @@ Stock
 
 Only products that manage their stock count; a product with variants counts through its variants.
 
+.. py:function:: lfs.catalog.stock.out_of_stock()
+.. py:function:: lfs.catalog.stock.low_stock(threshold)
+
+    The rules as ``Q`` objects: the active products and variants (``Product.active_q()``, products with variants
+    left out) that manage their stock and have none left, or more than none and at most ``threshold``.
+
 .. py:function:: lfs.catalog.stock.get_products_out_of_stock()
 
     Returns the number of products out of stock as the product list shows them (a product with variants once when one
     of its variants is out of stock), or ``None`` when no product manages its stock.
 
-.. py:function:: lfs.catalog.stock.get_low_stock(threshold, limit=10)
+.. py:function:: lfs.catalog.stock.count_out_of_stock()
+.. py:function:: lfs.catalog.stock.count_low_stock(threshold)
 
-    Returns the ``limit`` active products with the least stock above zero and up to ``threshold``, as
-    ``{"product_id", "name", "stock"}``, least first.
+    Return the number of products and variants out of stock or running low, each variant on its own, as the
+    dashboard's tiles count them; ``count_out_of_stock`` returns ``None`` when no product manages its stock.
+
+.. py:function:: lfs.catalog.stock.get_out_of_stock(limit=8)
+.. py:function:: lfs.catalog.stock.get_low_stock(threshold, limit=8)
+
+    Return the ``limit`` (``None``: all) products and variants out of stock or running low with the least stock, as
+    ``{"product_id", "name", "stock"}``, least first, then by name and in the order of the variants; a variant is
+    named with its options (``Shirt – Size M``).
+
+.. py:function:: lfs.catalog.stock.get_stock_variants(rule, product_ids)
+
+    Returns, for each of the products ``product_ids`` with a variant that ``rule`` (``out_of_stock()`` or
+    ``low_stock(threshold)``) matches, ``{"variants": [{"product_id", "options", "stock"}, ...], "total": n}``: these
+    variants, least stock first, and the number of all its variants. The product list filtered by stock shows them.
 
 .. py:function:: lfs.catalog.stock.get_shelf_warmers(days=90)
 
@@ -647,7 +667,9 @@ view. A list of an add-on does the same with ``lfs.manage.load_on_scroll``:
     Returns the page of ``items`` (a queryset or a list) that the request asks for with its parameter ``page``.
     Without one it is the first page or, with ``current``, the page that holds this item, as in the lists beside a
     detail page. Give the queryset an unambiguous order (for instance ending with the id), so that no row is shown on
-    two pages.
+    two pages. Pass ``LIST_PAGE_SIZE`` as ``per_page`` for a list and ``SIDEBAR_PAGE_SIZE`` for the list beside a
+    detail page (both in ``lfs.manage.load_on_scroll``), so that every list of the management loads the same number
+    of rows.
 
 .. py:class:: lfs.manage.load_on_scroll.LoadOnScrollMixin
 
@@ -668,6 +690,67 @@ also includes the snippet with ``before=True`` before its rows, to load the page
 rows are rendered into the answer of another URL (an htmx action that shows the list again), ``list_path`` in the
 context names the list's path, so the next rows load from the list instead of that URL. The snippet
 ``manage/snippets/list_count.html`` with ``count=page.paginator.count`` shows the number of all rows.
+
+.. _api_list_ordering:
+
+Lists ordered by their column headers
+-------------------------------------
+
+The main lists of the management (orders, customers, carts, reviews, products, back-in-stock notifications and the
+sent rating mails) show the newest entries first and can be ordered by a click on a column header; a second click
+reverses the order. The choice is kept in the session per list, so the next rows and the list beside a detail page
+keep it. A list of an add-on does the same with ``lfs.manage.list_ordering``:
+
+.. py:class:: lfs.manage.list_ordering.ListOrdering(name, columns, default)
+
+    The columns a list can be ordered by: ``columns`` maps a column to the field it orders by, ``default`` is the
+    column of the order without a choice (descending: the newest first), and ``name`` keys the choice in the session.
+    ``apply(items, session)`` orders a queryset as chosen, ``context(session)`` returns ``ordering`` and
+    ``ordering_order`` for the headers, and ``choose(session, column)`` stores a click; an unknown column changes
+    nothing.
+
+.. py:class:: lfs.manage.list_ordering.SetListOrderingView
+
+    The view of a header's link, with a URL ``…/set-ordering/<str:ordering>/``: set ``list_ordering`` and
+    ``list_url_name``, the list it returns to.
+
+A header is the snippet ``manage/snippets/sortable_header.html``, which shows the direction of the ordered column and
+tells screen readers with ``aria-sort``::
+
+    {% url 'my_addon_set_ordering' 'created' as sort_url %}{% translate "Created" context "manage" as sort_label %}
+    {% include "manage/snippets/sortable_header.html" with url=sort_url column="created" label=sort_label %}
+
+.. _api_manage_formats:
+
+Formats of values
+-----------------
+
+The management shows each kind of value in one format, with the filters of the template library ``lfs_manage_tags``;
+use them in the templates of an add-on too::
+
+    {% load lfs_manage_tags %}
+    {{ order.created|short_datetime }}  {# 14.12.2026 08:50, 12/14/2026 8:50 a.m. #}
+    {{ voucher.start_date|short_date }}  {# 14.12.2026 #}
+    {{ order.price|currency }}           {# 1.021,96 EUR, with the shop's currency #}
+    {{ tax.rate|percent }}               {# 19 %, 5,5 % #}
+    {{ item.amount|quantity }}           {# 2, 2,5 #}
+    {{ product.sku|or_dash }}            {# – without a value #}
+    {{ product.active|active_badge }}    {# the badge Active or Inactive #}
+    {{ order.state|order_state }}        {# Paid, the management's name of the state #}
+
+``short_datetime`` and ``short_date`` use the language's ``SHORT_DATETIME_FORMAT`` and ``SHORT_DATE_FORMAT`` in the
+shop's time zone, without weekday. Every filter but ``active_badge`` and ``order_state`` shows "–" for an empty value
+(``None`` or an empty string; 0 is a value). ``lfs.core.utils.format_percent`` is the percentage format for Python
+code, such as the ``__str__`` of a tax.
+
+``order_state`` names an order state in the management's words (context ``manage``; Python code uses
+``lfs.manage.order_states.order_state_name`` or ``order_states()``). ``order.get_state_display`` is the shop's name,
+which the theme may word for customers; a state a project adds (``LFS_EXTRA_ORDER_STATES``) keeps its own name in
+both.
+
+Number fields of the management are number inputs (``type="number"``): the browser shows the number in its language
+and sends it with a decimal point, as htmx and the scripts of the management read it. Render the value of such an input
+with ``unlocalize``.
 
 .. _api_sorted_lists:
 
@@ -699,12 +782,21 @@ The list is an element with ``data-sortable-items`` inside the form of the save 
     </form>
 
 ``sortable_item_handle.html`` holds the handle, which moves the item with Alt+Arrow keys, the hidden input ``item``,
-which sends the ids in the order shown, and ``delete-<id>``, which is sent while the item is marked for removal.
-``sortable_item_remove.html`` is the trash button with the badge "Will be removed"; a marked item's fields are
-disabled. ``sortable_items_confirm.html`` is the modal that asks before saving while items are marked; its button
-submits the form with ``confirmed``. Include it after the save pill: Enter in a field submits the form with its first
-submit button. The items are dragged anywhere but on their fields; give the list fields of its own (such as a title),
-because the save pill sees a changed order by the order of the fields.
+which sends the ids in the order shown, and ``delete-<id>``, which is sent while the item is marked for deletion.
+``sortable_item_remove.html`` is the trash button with the badge "Will be deleted"; a marked item's fields are disabled.
+The button is grey (``btn-outline-secondary lfs-item-remove``) and turns red on hover and focus; while its item is
+marked it is filled red (``btn-danger``). Every list that marks rows for deletion uses this look: its button has the
+class ``lfs-item-remove``, and its script calls ``lfsMarkRemoveButton(button, marked)`` (``shared.js``) when the mark
+changes. ``sortable_items_confirm.html`` is the modal that asks before saving while items are marked; its button submits
+the form with ``confirmed``. Include it after the save pill: Enter in a field submits the form with its first submit
+button. The items are dragged anywhere but on their fields; give the list fields of its own (such as a title), because
+the save pill sees a changed order by the order of the fields.
+
+``select_all_items.html`` is the button ``Select all``, which marks every item of its form. While every item is
+marked it says ``Deselect all`` and takes the marks back; its label follows each mark and each htmx swap. A list
+that is not sorted (the global images) uses the trash button alone: its items carry ``data-item`` and a field with
+``data-item-delete`` that is enabled while the item is marked. ``upload_images.html`` is the upload form below a list
+of images (the global images and a product's Images tab), with the parameter ``action`` for the URL it posts to.
 
 .. py:function:: lfs.manage.utils.save_sorted_items(items, data, fields)
 
@@ -714,3 +806,117 @@ because the save pill sees a changed order by the order of the fields.
     the posted order; items that were not posted follow in their stored order. Ids of other objects are ignored.
     Deleting needs ``confirmed``: without it nothing is saved and the function returns ``False``, otherwise
     ``True``.
+
+.. _api_manage_widths:
+
+Widths of the management pages
+------------------------------
+
+The management uses one width rule, and a page of an add-on should follow it:
+
+* A single column of fields (labels above the fields), also with a rich text editor, an upload area or a single
+  search field, and a small edit table with one or two text columns (files, carousel, property options) stand in a
+  container with the class ``lfs-form-width``: as wide as the window on a phone, at most 48rem on a wider screen.
+  There are no forms with two columns: a variant shows its product's value under its field
+  (``manage/snippets/inherited_value.html``), and the current image of a category or manufacturer stands above its
+  upload field (``manage/snippets/image_field.html``).
+* Data tables, lists, pickers and grids take the full width of the content. A table stands in a ``<div
+  class="table-responsive">``, so that it scrolls sideways on a phone instead of the page.
+* A page with a list on the left has the classes ``col-12 lfs-sidebar`` on its ``<aside>`` and ``col-12 col-md`` on
+  its ``<main>``: from 768 pixels (``md``) the list is 22% of the window wide, at least 15rem and at most 22rem, and
+  the content takes the rest. On a phone the list stands above the content.
+* An image grid (``row row-cols-…`` with the class ``lfs-image-grid``) shows as many columns as fit from 1920 pixels,
+  so that its cards keep about the size they have at 1440 pixels.
+
+.. _api_page_header:
+
+Page header, title and empty state
+----------------------------------
+
+Every management page has the same head, and a page of an add-on should have it too. Its browser title is
+"Object – Area – LFS" (on a list or a page of its own "Area – LFS"): the block ``title`` of the page ends with
+``" – "`` and ``manage/base.html`` adds ``LFS``::
+
+    {% block title %}{{ page.title }} – {% translate "Pages" context "manage" %} – {% endblock %}
+
+The header is the tag ``page_header`` of ``lfs_manage_tags``. It renders ``manage/snippets/page_header.html``: the
+breadcrumb as the page's only ``<h1>``, starting with ``section``, which is named like the page's menu item, and the
+header actions in the order add, further actions, delete, view in shop. From 992 pixels (``lg``) the actions stand
+in a row; on a narrower window they fold into one ``Actions`` menu. The tag takes named arguments only:
+
+``section``
+    The first item of the breadcrumb (required); ``section_url`` makes it a link, for example to the list.
+
+``title``
+    The object the page shows; left out on lists and pages of their own.
+
+``count``
+    The number of entries of a list, shown beside the heading.
+
+``add_url``, ``add_label``, ``delete_url``, ``delete_label``
+    The URLs of the dialogs to add an object and to delete this one, which open in ``#modal-body-lg``, and the
+    labels of their buttons.
+
+``view_url``
+    The object in the shop, opened in a new tab as ``View in shop``. ``preview_url`` shows a preview in
+    ``#modal-body-xl`` instead, where the object has no page in the shop.
+
+What stands between ``page_header`` and ``endpage_header`` is rendered as further actions after adding: buttons
+with the classes ``btn btn-sm btn-outline-primary`` and ``type="button"``. ::
+
+    {% load lfs_manage_tags %}
+    {% translate "Pages" context "manage" as header_section %}
+    {% url "lfs_add_page" as header_add_url %}
+    {% translate "Add Page" context "manage" as header_add_label %}
+    {% page_header section=header_section title=page.title add_url=header_add_url add_label=header_add_label %}
+        <button type="button" class="btn btn-sm btn-outline-primary" hx-get="…" hx-target="#modal-body-lg">…</button>
+    {% endpage_header %}
+
+An area without objects shows ``manage/snippets/empty_state.html`` below the header, with ``icon`` (a Bootstrap
+icon such as ``bi-file-earmark-text``), ``heading`` ("No pages"), an optional ``text`` and, where objects can be
+added, ``add_url`` and ``add_label``, labelled like the header's add action. A list whose filter matches nothing
+shows the snippet too and passes ``reset_url``, the view that resets its filter, for the button ``Reset filters``.
+
+The main menu comes from ``lfs.manage.menu``: its groups in a fixed order (catalog, sales, marketing, content, shop,
+system) and their items sorted by their names in the language of the management.
+
+.. _api_dialogs:
+
+Dialogs
+-------
+
+The dialogs of the management interface load with htmx into the shared large modal (``hx-target="#modal-body-lg"``)
+and send their title out of band into its header (``<h5 id="modal-title-lg" class="modal-title"
+hx-swap-oob="true">``). Their buttons stand in one order: ``Cancel`` on the left, the primary button on the right, as
+in the save pill; the primary button says what happens (``Add shipping method``, ``Save and remove``), never a bare
+``Save`` or ``Delete``. The snippet ``manage/snippets/dialog_buttons.html`` renders this row::
+
+    {% translate "Add shipping method" context "manage" as label %}
+    {% include "manage/snippets/dialog_buttons.html" with label=label icon="plus-circle" only %}
+
+``icon`` is a Bootstrap icon without ``bi-``. ``danger=True`` makes the button red, for what deletes or removes;
+``form_id`` names the form it submits when the row sits outside the form; ``confirmed=True`` submits with
+``confirmed=1`` and closes the modal, for the dialogs that confirm saving a tab. Include it with ``only``, so that a
+``form`` or ``label`` of the page does not leak into it.
+
+A delete dialog extends ``manage/snippets/delete_dialog.html`` and fills its blocks: ``title`` and ``submit_label``
+(both "Delete X"), ``question``, ``details`` (``<dt>``/``<dd>`` pairs of real fields of what is deleted),
+``consequences`` (optional: one sentence about what happens to dependent data), ``action`` (the URL the form posts
+to), and optionally ``choices`` (inputs with ``form="delete-dialog-form"``) and ``form_fields`` (hidden inputs). The
+snippet adds the note that the deletion cannot be undone and the buttons::
+
+    {% extends "manage/snippets/delete_dialog.html" %}
+    {% load i18n %}
+
+    {% block title %}{% translate "Delete shipping method" context "manage" %}{% endblock %}
+    {% block submit_label %}{% translate "Delete shipping method" context "manage" %}{% endblock %}
+    {% block question %}{% translate "Are you sure you want to delete this shipping method?" context "manage" %}{% endblock %}
+    {% block details %}
+        <dt class="col-sm-4">{% translate "Name" context "manage" %}:</dt>
+        <dd class="col-sm-8">{{ shipping_method.name }}</dd>
+    {% endblock %}
+    {% block action %}{% url 'lfs_manage_delete_shipping_method' shipping_method.id %}{% endblock %}
+
+The details show dates with ``SHORT_DATETIME_FORMAT``, money with the ``currency`` filter, percentages as ``19 %``,
+an empty value as ``–`` and the active state as a badge ``Active`` or ``Inactive``. Override the block ``dialog`` to
+show something else instead, such as a note when nothing is selected; ``{{ block.super }}`` renders the dialog.

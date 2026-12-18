@@ -1,29 +1,24 @@
-{% load i18n lfs_tags %}
+{% load i18n %}
 <section id="{{ tile.key }}" class="card border-0 shadow-sm h-100">
     <div class="card-header bg-primary-subtle d-flex align-items-center gap-2">
         <h3 class="h6 card-title mb-0"><i class="bi bi-box-seam me-1"></i>{{ tile.title }}</h3>
+        {% if data.total %}<span class="badge text-bg-danger ms-auto" title="{% translate 'Products out of stock' context "manage" %}">{{ data.total|floatformat:"0g" }}</span>{% endif %}
     </div>
     <div class="card-body">
-        {% if data.count is None %}
-        <p class="text-muted mb-0">{% trans 'No product manages its stock amount.' %}</p>
+        {% if not data.managed %}
+        <p class="text-muted mb-0">{% translate 'No product manages its stock amount.' context "manage" %}</p>
+        {% elif data.products %}
+        {% include "manage/dashboard/tiles/_stock_table.html" with products=data.products %}
         {% else %}
-        <p class="h3 fw-bold">{{ data.count|floatformat:"0g" }}</p>
-        <p class="small text-muted mb-0">{% trans 'Products that manage their stock and have none left.' %}</p>
+        <p class="text-muted mb-0">{% translate 'No products out of stock.' context "manage" %}</p>
         {% endif %}
     </div>
-    {% if data.count is not None %}
-    <div class="card-footer text-end">
-        <form method="post" action="{% url 'lfs_apply_product_filters_list' %}">
-            {% csrf_token %}
-            {# only the products out of stock: the other product filters are cleared #}
-            <input type="hidden" name="name" value="">
-            <input type="hidden" name="sku" value="">
-            <input type="hidden" name="sub_type" value="">
-            <input type="hidden" name="price_calculator" value="">
-            <input type="hidden" name="status" value="">
-            <input type="hidden" name="stock" value="out">
-            <button type="submit" class="btn btn-outline-primary btn-sm">{% trans 'Show products' %}</button>
-        </form>
+    {% if data.total %}
+    <div class="card-footer d-flex align-items-center justify-content-end gap-2">
+        {% if data.total > data.products|length %}
+        <span class="small text-muted me-auto">{% blocktranslate context "manage" with shown=data.products|length total=data.total %}{{ shown }} of {{ total }}{% endblocktranslate %}</span>
+        {% endif %}
+        {% include "manage/dashboard/tiles/_stock_list_button.html" with stock="out" total=data.total %}
     </div>
     {% endif %}
 </section>

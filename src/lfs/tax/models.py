@@ -4,7 +4,7 @@ from decimal import Decimal
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from lfs.core.money import to_decimal
+from lfs.core.utils import format_percent
 
 
 class Tax(models.Model):
@@ -22,9 +22,9 @@ class Tax(models.Model):
     rate = models.DecimalField(_("Rate"), max_digits=5, decimal_places=2, default=Decimal("0"))
     description = models.TextField(_("Description"), blank=True)
 
-    def __str__(self):
-        """The rate without trailing zeros, as the management's selects show it: "19%", "5.5%"."""
-        return "%s%%" % format(to_decimal(self.rate).normalize(), "f")
+    def __str__(self) -> str:
+        """The rate in percent in the active language, e.g. "19 %"."""
+        return format_percent(self.rate)
 
     class Meta:
         app_label = "tax"

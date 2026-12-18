@@ -20,7 +20,7 @@
                     {# Each day two columns, as the months: the previous year's on the left, this year's on the right. #}
                     {% for day in data.chart.days %}
                     <g>
-                        <title>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }} ({% trans 'Previous year' %}: {{ day.previous|currency }})</title>
+                        <title>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}: {{ day.revenue|currency }} ({% translate 'Previous year' context "manage" %}: {{ day.previous|currency }})</title>
                         <rect class="previous-year" x="{{ day.x|add:2 }}" y="{{ day.previous_y }}" width="8" height="{{ day.previous_height }}" fill="var(--bs-secondary-bg)" stroke="var(--bs-secondary-color)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
                         <rect class="this-year" x="{{ day.x|add:10 }}" y="{{ day.y }}" width="8" height="{{ day.height }}" fill="var(--bs-primary)"/>
                     </g>
@@ -41,23 +41,25 @@
             </div>
         </div>
         <div class="small text-muted mt-3 text-end">
-            <span class="me-3"><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-primary);"></span>{% trans 'Last 30 days' %}</span>
-            <span><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-secondary-bg); border: 1px solid var(--bs-secondary-color);"></span>{% trans 'Previous year' %}</span>
+            <span class="me-3"><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-primary);"></span>{% translate 'Last 30 days' context "manage" %}</span>
+            <span><span class="d-inline-block align-middle me-1" style="width: 0.8em; height: 0.8em; background: var(--bs-secondary-bg); border: 1px solid var(--bs-secondary-color);"></span>{% translate 'Previous year' context "manage" %}</span>
         </div>
         </div>
         <details class="mt-2">
-            <summary class="small">{% trans 'Show values' %}</summary>
-            <table class="table table-sm table-hover small mb-0">
-                <thead><tr><th>{% trans 'Day' %}</th><th class="text-end">{% trans 'Revenue' %}</th><th class="text-end">{% trans 'Previous year' %}</th><th class="text-end">{% trans 'Change' context 'difference in percent' %}</th></tr></thead>
-                <tbody>
-                    {% for day in data.chart.days %}
-                    <tr><td>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ day.revenue|currency }}</td><td class="text-end">{{ day.previous|currency }}</td><td class="text-end">{% include "manage/dashboard/tiles/change.html" with change=day.change %}</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+            <summary class="small">{% translate 'Show values' context "manage" %}</summary>
+            <div class="table-responsive">
+                <table class="table table-sm table-hover small mb-0">
+                    <thead><tr><th>{% translate 'Day' context "manage" %}</th><th class="text-end">{% translate 'Revenue' context "manage" %}</th><th class="text-end">{% translate 'Previous year' context "manage" %}</th><th class="text-end">{% trans 'Change' context 'difference in percent' %}</th></tr></thead>
+                    <tbody>
+                        {% for day in data.chart.days %}
+                        <tr><td>{{ day.day|date:"D" }}, {{ day.day|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ day.revenue|currency }}</td><td class="text-end">{{ day.previous|currency }}</td><td class="text-end">{% include "manage/dashboard/tiles/change.html" with change=day.change %}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </details>
     </div>
     <div class="card-footer text-end">
-        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_orders' %}">{% trans 'Show orders' %}</a>
+        <a class="btn btn-outline-primary btn-sm" href="{% url 'lfs_manage_orders' %}">{% translate 'Show orders' context "manage" %}</a>
     </div>
 </section>

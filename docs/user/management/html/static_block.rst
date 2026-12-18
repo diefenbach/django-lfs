@@ -23,7 +23,7 @@ Delete Static Block
     Deletes the selected static block, after a confirmation. It disappears from the start page, the categories and
     the products that display it.
 
-Preview Static Block
+Preview
     Shows the static block in a dialog.
 
 .. _static_blocks_management_tabs:
@@ -67,22 +67,29 @@ Files tab
 
 Files attached to the static block are offered as ``Downloads`` where the static block appears on a product (in
 the default theme a tab of its own on the product page); on the start page and on categories only the HTML is shown.
+The product page lists them like the attachments of a product: each with its title (without a file extension
+at its end, underscores shown as spaces) and the type and size of the file (``PDF · 1.2 MB``). A click downloads the
+file.
 
-Add files
-    Under ``Add files`` drop one or more files on the upload area, or click it to choose them, and click
-    ``Upload files``.
+Each file has a card: its name, which opens the file in a new tab, its type and size (``PDF · 156.5 KB``), and the
+fields ``Title`` and ``Description``.
+
+Upload files
+    Under ``Upload files`` drop one or more files on the upload area, or click it to choose them: they are uploaded
+    at once and appear at the end of the list. Each gets a title made from its file name, without the extension and
+    with underscores as spaces (``MW_Bauplan_2021.pdf`` gives ``MW Bauplan 2021``); change it as you like.
 
 Sort files
-    Drag a row to its new place, or move the focus to its handle and press Alt+Arrow up or down.
+    Drag a card to its new place, or move the focus to its handle and press Alt+Arrow up or down.
 
 Change files
-    Change the ``Title``.
+    Change the ``Title`` or the ``Description``.
 
 Delete files
-    Click the trash button of a file: it is marked ``Will be removed``. Click again (``Undo``) to keep it.
+    Click the trash button of a file: it is marked ``Will be deleted``. Click again (``Undo``) to keep it.
 
 Nothing is stored until you click ``Save`` at the bottom of the screen; ``Cancel`` brings back the stored files. If
-files are marked for removal, LFS asks before deleting them: ``Save and remove`` saves and deletes them for good.
+files are marked for deletion, LFS asks before deleting them: ``Save and delete`` saves and deletes them for good.
 
 See also
 ========

@@ -3,26 +3,33 @@ from datetime import timedelta
 
 from django.contrib import messages
 from django.contrib.auth.mixins import PermissionRequiredMixin
-from django.contrib.sessions.backends.base import SessionBase
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 from django.views.generic import FormView, RedirectView, TemplateView
 
 from lfs.customer.models import Customer
 from lfs.manage.customers.forms import CustomerFilterForm
 from lfs.manage.customers.services import CustomerFilterService, CustomerDataService
-from lfs.manage.load_on_scroll import LoadOnScrollMixin, get_page
+from lfs.manage.list_ordering import ListOrdering, SetListOrderingView
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, SIDEBAR_PAGE_SIZE, LoadOnScrollMixin, get_page
 
 
-def get_customer_ordering(session: SessionBase) -> tuple[str, str]:
-    """Return the column and direction ("" ascending, "-" descending) the customers are ordered by.
-
-    Without a choice of the manager the newest customers come first.
-    """
-    return session.get("customer-ordering", "id"), session.get("customer-ordering-order", "-")
+# The columns the customer list can be ordered by; the newest customer comes first.
+CUSTOMER_ORDERING = ListOrdering(
+    "customer",
+    {
+        "id": "id",
+        "lastname": "addresses__lastname",
+        "firstname": "addresses__firstname",
+        "email": "user__email",
+        "date_joined": "user__date_joined",
+        "creation_date": "id",
+    },
+    default="id",
+)
 
 
 class CustomerListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView):
@@ -50,10 +57,8 @@ class CustomerListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView)
         filtered_customers = filter_service.filter_customers(queryset, customer_filters)
 
         # Apply ordering
-        ordering, ordering_order = get_customer_ordering(self.request.session)
-        ordering_str = filter_service.get_ordering(ordering, ordering_order)
-        filtered_customers = filtered_customers.distinct().order_by(ordering_str, "pk")
-        customers_page = get_page(self.request, filtered_customers, 30)
+        filtered_customers = CUSTOMER_ORDERING.apply(filtered_customers.distinct(), self.request.session)
+        customers_page = get_page(self.request, filtered_customers, LIST_PAGE_SIZE)
 
         # Enrich customers with data
         customers_with_data = data_service.get_customers_with_data(customers_page, self.request)
@@ -68,8 +73,7 @@ class CustomerListView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView)
                 "customers_with_data": customers_with_data,
                 "customer_filters": customer_filters,
                 "filter_form": filter_form,
-                "ordering": ordering,
-                "ordering_order": ordering_order,
+                **CUSTOMER_ORDERING.context(self.request.session),
             }
         )
         return ctx
@@ -141,10 +145,8 @@ class CustomerDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView)
         filtered_customers = filter_service.filter_customers(queryset, customer_filters)
 
         # Apply ordering
-        ordering, ordering_order = get_customer_ordering(self.request.session)
-        ordering_str = filter_service.get_ordering(ordering, ordering_order)
-        filtered_customers = filtered_customers.distinct().order_by(ordering_str, "pk")
-        customers_page = get_page(self.request, filtered_customers, 10, current=customer)
+        filtered_customers = CUSTOMER_ORDERING.apply(filtered_customers.distinct(), self.request.session)
+        customers_page = get_page(self.request, filtered_customers, SIDEBAR_PAGE_SIZE, current=customer)
 
         # Get enriched customer data via service
         customer_data = data_service.get_customer_with_data(customer, self.request)
@@ -160,7 +162,7 @@ class CustomerDataView(PermissionRequiredMixin, LoadOnScrollMixin, TemplateView)
                 "active_tab": self.tab_name,
                 "customer_filters": customer_filters,
                 "filter_form": filter_form,
-                "ordering": ordering,
+                **CUSTOMER_ORDERING.context(self.request.session),
                 **customer_data,
             }
         )
@@ -221,12 +223,12 @@ class ApplyCustomerFiltersView(PermissionRequiredMixin, FormView):
 
         self.request.session["customer-filters"] = customer_filters
 
-        messages.success(self.request, _("Customer filters have been updated."))
+        messages.success(self.request, pgettext_lazy("manage", "Customer filters have been updated."))
         return super().form_valid(form)
 
     def form_invalid(self, form):
         """Handle invalid form data by redirecting with error message."""
-        messages.error(self.request, _("Invalid filter data provided. Please check your input."))
+        messages.error(self.request, pgettext_lazy("manage", "Invalid filter data provided. Please check your input."))
         return super().form_valid(form)
 
 
@@ -240,7 +242,7 @@ class ResetCustomerFiltersView(PermissionRequiredMixin, RedirectView):
         if "customer-filters" in self.request.session:
             del self.request.session["customer-filters"]
 
-        messages.success(self.request, _("Customer filters have been reset."))
+        messages.success(self.request, pgettext_lazy("manage", "Customer filters have been reset."))
 
         # Redirect back to where we came from
         customer_id = self.request.GET.get("customer_id")
@@ -250,34 +252,17 @@ class ResetCustomerFiltersView(PermissionRequiredMixin, RedirectView):
             return reverse("lfs_manage_customers")
 
 
-# The columns the customer list can be ordered by (see CustomerFilterService.get_ordering).
-CUSTOMER_ORDERINGS = ("id", "lastname", "firstname", "email", "date_joined", "creation_date")
+class SetCustomerOrderingView(SetListOrderingView):
+    """Orders the customer list by a column, and returns to the customer's page with ``customer_id``."""
 
+    list_ordering = CUSTOMER_ORDERING
+    list_url_name = "lfs_manage_customers"
 
-class SetCustomerOrderingView(PermissionRequiredMixin, RedirectView):
-    """Sets customer ordering."""
-
-    permission_required = "core.manage_shop"
-
-    def get_redirect_url(self, *args, **kwargs):
-        ordering = kwargs.get("ordering", "id")
-        session = self.request.session
-
-        # The ordering is kept in the session; an unknown field would break every customer page of this session.
-        if ordering in CUSTOMER_ORDERINGS:
-            # The same column again reverses the direction, another column starts ascending.
-            if (ordering, "") == get_customer_ordering(session):
-                session["customer-ordering-order"] = "-"
-            else:
-                session["customer-ordering-order"] = ""
-            session["customer-ordering"] = ordering
-
-        # Redirect back to where we came from
+    def get_redirect_url(self, *args: Any, **kwargs: Any) -> str:
+        """Store the choice, then the customer's page or the list."""
+        url = super().get_redirect_url(*args, **kwargs)
         customer_id = self.request.GET.get("customer_id")
-        if customer_id:
-            return reverse("lfs_manage_customer", kwargs={"customer_id": customer_id})
-        else:
-            return reverse("lfs_manage_customers")
+        return reverse("lfs_manage_customer", kwargs={"customer_id": customer_id}) if customer_id else url
 
 
 class ApplyPredefinedCustomerFilterView(PermissionRequiredMixin, RedirectView):
@@ -295,17 +280,17 @@ class ApplyPredefinedCustomerFilterView(PermissionRequiredMixin, RedirectView):
         if filter_type == "today":
             # Start of today
             start_date = now.replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("Today")
+            filter_name = pgettext_lazy("manage", "Today")
         elif filter_type == "week":
             # Last 7 days including today
             start_date = (now - timedelta(days=6)).replace(hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("Last 7 Days")
+            filter_name = pgettext_lazy("manage", "Last 7 days")
         elif filter_type == "month":
             # Start of current month
             start_date = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-            filter_name = _("This Month")
+            filter_name = pgettext_lazy("manage", "This month")
         else:
-            messages.error(self.request, _("Invalid filter type."))
+            messages.error(self.request, pgettext_lazy("manage", "Invalid filter type."))
             return (
                 reverse("lfs_manage_customer", kwargs={"customer_id": customer_id})
                 if customer_id
@@ -321,7 +306,9 @@ class ApplyPredefinedCustomerFilterView(PermissionRequiredMixin, RedirectView):
             del customer_filters["end"]
         self.request.session["customer-filters"] = customer_filters
 
-        messages.success(self.request, _("Filter applied: %(filter_name)s") % {"filter_name": filter_name})
+        messages.success(
+            self.request, pgettext_lazy("manage", "Filter applied: %(filter_name)s") % {"filter_name": filter_name}
+        )
 
         if customer_id:
             return reverse("lfs_manage_customer", kwargs={"customer_id": customer_id})

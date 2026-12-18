@@ -1,28 +1,20 @@
 {% extends "manage/base.html" %}
-{% load i18n %}
+{% load i18n lfs_manage_tags %}
+
+{% block title %}{% translate "Products" context "manage" %} – {% endblock %}
 
 {% block section %}manage-product{% endblock %}
 
 {% block help_link %}user/management/catalog/products.html{% endblock %}
 {% block content %}
-    <div class="d-flex justify-content-center align-items-center" style="min-height: 400px;">
-        <div class="text-center">
-            <div class="mb-4">
-                <i class="bi bi-box display-1 text-muted"></i>
-            </div>
-            <h2 class="h4 mb-3">{% trans "No Products" %}</h2>
-            <p class="text-muted mb-4">
-                {% trans "You haven't created any products yet. Products are the items you sell in your store." %}
-            </p>
-            <button type="button" class="btn btn-primary" 
-                hx-get="{% url 'lfs_manage_add_product' %}"
-                hx-target="#modal-body-lg"
-                hx-trigger="click" 
-                hx-swap="innerHTML">
-                <i class="bi bi-plus-circle"></i>
-                {% trans "Create Your First Product" %}
-            </button>
-        </div>
+    {% translate "Products" context "manage" as header_section %}
+    <div class="pt-3">
+        {% page_header section=header_section %}{% endpage_header %}
+        {% translate "No products" context "manage" as empty_heading %}
+        {% translate "You haven't created any products yet. Products are the items you sell in your store." context "manage" as empty_text %}
+        {% url 'lfs_manage_add_product' as empty_add_url %}
+        {% translate "Add product" context "manage" as empty_add_label %}
+        {% include "manage/snippets/empty_state.html" with icon="bi-box" heading=empty_heading text=empty_text add_url=empty_add_url add_label=empty_add_label %}
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}
 {% endblock %}

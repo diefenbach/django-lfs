@@ -20,13 +20,13 @@ def standard_with_criterion(standard_shipping: ShippingMethod) -> ShippingMethod
 
 def add_shipping_method(page: Page, name: str) -> None:
     """Adds a shipping method with the given name through the modal and waits for the browser to open it."""
-    page.get_by_role("button", name="Add Shipping Method").click()
+    page.get_by_role("button", name="Add shipping method").click()
     dialog = page.get_by_role("dialog")
     # Not by its label: the modal's field has the same id as the page's name field, so its label points there.
     dialog.get_by_role("textbox").fill(name)
-    dialog.get_by_role("button", name="Add Shipping Method").click()
+    dialog.get_by_role("button", name="Add shipping method").click()
     # Wait for the browser to arrive before looking into the database: the click returns before the server has saved.
-    expect(page.get_by_role("navigation", name="Breadcrumb")).to_contain_text(name)
+    expect(page.get_by_role("heading", level=1)).to_contain_text(name)
 
 
 def test_adding_from_data_tab_creates_a_method_and_leaves_the_open_one_alone(

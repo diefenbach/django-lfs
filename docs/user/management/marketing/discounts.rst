@@ -16,7 +16,7 @@ Add Discount
     Adds a discount.
 
 Delete Discount
-    Deletes the selected discount, after a confirmation.
+    Deletes the selected discount, after a confirmation. Its criteria are deleted as well.
 
 .. _discounts_management_tabs:
 
@@ -78,7 +78,7 @@ The discount is given only if the cart meets all its criteria, e.g. a minimum ca
 criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom of the screen.
 Values with several choices, such as countries, are ticked as checkboxes; above a list of more than eight values, a
 search field filters it. Drag a row by its handle to change the order of the criteria; with the keyboard, focus the
-handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be removed`` (click it again
+handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be deleted`` (click it again
 to keep it). Nothing changes before ``Save``; ``Cancel`` discards all changes.
 
 .. _discounts_management_products:

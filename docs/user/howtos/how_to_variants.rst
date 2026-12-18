@@ -10,10 +10,10 @@ selects a colour.
 Add the product
 ===============
 
-#. Go to ``Catalog / Products`` and click ``Add Product``.
+#. Go to ``Catalog / Products`` and click ``Add product``.
 
-#. Select the ``Subtype`` ``Product with variants``, enter the ``Name`` ``Linen napkin`` and the ``Slug``
-   ``linen-napkin``, and click ``Add Product``.
+#. Select the ``Product type`` ``Product with variants``, enter the ``Name`` ``Linen napkin`` and the ``Slug``
+   ``linen-napkin``, and click ``Add product``.
 
 #. On the ``Data`` tab enter the ``SKU`` (``NP-4040``) and the ``Price`` (``12.90``), select the ``Tax``, check
    ``Active``, and click ``Save`` at the bottom of the screen. Enter the price **before** you add the variants:
@@ -60,9 +60,10 @@ How the shop shows the variants
 ``Display type`` at the bottom of the tab decides how customers choose: ``List`` shows all variants in a list,
 ``Select`` a select box per property. Select it and click ``Save``.
 
-``Category variant`` decides which variant category pages show, e.g. the default variant or the cheapest one.
+``Category variant`` decides which variant category pages show, e.g. the default variant or the cheapest one,
+and, with ``Automatic`` in the column ``Default``, which one the product page opens with.
 
-Click ``View Product`` to see the napkin in the shop: the customer selects the colour, and the page shows that
+Click ``View in shop`` to see the napkin in the shop: the customer selects the colour, and the page shows that
 variant.
 
 See also

@@ -88,7 +88,7 @@ class TestPricesOfAnotherMethod:
         edited, other_method = method_model.objects.create(name="A"), method_model.objects.create(name="B")
         other = price_model.objects.create(**{fk: other_method}, price=3.0)
 
-        manager.post(tab(url_name, edited), {"action": "delete", f"delete-{other.id}": "on"})
+        manager.post(tab(url_name, edited), {"remove_price": [str(other.id)]})
 
         assert price_model.objects.filter(pk=other.pk).exists()
 
@@ -96,7 +96,7 @@ class TestPricesOfAnotherMethod:
         edited, other_method = method_model.objects.create(name="A"), method_model.objects.create(name="B")
         other = price_model.objects.create(**{fk: other_method}, price=3.0)
 
-        manager.post(tab(url_name, edited), {"action": "update", f"price-{other.id}": "0"})
+        manager.post(tab(url_name, edited), {f"price-{other.id}": "0", f"priority-{other.id}": "10"})
 
         other.refresh_from_db()
         assert other.price == 3.0

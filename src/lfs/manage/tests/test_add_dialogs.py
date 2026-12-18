@@ -18,6 +18,7 @@ from lfs.core.models import Action, ActionGroup
 from lfs.customer_tax.models import CustomerTax
 from lfs.discounts.models import Discount
 from lfs.discounts.settings import DISCOUNT_TYPE_ABSOLUTE
+from lfs.manage.tests.test_delete_dialogs import _Dialog as DialogParser
 from lfs.page.models import Page
 from lfs.payment.models import PaymentMethod
 from lfs.shipping.models import ShippingMethod
@@ -70,7 +71,7 @@ DIALOGS = {
         lambda: {"name": "Shoes", "slug": "shoes"},
         "lfs_manage_category",
         "id",
-        "Category has been created.",
+        "Category has been added.",
     ),
     "sub category": Dialog(
         "lfs_manage_add_category",
@@ -79,7 +80,7 @@ DIALOGS = {
         lambda: {"name": "Shoes", "slug": "shoes"},
         "lfs_manage_category",
         "id",
-        "Category has been created.",
+        "Category has been added.",
         a_parent_category,
     ),
     "customer tax": Dialog(
@@ -89,7 +90,7 @@ DIALOGS = {
         lambda: {"rate": "7"},
         "lfs_manage_customer_tax",
         "id",
-        "Customer tax has been created.",
+        "Customer tax has been added.",
     ),
     "delivery time": Dialog(
         "lfs_manage_add_delivery_time",
@@ -107,7 +108,7 @@ DIALOGS = {
         lambda: {"name": "Spring", "value": "5", "type": str(DISCOUNT_TYPE_ABSOLUTE)},
         "lfs_manage_discount",
         "id",
-        "Discount has been created.",
+        "Discount has been added.",
     ),
     "manufacturer": Dialog(
         "lfs_manage_add_manufacturer",
@@ -116,7 +117,7 @@ DIALOGS = {
         lambda: {"name": "Acme", "slug": "acme"},
         "lfs_manage_manufacturer",
         "id",
-        "Manufacturer has been created.",
+        "Manufacturer has been added.",
     ),
     "page": Dialog(
         "lfs_add_page",
@@ -125,7 +126,7 @@ DIALOGS = {
         lambda: {"title": "Imprint", "slug": "imprint"},
         "lfs_manage_page",
         "id",
-        "Page has been created.",
+        "Page has been added.",
     ),
     "payment method": Dialog(
         "lfs_manage_add_payment_method",
@@ -134,7 +135,7 @@ DIALOGS = {
         lambda: {"name": "Invoice"},
         "lfs_manage_payment_method",
         "id",
-        "Payment method has been created.",
+        "Payment method has been added.",
     ),
     "product tax": Dialog(
         "lfs_manage_add_tax",
@@ -143,7 +144,7 @@ DIALOGS = {
         lambda: {"create-rate": "7"},
         "lfs_manage_tax",
         "pk",
-        "Tax has been added.",
+        "Product tax has been added.",
     ),
     "property": Dialog(
         "lfs_add_property",
@@ -152,7 +153,7 @@ DIALOGS = {
         lambda: {"name": "Size"},
         "lfs_manage_property",
         "id",
-        "Property has been created.",
+        "Property has been added.",
     ),
     "property group": Dialog(
         "lfs_manage_add_property_group",
@@ -161,7 +162,7 @@ DIALOGS = {
         lambda: {"name": "Lamps"},
         "lfs_manage_property_group",
         "id",
-        "Property group has been created.",
+        "Property group has been added.",
     ),
     "shipping method": Dialog(
         "lfs_manage_add_shipping_method",
@@ -170,7 +171,7 @@ DIALOGS = {
         lambda: {"name": "Courier"},
         "lfs_manage_shipping_method",
         "id",
-        "Shipping method has been created.",
+        "Shipping method has been added.",
     ),
     "static block": Dialog(
         "lfs_manage_add_static_block",
@@ -179,7 +180,7 @@ DIALOGS = {
         lambda: {"name": "Footer"},
         "lfs_manage_static_block",
         "id",
-        "Static block has been created.",
+        "Static block has been added.",
     ),
     "voucher group": Dialog(
         "lfs_manage_add_voucher_group",
@@ -188,7 +189,7 @@ DIALOGS = {
         lambda: {"name": "Easter"},
         "lfs_manage_voucher_group",
         "id",
-        "Voucher group has been created.",
+        "Voucher group has been added.",
     ),
 }
 
@@ -230,3 +231,16 @@ def test_valid_input_sends_the_browser_to_the_new_object_with_its_message(manage
     [new] = dialog.model.objects.exclude(pk__in=before)
     assert response["HX-Redirect"].split("?")[0] == reverse(dialog.detail_url, kwargs={dialog.detail_kwarg: new.pk})
     assert dialog.message in manager.get(response["HX-Redirect"], follow=True).content.decode()
+
+
+@dialogs
+def test_dialog_has_cancel_on_the_left_and_a_button_that_says_what_it_adds(manager: Client, dialog: Dialog):
+    """Catches Cancel on the right of the primary button and a bare "Save" that does not say what happens."""
+    content = manager.get(dialog.url()).content.decode()
+    parsed = DialogParser()
+    parsed.feed(content)
+
+    *_, cancel, submit = parsed.buttons
+    assert (cancel["type"], cancel["text"], "data-bs-dismiss" in cancel) == ("button", "Cancel", True)
+    assert submit["type"] == "submit"
+    assert submit["text"].startswith("Add "), "the button does not say what it adds"

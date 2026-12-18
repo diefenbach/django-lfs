@@ -75,11 +75,11 @@ Add new portlet
 
 Edit a portlet
     Click the pencil beside the portlet. A dialog opens with the fields of the portlet type; change them and click
-    ``Apply``. A field with an invalid value keeps the dialog open and shows the error. A stored portlet is marked
+    ``Apply changes``. A field with an invalid value keeps the dialog open and shows the error. A stored portlet is marked
     ``Changed``. To move a portlet, drag it.
 
 Remove a portlet
-    Click the trash can beside the portlet: it is marked ``Will be removed``; click again to keep it. A portlet added
+    Click the trash can beside the portlet: it is marked ``Will be deleted``; click again to keep it. A portlet added
     since the last save is taken out right away. ``Save`` lists the portlets it will delete and deletes them after
     ``Save and delete``. Only the portlet of this object is deleted; the portlets of other objects are not affected.
 
@@ -169,7 +169,7 @@ Featured Products
 ------------------
 
 This portlet displays products, which are selected within :doc:`Marketing /
-Featured </user/management/marketing/featured>`
+Featured products </user/management/marketing/featured>`
 
 Title
     The title of the portlet.

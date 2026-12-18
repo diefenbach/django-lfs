@@ -4,7 +4,7 @@
  * - The rows of tbody.criteria are sorted by dragging their handle (SortableJS); with the keyboard, Alt+Arrow up/down
  *   on the focused handle moves its row one place. Each row sends its id in the hidden input "criterion", so the form
  *   sends the rows in the order shown, and that is the order the criteria are saved in.
- * - The trash button of a stored row marks it "Will be removed": its fields are disabled, so the form does not send
+ * - The trash button of a stored row marks it "Will be deleted": its fields are disabled, so the form does not send
  *   the row and saving removes the criterion. Clicking again (Undo) takes the mark back. A row added on the page
  *   (data-new) is taken out at once.
  *
@@ -60,6 +60,7 @@
         button.setAttribute("aria-label", label);
         button.title = label;
         button.querySelector("i").className = removing ? "bi bi-arrow-counterclockwise" : "bi bi-trash";
+        lfsMarkRemoveButton(button, removing);
         button.dispatchEvent(new Event("change", {bubbles: true}));
     });
 

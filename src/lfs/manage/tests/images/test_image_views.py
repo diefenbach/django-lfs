@@ -68,11 +68,6 @@ class TestList:
         assert len(manager.get(LIST, {"page": 9}).context["images"]) == 2  # a link to the page without JavaScript
         assert len(manager.get(LIST, {"page": "x"}).context["images"]) == 50
 
-    def test_the_tabs_keep_the_search(self, manager):
-        tabs = manager.get(LIST, {"q": "a & b"}).context["tabs"]
-
-        assert all(url.endswith("?q=a+%26+b") for _, url in tabs)
-
 
 class TestPreview:
     def test_shows_a_library_image(self, manager):
@@ -92,11 +87,12 @@ class TestPreview:
 
 
 class TestUpload:
-    def test_stores_the_uploaded_images_in_the_library(self, manager):
+    def test_stores_the_uploaded_images_in_the_library_and_shows_the_list(self, manager):
         response = manager.post(reverse("lfs_manage_images_add"), {"files[]": [png("a.png"), png("b.png")]})
 
         assert sorted(Image.objects.filter(content_id=None).values_list("title", flat=True)) == ["a.png", "b.png"]
-        assert [r["success"] for r in response.json()["results"]] == [True, True]
+        assert response["Location"] == LIST
+        assert messages_of(response) == ["Images have been added."]
 
     def test_refuses_a_file_that_is_not_an_image_and_keeps_the_others(self, manager):
         response = manager.post(
@@ -104,40 +100,123 @@ class TestUpload:
         )
 
         assert list(Image.objects.values_list("title", flat=True)) == ["a.png"]
-        assert [r["success"] for r in response.json()["results"]] == [False, True]
+        assert messages_of(response) == ["The image notes.txt could not be saved.", "Images have been added."]
 
-    def test_a_failed_upload_shows_a_generic_message_and_logs_the_traceback(self, manager, caplog):
+    def test_a_failed_upload_names_the_file_and_logs_the_traceback(self, manager, caplog):
         """The exception text can reveal paths and internals; it belongs in the log, not in the browser."""
         with caplog.at_level("ERROR", logger="lfs.manage.images.views"):
             response = manager.post(
                 reverse("lfs_manage_images_add"), {"files[]": [SimpleUploadedFile("notes.txt", b"just text")]}
             )
 
-        result = response.json()["results"][0]
-        assert result["error"] == "The image could not be saved."
+        [message] = messages_of(response)
         [record] = [r for r in caplog.records if r.name == "lfs.manage.images.views"]
-        assert "notes.txt" in record.getMessage()
+        assert "notes.txt" in record.getMessage() and "notes.txt" in message
         assert record.exc_info is not None
-        assert str(record.exc_info[1]) not in result["error"]
+        assert str(record.exc_info[1]) not in message
+        assert not Image.objects.exists()
 
-    def test_the_failure_message_is_german_in_a_german_shop(self, manager, settings):
-        settings.LANGUAGE_CODE = "de"
+    def test_without_a_file_asks_for_one(self, manager):
+        response = manager.post(reverse("lfs_manage_images_add"))
 
-        response = manager.post(
-            reverse("lfs_manage_images_add"), {"files[]": [SimpleUploadedFile("notes.txt", b"just text")]}
-        )
+        assert response["Location"] == LIST
+        assert messages_of(response) == ["Please select at least one image file."]
 
-        assert response.json()["results"][0]["error"] == "Das Bild konnte nicht gespeichert werden."
+    def test_a_file_name_with_html_is_shown_as_text(self, manager):
+        """A file name is the uploader's text; shown as HTML in the message it would run script in the management."""
+        name = "<img src=x onerror=alert(1)>.txt"
+        manager.post(reverse("lfs_manage_images_add"), {"files[]": [SimpleUploadedFile(name, b"just text")]})
+
+        html = manager.get(LIST).content.decode()
+
+        assert "&lt;img src=x onerror=alert(1)&gt;.txt" in html and "<img src=x" not in html
+
+    def test_the_list_page_has_the_upload_form(self, manager):
+        """The upload has no tab of its own any more; without the form on the list nothing could be uploaded."""
+        html = manager.get(LIST).content.decode()
+
+        form = re.search(r'<form id="image_upload"[^>]*action="([^"]+)"', html)
+        assert form.group(1) == reverse("lfs_manage_images_add")
+        assert 'type="file" name="files[]"' in html
+
+
+def stored_image(name: str) -> Image:
+    """Return a library image with a stored file, e.g. images/beach.png."""
+    image = library_image(name)
+    image.image.save(name, png(name), save=True)
+    return image
+
+
+def confirm(manager, *images: Image):
+    """Open the delete dialog for the given images, as the save pill does with the images marked for deletion."""
+    return manager.get(reverse("lfs_manage_images_delete_confirm"), {"images": [image.id for image in images]})
+
+
+class TestDeleteDialog:
+    def test_counts_the_marked_images(self, manager):
+        a, b = library_image("A"), library_image("B")
+
+        assert confirm(manager, a, b).context["selected_count"] == 2
+
+    def test_does_not_count_product_images(self, manager):
+        """A posted id of a product image is no image of the library; the dialog must not count it as deleted."""
+        lamp = product_image("Lamp photo")
+        beach = library_image("Beach")
+
+        assert confirm(manager, lamp, beach).context["selected_count"] == 1
+
+    def test_names_the_texts_that_show_the_images(self, manager):
+        """Deleting an image that a page or a static block shows leaves a broken image in the shop; the dialog says
+        where. The editor inserts the original or one of its sizes, with an absolute or a relative URL."""
+        from lfs.catalog.models import Category, StaticBlock
+        from lfs.page.models import Page
+
+        beach, forest = stored_image("beach.png"), stored_image("forest.png")
+        Page.objects.create(title="About", slug="about", body=f'<p><img src="{beach.image.url}"></p>')
+        Page.objects.create(title="Team", slug="team", short_text='<img src="../../media/images/forest.200x200.png">')
+        StaticBlock.objects.create(name="Teaser", html='<img src="/media/images/beach.400x400.png">')
+        Category.objects.create(name="Garden", slug="garden", description='<img src="/media/images/other.png">')
+
+        response = confirm(manager, beach, forest)
+
+        usages = {usage["kind"]: usage["count"] for usage in response.context["usages"]}
+        assert usages == {"pages": 2, "static_blocks": 1}
+        html = response.content.decode()
+        assert all(usage["label"] in html for usage in response.context["usages"])
+
+    def test_does_not_mistake_another_image_with_a_longer_name(self, manager):
+        """images/beach_a1b2.png (an upload of a second beach.png) starts like images/beach; it is another file."""
+        from lfs.page.models import Page
+
+        beach = stored_image("beach.png")
+        Page.objects.create(title="About", slug="about", body='<img src="/media/images/beach_a1b2.png">')
+        Page.objects.create(title="Team", slug="team", body='<img src="/media/myimages/beach.png">')
+
+        assert confirm(manager, beach).context["usages"] == []
+
+    def test_finds_the_images_in_product_descriptions_and_text_portlets(self, manager):
+        from lfs.portlet.models import TextPortlet
+
+        beach = stored_image("beach.png")
+        Product.objects.create(name="Chair", slug="chair", short_description=f'<img src="{beach.image.url}">')
+        TextPortlet.objects.create(title="Hint", text=f'<img src="{beach.image.url}">')
+
+        usages = {usage["kind"]: usage["count"] for usage in confirm(manager, beach).context["usages"]}
+
+        assert usages == {"products": 1, "text_portlets": 1}
+
+    def test_names_texts_with_a_non_ascii_file_name_in_its_url_encoding(self, manager):
+        """The URL of images/bäume.png is images/b%C3%A4ume.png; the editor inserts that."""
+        from lfs.page.models import Page
+
+        trees = stored_image("bäume.png")
+        Page.objects.create(title="About", slug="about", body=f'<img src="{trees.image.url}">')
+
+        assert "%C3%A4" in trees.image.url
+        assert [usage["kind"] for usage in confirm(manager, trees).context["usages"]] == ["pages"]
 
 
 class TestDelete:
-    def test_confirmation_counts_the_selected_images(self, manager):
-        a, b = library_image("A"), library_image("B")
-
-        response = manager.get(reverse("lfs_manage_images_delete_confirm"), {"images": [a.id, b.id]})
-
-        assert response.context["selected_count"] == 2
-
     def test_deletes_the_selected_images(self, manager):
         a, b, c = library_image("A"), library_image("B"), library_image("C")
 
@@ -184,7 +263,7 @@ def test_uploading_with_the_pages_csrf_token_works(admin_user, shop):
 
     client = Client(enforce_csrf_checks=True)
     client.force_login(admin_user)
-    token = client.get(reverse("lfs_manage_images_upload")).context["csrf_token"]
+    token = client.get(LIST).context["csrf_token"]
 
     client.post(reverse("lfs_manage_images_add"), {"files[]": [png()], "csrfmiddlewaretoken": str(token)})
 

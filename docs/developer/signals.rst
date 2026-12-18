@@ -92,7 +92,7 @@ category_changed
 product_changed
     Sent after a product has been changed in the management interface:
 
-    * tab ``Images``: images added, updated or removed, or ``Activate Images`` switched;
+    * tab ``Images``: images added, updated or removed, or ``Activate images`` switched;
     * tab ``Attachments``: attachments added, updated or removed;
     * tab ``Variants``: saved with the save pill;
     * tabs ``Accessories`` and ``Related products``: saved with the save pill.

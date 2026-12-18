@@ -240,6 +240,7 @@ document.addEventListener('htmx:afterSwap', initializeProductCategories);
         button.setAttribute('aria-label', label);
         button.title = label;
         button.querySelector('i').className = removing ? 'bi bi-arrow-counterclockwise' : 'bi bi-trash';
+        lfsMarkRemoveButton(button, removing);
         mark.dispatchEvent(new Event('change', {bubbles: true}));
     });
 
@@ -264,6 +265,32 @@ document.addEventListener('htmx:afterSwap', initializeProductCategories);
         document.getElementById('modal-body-lg').replaceChildren(body);
         bootstrap.Modal.getOrCreateInstance(document.getElementById('lfs-modal-lg')).show();
     }, true);
+
+    // Only an active variant can be the default variant: a variant's radio in the column Default is enabled while
+    // its Active checkbox is checked and the row is not marked for removal. Unchecking Active of the checked default
+    // moves the choice to "Automatic", which the server would otherwise refuse to save.
+    function syncDefaultRadio(row, moveChoice) {
+        const active = row.querySelector('.select-active');
+        const radio = row.querySelector('input[name="default_variant"]');
+        if (!active || !radio) return;
+        if (moveChoice && !active.checked && radio.checked) {
+            document.getElementById('default-variant-none').checked = true;
+        }
+        radio.disabled = !active.checked || row.classList.contains('is-removed');
+        const cell = radio.closest('[data-default-variant-cell]');
+        if (active.checked) cell.removeAttribute('title');
+        else cell.title = cell.dataset.inactiveTitle;
+    }
+
+    document.addEventListener('change', function (event) {
+        const field = event.target;
+        if (!field.form || field.form.id !== 'variants-form') return;
+        if (field.matches('.select-all-active')) {
+            field.form.querySelectorAll('#variants-rows [data-sort-item="variant"]').forEach((row) => syncDefaultRadio(row, true));
+        } else if (field.matches('.select-active, [data-remove-mark]')) {
+            syncDefaultRadio(field.closest('[data-sort-item="variant"]'), field.matches('.select-active'));
+        }
+    });
 
     document.addEventListener('DOMContentLoaded', function () {
         initSortables(document);

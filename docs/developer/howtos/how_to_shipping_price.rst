@@ -81,7 +81,7 @@ calculator:
    to ``INSTALLED_APPS`` and run ``python manage.py migrate``.
 
 #. :doc:`Add a new shipping method </user/howtos/how_to_shipping_method>` and
-   select your price calculator in the field ``Price Calculator``.
+   select your price calculator in the field ``Price calculator``.
 
 #. Save the shipping method.
 

@@ -148,35 +148,6 @@ def test_counts_the_reviews_waiting_for_moderation_and_leads_to_the_inactive_rev
     assert f'action="{reverse("lfs_apply_review_filters_list")}"' in form
 
 
-def test_counts_the_products_out_of_stock_among_those_that_manage_their_stock(manager):
-    product("Empty", manage_stock_amount=True, stock_amount=0)
-    product("Oversold", manage_stock_amount=True, stock_amount=-2)
-    product("Stocked", manage_stock_amount=True, stock_amount=5)
-    product("Unmanaged", manage_stock_amount=False, stock_amount=0)
-    # Counted once, as the product list shows it once, however many of its variants are out of stock.
-    shirt = product("Shirt", sub_type=PRODUCT_WITH_VARIANTS)
-    for size, amount in [("s", 0), ("m", 0), ("l", 3)]:
-        product(f"Shirt-{size}", sub_type=VARIANT, parent=shirt, manage_stock_amount=True, stock_amount=amount)
-
-    response = get(manager)
-
-    assert tile(response, "out-of-stock")["count"] == 3
-    content = response.content.decode()
-    form = content.split('name="stock" value="out"')[0].rsplit("<form", 1)[1]
-    assert f'action="{reverse("lfs_apply_product_filters_list")}"' in form
-
-
-def test_the_stock_tile_says_so_when_no_product_manages_its_stock(manager):
-    product("Unmanaged", manage_stock_amount=False, stock_amount=0)
-
-    response = get(manager)
-
-    content = response.content.decode()
-    section = content.split('id="out-of-stock"')[1].split("</section>")[0]
-    assert "No product manages its stock amount." in section
-    assert 'name="stock" value="out"' not in section  # no button to an empty list
-
-
 def test_counts_the_orders_due_for_a_rating_mail(manager):
     due = order(CLOSED, closed_days_ago=20)
     order(CLOSED, closed_days_ago=20)
@@ -652,15 +623,12 @@ def test_an_empty_shop_shows_empty_states(manager, admin_user):
             (SUBMITTED, "Submitted"),
             (PAID, "Paid"),
             (PREPARED, "Prepared"),
-            (PAYMENT_FAILED, "Payment Failed"),
-            (PAYMENT_FLAGGED, "Payment Flagged"),
+            (PAYMENT_FAILED, "Payment failed"),
+            (PAYMENT_FLAGGED, "Payment flagged"),
         ]
     ]
-    assert [tile(response, key)["count"] for key in ("reviews-to-moderate", "out-of-stock", "due-rating-mails")] == [
-        0,
-        None,
-        0,
-    ]
+    assert [tile(response, key)["count"] for key in ("reviews-to-moderate", "due-rating-mails")] == [0, 0]
+    assert tile(response, "out-of-stock") == {"managed": False, "products": [], "total": 0}
     assert tile(response, "revenue-year")["period"] == {"revenue": 0, "previous": 0, "change": None}
     assert tile(response, "average-order-value")["average"] == {"value": None, "previous": None, "change": None}
     assert (list(tile(response, "latest-orders")["orders"]), tile(response, "top-products")["products"]) == ([], [])
@@ -671,21 +639,22 @@ def test_an_empty_shop_shows_empty_states(manager, admin_user):
 
 def test_needs_few_queries_however_many_orders_there_are(manager, admin_user, django_assert_max_num_queries):
     show_all_tiles(admin_user)  # the most a dashboard can compute
-    lamp = product("Lamp", manage_stock_amount=True, stock_amount=0)
+    lamp = product("Lamp", active=True, manage_stock_amount=True, stock_amount=0)
     for i in range(20):
         order(PAID, 10, local(2026, 12, 1, 9, i), items=[(lamp, 1)])
         review(lamp, 5, True, local(2026, 12, 1, 9, i))
 
-    # One query per figure tile (computed only when shown; two for the reviews and their products, two for the low
-    # stock and its threshold, two for the back-in-stock notifications and the products waited for, two for the due
-    # and the sent rating mails), plus the user's dashboard settings, session and shop.
-    with django_assert_max_num_queries(32):  # the greeting counts the tasks again and reads the shop and its country
+    # One query per figure tile (computed only when shown; two for the reviews and their products, three for the low
+    # stock, its number and its threshold, two for the products out of stock and their number, two for the
+    # back-in-stock notifications and the products waited for, two for the due and the sent rating mails), plus the
+    # user's dashboard settings, session and shop.
+    with django_assert_max_num_queries(34):  # the greeting counts the tasks again and reads the shop and its country
         get(manager)
 
 
 def test_large_counts_are_shown_with_thousands_separators(manager):
     Product.objects.bulk_create(
-        Product(name=f"P{i}", slug=f"p-{i}", manage_stock_amount=True, stock_amount=0, effective_price=0)
+        Product(name=f"P{i}", slug=f"p-{i}", active=True, manage_stock_amount=True, stock_amount=0, effective_price=0)
         for i in range(1234)
     )
 
@@ -772,7 +741,7 @@ FOOTERS = {
 
 def test_every_tile_with_a_list_leads_to_it_from_its_footer(manager, admin_user):
     show_all_tiles(admin_user)
-    product("Lamp", manage_stock_amount=True, stock_amount=0)  # the stock tile has a footer only then
+    product("Lamp", active=True, manage_stock_amount=True, stock_amount=0)  # the stock tiles have a footer only then
 
     html = get(manager).content.decode()
 

@@ -42,6 +42,7 @@ from lfs.catalog.settings import (
 from lfs.catalog.stock import get_low_stock
 from lfs.core.models import Shop
 from lfs.manage.models import DashboardSettings
+from lfs.manage.load_on_scroll import LIST_PAGE_SIZE
 
 # The bulk prices filter uses the optional lfs_bulk_prices add-on.
 requires_bulk_prices = pytest.mark.skipif(
@@ -266,11 +267,11 @@ class TestDataTab:
     def test_variant_links_to_its_base_product(self, manager, variant_product):
         content = manager.get(url("data", variant_product)).content.decode()
 
-        assert "Base Product" in content
+        assert "Base product" in content
         assert url("data", variant_product.parent) in content
 
     def test_standard_product_has_no_base_product_link(self, manager, product):
-        assert "Base Product" not in manager.get(url("data", product)).content.decode()
+        assert "Base product" not in manager.get(url("data", product)).content.decode()
 
     def test_view_parameter_opens_the_product_in_the_shop(self, manager, product):
         response = manager.get(url("data", product) + "?view=1")
@@ -282,6 +283,11 @@ class TestDataTab:
 
         assert not Product.objects.filter(pk=product.pk).exists()
         assert response["Location"] == reverse("lfs_manage_products")
+
+    def test_delete_request_deletes_the_variants_too(self, manager, product, variant_product):
+        manager.delete(url("data", product))
+
+        assert not Product.objects.filter(pk=variant_product.pk).exists()
 
     def test_delete_request_on_a_variant_returns_to_its_parent(self, manager, variant_product):
         response = manager.delete(url("data", variant_product))
@@ -586,7 +592,7 @@ class TestImagesTab:
 
         product.refresh_from_db()
         assert product.active_images is True
-        assert messages_of(response) == ["Active images has been updated."]
+        assert messages_of(response) == ["Images have been saved."]
 
     def test_lists_the_images_in_their_stored_order(self, manager, product, images):
         images[0].position = 40
@@ -605,7 +611,7 @@ class TestImagesTab:
         )
 
         assert self.stored(product) == [("C", "", 10), ("a", "Red rose", 20), ("b", "", 30)]
-        assert messages_of(response) == ["Images have been updated."]
+        assert messages_of(response) == ["Images have been saved."]
 
     def test_images_left_out_of_the_order_come_after_the_posted_ones(self, manager, product, images):
         """An image uploaded in another tab while the list was open is not in the posted order."""
@@ -624,7 +630,7 @@ class TestImagesTab:
         )
 
         assert self.stored(product) == [("a", "", 10), ("c", "", 20)]
-        assert messages_of(response) == ["Images have been updated."]
+        assert messages_of(response) == ["Images have been saved."]
 
     def test_without_the_confirmation_nothing_is_deleted_or_saved(self, manager, product, images):
         a, b, c = images
@@ -703,12 +709,12 @@ class TestAttachmentsTab:
 
         response = manager.post(
             url("attachments", product),
-            {"action": "update", "item": [b.id, a.id], f"title-{a.id}": "x" * 60, f"description-{b.id}": "Sheet"},
+            {"action": "update", "item": [b.id, a.id], f"title-{a.id}": "x" * 110, f"description-{b.id}": "Sheet"},
         )
 
-        # The title is cut to 50 characters.
-        assert self.stored(product) == [("b", "Sheet", 10), ("x" * 50, "", 20)]
-        assert messages_of(response) == ["Attachment has been updated."]
+        # The title is cut to the 100 characters the field holds.
+        assert self.stored(product) == [("b", "Sheet", 10), ("x" * 100, "", 20)]
+        assert messages_of(response) == ["Attachments have been saved."]
 
     def test_lists_the_attachments_in_their_stored_order(self, manager, product, attachments):
         attachments[0].position = 30
@@ -755,13 +761,36 @@ class TestAttachmentsTab:
         other.refresh_from_db()
         assert (other.title, other.position) == ("o", 10)
 
-    def test_uploading_adds_the_attachments(self, manager, product, attachments, media_root):
-        response = manager.post(url("attachments", product), {"files[]": [SimpleUploadedFile("sheet.pdf", b"%PDF")]})
+    def test_uploading_adds_the_attachments_titled_readably_after_their_names(
+        self, manager, product, attachments, media_root
+    ):
+        response = manager.post(
+            url("attachments", product), {"files[]": [SimpleUploadedFile("Data_sheet__rose.pdf", b"%PDF")]}
+        )
 
-        assert sorted(title for title, _, _ in self.stored(product)) == ["a", "b", "sheet.pdf"]
-        assert [position for _, _, position in self.stored(product)] == [10, 20, 30]
-        assert product.attachments.get(title="sheet.pdf").file.read() == b"%PDF"
+        assert self.stored(product) == [("a", "", 10), ("b", "", 20), ("Data sheet rose", "", 30)]
+        assert product.attachments.get(title="Data sheet rose").file.read() == b"%PDF"
         assert messages_of(response) == ["Attachments have been added."]
+
+    def test_uploading_titles_long_names_in_full_up_to_100_characters(self, manager, product, media_root):
+        name = "Leistungserklaerung_megawood_Barfussdiele_Classic_Plus_Dielen_und_Unterkonstruktion_2024"
+
+        manager.post(url("attachments", product), {"files[]": [SimpleUploadedFile(f"{name}.pdf", b"%PDF")]})
+
+        assert product.attachments.get().title == name.replace("_", " ")
+        html = manager.get(url("attachments", product)).content.decode()
+        assert 'maxlength="100"' in html
+
+    def test_lists_each_attachment_with_its_name_as_a_link_and_its_fields(self, manager, product, media_root):
+        attachment = ProductAttachment(product=product, title="Care")
+        attachment.file.save("care.pdf", io.BytesIO(b"%PDF"), save=True)
+
+        html = manager.get(url("attachments", product)).content.decode()
+
+        assert f'href="{attachment.file.url}"' in html and ">care.pdf</a>" in html
+        assert "PDF · 4\xa0bytes" in html
+        assert f'<label class="form-label small mb-1" for="title-{attachment.id}">Title</label>' in html
+        assert f'<label class="form-label small mb-1" for="description-{attachment.id}">Description</label>' in html
 
     def test_needs_the_permission_to_manage_the_shop(self, client, regular_user, product, attachments):
         client.force_login(regular_user)
@@ -875,7 +904,7 @@ class TestVariantsTab:
     def test_saving_none_removes_the_chosen_default_variant(self, manager, product):
         """The radio "None" in the column Default posts an empty value: the shop then shows the first deliverable
         variant again."""
-        stored = variant(product, "variant")
+        stored = variant(product, "variant", active=True)
         self.save(manager, product, {"variant": stored.id, "default_variant": str(stored.id)})
         product.refresh_from_db()
         assert product.default_variant_id == stored.id
@@ -897,13 +926,106 @@ class TestVariantsTab:
         assert "checked" in unchosen[0]
         assert "checked" not in chosen[0]
 
-    def test_saving_stores_the_display_type_and_the_category_variant(self, manager, product):
-        stored = variant(product, "variant")
+    @pytest.mark.parametrize("posted", ["unchanged", "unchecked", "new"])
+    def test_saving_an_inactive_variant_as_default_variant_is_refused(self, manager, product, posted):
+        """Bug: an inactive variant could be saved as default variant without a word. The shop would preselect it,
+        though it cannot be bought. "unchanged": a stored inactive variant whose row is not posted; "unchecked": its
+        row is posted with Active unchecked; "new": a new row without Active."""
+        size = local_property(product, "Size", ("S",))
+        stored = variant(product, "variant", active=posted == "new")
+        key = "new-s" if posted == "new" else str(stored.id)
+        data = {"variant": [stored.id, *([key] if posted == "new" else [])], "default_variant": key}
+        data.update({f"variant-{stored.id}": "1", f"name-{stored.id}": "Changed"} if posted != "unchanged" else {})
+        if posted == "new":
+            data.update({f"variant-{key}": "1", f"new_variant_options-{key}": f"0|{size.id}|{size.options.get().id}"})
 
-        self.save(manager, product, {"variants_display_type": "1", "category_variant": str(stored.id)})
+        response = self.save(manager, product, data)
 
         product.refresh_from_db()
-        assert (product.variants_display_type, product.category_variant) == (1, stored.id)
+        assert product.default_variant_id is None
+        assert list(product.variants.values_list("name", flat=True)) == ["variant"]
+        assert messages_of(response) == [
+            "Only an active variant can be the default variant. Choose “Automatic” or an active variant. "
+            "Nothing has been saved."
+        ]
+
+    def test_deactivating_the_default_variant_is_refused(self, manager, product):
+        """The radio of a variant that is made inactive on the page is disabled, so it is not posted; the stored
+        default variant would then be kept, inactive."""
+        stored = variant(product, "variant", active=True)
+        product.default_variant = stored
+        product.save()
+
+        response = self.save(manager, product, {"variant": stored.id, f"variant-{stored.id}": "1"})
+
+        stored.refresh_from_db()
+        assert stored.active
+        assert "Nothing has been saved." in messages_of(response)[0]
+
+    def test_only_active_variants_can_be_chosen_as_default_variant(self, manager, product):
+        active, inactive = variant(product, "active", active=True), variant(product, "inactive", 20)
+
+        html = manager.get(url("variants", product)).content.decode()
+
+        radios = dict(re.findall(r'<input type="radio"[^>]*name="default_variant" value="(\d+)"([^>]*)>', html))
+        assert "disabled" not in radios[str(active.id)]
+        assert "disabled" in radios[str(inactive.id)]
+
+    def test_the_own_value_checkboxes_say_what_they_do(self, manager, product):
+        """Bug: the checkboxes before SKU, Name and Price had no label, so neither a mouse nor a screen reader user
+        could tell that they switch between the variant's own value and the parent product's."""
+        stored = variant(product, "variant")
+
+        html = manager.get(url("variants", product)).content.decode()
+
+        for field, label in (("sku", "SKU"), ("name", "name"), ("price", "price")):
+            checkbox = re.search(rf'<input [^>]*name="active_{field}-{stored.id}"[^>]*>', html)[0]
+            assert f'aria-label="Use own {label} (otherwise the parent product’s)"' in checkbox
+
+    def test_the_property_column_shows_the_property_name_and_its_group_as_tooltip(self, manager, product):
+        """Bug: the heading "[Group] Colour" crowded the table; the group only tells properties of the same name
+        apart."""
+        group, _colour = colour_group(product, "Red")
+        variant(product, "variant")
+
+        html = manager.get(url("variants", product)).content.decode()
+
+        assert f'<th title="Property group: {group.name}">Colour</th>' in html
+
+    def test_saving_stores_the_display_type_and_the_category_variant(self, manager, product):
+        variant(product, "variant")
+
+        self.save(manager, product, {"variants_display_type": "1", "category_variant": "-2"})
+
+        product.refresh_from_db()
+        assert (product.variants_display_type, product.category_variant) == (1, -2)
+
+    def test_a_single_variant_can_no_longer_be_saved_as_category_variant(self, manager, product):
+        """Bug: a variant's id was accepted, and category pages showed that variant even when it was inactive."""
+        stored = variant(product, "variant")
+        product.category_variant = -4
+        product.save()
+
+        self.save(manager, product, {"category_variant": str(stored.id)})
+
+        product.refresh_from_db()
+        assert product.category_variant == -4
+
+    def test_the_tab_says_that_automatic_follows_the_category_variant(self, manager, product):
+        """Without a fixed default variant the product page opens with the variant the category variant chooses; the
+        tab said it preselected the first deliverable one."""
+        variant(product, "variant")
+
+        html = manager.get(url("variants", product)).content.decode()
+
+        assert "the product page then opens with the variant that “Category variant” below chooses" in html
+        assert '<label for="default-variant-none" title="Follows “Category variant”">Automatic</label>' in html
+        help_id = re.search(r'<select[^>]*name="category_variant"[^>]*aria-describedby="([^"]+)"', html)[1]
+        assert re.search(
+            rf'id="{help_id}"[^>]*>Decides which variant category pages show and which one the product page opens '
+            r"with.<",
+            html,
+        )
 
     def test_saving_creates_new_local_properties_and_options_in_the_order_shown(self, manager, product):
         size = local_property(product, "Size", ("M",))
@@ -1172,7 +1294,7 @@ class TestVariantsTab:
         )
 
         assert group.products.filter(pk=product.pk).exists()
-        assert messages_of(response) == ["Property groups have been updated."]
+        assert messages_of(response) == ["Property groups have been saved."]
 
     def test_links_each_variant_to_its_management_and_shop_page(self, manager, product):
         stored = variant(product, "variant")
@@ -1200,6 +1322,41 @@ class TestDeleteProduct:
         response = manager.get(reverse("lfs_manage_delete_product_confirm", kwargs={"id": product.id}))
 
         assert response.context["product"] == product
+
+    def test_confirmation_page_shows_the_price_with_its_currency(self, manager, product):
+        content = manager.get(reverse("lfs_manage_delete_product_confirm", kwargs={"id": product.id})).content.decode()
+
+        assert "29.99 EUR" in content
+
+    def test_confirmation_page_says_the_variants_are_deleted_as_well(self, manager, shop):
+        parent, _ = with_variant()
+        variant(parent, "second")
+
+        content = manager.get(reverse("lfs_manage_delete_product_confirm", kwargs={"id": parent.id})).content.decode()
+
+        assert "Its 2 variants will be deleted as well." in content
+
+    def test_confirmation_page_of_a_product_without_variants_mentions_none(self, manager, product):
+        content = manager.get(reverse("lfs_manage_delete_product_confirm", kwargs={"id": product.id})).content.decode()
+
+        assert "will be deleted as well" not in content
+
+    def test_deleting_a_product_deletes_its_variants(self, manager, product, shop):
+        parent, own = with_variant()
+        other = variant(product, "other-variant")
+
+        manager.post(reverse("lfs_manage_delete_product", kwargs={"id": parent.id}))
+
+        assert not Product.objects.filter(pk__in=[parent.pk, own.pk]).exists()
+        assert Product.objects.filter(pk=other.pk, parent=product).exists()
+
+    def test_deleting_a_product_deletes_the_images_of_its_variants(self, manager, shop):
+        parent, own = with_variant()
+        Image.objects.create(content=own, title="Variant image")
+
+        manager.post(reverse("lfs_manage_delete_product", kwargs={"id": parent.id}))
+
+        assert not Image.objects.filter(title="Variant image").exists()
 
     def test_deleting_returns_to_the_product_list(self, manager, product):
         response = manager.post(reverse("lfs_manage_delete_product", kwargs={"id": product.id}))
@@ -1490,7 +1647,7 @@ class TestProductSidebarPages:
 def product_count(html: str) -> str:
     """Return the number the pill beside the search field of the product list shows."""
     pill = re.search(r'id="product-count".*?data-list-count>(.*?)</span>\s*</span>', html, re.S).group(1)
-    return re.sub(r"<[^>]+>|Total:", "", pill).strip()
+    return re.sub(r"<[^>]+>|Count:", "", pill).strip()
 
 
 class TestProductCount:
@@ -1579,20 +1736,34 @@ class TestProductList:
 
         assert [r["product"] for r in rows] == [apple]
 
-    def test_the_stock_filter_shows_the_products_that_manage_their_stock_and_have_none_left(self, manager, shop):
-        Product.objects.create(name="Empty", slug="empty", manage_stock_amount=True, stock_amount=0)
-        Product.objects.create(name="Oversold", slug="oversold", manage_stock_amount=True, stock_amount=-2)
-        Product.objects.create(name="Stocked", slug="stocked", manage_stock_amount=True, stock_amount=5)
-        Product.objects.create(name="Unmanaged", slug="unmanaged", manage_stock_amount=False, stock_amount=0)
-        # A product with variants is shown, once, when one of its variants is out of stock.
-        shirt = Product.objects.create(name="Shirt", slug="shirt", sub_type=PRODUCT_WITH_VARIANTS)
-        pants = Product.objects.create(name="Pants", slug="pants", sub_type=PRODUCT_WITH_VARIANTS)
-        for parent, size, amount in [(shirt, "s", 0), (shirt, "m", 0), (shirt, "l", 3), (pants, "m", 2)]:
+    def test_the_stock_filter_shows_the_active_products_that_manage_their_stock_and_have_none_left(self, manager, shop):
+        for name, amount, managed, active in [
+            ("Empty", 0, True, True),
+            ("Oversold", -2, True, True),
+            ("Stocked", 5, True, True),
+            ("Unmanaged", 0, False, True),
+            ("Inactive", 0, True, False),  # not offered, so not missing in the shop either
+        ]:
+            Product.objects.create(
+                name=name, slug=name.lower(), manage_stock_amount=managed, stock_amount=amount, active=active
+            )
+        # A product with variants is shown, once, when one of its variants is out of stock, and only while active.
+        shirt = Product.objects.create(name="Shirt", slug="shirt", sub_type=PRODUCT_WITH_VARIANTS, active=True)
+        pants = Product.objects.create(name="Pants", slug="pants", sub_type=PRODUCT_WITH_VARIANTS, active=True)
+        coat = Product.objects.create(name="Coat", slug="coat", sub_type=PRODUCT_WITH_VARIANTS, active=False)
+        for parent, size, amount in [
+            (shirt, "s", 0),
+            (shirt, "m", 0),
+            (shirt, "l", 3),
+            (pants, "m", 2),
+            (coat, "s", 0),
+        ]:
             Product.objects.create(
                 name=f"{parent.name} {size}",
                 slug=f"{parent.slug}-{size}",
                 sub_type=VARIANT,
                 parent=parent,
+                active=True,
                 manage_stock_amount=True,
                 stock_amount=amount,
             )
@@ -1650,17 +1821,17 @@ class TestProductList:
 
         assert [r["product"].name for r in self.list_page(manager).context["products_with_data"]] == ["Seven"]
 
-    def test_shows_22_products_per_page_newest_first(self, manager, shop):
+    def test_shows_a_list_page_of_products_per_page_newest_first(self, manager, shop):
         now = timezone.now()
-        for i in range(25):
+        for i in range(LIST_PAGE_SIZE + 3):
             product = Product.objects.create(name=f"Product {i}", slug=f"product-{i}")
             Product.objects.filter(pk=product.pk).update(creation_date=now - timezone.timedelta(days=i))
 
         first = self.list_page(manager).context["products_with_data"]
         second = self.list_page(manager, "?page=2").context["products_with_data"]
 
-        assert [r["product"].name for r in first] == [f"Product {i}" for i in range(22)]
-        assert [r["product"].name for r in second] == ["Product 22", "Product 23", "Product 24"]
+        assert [r["product"].name for r in first] == [f"Product {i}" for i in range(LIST_PAGE_SIZE)]
+        assert [r["product"].name for r in second] == [f"Product {LIST_PAGE_SIZE + i}" for i in range(3)]
 
     def test_lists_no_variants(self, manager, variant_product):
         rows = self.list_page(manager).context["products_with_data"]
@@ -1677,3 +1848,13 @@ class TestProductList:
             "test sku",
             "active",
         )
+
+    def test_names_the_column_of_the_product_type_like_the_field_in_german(self, manager, product, settings):
+        """The column shows the product type; German calls it "Produktart" like the product's field and the list's
+        filter, not "Typ"."""
+        settings.LANGUAGE_CODE = "de"
+
+        header = self.list_page(manager).content.decode().split("<thead>")[1].split("</thead>")[0]
+
+        assert "<th>Produktart</th>" in header
+        assert "<th>Typ</th>" not in header

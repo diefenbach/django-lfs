@@ -9,7 +9,7 @@ Rating Mails
 .. image:: /images/manage_rating_mails.png
    :alt: The rating mails page
 
-Here you invite customers to review the products they bought (``Marketing / Rating Mails``).
+Here you invite customers to review the products they bought (``Marketing / Rating mails``).
 
 An order is due for a rating mail when it has been in one of the ``Rating mail order states`` (``Closed`` unless you
 choose others) for the ``Rating mail delay`` (14 days unless you change it) and has not yet got a rating mail. Orders
@@ -20,16 +20,18 @@ review form for every product of the order. LFS remembers which orders got a mai
 The page has two tabs:
 
 ``Waiting``
-    The orders without a rating mail, the earliest due first, with order, order date, the day the mail is due
-    (``Due on``; ``now`` for the orders that are due), customer, e-mail address and total. Only the orders shown as
-    ``now`` get a mail when you send; the others wait until their day.
+    The orders without a rating mail, the earliest due first, with order number, the date and time of the order's
+    last change of state (``State changed``), the date and time the mail is due (``Due on``, the ``Rating mail
+    delay`` later; ``now`` for the orders that are due), customer, e-mail address and total. Only the orders shown as
+    ``now`` get a mail when you send; the others wait until they are due.
 
 ``Sent``
-    The rating mails sent, the newest first, with the time they were sent, the order, the customer and the total.
+    The rating mails sent, the newest first, with the time they were sent, the order number, the customer and the total.
+    Click a column heading to sort by it (see :doc:`/user/management/lists`).
     A star in the ``Review`` column shows that the customer wrote a review after the mail (with the same e-mail
     address); click it to open the review.
 
-Both lists load further entries while you scroll.
+Both lists load further entries while you scroll; a click on a row opens its order.
 
 Sending
     In the sidebar. Choose the options and click ``Send rating mails``; the button names the number of due orders

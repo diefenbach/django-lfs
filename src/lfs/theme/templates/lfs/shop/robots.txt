@@ -12,6 +12,7 @@ Allow: /static/
 Allow: /sitemap.xml
 Allow: /robots.txt
 Allow: /contact
+Allow: /reviews/add/
 
 # Sitemap
 Sitemap: {{ request.scheme }}://{{ request.get_host }}/sitemap.xml

@@ -1,21 +1,23 @@
 {% extends "manage/base.html" %}
 {% load i18n static crispy_forms_tags lfs_manage_tags %}
 
+{% block title %}{{ property_group.name }} – {% translate "Property groups" context "manage" %} – {% endblock %}
+
 {% block help_link %}user/management/properties/property_groups.html{% endblock %}
 {% block section %}manage-property-groups{% endblock %}
 {% block content %}
     <div class="lfs-property-groups">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% trans "Property Groups" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Property groups" context "manage" %}</div>
                     {# Search and filter go into the query string, so the links of the list and the tabs keep them. #}
                     <form method="get" action="{{ request.path }}">
                         <div class="input-group mb-2">
                             <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                             <input type="search"
                                 class="form-control"
-                                placeholder="{% trans 'Search' %}"
+                                placeholder="{% translate 'Search' context "manage" %}"
                                 name="q"
                                 value="{{ search_query }}"
                                 hx-get="{{ request.path }}"
@@ -25,7 +27,7 @@
                                 hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                                 hx-include="closest form"
                                 hx-push-url="true"
-                                aria-label="{% trans 'Search property groups' %}">
+                                aria-label="{% translate 'Search property groups' context "manage" %}">
                         </div>
                         <select name="show"
                                 class="form-select form-select-sm mb-3"
@@ -36,10 +38,10 @@
                                 hx-trigger="change"
                                 hx-include="closest form"
                                 hx-push-url="true"
-                                aria-label="{% trans 'Filter property groups' %}">
-                            <option value="">{% trans "All" %}</option>
-                            <option value="without_products"{% if show == "without_products" %} selected{% endif %}>{% trans "Without products" %}</option>
-                            <option value="without_properties"{% if show == "without_properties" %} selected{% endif %}>{% trans "Without properties" %}</option>
+                                aria-label="{% translate 'Filter property groups' context "manage" %}">
+                            <option value="">{% translate "All" context "manage" %}</option>
+                            <option value="without_products"{% if show == "without_products" %} selected{% endif %}>{% translate "Without products" context "manage" %}</option>
+                            <option value="without_properties"{% if show == "without_properties" %} selected{% endif %}>{% translate "Without properties" context "manage" %}</option>
                         </select>
                     </form>
                     <div class="list-group" id="property-groups-list">
@@ -50,47 +52,27 @@
                                href="{% url 'lfs_manage_property_group' pg.id %}{{ list_query }}">
                                 <div class="text-break">{{ pg.name }}</div>
                                 <div class="d-flex gap-3 small opacity-75 mt-1">
-                                    <span title="{% trans 'Properties' %}"><i class="bi bi-tags" aria-hidden="true"></i> {{ pg.property_count }}</span>
-                                    <span title="{% trans 'Products' %}"><i class="bi bi-box" aria-hidden="true"></i> {{ pg.product_count }}</span>
+                                    <span title="{% translate 'Properties' context "manage" %}"><i class="bi bi-tags" aria-hidden="true"></i> {{ pg.property_count }}</span>
+                                    <span title="{% translate 'Products' context "manage" %}"><i class="bi bi-box" aria-hidden="true"></i> {{ pg.product_count }}</span>
                                 </div>
                             </a>
                         {% empty %}
-                            <div class="text-body-secondary small">{% trans "No property groups found." %}</div>
+                            <div class="text-body-secondary small">{% translate "No property groups found." context "manage" %}</div>
                         {% endfor %}
                     </div>
                 </div>
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3 scrollable-content">
+            <main class="col-12 col-md p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
                     {% include "manage/_back_to_product.html" %}
-                    <div class="d-flex justify-content-between fw-semibold">
-                        <nav aria-label="Breadcrumb" class="me-2">
-                            <ol class="breadcrumb mb-0 small">
-                                <li class="breadcrumb-item">{% translate "Property Groups" %}</li>
-                                <li class="breadcrumb-item active" aria-current="page">{{ property_group.name }}</li>
-                            </ol>
-                        </nav>                                
-                        <div class="site-actions mb-2" id="site-actions">
-                            <button class="btn btn-sm btn-outline-primary me-2" 
-                                hx-get="{% url 'lfs_manage_add_property_group' %}?came_from={% url 'lfs_manage_property_group' property_group.id %}"
-                                hx-target="#modal-body-lg"
-                                hx-trigger="click" 
-                                hx-swap="innerHTML">
-                                <i class="bi bi-plus-circle-fill"></i>
-                                {% trans 'Add Property Group' %}
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger me-2"
-                                hx-get="{% url 'lfs_delete_property_group_confirm' property_group.id %}"
-                                hx-target="#modal-body-lg"
-                                hx-trigger="click"
-                                hx-swap="innerHTML">
-                                <i class="bi bi-trash"></i>
-                                {% trans 'Delete Property Group' %}
-                            </button>
-                        </div>
-                    </div>
+                    {% url 'lfs_manage_property_group' property_group.id as header_property_group_url %}
+                    {% translate "Property groups" context "manage" as header_section %}
+                    {% url 'lfs_manage_add_property_group' as header_add_url %}
+                    {% translate "Add property group" context "manage" as header_add_label %}
+                    {% url 'lfs_delete_property_group_confirm' property_group.id as header_delete_url %}
+                    {% translate "Delete property group" context "manage" as header_delete_label %}
+                    {% page_header section=header_section title=property_group.name add_url=header_add_url|add:"?came_from="|add:header_property_group_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label %}{% endpage_header %}
 
                         <ul class="nav nav-tabs" id="propertyGroupTabs" role="tablist">
                             {% for key, url in tabs %}
@@ -122,5 +104,4 @@
     </div>
     {% include 'manage/snippets/modals/modal-lg.html' %}
     {% include 'manage/snippets/modals/modal-xl.html' %}
-    {% include 'manage/snippets/modals/modal-sm.html' %}
 {% endblock %}

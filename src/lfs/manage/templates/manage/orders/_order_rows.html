@@ -1,30 +1,34 @@
-{% load i18n %}
+{% load i18n lfs_tags lfs_manage_tags %}
 {% comment %}A page of the rows of the order list, followed by the loader of the next page
 (manage/snippets/load_more.html).{% endcomment %}
 {% for order in page.object_list %}
 <tr class="order-row" style="cursor: pointer;" onclick="window.location.href='{% url 'lfs_manage_order' order.id %}'">
     <td>
-        #{{ order.id }}
+        {{ order.number|default:order.id }}
     </td>
     <td>
-        {{ order.customer_firstname }} {{ order.customer_lastname }}
+        {% if order.customer_firstname or order.customer_lastname %}{{ order.customer_firstname }} {{ order.customer_lastname }}{% else %}–{% endif %}
     </td>
     <td>
-        {{ order.created|date:"SHORT_DATETIME_FORMAT" }}
+        {{ order.created|short_datetime }}
+    </td>
+    <td class="text-end text-nowrap">
+        {{ order.price|currency:request }}
     </td>
     <td>
-        <span class="badge bg-primary-subtle text-primary">{{ order.get_state_display }}</span>
+        <span class="badge bg-primary-subtle text-primary">{{ order.state|order_state }}</span>
     </td>
     <td class="text-center">
         <div class="btn-group btn-group-sm">
-            <a href="{% url 'lfs_manage_order' order.id %}" 
-                class="btn btn-outline-primary btn-sm" 
+            {% translate 'View order' context "manage" as view_label %}
+            <a href="{% url 'lfs_manage_order' order.id %}"
+                class="btn btn-outline-primary btn-sm"
                 onclick="event.stopPropagation();"
-                title="{% trans 'View Order' %}">
-                <i class="bi bi-eye"></i>
+                title="{{ view_label }}" aria-label="{{ view_label }}">
+                <i class="bi bi-eye" aria-hidden="true"></i>
             </a>
         </div>
     </td>
 </tr>
 {% endfor %}
-{% include "manage/snippets/load_more.html" with page=page colspan=5 %}
+{% include "manage/snippets/load_more.html" with page=page colspan=6 %}

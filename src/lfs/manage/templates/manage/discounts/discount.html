@@ -1,19 +1,21 @@
 {% extends "manage/base.html" %}
-{% load i18n static crispy_forms_tags %}
+{% load i18n static crispy_forms_tags lfs_manage_tags %}
+
+{% block title %}{{ discount.name }} – {% translate "Discounts" context "manage" %} – {% endblock %}
 
 {% block help_link %}user/management/marketing/discounts.html{% endblock %}
 
 {% block content %}
     <div class="lfs-discounts">
         <div class="row">
-            <aside class="col-12 col-md-3 bg-body border-end p-4 pt-3 scrollable-content">
+            <aside class="col-12 lfs-sidebar bg-body border-end p-4 pt-3 scrollable-content">
                 <div class="padding-bottom-100">
-                    <div class="mb-3 fw-semibold">{% trans "Discounts" %}</div>
+                    <div class="mb-3 fw-semibold">{% translate "Discounts" context "manage" %}</div>
                     <div class="input-group mb-3">
                         <span class="input-group-text bg-body"><i class="bi bi-search"></i></span>
                         <input type="search"
                             class="form-control"
-                            placeholder="{% trans 'Search' %}"
+                            placeholder="{% translate 'Search' context "manage" %}"
                             name="q"
                             value="{{ search_query }}"
                             hx-get="{{ request.path }}"
@@ -22,7 +24,7 @@
                             hx-trigger="input changed delay:300ms, keyup[key=='Escape'] delay:100ms"
                             hx-include="this"
                             hx-push-url="true"
-                            aria-label="{% trans 'Search discounts' %}">
+                            aria-label="{% translate 'Search discounts' context "manage" %}">
                     </div>
                     <div class="list-group" id="discounts-list">
                         {% for d in discounts %}
@@ -31,47 +33,26 @@
                                 {{ d.name }}
                             </a>
                         {% empty %}
-                            <div class="text-muted small">{% trans "No discounts found." %}</div>
+                            <div class="text-muted small">{% translate "No discounts found." context "manage" %}</div>
                         {% endfor %}
                     </div>
                 </div>                            
             </aside>
 
-            <main class="col-12 col-md-9 p-4 pt-3">
-                <div class="d-flex justify-content-between fw-semibold">
-                    <nav aria-label="Breadcrumb" class="me-2">
-                        <ol class="breadcrumb mb-0 small">
-                            <li class="breadcrumb-item">{% translate "Discounts" %}</li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ discount.name }}</li>
-                        </ol>
-                    </nav>                                
-                    <div class="site-actions mb-2" id="site-actions">
-                        <button class="btn btn-sm btn-outline-primary me-2"
-                                hx-get="{% url 'lfs_manage_add_discount' %}"
-                                hx-target="#modal-body-lg"
-                                hx-trigger="click"
-                                hx-swap="innerHTML">
-                            <i class="bi bi-plus-circle-fill"></i>
-                            {% trans 'Add Discount' %}
-                        </button>
-                        <a class="btn btn-sm btn-outline-danger me-2"
-                            hx-get="{% url 'lfs_manage_delete_discount_confirm' discount.id %}"
-                            hx-target="#modal-body-lg"
-                            hx-trigger="click"
-                            hx-swap="innerHTML"
-                            href="#">
-                            <i class="bi bi-trash"></i>
-                            {% trans 'Delete Discount' %}
-                        </a>
-                    </div>
-                </div>
+            <main class="col-12 col-md p-4 pt-3">
+                {% translate "Discounts" context "manage" as header_section %}
+                {% url 'lfs_manage_add_discount' as header_add_url %}
+                {% translate "Add discount" context "manage" as header_add_label %}
+                {% url 'lfs_manage_delete_discount_confirm' discount.id as header_delete_url %}
+                {% translate "Delete discount" context "manage" as header_delete_label %}
+                {% page_header section=header_section title=discount.name add_url=header_add_url add_label=header_add_label delete_url=header_delete_url delete_label=header_delete_label %}{% endpage_header %}
 
                 <ul class="nav nav-tabs" id="discountTabs" role="tablist" hx-swap-oob="true">
                     {% for key, url in tabs %}
                         <li class="nav-item">
                             <a class="nav-link {% if active_tab == key %}active{% endif %}" 
                                 href="{{ url }}">
-                                {% if key == "data" %}{% trans "Data" %}{% elif key == "criteria" %}{% trans "Criteria" %}{% elif key == "products" %}{% trans "Products" %}{% endif %}
+                                {% if key == "data" %}{% translate "Data" context "manage" %}{% elif key == "criteria" %}{% translate "Criteria" context "manage" %}{% elif key == "products" %}{% translate "Products" context "manage" %}{% endif %}
                             </a>
                         </li>
                     {% endfor %}

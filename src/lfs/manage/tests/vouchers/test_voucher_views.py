@@ -79,7 +79,7 @@ class TestVoucherGroups:
         easter = VoucherGroup.objects.get(name="Easter")
         assert easter.creator == admin_user
         assert response["Location"] == tab("lfs_manage_voucher_group", easter)
-        assert messages_of(response) == ["Voucher group has been created."]
+        assert messages_of(response) == ["Voucher group has been added."]
 
     def test_saves_the_name(self, manager, xmas):
         response = manager.post(tab("lfs_manage_voucher_group", xmas), {"name": "Christmas"})
@@ -159,7 +159,7 @@ class TestCreatingVouchers:
         response = manager.post(tab("lfs_manage_voucher_group_vouchers", xmas), new_vouchers(amount="3"))
 
         assert xmas.vouchers.count() == 1
-        assert "Unable to create unique Vouchers for the options specified." in messages_of(response)
+        assert "Unable to create unique vouchers for the options specified." in messages_of(response)
 
 
 class TestListingAndDeletingVouchers:

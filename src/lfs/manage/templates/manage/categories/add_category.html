@@ -2,9 +2,9 @@
 
 <h5 id="modal-title-lg" class="modal-title" hx-swap-oob="true">
     {% if parent_id %}
-        {% trans 'Add Sub Category' %} to {{ parent_name }}
+        {% blocktranslate context "manage" with name=parent_name %}Add subcategory to “{{ name }}”{% endblocktranslate %}
     {% else %}
-        {% trans 'Add Top Category' %}
+        {% translate 'Add top category' context "manage" %}
     {% endif %}
 </h5>
 
@@ -19,16 +19,8 @@
                 {% csrf_token %}
                 {{ form|crispy }}
                 
-                <div class="mt-3">
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-plus-circle"></i>
-                        {% trans "Add Category" %}
-                    </button>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        <i class="bi bi-x-circle"></i>
-                        {% trans "Cancel" %}
-                    </button>
-                </div>
+                {% translate "Add category" context "manage" as label %}
+                {% include "manage/snippets/dialog_buttons.html" with label=label icon="plus-circle" only %}
             </form>
         </div>
     </div>

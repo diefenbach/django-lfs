@@ -1,6 +1,7 @@
 # django imports
 from decimal import Decimal
 
+from django.contrib.contenttypes.fields import GenericRelation
 from django.db import models
 from django.http import HttpRequest
 from django.utils.translation import gettext_lazy as _
@@ -93,6 +94,11 @@ class ShippingMethod(models.Model, Criteria):
 
     objects = ActiveShippingMethodManager()
 
+    # Deleting the method deletes its criteria; they are edited through Criteria.
+    criteria_objects = GenericRelation(
+        "criteria.Criterion", content_type_field="content_type", object_id_field="content_id"
+    )
+
     class Meta:
         ordering = ("priority",)
         app_label = "shipping"
@@ -166,6 +172,11 @@ class ShippingMethodPrice(models.Model, Criteria):
     price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     priority = models.IntegerField(_("Priority"), default=0)
     active = models.BooleanField(_("Active"), default=True)
+
+    # Deleting a price deletes its criteria (also when its method is deleted); they are edited through Criteria.
+    criteria_objects = GenericRelation(
+        "criteria.Criterion", content_type_field="content_type", object_id_field="content_id"
+    )
 
     class Meta:
         ordering = ("priority",)

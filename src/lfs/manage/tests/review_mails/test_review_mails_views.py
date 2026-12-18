@@ -70,12 +70,14 @@ def messages_of(response) -> list[str]:
 def rows_of(html: str) -> dict[str, str]:
     """Return the rows of the waiting list by the customer's e-mail address."""
     body = html.split("<tbody>")[-1].split("</tbody>")[0]  # the waiting list comes last
-    return {re.search(r'href="mailto:([^"]+)"', row).group(1): row for row in body.split("<tr>")[1:]}
+    return {re.search(r'href="mailto:([^"]+)"', row).group(1): row for row in re.split(r"<tr\b[^>]*>", body)[1:]}
 
 
-def test_lists_the_closed_orders_without_a_rating_mail_with_the_day_they_become_due(manager):
+def test_lists_the_closed_orders_without_a_rating_mail_with_the_time_they_become_due(manager):
     due = order("due@example.com")
     recent = order("recent@example.com", closed_days_ago=3)
+    closed = timezone.localtime(recent.state_modified).replace(hour=15, minute=37, second=0, microsecond=0)
+    Order.objects.filter(pk=recent.pk).update(state_modified=closed)
     order("open@example.com", state=SUBMITTED)
     order("old@example.com", closed_days_ago=61)  # older than the shop's maximum age: never mailed
     OrderRatingMail.objects.create(order=order("asked@example.com"))
@@ -84,8 +86,7 @@ def test_lists_the_closed_orders_without_a_rating_mail_with_the_day_they_become_
 
     assert list(response.context["page"].object_list) == [due, recent]  # the earliest due first
     rows = rows_of(response.content.decode())
-    recent.refresh_from_db()
-    due_on = date_format(timezone.localtime(recent.state_modified + datetime.timedelta(days=14)), "SHORT_DATE_FORMAT")
+    due_on = date_format(timezone.localtime(closed + datetime.timedelta(days=14)), "SHORT_DATETIME_FORMAT")
     assert re.search(rf"<td[^>]*>\s*{re.escape(due_on)}\s*</td>", rows["recent@example.com"])
     assert re.search(r">now<", rows["due@example.com"])
     assert "Send rating mails (1)" in response.content.decode()  # only the due order
@@ -334,6 +335,8 @@ def test_the_waiting_list_shows_each_orders_total(manager):
 
 def test_the_sent_tab_lists_the_sent_mails_newest_first_and_not_the_waiting_orders(manager):
     older = mailed(order("older@example.com"), days_ago=5)
+    created = timezone.localtime(timezone.now() - datetime.timedelta(days=30)).replace(hour=9, minute=41)
+    Order.objects.filter(pk=older.order_id).update(created=created)
     newer = mailed(order("newer@example.com"), days_ago=1)
     order("waiting@example.com")
 
@@ -343,6 +346,7 @@ def test_the_sent_tab_lists_the_sent_mails_newest_first_and_not_the_waiting_orde
     html = response.content.decode()
     assert "waiting@example.com" not in html
     assert f'href="{reverse("lfs_manage_order", kwargs={"order_id": older.order_id})}"' in html
+    assert date_format(created, "SHORT_DATETIME_FORMAT") in html  # the order date with its time
     assert "Send rating mails (1)" in html  # the button still counts the waiting orders
 
 
@@ -435,3 +439,24 @@ def test_the_settings_card_says_that_no_mails_are_sent_without_order_states(mana
 
     assert "Delay 1 day after the change of state" in card
     assert "Order states none, no mails are sent" in card
+
+
+def test_the_waiting_list_shows_when_the_state_changed_the_due_time_counts_from(manager, settings):
+    """An order is due a number of days after its last change of state, not after it was placed: the list shows that
+    time beside the due time, so a manager sees why an older order is not due yet."""
+    settings.LANGUAGE_CODE = "de"
+    waiting = order("recent@example.com", closed_days_ago=3)
+    changed = timezone.localtime(waiting.state_modified).replace(hour=14, minute=40, second=0, microsecond=0)
+    Order.objects.filter(pk=waiting.pk).update(
+        state_modified=changed, created=changed - datetime.timedelta(days=3, hours=5)
+    )
+
+    html = manager.get(reverse("lfs_manage_rating_mails")).content.decode()
+
+    table = html.split("<thead>")[-1]  # the waiting list comes last
+    headers = [re.sub(r"<[^>]+>|\s+", " ", th).strip() for th in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S)]
+    cells = [re.sub(r"<[^>]+>|\s+", " ", td).strip() for td in re.findall(r"<td[^>]*>(.*?)</td>", table, re.S)]
+    row = dict(zip(headers, cells))
+    assert row["Status geändert am"] == date_format(changed, "SHORT_DATETIME_FORMAT")
+    due = timezone.localtime(changed.astimezone(datetime.UTC) + datetime.timedelta(days=14))  # 14 days, not 14 x 24 h
+    assert row["Fällig am"] == date_format(due, "SHORT_DATETIME_FORMAT")

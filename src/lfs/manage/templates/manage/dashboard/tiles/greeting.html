@@ -9,10 +9,10 @@
         {% if data.weather %}
         <p class="mb-3">
             <i class="bi bi-cloud-sun me-1" aria-hidden="true"></i>
-            {% blocktrans with city=data.weather.city temperature=data.weather.temperature|floatformat:"0" %}The weather in {{ city }}: {{ temperature }} °C{% endblocktrans %}{% if data.weather_description %}, {{ data.weather_description }}{% endif %}
+            {% blocktranslate context "manage" with city=data.weather.city temperature=data.weather.temperature|floatformat:"0" %}The weather in {{ city }}: {{ temperature }} °C{% endblocktranslate %}{% if data.weather_description %}, {{ data.weather_description }}{% endif %}
         </p>
         {% endif %}
-        <h4 class="h6 mb-2">{% trans 'To check today' %}</h4>
+        <h4 class="h6 mb-2">{% translate 'To check today' context "manage" %}</h4>
         {% if data.tasks %}
         {# A list of whole clickable rows, as in the tile of the open orders. #}
         <ul class="list-group list-group-flush mb-0 dashboard-fit">
@@ -45,7 +45,7 @@
             {% endfor %}
         </ul>
         {% else %}
-        <p class="mb-0 text-muted">{% trans 'Nothing to do today.' %}</p>
+        <p class="mb-0 text-muted">{% translate 'Nothing to do today.' context "manage" %}</p>
         {% endif %}
     </div>
 </section>

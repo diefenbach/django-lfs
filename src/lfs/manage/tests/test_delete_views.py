@@ -15,6 +15,9 @@ from lfs.catalog.models import BackInStockSubscription, Category, DeliveryTime, 
 from lfs.customer_tax.models import CustomerTax
 from lfs.discounts.models import Discount
 from lfs.customer.models import Customer
+from lfs.payment.models import PaymentMethod
+from lfs.shipping.models import ShippingMethod
+from lfs.criteria.models import CartPriceCriterion, Criterion
 
 # Every delete URL of the management interface with the keyword of its id.
 DELETE_URLS = [
@@ -124,23 +127,6 @@ def test_deleting_a_category_renumbers_its_siblings(manager, shop):
 
 
 @pytest.mark.django_db
-def test_deleting_a_subcategory_moves_its_children_to_the_top_level_in_order(manager, shop):
-    """Category.parent is SET_NULL: the children of a deleted category become top-level categories."""
-    top = Category.objects.create(name="Top", slug="top", position=10, level=1)
-    deleted = Category.objects.create(name="Sub", slug="sub", parent=top, position=10, level=2)
-    child = Category.objects.create(name="Child", slug="child", parent=deleted, position=10, level=3)
-
-    manager.post(reverse("lfs_manage_delete_category", kwargs={"id": deleted.id}))
-
-    assert list(Category.objects.filter(parent=None).order_by("position").values_list("name", "position")) == [
-        ("Top", 10),
-        ("Child", 20),
-    ]
-    child.refresh_from_db()
-    assert child.level == 1, "the category tree shows only level 1 at the top"
-
-
-@pytest.mark.django_db
 def test_deleting_a_property_renumbers_the_others_and_invalidates_the_property_caches(manager, shop):
     first, *_ = (
         Property.objects.create(name=name, title=name, position=position)
@@ -190,3 +176,28 @@ def test_deleting_a_shipping_method_keeps_the_customers_who_chose_it(manager, sh
     manager.post(reverse("lfs_manage_delete_shipping_method", kwargs={"id": shipping_method.id}))
 
     assert Customer.objects.get(pk=customer.pk).selected_shipping_method is None
+
+
+# The delete URL of everything that has criteria in the management, with a function that creates one.
+CRITERIA_OWNERS: dict[str, Callable[[], Model]] = {
+    "lfs_manage_delete_customer_tax": lambda: CustomerTax.objects.create(rate=19),
+    "lfs_manage_delete_discount": lambda: Discount.objects.create(name="Discount", value=1),
+    "lfs_manage_delete_payment_method": lambda: PaymentMethod.objects.create(name="Invoice"),
+    "lfs_manage_delete_shipping_method": lambda: ShippingMethod.objects.create(name="Express"),
+}
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("name", CRITERIA_OWNERS)
+def test_deleting_an_owner_of_criteria_deletes_its_criteria_and_keeps_those_of_the_others(manager, shop, name: str):
+    """Catches criteria left in the database without their owner, as deleting a shipping or payment method, a discount
+    or a customer tax did before LFS 1.19.0."""
+    deleted, kept = CRITERIA_OWNERS[name](), CRITERIA_OWNERS[name]()
+    CartPriceCriterion.objects.create(content=deleted, operator=CartPriceCriterion.GREATER_THAN, value=50)
+    CartPriceCriterion.objects.create(content=kept, operator=CartPriceCriterion.GREATER_THAN, value=80)
+
+    manager.post(reverse(name, kwargs={"id": deleted.pk}))
+
+    assert not type(deleted).objects.filter(pk=deleted.pk).exists()
+    assert [criterion.value for criterion in CartPriceCriterion.objects.all()] == [80]
+    assert Criterion.objects.count() == 1

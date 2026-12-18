@@ -1,0 +1,11 @@
+{% load i18n %}
+{% comment %}
+"Select all" of a list of files whose trash buttons mark them for deletion (sortable-items.js): it marks every item of
+its form shown so far that is not marked yet. While every item is marked it reads "Deselect all" and unmarks them all.
+Include it inside the list's <form>.
+{% endcomment %}
+<button type="button" class="btn btn-outline-secondary btn-sm" data-items-select-all
+        data-label-select="{% translate 'Select all' context 'manage' %}"
+        data-label-deselect="{% translate 'Deselect all' context 'manage' %}">
+    <i class="bi bi-check2-all me-1" aria-hidden="true"></i><span>{% translate "Select all" context "manage" %}</span>
+</button>

@@ -6,7 +6,6 @@ from django.contrib.auth.models import User
 from django.urls import reverse
 
 from lfs.catalog.models import Product
-from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.manage.dashboard.tiles import switch_tiles
 from lfs.manage.models import DashboardSettings
 
@@ -32,7 +31,7 @@ def set_threshold(client, threshold: object):
     return client.post(reverse("lfs_manage_dashboard_low_stock"), {"threshold": threshold})
 
 
-def test_lists_the_products_with_little_stock_left_least_first(manager):
+def test_lists_the_products_with_little_stock_left_least_first(manager, sized_product):
     stocked("Lamp", 3)
     chair = stocked("Chair", 1)
     stocked("Desk", 5)
@@ -40,8 +39,8 @@ def test_lists_the_products_with_little_stock_left_least_first(manager):
     stocked("Bed", 0)  # out of stock: the tile "Out of stock" shows it
     stocked("Rug", 2, manage_stock_amount=False)
     stocked("Vase", 2, active=False)
-    shirt = stocked("Shirt", 0, sub_type=PRODUCT_WITH_VARIANTS)
-    small = stocked("Shirt S", 2, sub_type=VARIANT, parent=shirt)
+    _, shirts = sized_product("Shirt", {"S": 2, "M": 9})
+    sized_product("Coat", {"S": 2}, active=False)  # its variants are not offered either
 
     response = manager.get(reverse("lfs_manage_dashboard"))
 
@@ -49,13 +48,38 @@ def test_lists_the_products_with_little_stock_left_least_first(manager):
     assert data["threshold"] == 5  # the default
     assert [(p["name"], p["stock"]) for p in data["products"]] == [
         ("Chair", 1),
-        (small.get_name(), 2),
+        ("Shirt – Size S", 2),  # each variant on its own, with its options
         ("Lamp", 3),
         ("Desk", 5),
     ]
+    assert data["total"] == 4
     html = response.content.decode().split('id="low-stock"')[1].split("</section>")[0]
-    assert f'href="{reverse("lfs_manage_product_data", kwargs={"id": chair.pk})}"' in html
+    assert f'href="{reverse("lfs_manage_product_data", kwargs={"id": chair.pk})}" title="Chair">' in html
+    assert f'href="{reverse("lfs_manage_product_data", kwargs={"id": shirts["S"].pk})}"' in html
     assert 'name="threshold" value="5"' in html
+    assert "Coat" not in html
+
+
+def test_lists_eight_rows_and_leads_to_the_product_list_filtered_by_low_stock(manager):
+    for i in range(10):
+        stocked(f"Lamp {i}", 7)  # above the default threshold of 5
+    set_threshold(manager, 8)
+
+    response = manager.get(reverse("lfs_manage_dashboard"))
+
+    data = low_stock(response)
+    assert (len(data["products"]), data["total"]) == (8, 10)
+    html = response.content.decode().split('id="low-stock"')[1].split("</section>")[0]
+    assert "8 of 10" in html
+    form = html.split(f'action="{reverse("lfs_apply_product_filters_list")}"')[1].split("</form>")[0]
+    assert 'name="stock" value="low"' in form
+    assert "Show all 10" in form
+
+    manager.post(reverse("lfs_apply_product_filters_list"), {"stock": "low"})
+    products = manager.get(reverse("lfs_manage_products_list"))
+
+    # The product list counts the products running low by the threshold of the user's tile.
+    assert products.context["products_page"].paginator.count == 10
 
 
 def test_a_manager_sets_the_threshold_for_their_own_dashboard(manager, admin_user):

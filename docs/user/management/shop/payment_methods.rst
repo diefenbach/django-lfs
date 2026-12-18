@@ -6,7 +6,7 @@
 Payment methods
 ================
 
-This section describes the management interface of payment methods (``Shop / Payment Methods``).
+This section describes the management interface of payment methods (``Shop / Payment methods``).
 
 On the left are all payment methods in alphabetical order, on the right the selected payment method with its tabs.
 
@@ -18,7 +18,8 @@ Add Payment Method
 
 Delete Payment Method
     Deletes the selected payment method, after a confirmation. Customers who had selected it get the default
-    payment method. Existing orders keep their payment costs but no longer name the payment method.
+    payment method. Existing orders keep their payment costs but no longer name the payment method. Its criteria
+    and its prices, with their criteria, are deleted as well.
 
 .. _payment_methods_management_tabs:
 
@@ -86,7 +87,7 @@ The payment method is offered to customers only if all its criteria are met, e.g
 Click ``Add criterion``, select the type, operator and value of each criterion, and click ``Save`` at the bottom of the
 screen. Values with several choices, such as countries, are ticked as checkboxes; above a list of more than eight
 values, a search field filters it. Drag a row by its handle to change the order of the criteria; with the keyboard,
-focus the handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be removed`` (click
+focus the handle and press ``Alt`` and the up or down arrow. The trash can marks a criterion ``Will be deleted`` (click
 it again to keep it). Nothing changes before ``Save``; ``Cancel`` discards all changes.
 
 Please see :ref:`How to manage payment methods <how_to_payment_method_criteria>` for examples.
@@ -104,11 +105,18 @@ Prices tab
 Prices that replace the default price when their criteria are met. The first price (lowest ``Priority``) whose
 criteria are all met applies; if none applies, the default price of the ``Data`` tab is taken.
 
-* ``Add Price`` adds a price.
-* Change ``Priority`` and ``Price`` in the list and click ``Update Prices``; select prices and click ``Delete
-  Selected`` to delete them.
+* ``Add Price`` adds a row for a new price, marked ``New``, after the other prices. Enter its ``Price``; its
+  ``Priority`` is filled in. Its trash button takes it out again.
+* Change ``Priority`` and ``Price`` in the list. The trash button of a price marks it ``Will be deleted``; clicking it
+  again takes the mark back.
+* Nothing is stored before you click ``Save``, which appears as soon as something has changed: it stores the new and
+  changed prices and deletes the marked ones in one go. ``Cancel`` discards all changes. A price must be a number of
+  at least 0 and a priority a whole number; if a row is not, nothing is stored and the row shows the error.
 * ``Edit Criteria`` opens the criteria of a price in a dialog, where they are edited and ordered as on the
-  ``Criteria`` tab; save them with ``Save``, ``Cancel`` discards the changes.
+  ``Criteria`` tab. ``Save criteria`` in the dialog stores the criteria at once and shows them beside the price; changes to
+  the prices that are not saved yet stay on the page until you save them. ``Cancel`` discards the changes in the
+  dialog. A new price gets criteria once it has been saved; a price marked ``Will be deleted`` cannot open its
+  criteria. Deleting a price deletes its criteria as well.
 
 Please see :ref:`How to manage payment methods <how_to_payment_method_prices>` for examples.
 

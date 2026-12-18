@@ -4,11 +4,11 @@
 <div id="dashboard">
     {# Outside the customize mode the title bar with Customize stays in view below the navbar while the page scrolls. #}
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4{% if not editing %} dashboard-header-sticky{% endif %}">
-        <h1 class="h2 mb-0">{% trans 'Dashboard' %}</h1>
+        <h1 class="h2 mb-0">{% translate 'Dashboard' context "manage" %}</h1>
         {% if not editing %}
         <button type="button" class="btn btn-outline-secondary btn-sm"
                 hx-get="{% url 'lfs_manage_dashboard_customize' %}" hx-target="#dashboard" hx-swap="outerHTML">
-            <i class="bi bi-sliders me-1"></i>{% trans 'Customize' %}
+            <i class="bi bi-sliders me-1"></i>{% translate 'Customize' context "manage" %}
         </button>
         {% endif %}
     </div>
@@ -23,9 +23,9 @@
         {# line runs from top to bottom; its content stays in view while the page scrolls. #}
         <aside id="dashboard-sidebar" class="flex-shrink-0 border-start border-2 ps-4{% if opening %} dashboard-sidebar-opening{% endif %}" style="width: 20rem; min-height: calc(100vh - 9rem);">
             <div class="dashboard-sidebar-panel position-sticky" style="top: 5rem;">
-                <h2 class="h5 mb-3"><i class="bi bi-sliders me-1"></i>{% trans 'Tiles' %}</h2>
+                <h2 class="h5 mb-3"><i class="bi bi-sliders me-1"></i>{% translate 'Tiles' context "manage" %}</h2>
                 <div class="dashboard-sidebar-list">
-                    <p class="small text-muted">{% trans 'Switch on the tiles you want to see. Drag a tile onto a free cell or onto another tile to move it.' %}</p>
+                    <p class="small text-muted">{% translate 'Switch on the tiles you want to see. Drag a tile onto a free cell or onto another tile to move it.' context "manage" %}</p>
                     <form id="dashboard-switches" hx-post="{% url 'lfs_manage_dashboard_customize' %}" hx-trigger="change"
                           hx-target="#dashboard-grid" hx-swap="outerHTML">
                         {% csrf_token %}
@@ -39,7 +39,7 @@
                 </div>
                 {# Done and Reset stay in view with the sidebar while the page scrolls. #}
                 <div class="border-top pt-3 mt-3 d-flex gap-2">
-                    <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}" data-dashboard-done><i class="bi bi-check-lg me-1"></i>{% trans 'Done' %}</a>
+                    <a class="btn btn-primary btn-sm" href="{% url 'lfs_manage_dashboard' %}" data-dashboard-done><i class="bi bi-check-lg me-1"></i>{% translate 'Done' context "manage" %}</a>
                     {# Asks first, in the modal of dashboard.html: the default replaces the user's layout. #}
                     <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#dashboard-default-modal">{% trans 'Default' context 'dashboard layout' %}</button>
                 </div>

@@ -1,0 +1,108 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.18\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 22:29+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: de <LL@li.org>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Lists and values"
+msgstr "Listen und Werte"
+
+msgid "The lists of the management interface work the same way, and every value has one format, wherever it is shown."
+msgstr "Die Listen der Verwaltung funktionieren alle gleich, und jeder Wert hat ein Format, wo immer er erscheint."
+
+msgid "Lists"
+msgstr "Listen"
+
+msgid "Order"
+msgstr "Reihenfolge"
+
+msgid "Every list shows the newest entries first. The main lists (orders, customers, carts, reviews, products, back-in-stock notifications and the sent rating mails) can be ordered by a click on a column header; a second click reverses the order, and an arrow beside the header shows it. The order is kept while you work: in the list beside an entry's page and when you come back to the list. The orders waiting for a rating mail keep their own order: the first due comes first."
+msgstr "Jede Liste zeigt die neuesten Einträge zuerst. Die Hauptlisten (Bestellungen, Kunden, Warenkörbe, Bewertungen, Produkte, Benachrichtigungen bei Wiederverfügbarkeit und die gesendeten Bewertungsmails) lassen sich mit einem Klick auf eine Spaltenüberschrift sortieren; ein zweiter Klick kehrt die Reihenfolge um, und ein Pfeil neben der Überschrift zeigt sie. Die Reihenfolge bleibt, während Sie arbeiten: in der Liste neben der Seite eines Eintrags und wenn Sie zur Liste zurückkehren. Die Bestellungen, die auf eine Bewertungsmail warten, behalten ihre eigene Reihenfolge: die zuerst fällige zuerst."
+
+msgid "Loading"
+msgstr "Nachladen"
+
+msgid "A list shows 50 entries and loads the next 50 while you scroll down. The list beside an entry's page shows 50 entries around the open one too."
+msgstr "Eine Liste zeigt 50 Einträge und lädt beim Herunterscrollen die nächsten 50. Auch die Liste neben der Seite eines Eintrags zeigt 50 Einträge um den geöffneten herum."
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid ""
+"The filter of a list is on the left. A select that does not filter shows "
+"``All``; the name field says what it filters by, for instance ``Filter by"
+" name...``. When the filter matches nothing, the list says so and offers "
+"``Reset filters``; a list without entries and without a filter says that "
+"there are none yet."
+msgstr ""
+"Der Filter einer Liste steht links. Eine Auswahl, die nicht filtert, "
+"zeigt ``Alle``; das Namensfeld sagt, wonach es filtert, zum Beispiel "
+"``Nach Name filtern …``. Findet der Filter nichts, sagt die Liste das und"
+" bietet ``Filter zurücksetzen`` an; eine Liste ohne Einträge und ohne "
+"Filter sagt, dass es noch keine gibt."
+
+msgid "Rows"
+msgstr "Zeilen"
+
+msgid "A click on a row opens the entry in the management, as does the eye button. A button with an arrow out of a box opens the entry in the shop, in a new tab. Entries are deleted on their own page, with ``Delete`` in its header; only the back-in-stock notifications, which have no page of their own, are deleted in the list."
+msgstr "Ein Klick auf eine Zeile öffnet den Eintrag in der Verwaltung, ebenso der Button mit dem Auge. Ein Button mit einem Pfeil aus einem Kasten öffnet den Eintrag im Shop, in einem neuen Tab. Einträge werden auf ihrer eigenen Seite gelöscht, mit ``Löschen`` in deren Kopf; nur die Benachrichtigungen bei Wiederverfügbarkeit, die keine eigene Seite haben, werden in der Liste gelöscht."
+
+msgid "Values"
+msgstr "Werte"
+
+msgid "Date and time"
+msgstr "Datum und Uhrzeit"
+
+msgid "In the short format of the language, without weekday, e.g. ``14.12.2026 08:50`` in German and ``12/14/2026 8:50 a.m.`` in English. A value that is a day without time shows the date only."
+msgstr "Im kurzen Format der Sprache, ohne Wochentag, z. B. ``14.12.2026 08:50`` auf Deutsch und ``12/14/2026 8:50 a.m.`` auf Englisch. Ein Wert, der ein Tag ohne Uhrzeit ist, zeigt nur das Datum."
+
+msgid "Money"
+msgstr "Geld"
+
+msgid "With the shop's currency, e.g. ``1.021,96 EUR``."
+msgstr "Mit der Währung des Shops, z. B. ``1.021,96 EUR``."
+
+msgid "Percent"
+msgstr "Prozent"
+
+msgid "Without trailing zeros and with a space before the sign, e.g. ``19 %`` or ``5,5 %``; also in the selects of a tax."
+msgstr "Ohne Nullen am Ende und mit einem Leerzeichen vor dem Zeichen, z. B. ``19 %`` oder ``5,5 %``; auch in den Auswahllisten einer Steuer."
+
+msgid "Quantities"
+msgstr "Mengen"
+
+msgid "Whole quantities without decimals, e.g. ``2`` instead of ``2,0``."
+msgstr "Ganzzahlige Mengen ohne Nachkommastellen, z. B. ``2`` statt ``2,0``."
+
+msgid "Empty value"
+msgstr "Leerer Wert"
+
+msgid "A field or cell without a value shows ``–``, and so does the empty option of a select."
+msgstr "Ein Feld oder eine Zelle ohne Wert zeigt ``–``, ebenso die leere Option einer Auswahl."
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "A badge ``Active`` or ``Inactive``."
+msgstr "Ein Badge ``Aktiv`` oder ``Inaktiv``."
+
+msgid "Number fields"
+msgstr "Zahlenfelder"
+
+msgid "Number fields show the number in the language of your browser and accept it as you type it there."
+msgstr "Zahlenfelder zeigen die Zahl in der Sprache Ihres Browsers und nehmen sie so an, wie Sie sie dort eingeben."
