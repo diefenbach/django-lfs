@@ -6,8 +6,9 @@
 Property Groups
 ===============
 
-The page "Catalog" > "Property groups" manages the property groups. A property group bundles properties. Products get
-the properties of the groups they belong to.
+A property group bundles the properties that belong together, for example size and colour for all shirts. Products
+get the properties of the groups they belong to. Property groups are added and changed under "Catalog" > "Property
+groups".
 
 On the left are all property groups in alphabetical order, each with its number of properties and of products. On
 the right is the selected group with its tabs. The search finds groups by name. The filter below it shows only the

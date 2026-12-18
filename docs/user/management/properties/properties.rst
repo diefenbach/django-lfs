@@ -6,7 +6,9 @@
 Properties
 ==========
 
-The page "Catalog" > "Properties" manages the properties of the products.
+Properties describe products, for example the colour or the size of a T-shirt. Customers filter by them, choose
+them on a configurable product or read them on the product page. Variants are made from them as well. Properties
+are added and changed under "Catalog" > "Properties".
 
 On the left are all properties in alphabetical order. On the right is the selected property with its tabs. Each
 property in the list shows:
@@ -75,7 +77,13 @@ For variants
     If checked, the property can be used to create variants. Only select fields can be used for variants.
 
 Google attribute
-    What the values of the property are for Google: "Size", "Color", "Material", "Pattern" or "None".
+    What the values of the property are for Google, one of:
+
+    * "Size"
+    * "Color"
+    * "Material"
+    * "Pattern"
+    * "None"
 
     LFS uses it to write the structured data (schema.org) of a product with variants. So Google learns that the
     variants differ by size, colour, material or pattern, and the value of each variant. A property with "None"
@@ -105,14 +113,20 @@ Field Type
 The section "Field type" of the "Data" tab:
 
 Type
-    "Text field", "Float field" (a number) or "Select field". See :ref:`Properties in general
+    One of:
+
+    * "Text field"
+    * "Float field": a number
+    * "Select field"
+
+    See :ref:`Properties in general
     <properties_concepts_types>`. Changing the type deletes all values of the property on products.
 
 Select field
     Options
         Shown once the property is saved as a select field.
 
-        - To add an option, type its "Name" and "Price" and click "Add" (or press Enter). It is added at the end,
+        - To add an option, type its "Name" and "Price" and click "Add", or press Enter. It is added at the end,
           marked "New".
         - Change the name or price of an option in its row.
         - The trash button marks an option "Will be deleted". Click it again ("Undo") to keep the option.
@@ -136,7 +150,7 @@ Float field
         The number of decimal places, and the range and step of the values customers can enter.
 
     Step type
-        "Automatic", "Fixed step" or "Manual steps". The setting is stored, but the filter of the shop uses neither
+        One of "Automatic", "Fixed step" and "Manual steps". The setting is stored, but the filter of the shop uses neither
         it nor "Step". For a float field, the filter always offers one range ("From" and "To") from the smallest to
         the largest value.
 
@@ -184,7 +198,7 @@ Products tab
    :alt: The Products tab of a property
 
 The products that have the property through their property groups, each with these groups, and their number. More
-products load on scrolling down. Click a product to manage it.
+products load on scrolling down. Click a product to open it.
 
 See also
 =========
