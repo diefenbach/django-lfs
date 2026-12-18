@@ -2,7 +2,8 @@
 Contributing translations
 =========================
 
-LFS is translated with Django's translation system. Contributions are welcome as pull requests on GitHub.
+Translations show the shop and the management interface in languages other than English. LFS uses Django's
+translation system. Contributions are welcome as pull requests on GitHub.
 
 Where the translations are
 ==========================
