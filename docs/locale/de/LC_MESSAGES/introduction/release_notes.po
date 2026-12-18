@@ -36,6 +36,9 @@ msgstr "Die Dankeseite zeigt die Nachricht des Kunden an den Shop (\"Ihre Nachri
 msgid "In the cart overview of the checkout, discounts show a tag icon in front of their name, like shipping and payment show a truck and a card."
 msgstr "In der Warenkorbübersicht der Kasse zeigen Rabatte ein Preisschild-Symbol vor ihrem Namen, so wie Versand und Zahlung einen Lastwagen und eine Karte zeigen."
 
+msgid "On the thank-you page and the customer's order page, discounts show a tag icon instead of the image placeholder."
+msgstr "Auf der Dankeseite und der Bestellseite des Kunden zeigen Rabatte ein Preisschild-Symbol statt des Bildplatzhalters."
+
 msgid "1.19.4 (2026-12-17)"
 msgstr "1.19.4 (2026-12-17)"
 

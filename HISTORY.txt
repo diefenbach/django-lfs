@@ -15,6 +15,7 @@ Changed
   price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them.
 * In the cart overview of the checkout, discounts show a tag icon in front of their name, like shipping and payment
   show a truck and a card.
+* On the thank-you page and the customer's order page, discounts show a tag icon instead of the image placeholder.
 
 1.19.4 (2026-12-17)
 ===================

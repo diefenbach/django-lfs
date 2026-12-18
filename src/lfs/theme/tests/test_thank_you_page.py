@@ -1,5 +1,7 @@
 """The thank-you page after an order: the whole order once, and the ways on."""
 
+import re
+
 import pytest
 from django.contrib.auth.models import User
 from django.core.management import call_command
@@ -152,3 +154,21 @@ def test_shows_no_message_box_without_a_message(client, order):
     html = thank_you_page(client, order)
 
     assert "Ihre Nachricht an uns" not in html
+
+
+def item_image(html: str, name: str) -> str:
+    """Return the image cell of the order item named ``name``."""
+    [item] = [item for item in html.split('<div class="order-item">')[1:] if re.search(rf">\s*{name}\s*<", item)]
+    return item.split('<span class="order-item-name">')[0]
+
+
+def test_discounts_carry_a_tag_icon_and_items_without_image_the_image_placeholder(client, order):
+    OrderItem.objects.create(
+        order=order, product_name="Vorkasserabatt", product_amount=1, product_price_gross=-5.0, price_gross=-5.0
+    )
+
+    html = thank_you_page(client, order)
+
+    assert 'class="bi bi-tag"' in item_image(html, "Vorkasserabatt")
+    assert 'class="bi bi-image"' in item_image(html, "Rosenstock")
+    assert "bi-tag" not in item_image(html, "Rosenstock")
