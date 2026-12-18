@@ -54,9 +54,11 @@
             <h2 class="home-products-title mt-5">{{ home.title }}</h2>
             <div class="row cpd">
                 {% card_ratings as ratings %}
+                {# No more columns than products, so no part of the row stays empty. #}
+                {% product_grid_class count=home.products|length as grid_class %}
                     {% for product in home.products %}
                         {% category_product_prices_gross product.id %}
-                        <div class="col-6 col-lg-4 col-xl-3">
+                        <div class="{{ grid_class }}">
                             <div class="product row position-relative">
                                 {% include "lfs_theme/card_flags.html" with product=product %}
                                 <div class="product-image col-12">

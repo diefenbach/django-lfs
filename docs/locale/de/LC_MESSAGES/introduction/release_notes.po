@@ -30,6 +30,12 @@ msgstr "1.19.5 (unveröffentlicht)"
 msgid "On the product cards of the start page, the categories and the search results, the base price and the packing price sit closer under the price, and the tax note (``*inc. VAT``) has a little more room above them."
 msgstr "Auf den Produktkarten der Startseite, der Kategorien und der Suchergebnisse stehen Grundpreis und Preis der Verpackungseinheit näher unter dem Preis, und der MwSt.-Hinweis (``*inkl. MwSt. zzgl. Versand``) hat etwas mehr Abstand darüber."
 
+msgid "The start page gives its product cards no more columns than there are products, so two or three featured products fill the row instead of leaving part of it empty; between a left and a right portlet column it shows at most two cards in a row, as the product lists do."
+msgstr "Die Startseite gibt ihren Produktkarten nicht mehr Spalten, als es Produkte gibt, so füllen zwei oder drei herausgestellte Produkte die Reihe, statt einen Teil davon leer zu lassen; zwischen einer linken und einer rechten Portlet-Spalte zeigt sie höchstens zwei Karten in einer Reihe, wie die Produktlisten."
+
+msgid "On phones and tablets the product page has a gap between the image and the box with the price and the cart button, and the portlets above the content end with a gap before it."
+msgstr "Auf Handys und Tablets hat die Produktseite einen Abstand zwischen dem Bild und dem Kasten mit dem Preis und dem Warenkorb-Button, und die Portlets über dem Inhalt enden mit einem Abstand davor."
+
 msgid "On the start page, the shop text sits closer under the product cards (24 instead of 48 pixels)."
 msgstr "Auf der Startseite steht der Shop-Text näher unter den Produktkarten (24 statt 48 Pixel)."
 
