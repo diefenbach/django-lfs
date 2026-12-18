@@ -13,6 +13,7 @@ Changed
 * On the product page, the product's title stands above the portlet columns, like a category's heading. So the right
   portlet column starts level with the image and the box with the price. After a variant is chosen, the title names
   it. The tag ``display_product_name`` of ``lfs_theme_tags`` returns the name of the product the page shows.
+* The English documentation and its German translation were rewritten in plainer language.
 
 1.20.0 (2026-12-18)
 ===================

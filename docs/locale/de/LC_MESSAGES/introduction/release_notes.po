@@ -39,6 +39,9 @@ msgstr "Auf Kategorieseiten steht die Anzahl der Produkte neben der Beschreibung
 msgid "On the product page, the product's title stands above the portlet columns, like a category's heading. So the right portlet column starts level with the image and the box with the price. After a variant is chosen, the title names it. The tag ``display_product_name`` of ``lfs_theme_tags`` returns the name of the product the page shows."
 msgstr "Auf der Produktseite steht der Titel des Produkts über den Portlet-Spalten, wie die Überschrift einer Kategorie. Dadurch beginnt die rechte Portlet-Spalte auf gleicher Höhe mit dem Bild und der Box mit dem Preis. Ist eine Variante gewählt, nennt der Titel sie. Der Tag ``display_product_name`` aus ``lfs_theme_tags`` gibt den Namen des Produkts zurück, das die Seite zeigt."
 
+msgid "The English documentation and its German translation were rewritten in plainer language."
+msgstr "Die englische Dokumentation und ihre deutsche Übersetzung wurden in einfacherer Sprache neu geschrieben."
+
 msgid "1.20.0 (2026-12-18)"
 msgstr "1.20.0 (2026-12-18)"
 
