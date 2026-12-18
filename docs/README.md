@@ -49,6 +49,8 @@ English (the source):
   two sentences or a bullet list instead.
 - Plain, direct wording. Instructions are in the imperative ("Run `clean_file_titles` again."), everything else is
   impersonal; no chains of "you".
+- No talk about the page itself ("This page says …", "This section shows …"). Say directly what the reader gets:
+  "When upgrading LFS to a newer version, note the following."
 - Buttons, menus, tabs and fields are named exactly as the English management interface shows them (the templates in
   `src/lfs/manage` and their msgids), in "quotes".
 - Upgrade notes and similar pages: first what changes for shop owners and managers, then a separate paragraph that
@@ -119,6 +121,10 @@ other language. Building it into `docs/_build/html/de` as above makes the switch
 - Buttons, menus, tabs and fields are named exactly as the German management interface shows them
   (`src/lfs/core/locale/de/LC_MESSAGES/django.po`, `msgctxt "manage"`), in „…“. English stays only where the
   interface itself is English, for example data and code.
+- No translated English phrasing such as „Diese Seite sagt …“ or „Dieser Abschnitt zeigt …“. Say directly what the
+  reader gets: „Beim Upgrade von LFS auf eine neuere Version ist Folgendes zu beachten.“
+- A link text taken from a page title must fit the case of the German sentence. Give such links an explicit label:
+  ``:doc:`Versionshinweisen <release_notes>` `` instead of „in den Versionshinweise“.
 - Use the fixed terms of the glossary below, without variants.
 - Code, template paths, commands and settings stay code and are not translated.
 
