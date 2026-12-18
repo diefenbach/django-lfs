@@ -51,6 +51,9 @@ msgstr "Die Startseite gibt ihren Produktkarten nicht mehr Spalten, als es Produ
 msgid "On phones and tablets the product page has a gap between the image and the box with the price and the cart button, and the portlets above the content end with a gap before it."
 msgstr "Auf Handys und Tablets hat die Produktseite einen Abstand zwischen dem Bild und dem Kasten mit dem Preis und dem Warenkorb-Button, und die Portlets über dem Inhalt enden mit einem Abstand davor."
 
+msgid "On the start page, the shop text sits closer under the product cards (24 instead of 48 pixels)."
+msgstr "Auf der Startseite steht der Shop-Text näher unter den Produktkarten (24 statt 48 Pixel)."
+
 msgid "``lfs.order.figures.get_top_products()`` also returns the SKU and the gross revenue of each product, and ``lfs.catalog.stock.get_shelf_warmers()`` takes a ``limit`` (``None`` for all shelf warmers)."
 msgstr "``lfs.order.figures.get_top_products()`` gibt auch die Artikelnummer und den Bruttoumsatz jedes Produkts zurück, und ``lfs.catalog.stock.get_shelf_warmers()`` nimmt ein ``limit`` an (``None`` für alle Ladenhüter)."
 
