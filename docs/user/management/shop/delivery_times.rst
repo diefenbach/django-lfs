@@ -9,8 +9,8 @@ Delivery times
 Delivery times tell customers how long it takes until an order arrives, for example 1 to 3 days. They are added and
 changed under "Shop" > "Delivery times".
 
-On the left are all delivery times, shortest first. The search finds them by min, max, unit and description. On
-the right is the selected delivery time.
+On the left are all delivery times, ordered by their minimum value ("Min"). The search finds them by min, max, unit
+and description. On the right is the selected delivery time.
 
 Site Actions
 ============
