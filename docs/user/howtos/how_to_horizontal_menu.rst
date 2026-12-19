@@ -26,5 +26,5 @@ the actions of the group ``Footer`` in the footer:
 
 .. note::
 
-    The default theme does not show the actions of the group ``Tabs``, for example ``Contact``, which ``lfs_init``
-    creates. A custom theme can show them with the template tag ``{% actions Tabs %}`` from ``lfs_tags``.
+    ``lfs_init`` creates only the group ``Footer``. A custom theme can show further action groups with the template
+    tag ``{% actions <group name> %}`` from ``lfs_tags`` (see :ref:`how_to_add_own_action_groups`).
