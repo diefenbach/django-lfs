@@ -42,7 +42,8 @@ criterion is: the customer's country is Germany.
 #. Go to the "Criteria" tab and click "Add criterion". A new row appears.
 
 #. Select the "Type" "Country" and the "Operator" "Is selected". Select ``Germany`` in the list of values. The
-   list offers the shipping countries of the shop.
+   list offers the shipping countries of the shop. Germany must be one of them ("Shop" / "Shop settings", tab
+   "Default Values", "Shipping countries").
 
 #. Click "Save" at the bottom of the screen.
 
