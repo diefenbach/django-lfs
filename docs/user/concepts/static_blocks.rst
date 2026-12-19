@@ -19,7 +19,8 @@ A static block consists of:
 * any number of attachments for download
 
 It can be shown on the front page, in :ref:`categories <categories_management>`
-and on :ref:`products <products_management>`.
+and on :ref:`products <products_management>`. The attachments are offered for
+download on product pages only.
 
 See Also
 ========
