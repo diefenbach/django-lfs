@@ -43,8 +43,8 @@ Delete images
 .. _global_images_management_upload:
 
 Upload images
-    Below the images, drop one or more image files (at most 10 MB each) on the upload area, or click the area to
-    choose them. Then click "Upload images". A file that is not an image is not stored, and a message names it.
+    Below the images, drop one or more image files on the upload area, or click the area to choose them. Then click
+    "Upload images". A file that is not an image is not stored, and a message names it.
 
 .. _global_images_management_insert:
 
