@@ -46,7 +46,8 @@ There are no page numbers:
   ("You have seen 24 of 80 products"). A bar shows the same.
 * At the end of the list, the text, the bar and the button are gone.
 
-The number of all products of the list stands beside the category's name.
+The number of all products of the list stands beside the category's name, or
+beside its description if it has one.
 
 How many products stand in a row depends on the width of the screen and on the
 portlet columns beside the list:
@@ -72,7 +73,7 @@ The search results are sorted by relevance until the visitor chooses a sorting:
 
 #. first the products whose name contains the search term;
 #. then the products that match only elsewhere (descriptions, manufacturer,
-   manufacturer's SKU).
+   manufacturer's SKU, or the texts of its variants).
 
 Within both groups, deliverable products come before products that are not
 deliverable. Otherwise the shop's default sorting applies. "Relevance" in the
