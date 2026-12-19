@@ -191,7 +191,15 @@ Further hints
     self.order (only when get_create_order_time returns PM_ORDER_IMMEDIATELY)
 
 * When an external payment processor redirects to LFS, the id of the current order is still in the session. So it
-  can redirect to an own view that sets the order state to PAID, for instance::
+  can redirect to an own view that sets the order state to PAID.
+
+  .. warning::
+
+      The view must confirm the payment with the provider before it sets the order to PAID, for example by fetching
+      the payment from the provider's API, as lfs-stripe does, or through the provider's signed webhook. Otherwise
+      anyone who calls the URL can mark their order as paid.
+
+  For instance::
 
         from django.urls import reverse
         from django.http import HttpResponseRedirect
@@ -200,10 +208,11 @@ Further hints
 
         def acme_callback_success_view(request):
             order = Order.objects.get(pk=request.session.get("order"))
+            # Confirm the payment with the provider first.
             order.state = PAID
             order.save()
 
-            return HTTPRedirectResponse(reverse("lfs_thank_you"))
+            return HttpResponseRedirect(reverse("lfs_thank_you"))
 
 * All fields of the checkout form are available in the ``process`` method through the request variable, e.g.::
 
