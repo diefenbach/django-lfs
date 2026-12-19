@@ -29,8 +29,9 @@ The add-on adds the tab "Carousel" under "Shop / Shop settings":
    :alt: The Carousel tab of the shop preferences
 
 #. Under "Upload New Items", select one or more images and click "Upload Images".
-#. Under "Carousel Items", enter the "Title", "Text", "URL" and "Position" of each item and click "Update Items".
-#. To remove items, select them and click "Delete Selected".
+#. Under "Carousel Items", enter the "Title" and "URL" of each item, and its "Text" after clicking "Edit text". Drag
+   the items into the order the shop shows them in. Click "Save".
+#. To remove an item, click its trash button ("Delete"). It is marked "Will be deleted" and deleted with "Save".
 
 The default theme shows each item as a card:
 

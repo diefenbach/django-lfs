@@ -25,8 +25,8 @@ Usage
 Every product gets a "Samples" tab in the management interface.
 
 #. Open the sample product, check "Is sample" and save.
-#. Open the product that offers the sample. Under "Selectable Samples", select the samples and click "Add to
-   samples". "Selected Samples" lists them. "Remove from samples" removes them.
+#. Open the product that offers the sample. Under "Products", select the samples and drag them into "Samples" on the
+   right. To remove samples, drag them back to "Products". Click "Save".
 #. For a variant, "Active samples" decides whether it uses its own samples or those of its product.
 
 The default theme shows the samples on the product page. An own theme uses the template tags of
