@@ -16,7 +16,7 @@ Set category levels
     Recalculates the level of every category from its position in the category tree.
 
 Reindex topsellers
-    Clears the topsellers and calculates them again from the orders.
+    Calculates the sales figures of all products again from the orders. The chosen topsellers stay.
 
 Update effective prices
     Saves the effective price of every product. This is the current price, or the for sale price when it applies.
