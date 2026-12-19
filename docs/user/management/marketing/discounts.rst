@@ -6,7 +6,7 @@
 Discounts
 =========
 
-Discounts are price reductions the cart gets automatically when their criteria are met, for example 5 % off from a
+Discounts are price reductions the cart gets automatically when their criteria are met, for example 5 percent off from a
 cart price of 100 €. They are added and changed under "Marketing" > "Discounts".
 
 Site Actions

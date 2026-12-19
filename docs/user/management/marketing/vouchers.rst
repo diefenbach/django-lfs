@@ -6,7 +6,7 @@
 Vouchers
 ========
 
-Vouchers are codes that customers enter in the cart to pay less, for example 10 € or 10 % off. They are created in
+Vouchers are codes that customers enter in the cart to pay less, for example 10 € or 10 percent off. They are created in
 voucher groups under "Marketing" > "Voucher groups", e.g. one group per campaign.
 
 Site actions
