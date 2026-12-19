@@ -22,7 +22,7 @@ Select products
 Add featured products
     The section on the left offers the products:
 
-    - The search finds them by name.
+    - The search finds them by name or SKU.
     - A category filter limits them to one category. The categories can be searched by name.
     - "Only active products" limits them to active products. It is on at first.
     - More products load on scrolling down.
