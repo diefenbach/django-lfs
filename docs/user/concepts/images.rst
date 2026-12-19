@@ -32,8 +32,9 @@ Global images are stored in a :doc:`central place
 </user/management/shop/images>`. Any :term:`WYSIWYG` text field in LFS can show
 them, for example the text of a :doc:`page </user/concepts/pages>`.
 
-To insert one, click the image button of the :term:`WYSIWYG` editor. Select the
-image in the dialog and click "Insert" (see :ref:`global_images_management_insert`).
+To insert one, click the image button of the :term:`WYSIWYG` editor, then the
+browse button beside "Source". Select the image in the dialog "Select image" and
+click "Insert" (see :ref:`global_images_management_insert`).
 
 
 See also
