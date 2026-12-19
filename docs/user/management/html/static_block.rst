@@ -8,7 +8,8 @@ Static Blocks
 
 :term:`Static blocks <Static Block>` are pieces of HTML that appear in several places of the shop, for example a
 note on shipping above the products of a category. They can be shown on the start page, on categories and on
-products. They are added and changed under "Content" > "Static blocks".
+products. The default theme shows the first three static blocks in the footer of every page, with their name as
+heading. They are added and changed under "Content" > "Static blocks".
 
 On the left are all static blocks, searchable by name. On the right is the selected static block with its tabs.
 
@@ -22,7 +23,7 @@ Add static block
 
 Delete static block
     Deletes the selected static block, after a confirmation. It disappears from the start page, the categories and
-    the products that display it.
+    the products that display it, and from the footer.
 
 Preview
     Shows the static block in a dialog.
@@ -48,7 +49,8 @@ Data tab
    :alt: The Data tab of a static block
 
 Name
-    The name of the static block. It is used to select the block, e.g. on the "Data" tab of a category.
+    The name of the static block. It is used to select the block, e.g. on the "Data" tab of a category. In the
+    footer of the default theme, it is the heading of the block.
 
 HTML
     The content of the static block, written with the text editor.
