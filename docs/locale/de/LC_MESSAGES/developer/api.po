@@ -434,6 +434,12 @@ msgstr ""
 "Ist die Instanz ein konfigurierbares Produkt und with_properties True, "
 "werden die Preise der Standard-Eigenschaften zum Preis addiert."
 
+msgid "amount"
+msgstr "amount"
+
+msgid "The amount of products for which the price is calculated."
+msgstr "Die Anzahl der Produkte, für die der Preis berechnet wird."
+
 msgid "Returns the net base price of the product."
 msgstr "Gibt den Netto-Grundpreis des Produkts zurück."
 
@@ -462,6 +468,9 @@ msgid ""
 msgstr ""
 "Ist die Instanz ein konfigurierbares Produkt und with_properties True, "
 "werden die Steuern der Standard-Eigenschaften zum Preis addiert."
+
+msgid "The amount of products for which the tax is calculated."
+msgstr "Die Anzahl der Produkte, für die die Steuer berechnet wird."
 
 msgid "Returns the tax rate for the current customer and product."
 msgstr ""

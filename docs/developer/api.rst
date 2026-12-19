@@ -314,7 +314,7 @@ PriceCalculator
     request
         The current request.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_base_price(with_properties=True)
+    .. py:method:: lfs.plugins.PriceCalculator.get_base_price(with_properties=True, amount=1)
 
         Returns the base price of the product.
 
@@ -324,7 +324,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_base_price_net(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_base_price_net(with_properties=True, amount=1)
 
         Returns the net base price of the product.
 
@@ -334,7 +337,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_base_price_gross(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_base_price_gross(with_properties=True, amount=1)
 
         Returns the gross base price of the product.
 
@@ -344,7 +350,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_base_packing_price(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_base_packing_price(with_properties=True, amount=1)
 
         Returns the base packing price of the product.
 
@@ -354,7 +363,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_base_packing_price_net(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_base_packing_price_net(with_properties=True, amount=1)
 
         Returns the base packing net price of the product.
 
@@ -364,7 +376,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_base_packing_price_gross(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_base_packing_price_gross(with_properties=True, amount=1)
 
         Returns the base packing gross price of the product.
 
@@ -374,7 +389,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_customer_tax(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_customer_tax(with_properties=True, amount=1)
 
         Returns the calculated tax for the current customer and product.
 
@@ -384,16 +402,24 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the taxes of the default
             properties are added to the price.
 
+        amount
+            The amount of products for which the tax is calculated.
+
     .. py:method:: lfs.plugins.PriceCalculator.get_customer_tax_rate
 
         Returns the tax rate for the current customer and product.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_effective_price
+    .. py:method:: lfs.plugins.PriceCalculator.get_effective_price(amount=1)
 
         The effective price is used for sorting and filtering. Usually it is the same as the value of get_price. In
         some cases it may differ, e.g. if an eco tax is added to the product price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_for_sale_price(with_properties=True)
+        **Parameters:**
+
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_for_sale_price(with_properties=True, amount=1)
 
         Returns the sale price for the product.
 
@@ -403,7 +429,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_for_sale_price_net(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_for_sale_price_net(with_properties=True, amount=1)
 
         Returns the sale net price for the product.
 
@@ -413,7 +442,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_for_sale_price_gross(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_for_sale_price_gross(with_properties=True, amount=1)
 
         Returns the sale gross price for the product.
 
@@ -423,7 +455,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_price(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_price(with_properties=True, amount=1)
 
         Returns the stored price of the product without any tax calculations. It takes variants, properties and sale
         prices into account, though.
@@ -434,7 +469,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_price_net(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_price_net(with_properties=True, amount=1)
 
         Returns the net price of the product.
 
@@ -444,7 +482,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_price_gross(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_price_gross(with_properties=True, amount=1)
 
         Returns the real gross price of the product. This is the base of all price and tax calculations.
 
@@ -454,7 +495,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_standard_price(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_standard_price(with_properties=True, amount=1)
 
         Always returns the stored standard price of the product, whether the product is on sale or not. For the real
         price of the product, use ``get_price`` instead.
@@ -465,7 +509,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_standard_price_net(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_standard_price_net(with_properties=True, amount=1)
 
         Always returns the standard net price of the product, whether the product is on sale or not. For the real net
         price of the product, use ``get_price_net`` instead.
@@ -476,7 +523,10 @@ PriceCalculator
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
 
-    .. py:method:: lfs.plugins.PriceCalculator.get_standard_price_gross(with_properties=True)
+        amount
+            The amount of products for which the price is calculated.
+
+    .. py:method:: lfs.plugins.PriceCalculator.get_standard_price_gross(with_properties=True, amount=1)
 
         Always returns the gross standard price of the product, whether the product is on sale or not. For the real
         gross price of the product, use ``get_price_gross`` instead.
@@ -486,6 +536,9 @@ PriceCalculator
         with_properties
             If the instance is a configurable product and with_properties is True, the prices of the default
             properties are added to the price.
+
+        amount
+            The amount of products for which the price is calculated.
 
     .. py:method:: lfs.plugins.PriceCalculator.get_product_tax(with_properties=True)
 
