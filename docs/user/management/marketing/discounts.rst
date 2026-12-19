@@ -51,7 +51,8 @@ Value
 Type
     One of:
 
-    - "Absolute": the value is an amount.
+    - "Absolute": the value is an amount. If the discount is limited to products, the value is taken off each piece
+      of these products.
     - "Percentage": the value is a percentage of the price of the products in the cart.
 
 Tax
