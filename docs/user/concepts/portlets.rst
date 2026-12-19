@@ -53,6 +53,10 @@ The inheritance path for categories and products is::
 
     shop > category > sub category > product
 
+A product inherits from its first category (in the order of the category tree),
+not from the category the customer came from. A product in no category inherits
+no portlets, not even the shop's. A variant inherits from its product.
+
 The inheritance path for pages is::
 
     shop > page root > page
@@ -217,8 +221,8 @@ Limit
     The maximum number of products to display.
 
 Use current category
-    If checked, only the featured products of the current category are
-    displayed.
+    If checked, only the featured products of the current category and its
+    subcategories are displayed (on a product page: of its category).
 
 Slideshow
     If checked, the products are displayed as a slideshow: one product at a
@@ -266,8 +270,8 @@ Limit
     The maximum number of products to display.
 
 Use current category
-    If checked, only the products for sale of the current category are
-    displayed.
+    If checked, only the products for sale of the current category and its
+    subcategories are displayed (on a product page: of its category).
 
 Slideshow
     If checked, the products are displayed as a slideshow: one product at a
@@ -291,8 +295,8 @@ Limit
     The maximum number of products to display.
 
 Use current category
-    If checked, only the latest products of the current category are
-    displayed.
+    If checked, only the latest products of the current category and its
+    subcategories are displayed (on a product page: of its category).
 
 Slideshow
     If checked, the products are displayed as a slideshow: one product at a
