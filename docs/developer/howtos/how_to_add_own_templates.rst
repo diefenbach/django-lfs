@@ -20,27 +20,27 @@ Categories
 ==========
 
 To add a template for categories, set ``CATEGORY_TEMPLATES`` in the project's settings. The setting replaces LFS's
-list. So copy LFS's entries from ``lfs.settings.DEFAULTS`` and add the new ones.
+list. So copy LFS's entries from ``lfs.settings.DEFAULTS`` and add the new ones at the end. Each entry is a dictionary.
+A category stores the position of its template in the list, so do not reorder or remove entries that are in use.
 
 Example 1
 ---------
 
 .. code-block:: python
 
-    (0,{"file":"%s/%s" % (CAT_PRODUCT_PATH ,"default.html"),
-        "image":IMAGES_PATH + "/product_default.png",
-        "name" : _("Category with products"),
-        }),
+    from django.utils.translation import pgettext_lazy
+
+    {
+        "file": "lfs/catalog/categories/product/default.html",
+        "image": "/media/lfs/icons/product_default.png",
+        "name": pgettext_lazy("manage", "Category with products"),
+    },
 
 Which means:
 
-0:
-    The unique id of the category template.
-
 file:
-    The path of the template, as Django's template loaders find it, e.g.
-    ``lfs/catalog/categories/product/default.html``. ``CAT_PRODUCT_PATH`` means this is a template that displays the
-    products of a category.
+    The path of the template, as Django's template loaders find it. A template in ``lfs/catalog/categories/product/``
+    displays the products of a category.
 
 image:
     The absolute path to the preview image (not used anymore).
@@ -53,20 +53,18 @@ Example 2
 
 .. code-block:: python
 
-    (1,{"file": "%s/%s" % (CAT_CATEGORY_PATH ,"default.html"),
-        "image": IMAGES_PATH + "/category_square.png",
-        "name": _("Category with subcategories"),
-        }),
+    {
+        "file": "lfs/catalog/categories/category/default.html",
+        "image": "/media/lfs/icons/category_square.png",
+        "name": pgettext_lazy("manage", "Category with subcategories"),
+    },
 
 Which means:
 
-1:
-    The unique id of the category template.
-
 file:
-    The path of the template, as Django's template loaders find it, e.g.
-    ``lfs/catalog/categories/category/default.html``. ``CAT_CATEGORY_PATH`` means this is a template that displays the
-    subcategories of a category.
+    The path of the template, as Django's template loaders find it. Only a template in
+    ``lfs/catalog/categories/category/`` displays the subcategories of a category; every other template displays its
+    products.
 
 image:
     The absolute path to the preview image (not used anymore).
@@ -78,26 +76,24 @@ Products
 ========
 
 To add a template for products, set ``PRODUCT_TEMPLATES`` in the project's settings. Again, it holds LFS's entries
-from ``lfs.settings.DEFAULTS`` and the new ones.
+from ``lfs.settings.DEFAULTS`` and the new ones at the end. A product, too, stores the position of its template in the
+list.
 
 Example
 -------
 
 .. code-block:: python
 
-    (0, {"file" : "%s/%s" % (PRODUCT_PATH, "product_inline.html"),
-         "image" : IMAGES_PATH + "/product_default.png",
-         "name" : _("Default template")
-         },),
+    {
+        "file": "lfs/catalog/products/product_inline.html",
+        "image": "/media/lfs/icons/product_default.png",
+        "name": pgettext_lazy("manage", "Default"),
+    },
 
 Which means:
 
-0:
-    The unique id of the product template.
-
 file:
-    The path of the template, as Django's template loaders find it, e.g.
-    ``lfs/catalog/products/product_inline.html``.
+    The path of the template, as Django's template loaders find it.
 
 image:
     The absolute path to the preview image (not used anymore).
