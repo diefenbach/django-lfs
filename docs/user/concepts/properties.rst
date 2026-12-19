@@ -43,7 +43,9 @@ values of its properties are set on the :ref:`"Properties" tab of the product
 
     * the product is removed from the group;
     * the property is removed from the group;
-    * the property or the group is deleted.
+    * the property or the group is deleted;
+    * an option of the property is deleted (for the values that use it);
+    * "Filterable" is unchecked (the filter values).
 
 .. _properties_concepts_types:
 
@@ -114,8 +116,10 @@ Filterable
 Configurable
     On a configurable product, the customer selects an option (select field) or
     enters a value (text or float field). This happens before the product is
-    added to the cart. If the property is "Required", the customer must do so.
-    The value entered as "Default value" is preset on the product page.
+    added to the cart. For a select field, "Required" removes the empty choice,
+    so the customer must choose an option. A float field must always be filled
+    in, whether required or not. A text field may stay empty. The value entered
+    as "Default value" is preset on the product page.
 
 For variants
     The property can be used to create the variants of a product with variants.
