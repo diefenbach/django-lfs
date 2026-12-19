@@ -30,8 +30,13 @@ Criteria are used within:
 
 * Discounts
 
+* Customer taxes
+
 For example, a shipping method is only available if all of its criteria are
 true.
+
+Where a product is checked on its own, for example for the delivery time on the
+product page, the criteria test this product instead of the cart.
 
 Criteria
 ========
@@ -81,7 +86,7 @@ Provides tests for the payment methods of the shop.
 Value
 ^^^^^
 
-Any selection of the shop's payment methods.
+Any selection of the shop's active payment methods.
 
 Operators
 ^^^^^^^^^
@@ -111,7 +116,7 @@ Provides tests for the shipping methods of the shop.
 Value
 ^^^^^
 
-Any selection of the shop's shipping methods.
+Any selection of the shop's active shipping methods.
 
 Operators
 ^^^^^^^^^
@@ -165,6 +170,9 @@ LFS calculates the clag as follows::
 
     (2 * maximum width) + (2 * total height) + maximal length
 
+The total height adds the height of each cart item once, regardless of its
+quantity.
+
 Value
 ^^^^^
 
@@ -194,7 +202,8 @@ Height
 Description
 ^^^^^^^^^^^
 
-Tests the total height of all products in the cart.
+Tests the total height of all products in the cart, multiplied by their
+quantity.
 
 Value
 ^^^^^
@@ -256,7 +265,8 @@ Weight
 Description
 ^^^^^^^^^^^
 
-Tests the total weight of all products in the cart.
+Tests the total weight of all products in the cart, multiplied by their
+quantity.
 
 Value
 ^^^^^
