@@ -76,10 +76,10 @@ Rating Mails
 Shop owners can send :ref:`rating mails <rating_mails_management>`. They ask
 customers to review the products they bought.
 
-* The mails go to the customers of orders that have been closed for a set
-  number of days (14 by default).
+* The mails go to the customers of orders that have been in one of the chosen
+  order states (by default "Closed") for a set number of days (14 by default).
 * Each order gets at most one mail.
-* Orders closed too long ago (60 days by default) get none.
+* Orders that reached this state too long ago (60 days by default) get none.
 
 See also :ref:`reviews <reviews_concept>`.
 
@@ -109,7 +109,7 @@ portlet <portlets_concepts_top_seller>` displays them:
 * on other pages, only the top sellers chosen manually.
 
 The sales are counted from the orders. LFS does not update them by itself. To
-count them again, run "Reindex topsellers" under :doc:`Utils / Tools
+count them again, run "Reindex topsellers" under :doc:`System / Tools
 </user/management/utils/miscellaneous>`. Sales of variants count for their
 product.
 
