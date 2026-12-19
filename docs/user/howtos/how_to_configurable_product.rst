@@ -13,7 +13,7 @@ customer's choice is stored with the cart item and the order.
 Add the property
 ================
 
-#. Go to "Properties" / "Properties" and click "Add property". Enter the name ``Size``.
+#. Go to "Catalog" / "Properties" and click "Add property". Enter the name ``Size``.
 
 #. On the property's page:
 
@@ -39,7 +39,7 @@ Add the property
 Add the property group
 ======================
 
-#. Go to "Properties" / "Property groups", click "Add property group" and name it ``Cushions``.
+#. Go to "Catalog" / "Property groups", click "Add property group" and name it ``Cushions``.
 
 #. On the "Properties" tab, drag ``Size`` from the properties on the left into the properties of the group. Click
    "Save".
