@@ -2,7 +2,8 @@
 Marketing
 =========
 
-This section describes the management interfaces of the ``Marketing`` menu.
+The "Marketing" menu holds what helps to sell more: highlighted products, vouchers, discounts and notifications. It has
+these pages:
 
 .. toctree::
    :maxdepth: 2

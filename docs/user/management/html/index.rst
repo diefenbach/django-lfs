@@ -2,7 +2,7 @@
 Content
 =======
 
-This section describes the management interfaces of the ``Content`` menu.
+The "Content" menu holds the texts and images of the shop beside the products, such as the imprint. It has these pages:
 
 .. toctree::
    :maxdepth: 2
