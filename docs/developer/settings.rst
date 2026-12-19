@@ -325,9 +325,6 @@ LFS_SEND_ORDER_MAIL_ON_CHECKOUT
     If True, an e-mail with the order details is sent to the customer after the checkout is completed. The default
     value is ``True``.
 
-LFS_SEND_ORDER_MAIL_ON_PAYMENT
-    If True, an e-mail is sent to the customer after an order has been paid successfully.
-
 
 .. _settings_sitemaps:
 

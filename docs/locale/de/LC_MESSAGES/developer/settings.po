@@ -724,16 +724,6 @@ msgstr ""
 "Bei True bekommt der Kunde nach Abschluss der Kasse eine E-Mail mit den "
 "Bestelldaten. Der Standardwert ist ``True``."
 
-msgid "LFS_SEND_ORDER_MAIL_ON_PAYMENT"
-msgstr "LFS_SEND_ORDER_MAIL_ON_PAYMENT"
-
-msgid ""
-"If True, an e-mail is sent to the customer after an order has been paid "
-"successfully."
-msgstr ""
-"Bei True bekommt der Kunde eine E-Mail, nachdem eine Bestellung "
-"erfolgreich bezahlt wurde."
-
 msgid "Sitemaps"
 msgstr "Sitemaps"
 
