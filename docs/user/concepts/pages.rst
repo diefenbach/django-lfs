@@ -16,8 +16,8 @@ example:
 * a landing page for a campaign
 * information about shipping
 
-The :ref:`pages portlet <portlets_concepts_pages>` lists the pages
-automatically. :doc:`Actions <actions>` can also link to a page.
+The :ref:`pages portlet <portlets_concepts_pages>` lists the active pages that
+are not excluded from the navigation. :doc:`Actions <actions>` can also link to a page.
 
 Like other objects, pages can have :doc:`portlets <portlets>`.
 
