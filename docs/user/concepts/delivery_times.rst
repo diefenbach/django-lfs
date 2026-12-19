@@ -58,8 +58,10 @@ Miscellaneous
 =============
 
 The shop owner sometimes has to order a product first. This time is the
-:ref:`internal delivery time <products_management_stock>`. It can be added to
-the delivery time for the customer.
+"Order time" on the :ref:`Stock tab <products_management_stock>`. If the
+product's stock amount is 0 or less, LFS adds the order time to the delivery
+time automatically, minus the days since "Ordered at". This happens even when
+the product has a manual delivery time.
 
 See also
 ========
