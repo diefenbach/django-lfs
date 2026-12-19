@@ -15,8 +15,9 @@ Site Actions
 ============
 
 Add action
-    Opens a dialog to add an action with its "Title", "Link" and "Group". The group is "Footer" for the footer, or a
-    group a developer has added for the theme.
+    Opens a dialog to add an action with "Active", "Title", "Link" and "Group". Only active actions are shown in the
+    shop, and "Active" is off at first. The group is "Footer" for the footer, or a group a developer has added for
+    the theme.
 
 Delete action
     Deletes the selected action, after a confirmation.
