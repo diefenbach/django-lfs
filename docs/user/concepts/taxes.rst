@@ -24,9 +24,9 @@ calculate the default net or gross price of a product. Which of the two depends
 on the type of price entered for the product. Product taxes are assigned
 directly to the product.
 
-**Customer taxes** define the tax for a specific customer, that is, for the
-country the goods are delivered to. They are managed centrally. LFS selects
-them automatically for the calculation.
+**Customer taxes** define the tax for a specific customer, for example for the
+country the goods are delivered to. They are managed centrally. LFS takes the
+first customer tax whose criteria are met.
 
 Calculating Taxes
 =================
@@ -44,8 +44,9 @@ LFS calculates the net price of the product from the product tax assigned to
 the product.
 
 LFS then calculates the product's gross price for a customer. For this it uses
-the customer tax entered for the country of the customer's shipping address. If
-there is no customer tax for the customer, LFS falls back to the product tax.
+the first customer tax whose criteria are met, typically a "Country" criterion
+with the country of the shipping address. If there is no customer tax for the
+customer, LFS falls back to the product tax.
 
 Example 2
 ---------
@@ -55,9 +56,9 @@ product. In other words, the product's "Price calculator" is "Price excludes
 tax".
 
 LFS takes the entered price as it is. It calculates the product's gross price
-from the customer tax entered for the country of the customer's shipping
-address. If there is no customer tax for the customer, LFS falls back to the
-product tax.
+from the first customer tax whose criteria are met, typically a "Country"
+criterion with the country of the shipping address. If there is no customer tax
+for the customer, LFS falls back to the product tax.
 
 Conclusion
 ==========
