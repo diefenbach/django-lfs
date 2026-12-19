@@ -482,6 +482,9 @@ msgstr "Gibt den Angebotspreis des Produkts zurück."
 msgid "Returns the sale net price for the product."
 msgstr "Gibt den Netto-Angebotspreis des Produkts zurück."
 
+msgid "Returns the sale gross price for the product."
+msgstr "Gibt den Brutto-Angebotspreis des Produkts zurück."
+
 msgid ""
 "Returns the stored price of the product without any tax calculations. It "
 "takes variants, properties and sale prices into account, though."

@@ -415,7 +415,7 @@ PriceCalculator
 
     .. py:method:: lfs.plugins.PriceCalculator.get_for_sale_price_gross(with_properties=True)
 
-        Returns the sale net price for the product.
+        Returns the sale gross price for the product.
 
         **Parameters:**
 
