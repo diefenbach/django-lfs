@@ -107,7 +107,7 @@ Select field
     Options
         Shown once the property is saved as a select field. Type the ``Name`` and ``Price`` of a new option and click
         ``Add`` (or press Enter); it is added at the end, marked ``New``. Change the name or price of an option in its
-        row. The trash button marks an option ``Will be deleted``; click it again (``Undo``) to keep the option.
+        row; a price is rounded to cents. The trash button marks an option ``Will be deleted``; click it again (``Undo``) to keep the option.
         Options are saved with the property's ``Save``, and ``Cancel`` brings back the stored ones. When options are
         deleted, ``Save`` first asks in a dialog that names each option with the number of products that have it as
         their value; ``Save and delete`` saves.

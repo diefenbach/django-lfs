@@ -90,7 +90,7 @@ class TestForgedAmountsWhenAdding:
 
         assert amounts() == [1]
 
-    @pytest.mark.parametrize("quantity", ["inf", "-inf", "nan", "1e400"])
+    @pytest.mark.parametrize("quantity", ["inf", "-inf", "nan", "1e400", "1e300"])
     def test_an_attacker_sending_an_infinite_amount_gets_no_server_error_and_no_item(self, anon, product, quantity):
         response = add(anon, product, quantity=quantity)
 
@@ -116,7 +116,7 @@ class TestForgedAmountsWhenRefreshing:
 
         assert amounts() == expected
 
-    @pytest.mark.parametrize("amount", ["inf", "nan"])
+    @pytest.mark.parametrize("amount", ["inf", "nan", "1e300"])
     def test_an_attacker_sending_an_infinite_amount_gets_no_server_error(self, anon, product, amount):
         add(anon, product)
 

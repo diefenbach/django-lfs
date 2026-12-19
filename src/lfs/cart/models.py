@@ -402,6 +402,11 @@ class CartItem(models.Model):
         They are calculated once per request for each stored state of the item (its amount and modification date):
         the cart, its totals and the order all ask for them, and each calculation asks the price calculator, the tax
         rate and every selected property option.
+
+        Limitation: the cache only notices a change of the item. Code that changes anything else the amounts depend on
+        in the same request (the customer's country or tax, the product's price or tax, a property option's price) and
+        then asks again gets the old amounts; the customer's tax rate is cached per request the same way. Such code
+        has to delete ``request._lfs_cart_item_amounts`` first, or ask in the next request.
         """
         cache = getattr(request, "_lfs_cart_item_amounts", None) if request is not None else None
         key = (self.pk, self.amount, self.modification_date)

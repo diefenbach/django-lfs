@@ -59,7 +59,13 @@ Upgrading from 1.19 to 2.0
    concerns lfs-bulk-prices and shipping calculators written for a shop.
 #. The amounts of a cart item are calculated once per request and stored state of the item (its amount and
    modification date). Code that changes a product's price or tax within a request and then asks the same cart item
-   again gets the amounts calculated first.
+   again gets the amounts calculated first (see :doc:`/developer/money`).
+#. ``Product.get_clean_quantity_value`` returns a ``Decimal`` with six decimal places (``Decimal("2.000000")``), not
+   a float or int. Code that formats it with ``%d`` or compares its text needs the filter ``quantity`` or
+   ``int(...)``.
+#. The JSON-LD offer of the product page shows the gross price, also for products whose prices are net. A theme that
+   overrides ``lfs/catalog/products/product_inline.html`` and takes the offer price from ``get_price`` or
+   ``get_for_sale_price`` shows the net price for them: use ``{% offer_price product %}`` of ``lfs_seo_tags``.
 #. The analytics snapshots (``cart_items_to_tracking_snapshot``, ``order_to_tracking_snapshot``) still contain
    numbers, now the floats of the rounded amounts; the value of a cart is the sum of its rounded lines.
 
