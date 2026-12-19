@@ -286,7 +286,7 @@ LFS_ADDRESS_MODEL
     The model used to store addresses. The default value is ``lfs.addresses.models.Address``.
 
 LFS_INVOICE_ADDRESS_FORM
-    The form used for shipping addresses. The default value is ``lfs.addresses.forms.InvoiceAddressForm``.
+    The form used for invoice addresses. The default value is ``lfs.addresses.forms.InvoiceAddressForm``.
 
 LFS_SHIPPING_ADDRESS_FORM
     The form used for shipping addresses. The default value is ``lfs.addresses.forms.ShippingAddressForm``.
@@ -302,7 +302,7 @@ LFS_INVOICE_COMPANY_NAME_REQUIRED
     If True, the company name of the invoice address is required. The default value is ``False``.
 
 LFS_INVOICE_EMAIL_REQUIRED
-    If True, the e-mail of the shipping address is required. The default value is ``True``.
+    If True, the e-mail of the invoice address is required. The default value is ``True``.
 
 LFS_INVOICE_PHONE_REQUIRED
     If True, the phone number of the invoice address is required. The default value is ``True``.
