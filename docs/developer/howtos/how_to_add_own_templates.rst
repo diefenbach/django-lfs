@@ -28,7 +28,7 @@ Example 1
 .. code-block:: python
 
     (0,{"file":"%s/%s" % (CAT_PRODUCT_PATH ,"default.html"),
-        "image":IMAGES_PATH + " /product_default.png",
+        "image":IMAGES_PATH + "/product_default.png",
         "name" : _("Category with products"),
         }),
 
