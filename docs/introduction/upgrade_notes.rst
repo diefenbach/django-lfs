@@ -188,9 +188,8 @@ and texts above, and own translations of them.
   ``manage/products/tabs/_data.html``), the vouchers (``manage/voucher/tabs/_vouchers.html``), a review
   (``manage/reviews/tabs/_data.html``) and the snippet ``manage/snippets/form_field.html``. Nothing changes in the
   shop.
-* **Deleting products:** Deleting a product now deletes its variants too. Before, they were left behind without a
-  parent product. Migration ``catalog.0024`` changes no tables for this and therefore runs quickly. *For custom code:*
-  to keep the variants, assign them to another parent product before deleting.
+* **Deleting products:** Migration ``catalog.0024`` changes no tables and therefore runs quickly. Custom code that
+  wants to keep the variants assigns them to another parent product before deleting.
 * **Prices tab:** an override of ``manage/shipping_methods/tabs/_prices.html`` or
   ``manage/payment_methods/tabs/_prices.html`` must follow the new form. Both include it from
   ``manage/method_prices/prices_tab.html``. The views no longer accept ``add_price`` and ``action``. They read
