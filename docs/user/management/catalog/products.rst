@@ -218,9 +218,11 @@ Variants
     field and enter the value. The product's value shows as a grey line under the field, such as ``Base product:
     Bench``.
 
-    "Active for sale price" and "Active base price" have three values. "Standard" takes the setting of the product.
-    "Yes" and "No" set it for the variant; the variant then uses its own for sale price, base price unit and
-    amount. A variant for sale without a for sale price of its own costs the for sale price entered at the product.
+    "For sale" and "Active base price" have three values. "Standard" takes the setting of the product. "Yes" and
+    "No" set it for the variant; with "Active base price" the variant then also uses its own base price unit and
+    amount. The for sale price follows the rule above: check the box beside "For sale price" ("Active for sale
+    price") to give the variant its own. A variant for sale without a for sale price of its own costs the for sale
+    price entered at the product.
 
 .. _products_management_categories:
 
@@ -526,7 +528,7 @@ Select products
 Add accessories
     The section "Products" on the left offers the products:
 
-    - The search finds them by name.
+    - The search finds them by name or SKU.
     - A category filter limits them to one category. The categories can be searched by name.
     - "Only active products" limits them to active products. It is on at first.
     - More products load on scrolling down.
@@ -606,7 +608,8 @@ Stock management
 ^^^^^^^^^^^^^^^^
 
 Manage stock amount
-    If checked, the stock amount decreases when the product is bought. Customers can buy at most the "Stock amount".
+    If checked, the stock amount decreases when the product is bought. Without an "Order time", customers can buy at
+    most the "Stock amount"; with one, they can order more.
 
 Stock amount
     The amount of the product in stock.
