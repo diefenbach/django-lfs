@@ -27,7 +27,7 @@ Add the colours
 
 #. Under "Local properties", enter ``Colour`` as "New property name" and click "Add property".
 
-#. Below ``Colour``, enter ``Sage, Charcoal, Natural`` (comma separated) and click "Add option".
+#. Below ``Colour``, enter ``Sage; Charcoal; Natural`` (separated by semicolons) and click "Add option".
 
 #. Click "Save" at the bottom of the screen. Nothing on the tab is stored before.
 
