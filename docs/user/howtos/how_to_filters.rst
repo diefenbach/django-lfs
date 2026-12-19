@@ -27,7 +27,7 @@ categories.
 Add the property
 ================
 
-#. Go to "Properties" / "Properties", click "Add property" and name it ``Colour``.
+#. Go to "Catalog" / "Properties", click "Add property" and name it ``Colour``.
 
 #. Enter the "Title" ``Colour`` and check "Filterable". Select the "Type" "Select field" and click "Save" at the
    bottom of the screen.
@@ -38,7 +38,7 @@ Add the property
 Add the property group
 ======================
 
-#. Go to "Properties" / "Property groups", click "Add property group" and name it ``Textiles``.
+#. Go to "Catalog" / "Property groups", click "Add property group" and name it ``Textiles``.
 
 #. On the "Properties" tab, drag ``Colour`` from the properties on the left into the properties of the group.
    Click "Save".
