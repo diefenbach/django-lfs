@@ -44,7 +44,8 @@ Name
     The name of the shop. It is part of the title of every page and therefore important for search engines.
 
 Shop owner
-    The owner of the shop. It is used in several places, e.g. on the thank-you page.
+    The owner of the shop. Search engines read it from the structured data of the start page and the product pages
+    (as organisation and seller). Without it, the shop name is used.
 
 City
     Where the shop is, such as ``Seligenstadt``. The greeting on the :ref:`dashboard <dashboard_management>` shows
@@ -226,8 +227,8 @@ Last order number
 
 Format
     The format of the order number. ``%d`` stands for the number, ``%04d`` for the number with at least four
-    digits. For example, ``ACME-%04d`` gives ``ACME-0001``. A format without exactly one such placeholder is
-    refused.
+    digits. For example, ``ACME-%04d`` gives ``ACME-0001``. An empty format gives the plain number. A format that
+    cannot turn the number into an order number, e.g. one without a placeholder or with two, is refused.
 
 .. index:: SEO
 
