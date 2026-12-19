@@ -82,5 +82,5 @@ off, products show no form and no mail goes out. The stored notifications wait u
     - an unconfirmed address 7 days,
     - a confirmed address until the product is deliverable again, and then 30 days after the mail.
 
-    The customer can delete the address at any time with the link in the mails. This needs
+    The link in each mail deletes the address at once. Deleting after the retention periods needs
     ``cleanup_back_in_stock`` or ``lfs_cleanup`` in the cron jobs (see :ref:`management_commands`).
