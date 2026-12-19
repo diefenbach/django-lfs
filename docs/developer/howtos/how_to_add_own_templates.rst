@@ -39,7 +39,7 @@ Which means:
 
 file:
     The path of the template, as Django's template loaders find it, e.g.
-    ``lfs/catalog/products/product_inline.html``. ``CAT_PRODUCT_PATH`` means this is a template that displays the
+    ``lfs/catalog/categories/product/default.html``. ``CAT_PRODUCT_PATH`` means this is a template that displays the
     products of a category.
 
 image:
@@ -65,7 +65,7 @@ Which means:
 
 file:
     The path of the template, as Django's template loaders find it, e.g.
-    ``lfs/catalog/products/product_inline.html``. ``CAT_PRODUCT_PATH`` means this is a template that displays the
+    ``lfs/catalog/categories/category/default.html``. ``CAT_CATEGORY_PATH`` means this is a template that displays the
     subcategories of a category.
 
 image:
