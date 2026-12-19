@@ -75,7 +75,7 @@ cart price of 50.
       :alt: The dialog with the criteria of a price
 
 #. Click "Add criterion". Select the "Type" "Cart Price" and the "Operator" "Greater than or equal to". Enter the
-   "Value" ``50`` and click "Save".
+   "Value" ``50`` and click "Save criteria".
 
 The "Prices" tab now shows the criteria beside the price. A cart of 19.50 pays
 4.90 for shipping, a cart of 79.00 pays nothing.
