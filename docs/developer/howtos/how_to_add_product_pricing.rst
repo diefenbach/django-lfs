@@ -12,7 +12,7 @@ interface. LFS ships with two calculators:
 
 Both inherit from ``lfs.plugins.PriceCalculator``.
 
-The example below is a price calculator under which logged-in customers pay 10 % less.
+The example below is a price calculator under which logged-in customers pay 10 percent less.
 
 Write the calculator
 ====================

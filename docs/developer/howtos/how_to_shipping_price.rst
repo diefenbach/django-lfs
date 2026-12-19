@@ -96,4 +96,4 @@ Further hints
     from lfs.customer.utils import get_customer
     customer = get_customer(self.request)
 
-With the example above, a shipping method with a tax of 19 % costs 11.00 net and 13.09 gross.
+With the example above, a shipping method with a tax of 19 percent costs 11.00 net and 13.09 gross.
