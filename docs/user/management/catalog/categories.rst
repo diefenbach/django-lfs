@@ -94,9 +94,10 @@ Exclude from navigation
     If checked, the category is not displayed in the navigation of the shop.
 
 Image
-    The image of the category, displayed in category overviews and on the category page. Drop an image file on the
-    upload area, or click the area to choose a file. The image is stored with "Save". The "Current image" stands
-    above the upload area. Check "Delete image" below it to remove it.
+    The image of the category. It is displayed in the overview of the subcategories of its parent category and used
+    as the preview image when the category page is shared (``og:image``). Drop an image file on the upload area, or
+    click the area to choose a file. The image is stored with "Save". The "Current image" stands above the upload
+    area. Check "Delete image" below it to remove it.
 
 Static block above / Static block below
     An optional :ref:`static block <static_blocks_concepts>`. It is displayed above or below the products or
