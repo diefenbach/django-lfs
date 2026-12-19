@@ -7,9 +7,10 @@ Topseller
 .. image:: /images/manage_topseller.png
    :alt: The topseller page
 
-Topsellers are the products that sell best. LFS determines them from the orders. Under "Marketing" > "Topsellers",
-products of one's own choice are added to them, e.g. for a new shop without orders yet. The shop lists the topsellers
-chosen here, in this order, on its page ``/topseller/``.
+Topsellers are the products that sell best. Under "Marketing" > "Topsellers", products of one's own choice are
+chosen as topsellers, e.g. for a new shop without orders yet. The shop lists the topsellers chosen here, in this
+order, on its page ``/topseller/``. The topseller portlet shows them too. In a category it fills up with the
+best-selling products of that category; elsewhere it shows only the topsellers chosen here.
 
 Select products
     Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it.
@@ -19,7 +20,7 @@ Select products
 Add topsellers
     The section on the left offers the products:
 
-    - The search finds them by name.
+    - The search finds them by name or SKU.
     - A category filter limits them to one category. The categories can be searched by name.
     - "Only active products" limits them to active products. It is on at first.
     - More products load on scrolling down.
