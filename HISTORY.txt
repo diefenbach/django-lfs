@@ -13,6 +13,9 @@ Changed
 * On the product page, the product's title stands above the portlet columns, like a category's heading. So the right
   portlet column starts level with the image and the box with the price. After a variant is chosen, the title names
   it. The tag ``display_product_name`` of ``lfs_theme_tags`` returns the name of the product the page shows.
+* The theme's header is spaced like the Höhne shop themes: the shop name pushes the search field and the icons to the
+  right, the icons sit 1rem after the search button on wide screens, and below the desktop menu the menu button and
+  the search field are 0.75rem apart.
 * The English documentation and its German translation were rewritten in plainer language.
 * In the German management, the checkboxes on a product's "Variants" tab say "Basisprodukt" instead of
   "Elternprodukt", as the glossary does.
