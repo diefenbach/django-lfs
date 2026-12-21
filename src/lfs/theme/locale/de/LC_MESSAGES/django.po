@@ -30,12 +30,8 @@ msgid "An error has occured. Please try again in a minute."
 msgstr "Ein Fehler ist aufgetreten. Bitte versuchen Sie es später noch einmal."
 
 #: theme/templates/lfs/base.html:33
-#, fuzzy
-#| msgid "The notification could not be confirmed. Please try again."
 msgid "The request failed. Please try again."
-msgstr ""
-"Die Benachrichtigung konnte nicht bestätigt werden. Bitte versuchen Sie es "
-"noch einmal."
+msgstr "Die Anfrage ist fehlgeschlagen. Bitte versuchen Sie es noch einmal."
 
 #: theme/templates/lfs/base.html:40
 msgid "Skip to content"

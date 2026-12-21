@@ -44,10 +44,16 @@ const addToCart = async (form, submitter) => {
     }
 };
 
-/** Point the address bar at the chosen variant, highlight the price box, and show the server's ``message``. */
+/**
+ * Point the address bar at the chosen variant, name it in the title above the columns (outside #product-inline),
+ * highlight the price box, and show the server's ``message``.
+ */
 const showVariant = (message) => {
-    const url = document.getElementById('product-form')?.dataset.productUrl;
+    const form = document.getElementById('product-form');
+    const url = form?.dataset.productUrl;
     if (url && url !== location.pathname) history.replaceState(null, '', url);
+    const title = document.querySelector('h1.product-title');
+    if (title && form?.dataset.productTitle) title.textContent = form.dataset.productTitle;
 
     const box = document.querySelector('#product-inline .product-box');
     box?.classList.add('variant-changed');

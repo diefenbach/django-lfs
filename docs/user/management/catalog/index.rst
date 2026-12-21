@@ -2,7 +2,8 @@
 Catalog
 =======
 
-This section describes the management interfaces of the ``Catalog`` menu.
+The "Catalog" menu holds what the shop sells: the products, their categories, manufacturers and properties. It has these
+pages:
 
 .. toctree::
    :maxdepth: 3
