@@ -5,6 +5,7 @@ The price calculators need a request: its customer decides the shipping country,
 ``get_guest_prices`` uses a request of a new guest, who has no customer, no cart and the shop's default country.
 """
 
+from decimal import Decimal
 from typing import TypedDict
 
 from django.contrib.auth.models import AnonymousUser
@@ -19,9 +20,9 @@ class GuestPrices(TypedDict):
     sale, and the for-sale price (None when it is not for sale). A product with variants has the prices of its
     default variant."""
 
-    price: float
+    price: Decimal
     for_sale: bool
-    for_sale_price: float | None
+    for_sale_price: Decimal | None
 
 
 def _guest_request() -> HttpRequest:
