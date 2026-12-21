@@ -24,8 +24,8 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when upgrading is in the :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Upgrade zu tun ist, steht in den :doc:`Upgrade-Hinweisen <upgrade_notes>`."
 
-msgid "1.20.1 (unreleased)"
-msgstr "1.20.1 (unveröffentlicht)"
+msgid "1.20.1 (2026-12-21)"
+msgstr "1.20.1 (2026-12-21)"
 
 msgid "Changed"
 msgstr "Geändert"
