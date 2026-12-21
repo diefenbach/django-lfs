@@ -16,6 +16,7 @@ the project creates its own login (``createsuperuser``).
 import datetime
 import io
 import random
+from decimal import Decimal
 
 from django.contrib.contenttypes.models import ContentType
 from django.core.files.base import ContentFile
@@ -59,6 +60,7 @@ from lfs.catalog.settings import (
     VARIANT,
 )
 from lfs.core.models import Action, ActionGroup, Country, Shop
+from lfs.core.money import MoneyAmounts, sum_money
 from lfs.core.utils import set_category_levels
 from lfs.manufacturer.models import Manufacturer
 from lfs.marketing.models import FeaturedProduct, Topseller
@@ -697,7 +699,14 @@ class _Seeder:
                 amount = self.random.randint(1, 2)
                 gross = product.for_sale_price if product.for_sale else product.price
                 lines.append((item, product, amount, gross))
-            total = sum(amount * gross for _, _, amount, gross in lines) + self.standard.price
+            # Rounded as LFS rounds a cart: each line from its rounded unit price, totals as sums of the parts.
+            rate = Decimal(19)
+            shipping = MoneyAmounts.from_gross(self.standard.price, rate)
+            units = [MoneyAmounts.from_gross(gross, rate) for _, _, _, gross in lines]
+            line_amounts = [
+                MoneyAmounts.from_gross(unit.gross * amount, rate)
+                for unit, (_, _, amount, _) in zip(units, lines, strict=True)
+            ]
             if n < 3:
                 state = SUBMITTED
             elif n < 6:
@@ -707,8 +716,8 @@ class _Seeder:
             order = Order.objects.create(
                 number=f"{FIRST_ORDER_NUMBER + n}",
                 state=state,
-                price=round(total, 2),
-                tax=round(total - total / 1.19, 2),
+                price=sum_money(line.gross for line in line_amounts) + shipping.gross,
+                tax=sum_money(line.tax for line in line_amounts) + shipping.tax,
                 customer_firstname=first,
                 customer_lastname=last,
                 customer_email=address.email,
@@ -717,24 +726,23 @@ class _Seeder:
                 ia_content_type=address_type,
                 ia_object_id=address.id,
                 shipping_method=self.standard,
-                shipping_price=self.standard.price,
-                shipping_tax=round(self.standard.price * 0.19 / 1.19, 2),
+                shipping_price=shipping.gross,
+                shipping_tax=shipping.tax,
                 payment_method=self.random.choice([self.prepayment, self.prepayment, self.cash]),
             )
-            for item, product, amount, gross in lines:
-                net = round(gross / 1.19, 2)
+            for (item, product, amount, _), unit, line in zip(lines, units, line_amounts, strict=True):
                 OrderItem.objects.create(
                     order=order,
                     product=item,
                     product_amount=amount,
                     product_sku=item.get_sku(),
                     product_name=product.name,
-                    product_price_gross=gross,
-                    product_price_net=net,
-                    product_tax=round(gross - net, 2),
-                    price_gross=round(gross * amount, 2),
-                    price_net=round(net * amount, 2),
-                    tax=round((gross - net) * amount, 2),
+                    product_price_gross=unit.gross,
+                    product_price_net=unit.net,
+                    product_tax=unit.tax,
+                    price_gross=line.gross,
+                    price_net=line.net,
+                    tax=line.tax,
                 )
             Order.objects.filter(pk=order.pk).update(created=created, state_modified=created)
             Address.objects.filter(pk=address.pk).update(order=order)

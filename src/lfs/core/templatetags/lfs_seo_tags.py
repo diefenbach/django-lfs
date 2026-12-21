@@ -4,14 +4,20 @@ Theme-independent, so that every theme gets them with ``{% load lfs_seo_tags %}`
 """
 
 import json
+from typing import TYPE_CHECKING
 
 from django.core.files.images import get_image_dimensions
-from django.template import Library
+from django.http import HttpRequest
+from django.template import Context, Library
 from django.templatetags.static import static
 from django.utils.html import strip_tags
 from django.utils.safestring import mark_safe
 
+from lfs.core.money import round_money
 from lfs.core.utils import get_default_shop
+
+if TYPE_CHECKING:
+    from lfs.catalog.models import Product
 
 register = Library()
 
@@ -150,6 +156,23 @@ def merchant_return_policy(request) -> dict | None:
     return policy
 
 
+def offer_price(product: "Product", request: HttpRequest) -> str:
+    """Return the price of the product's schema.org Offer: the gross price the customer pays, the sale price while
+    the product is on sale, rounded to cents ("26.45"). Also for products whose prices are net, as Google Merchant
+    compares it with the price in the checkout."""
+    if product.get_for_sale():
+        price = product.get_for_sale_price_gross(request)
+    else:
+        price = product.get_price_gross(request)
+    return f"{round_money(price):.2f}"
+
+
+@register.simple_tag(name="offer_price", takes_context=True)
+def offer_price_tag(context: Context, product: "Product") -> str:
+    """Return ``offer_price`` of the product for the offer of a theme's Product block."""
+    return offer_price(product, context["request"])
+
+
 @register.simple_tag(takes_context=True)
 def merchant_return_policy_json(context):
     """Return the shop's MerchantReturnPolicy as JSON for the offer of a theme's Product block; ``null`` without one."""
@@ -180,7 +203,6 @@ def product_group_json(context, product):
         if variant.pk == product.pk:
             entries.append({"@id": f"{url}#product", **aspects})
             continue
-        price = variant.get_for_sale_price(request) if variant.get_for_sale() else variant.get_price(request)
         entry = {"@type": "Product", "@id": f"{url}#product", "name": variant_name(variant), "url": url}
         # Google rejects a Product with an offer but without image; variants without own images show the parent's.
         image = variant.get_image()
@@ -197,7 +219,7 @@ def product_group_json(context, product):
             "@type": "Offer",
             "url": url,
             "priceCurrency": "EUR",
-            "price": f"{price:.2f}",
+            "price": offer_price(variant, request),
             "availability": f"https://schema.org/{'InStock' if variant.is_deliverable() else 'OutOfStock'}",
         }
         if return_policy:

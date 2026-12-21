@@ -27,7 +27,7 @@ def test_the_value_of_a_criterion_is_a_number_input_with_a_point(manager, settin
 
     field = re.search(rf'<input[^>]*name="value-ex{criterion.id}"[^>]*>', html).group(0)
     assert 'type="number"' in field
-    assert 'value="10.5"' in field
+    assert 'value="10.50"' in field  # a cart price, stored with two decimal places
 
 
 def test_a_value_sent_with_a_point_is_stored_as_typed_in_a_german_shop(manager, settings, summer):

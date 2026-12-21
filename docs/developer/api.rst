@@ -306,6 +306,16 @@ PriceCalculator
 
     The base class that price calculators must inherit from.
 
+    Every price a calculator returns is a ``Decimal`` rounded to cents by the rule in :doc:`money`. With a price that
+    includes tax, the gross price is rounded and the tax is its rounded share. With a price that excludes tax, the net
+    price is rounded and the rounded tax is added. Gross is always net plus tax, and the product page shows the unit
+    price that the cart charges. Tax rates are ``Decimal`` percentages (``Decimal("19")``). The base class implements
+    every getter. An own calculator needs only ``price_includes_tax`` and the getters it changes.
+
+    A calculator written for LFS 1.x that returns floats keeps working in LFS 2.0. LFS converts the float where it
+    calls the getter and rounds it to cents. It emits a ``DeprecationWarning`` that names the calculator. LFS 2.1 will
+    no longer accept floats.
+
     **Attributes:**
 
     product
@@ -560,6 +570,9 @@ ShippingMethodPriceCalculator
 .. py:class:: lfs.plugins.ShippingMethodPriceCalculator(request, shipping_method)
 
     The base class all third-party shipping method price calculators should inherit from.
+
+    Like a ``PriceCalculator``, it returns ``Decimal`` amounts rounded to cents, and gross is net plus tax. A calculator
+    written for LFS 1.x that returns floats works with a ``DeprecationWarning``.
 
     **Attributes:**
 

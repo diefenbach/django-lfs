@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 1.20.x]
 
 permissions:
   contents: read
@@ -114,9 +114,13 @@ jobs:
           enable-cache: true
           cache-dependency-glob: pyproject.toml
       - run: uv sync --locked --group dev
-      - run: >-
-          uv run --with-editable . --with lfs-bulk-prices --with lfs-cookie-consent --with lfs-gtm --with lfs-paypal
-          pytest -n auto -p no:cacheprovider -rs src/lfs/theme
+      # The released lfs-bulk-prices and lfs-gtm pin django-lfs<2. Until they are released with <3, the override lets
+      # them install next to django-lfs 2; then go back to
+      # uv run --with-editable . --with lfs-bulk-prices ... pytest ...
+      - run: |
+          echo django-lfs > "$RUNNER_TEMP/overrides.txt"
+          uv pip install --overrides "$RUNNER_TEMP/overrides.txt" -e . lfs-bulk-prices lfs-cookie-consent lfs-gtm lfs-paypal
+      - run: uv run --no-sync pytest -n auto -p no:cacheprovider -rs src/lfs/theme
 
   theme-css:
     # The theme's built CSS is committed; rebuilding it from the SCSS must give the same files, or a build was

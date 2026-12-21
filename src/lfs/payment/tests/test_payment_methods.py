@@ -2,6 +2,7 @@
 active methods whose criteria hold are offered, the first of them by priority is the default, a customer's own choice
 wins while it stays valid, and the price comes from the first valid payment price or else the method itself."""
 
+from decimal import Decimal
 import pytest
 
 from lfs.cart import utils as cart_utils
@@ -124,9 +125,9 @@ class TestPaymentCosts:
 
         costs = payment_utils.get_payment_costs(request_, cod)
 
-        assert costs["price_gross"] == 11.9
-        assert costs["tax"] == pytest.approx(1.9)
-        assert costs["price_net"] == pytest.approx(10.0)
+        assert costs["price_gross"] == Decimal("11.90")
+        assert costs["tax"] == Decimal("1.90")
+        assert costs["price_net"] == Decimal("10.00")
 
     def test_without_tax_the_whole_price_is_net(self, request_):
         cod = method("Cash on delivery", price=5.0)

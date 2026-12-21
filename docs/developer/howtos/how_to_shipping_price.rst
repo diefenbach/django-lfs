@@ -33,16 +33,18 @@ Create a class that inherits from ``lfs.plugins.ShippingMethodPriceCalculator``:
 Add the ``get_price_net`` and ``get_price_gross`` methods
 ----------------------------------------------------------
 
-LFS calls these methods to display the shipping price, or to calculate the total price of the cart or order.
+LFS calls these methods to display the shipping price, or to calculate the total price of the cart or order. They
+return ``Decimal`` amounts rounded to cents (see :doc:`/developer/money`). ``MoneyAmounts`` rounds the net price and
+adds the rounded tax, so gross is net plus tax.
 
 .. code-block:: python
 
     def get_price_net(self):
-        # This doesn't make much sense, but the net price is always 11.0
-        return 11.0
+        # This doesn't make much sense, but the net price is always 11.00
+        return Decimal("11.00")
 
     def get_price_gross(self):
-        return 11.0 * ((100 + self.shipping_method.tax.rate) / 100)
+        return MoneyAmounts.from_net(Decimal("11.00"), self.get_tax_rate()).gross
 
 The complete plugin
 ===================
@@ -51,15 +53,18 @@ All pieces put together give the complete plugin:
 
 .. code-block:: python
 
+    from decimal import Decimal
+
+    from lfs.core.money import MoneyAmounts
     from lfs.plugins import ShippingMethodPriceCalculator
 
     class MyShippingMethodPriceCalculator(ShippingMethodPriceCalculator):
         def get_price_net(self):
-            # This doesn't make much sense, but the net price is always 11.0
-            return 11.0
+            # This doesn't make much sense, but the net price is always 11.00
+            return Decimal("11.00")
 
         def get_price_gross(self):
-            return 11.0 * ((100 + self.shipping_method.tax.rate) / 100)
+            return MoneyAmounts.from_net(Decimal("11.00"), self.get_tax_rate()).gross
 
 Plug in the price calculator
 ============================

@@ -3,6 +3,8 @@ dimensions, images, accessories, attachments, quantity field), how a variant is 
 tax, sale and base prices, categories and related products, stock, and the files that go when an image or file is
 deleted."""
 
+from decimal import Decimal
+
 import io
 import os
 from types import SimpleNamespace
@@ -364,8 +366,8 @@ class TestPrices:
                 round(product.get_tax(request_), 2),
             )
 
-        assert prices(shirt.product) == prices(shirt.red_m) == (1.0, 0.84, 0.16)
-        assert prices(make_own(shirt.red_m, active_price=True)) == (2.0, 1.68, 0.32)
+        assert prices(shirt.product) == prices(shirt.red_m) == (Decimal("1.00"), Decimal("0.84"), Decimal("0.16"))
+        assert prices(make_own(shirt.red_m, active_price=True)) == (Decimal("2.00"), Decimal("1.68"), Decimal("0.32"))
         assert shirt.red_m.get_tax_rate(request_) == 19
         assert Product.objects.create(name="No tax", slug="no-tax", price=1).get_tax_rate(request_) == 0
 
@@ -419,14 +421,18 @@ class TestPrices:
         assert base(shirt.product) == (0, 0, 0)
 
         product = make_own(shirt.product, base_price_amount=0.5)
-        assert base(product) == base(reload(shirt.red_m)) == (2, 1.68, 2)
+        assert base(product) == base(reload(shirt.red_m)) == (Decimal("2.00"), Decimal("1.68"), Decimal("2.00"))
 
         variant = make_own(shirt.red_m, base_price_amount=0.25)
-        assert base(variant) == (2, 1.68, 2)  # the parent's amount, until the variant uses its own
-        assert base(make_own(variant, active_base_price=True)) == (4, 3.36, 4)
+        assert base(variant) == (
+            Decimal("2.00"),
+            Decimal("1.68"),
+            Decimal("2.00"),
+        )  # the parent's amount, until the variant uses its own
+        assert base(make_own(variant, active_base_price=True)) == (Decimal("4.00"), Decimal("3.36"), Decimal("4.00"))
 
         make_own(shirt.product, price_calculator="lfs.net_price.calculator.NetPriceCalculator")
-        assert base(reload(variant)) == (4, 4, 4.76)
+        assert base(reload(variant)) == (Decimal("4.00"), Decimal("4.00"), Decimal("4.76"))
         assert base(make_own(variant, base_price_amount=0)) == (0, 0, 0)
 
     def test_an_accessory_costs_its_price_times_its_quantity(self, shirt, request_):
@@ -489,6 +495,28 @@ class TestStockAndQuantities:
         product = make_own(shirt.product, type_of_quantity_field=field)
 
         assert {given: product.get_clean_quantity(given) for given in values} == values
+
+    @pytest.mark.parametrize(
+        "field, given, expected",
+        [
+            (QUANTITY_FIELD_INTEGER, "2.7", "2.000000"),
+            (QUANTITY_FIELD_DECIMAL_1, "2.5", "2.500000"),
+            (QUANTITY_FIELD_DECIMAL_2, "-0.25", "0.250000"),
+            (QUANTITY_FIELD_DECIMAL_2, "A", "1.000000"),
+        ],
+    )
+    def test_a_clean_quantity_is_a_decimal_to_six_places(self, shirt, field, given, expected):
+        """Callers multiply the quantity with Decimal prices, which fails with a float."""
+        product = make_own(shirt.product, type_of_quantity_field=field)
+
+        quantity = product.get_clean_quantity_value(given)
+
+        assert (type(quantity), str(quantity)) == (Decimal, expected)
+
+    def test_a_clean_quantity_keeps_digits_a_float_loses(self, shirt):
+        product = make_own(shirt.product, type_of_quantity_field=QUANTITY_FIELD_DECIMAL_2)
+
+        assert product.get_clean_quantity_value("0.1234564999999999999") == Decimal("0.123456")
 
 
 class TestDeletingFiles:

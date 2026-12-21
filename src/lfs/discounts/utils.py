@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 # discounts imports
 from lfs.discounts.models import Discount
 
@@ -23,11 +25,13 @@ def get_valid_discounts(request, product=None):
 
 
 def get_discounts_data(request, product=None):
-    """Calculate total value of discounts that sums up and find max discount that doesn't sum up"""
+    """Calculate total value of discounts that sums up and find max discount that doesn't sum up.
+
+    The values are Decimals: the net prices of the discounts, rounded to cents."""
     discounts = get_valid_discounts(request, product)
 
-    summed_up_value = 0.0
-    max_value = 0.0
+    summed_up_value = Decimal("0.00")
+    max_value = Decimal("0.00")
 
     summed_up_discounts = []
     max_discount = None
@@ -61,7 +65,7 @@ def choose_discounts(voucher_data: dict, discounts_data: dict) -> tuple[list[dic
     summed_up_value = discounts_data["summed_up_value"]
     if voucher_sums_up:
         summed_up_value += voucher_data["voucher_value"]
-    single_voucher_value = 0.0 if voucher_sums_up else voucher_data["voucher_value"]
+    single_voucher_value = Decimal("0.00") if voucher_sums_up else voucher_data["voucher_value"]
 
     if max(single_voucher_value, discounts_data["max_value"]) <= summed_up_value:
         return discounts_data["summed_up_discounts"], voucher_sums_up

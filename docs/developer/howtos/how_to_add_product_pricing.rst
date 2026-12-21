@@ -23,6 +23,9 @@ gross price calculator. It changes ``get_price``, the price before taxes are cal
 
 .. code-block:: python
 
+    from decimal import Decimal
+
+    from lfs.core.money import round_money
     from lfs.gross_price.calculator import GrossPriceCalculator
 
 
@@ -34,8 +37,12 @@ gross price calculator. It changes ``get_price``, the price before taxes are cal
             # The request is None when LFS calculates prices outside a request, e.g. when it saves a product.
             user = getattr(self.request, "user", None)
             if user is not None and user.is_authenticated:
-                price = price * 0.9
+                price = round_money(price * Decimal("0.9"))
             return price
+
+Prices are ``Decimal`` amounts rounded to cents (see :doc:`/developer/money`). Calculate with ``Decimal``, not with
+floats, and round a price you calculate with ``round_money``. The net and gross prices, the sale prices and the base
+prices follow from ``get_price`` by LFS's rounding rule.
 
 Within the calculator, ``self.product`` is the product. ``self.request`` is the current request (or ``None``).
 

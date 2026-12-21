@@ -2,6 +2,7 @@
 its minimum), what it is worth (absolute with its tax split off, or a share of the cart), counting its uses, the
 voucher a customer entered in the session, and the numbers generated for new vouchers."""
 
+from decimal import Decimal
 import datetime
 
 import pytest
@@ -93,8 +94,10 @@ class TestValue:
     def test_an_absolute_voucher_is_its_value_with_its_tax_split_off(self, request_):
         v = voucher(value=11.9, tax=Tax.objects.create(rate=19))
 
-        assert (v.get_price_gross(request_), v.get_tax(request_), v.get_price_net(request_)) == pytest.approx(
-            (11.9, 1.9, 10.0)
+        assert (v.get_price_gross(request_), v.get_tax(request_), v.get_price_net(request_)) == (
+            Decimal("11.90"),
+            Decimal("1.90"),
+            Decimal("10.00"),
         )
 
     def test_an_absolute_voucher_without_tax_is_all_net(self, request_):
@@ -107,7 +110,7 @@ class TestValue:
         v = voucher(kind_of=PERCENTAGE, value=10.0)
 
         assert (v.get_price_gross(request_, cart), v.get_tax(request_, cart), v.get_price_net(request_, cart)) == (
-            pytest.approx((11.9, 1.9, 10.0))
+            (Decimal("11.90"), Decimal("1.90"), Decimal("10.00"))
         )
 
 

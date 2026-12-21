@@ -23,7 +23,7 @@ from django.utils.translation import pgettext_lazy
 class MethodPriceForm(forms.ModelForm):
     """The price and priority of one price of a shipping or payment method; subclasses name the model."""
 
-    price = forms.FloatField(label=pgettext_lazy("manage", "Price"), min_value=0)
+    price = forms.DecimalField(label=pgettext_lazy("manage", "Price"), min_value=0, max_digits=12, decimal_places=2)
     priority = forms.IntegerField(label=pgettext_lazy("manage", "Priority"))
 
     class Meta:

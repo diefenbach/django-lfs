@@ -2,11 +2,13 @@ import ast
 import operator
 import re
 import logging
+from decimal import Decimal
 
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.db import models
+from django.http import HttpRequest
 from django.utils import formats
 from django.utils.translation import gettext_lazy as _
 
@@ -14,6 +16,7 @@ from lfs.catalog.models import Product, PropertyGroup
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS, VARIANT
 from lfs.catalog.models import Property
 from lfs.catalog.models import PropertyOption
+from lfs.core.money import MoneyAmounts, sum_money, to_decimal, to_quantity
 
 
 logger = logging.getLogger(__name__)
@@ -22,16 +25,17 @@ _BINARY_OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: ope
 _UNARY_OPERATORS = {ast.UAdd: operator.pos, ast.USub: operator.neg}
 
 
-def _evaluate_arithmetic(expression: str) -> float:
-    """Return the value of ``expression``, which may only hold numbers, ``+ - * /``, signs and parentheses.
+def _evaluate_arithmetic(expression: str) -> Decimal:
+    """Return the exact value of ``expression``, which may only hold numbers, ``+ - * /``, signs and parentheses.
 
-    Used instead of ``eval`` for the price formula a manager enters. Raises ``ValueError`` for anything else (names,
+    Used instead of ``eval`` for the price formula a manager enters. The numbers are read as Decimals as they are
+    written (``1.1`` is exactly 1.1, not the float next to it). Raises ``ValueError`` for anything else (names,
     calls, ``**``, ...) and ``SyntaxError`` for a malformed expression.
     """
 
-    def evaluate(node: ast.expr) -> float:
+    def evaluate(node: ast.expr) -> Decimal:
         if isinstance(node, ast.Constant) and type(node.value) in (int, float):
-            return node.value
+            return Decimal(str(node.value))
         if isinstance(node, ast.BinOp) and type(node.op) in _BINARY_OPERATORS:
             return _BINARY_OPERATORS[type(node.op)](evaluate(node.left), evaluate(node.right))
         if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY_OPERATORS:
@@ -93,6 +97,7 @@ class Cart(models.Model):
 
         Returns the newly created cart item.
         """
+        amount = to_quantity(amount)
         if product.is_configurable_product():
             cart_item = self.get_item(product, properties_dict)
             if cart_item:
@@ -122,7 +127,7 @@ class Cart(models.Model):
             except CartItem.DoesNotExist:
                 cart_item = CartItem.objects.create(cart=self, product=product, amount=amount)
             else:
-                cart_item.amount += float(amount)
+                cart_item.amount += amount
                 cart_item.save()
 
         cache_key = "%s-cart-items-%s" % (settings.CACHE_MIDDLEWARE_KEY_PREFIX, self.id)
@@ -197,34 +202,23 @@ class Cart(models.Model):
                 max_delivery_time = delivery_time
         return max_delivery_time
 
-    def get_price_gross(self, request, total=False):
+    def get_price_gross(self, request: HttpRequest, total: bool = False) -> Decimal:
         """
-        Returns the total gross price of all items.
+        Returns the total gross price of all items: the sum of the rounded lines.
         """
-        price = 0
-        for item in self.get_items():
-            price += item.get_price_gross(request)
-        return price
+        return sum_money(item.get_line_amounts(request).gross for item in self.get_items())
 
-    def get_price_net(self, request):
+    def get_price_net(self, request: HttpRequest) -> Decimal:
         """
-        Returns the total net price of all items.
+        Returns the total net price of all items: the sum of the rounded lines.
         """
-        price = 0
-        for item in self.get_items():
-            price += item.get_price_net(request)
+        return sum_money(item.get_line_amounts(request).net for item in self.get_items())
 
-        return price
-
-    def get_tax(self, request):
+    def get_tax(self, request: HttpRequest) -> Decimal:
         """
-        Returns the total tax of all items
+        Returns the total tax of all items: the sum of the rounded lines.
         """
-        tax = 0
-        for item in self.get_items():
-            tax += item.get_tax(request)
-
-        return tax
+        return sum_money(item.get_line_amounts(request).tax for item in self.get_items())
 
     def get_total_price_gross(self, request):
         """
@@ -235,6 +229,10 @@ class Cart(models.Model):
     def get_order_data(self, request):
         """
         Returns all data needed to create an order.
+
+        The price and tax are the sums of the rounded parts (items, shipping, payment, discounts, voucher), never
+        below zero; see ``lfs.core.money``. All amounts, also in the dicts of shipping and payment costs, voucher
+        and discounts, are Decimals rounded to cents.
         """
         # circular imports
         from lfs.discounts.utils import choose_discounts, get_discounts_data
@@ -248,8 +246,8 @@ class Cart(models.Model):
         payment_method = payment_utils.get_selected_payment_method(request)
         payment_costs = payment_utils.get_payment_costs(request, payment_method)
 
-        price = self.get_price_gross(request) + shipping_costs["price_gross"] + payment_costs["price_gross"]
-        tax = self.get_tax(request) + shipping_costs["tax"] + payment_costs["tax"]
+        prices = [self.get_price_gross(request), shipping_costs["price_gross"], payment_costs["price_gross"]]
+        taxes = [self.get_tax(request), shipping_costs["tax"], payment_costs["tax"]]
 
         # get voucher data (if voucher exists)
         voucher_data = get_voucher_data(request, self)
@@ -260,22 +258,16 @@ class Cart(models.Model):
         discounts, use_voucher = choose_discounts(voucher_data, discounts_data)
 
         for discount in discounts:
-            price -= discount["price_gross"]
-            tax -= discount["tax"]
+            prices.append(-discount["price_gross"])
+            taxes.append(-discount["tax"])
 
         if use_voucher:
-            price -= voucher_data["voucher_value"]
-            tax -= voucher_data["voucher_tax"]
-
-        if price < 0:
-            price = 0
-
-        if tax < 0:
-            tax = 0
+            prices.append(-voucher_data["voucher_value"])
+            taxes.append(-voucher_data["voucher_tax"])
 
         return (
-            price,
-            tax,
+            max(sum_money(prices), Decimal("0.00")),
+            max(sum_money(taxes), Decimal("0.00")),
             shipping_method,
             shipping_costs,
             payment_method,
@@ -332,7 +324,7 @@ class CartItem(models.Model):
 
     cart = models.ForeignKey(Cart, models.CASCADE, verbose_name=_("Cart"))
     product = models.ForeignKey(Product, models.CASCADE, verbose_name=_("Product"))
-    amount = models.FloatField(_("Quantity"), blank=True, null=True)
+    amount = models.DecimalField(_("Quantity"), max_digits=15, decimal_places=6, blank=True, null=True)
     creation_date = models.DateTimeField(_("Creation date"), auto_now_add=True)
     modification_date = models.DateTimeField(_("Modification date"), auto_now=True)
 
@@ -347,22 +339,102 @@ class CartItem(models.Model):
             "cart": self.cart,
         }
 
-    def get_price_net(self, request):
+    def get_price_net(self, request: HttpRequest) -> Decimal:
         """
-        Returns the total price of the cart item, which is just the multiplication
-        of the product's price and the amount of the product within in the cart.
+        Returns the net price of the line (the item's product times its amount), rounded to cents.
         """
-        return self.get_price_gross(request) - self.get_tax(request)
+        return self.get_line_amounts(request).net
 
-    def get_price_gross(self, request):
+    def get_price_gross(self, request: HttpRequest) -> Decimal:
         """
-        Returns the gross item price.
+        Returns the gross price of the line (the item's product times its amount), rounded to cents.
         """
-        return self.get_product_price_gross(request) * self.amount
+        return self.get_line_amounts(request).gross
 
-    def get_product_price_gross(self, request):
+    def get_tax(self, request: HttpRequest) -> Decimal:
         """
-        Returns the product item price. Based on selected properties, etc.
+        Returns the tax of the line, rounded to cents.
+        """
+        return self.get_line_amounts(request).tax
+
+    def get_product_price_gross(self, request: HttpRequest) -> Decimal:
+        """
+        Returns the gross price of one unit of the item's product (based on selected properties, etc.), rounded to
+        cents.
+        """
+        return self.get_unit_amounts(request).gross
+
+    def get_product_price_net(self, request: HttpRequest) -> Decimal:
+        """
+        Returns the net price of one unit of the item's product, rounded to cents.
+        """
+        return self.get_unit_amounts(request).net
+
+    def get_product_tax(self, request: HttpRequest) -> Decimal:
+        """
+        Returns the tax of one unit of the item's product, rounded to cents.
+        """
+        return self.get_unit_amounts(request).tax
+
+    def get_unit_amounts(self, request: HttpRequest) -> MoneyAmounts:
+        """
+        Returns the rounded gross, net and tax of one unit of the item's product.
+
+        With a price that includes tax the gross price is rounded and the tax is its share of it; with a price that
+        excludes tax the net price is rounded and the gross price is the rounded net price plus tax. Either way
+        gross is net plus tax.
+        """
+        return self._get_amounts(request)[0]
+
+    def get_line_amounts(self, request: HttpRequest) -> MoneyAmounts:
+        """
+        Returns the rounded gross, net and tax of the line: the rounded unit price times the amount, rounded again.
+
+        With a price that includes tax that is the gross price, and the tax is its share of it; with a price that
+        excludes tax it is the net price, and the gross price is it plus the rounded tax. Either way gross is net
+        plus tax.
+        """
+        return self._get_amounts(request)[1]
+
+    def _get_amounts(self, request: HttpRequest) -> tuple[MoneyAmounts, MoneyAmounts]:
+        """Returns the amounts of one unit and of the line, see ``get_unit_amounts`` and ``get_line_amounts``.
+
+        They are calculated once per request for each stored state of the item (its amount and modification date):
+        the cart, its totals and the order all ask for them, and each calculation asks the price calculator, the tax
+        rate and every selected property option.
+
+        Limitation: the cache only notices a change of the item. Code that changes anything else the amounts depend on
+        in the same request (the customer's country or tax, the product's price or tax, a property option's price) and
+        then asks again gets the old amounts; the customer's tax rate is cached per request the same way. Such code
+        has to delete ``request._lfs_cart_item_amounts`` first, or ask in the next request.
+        """
+        cache = getattr(request, "_lfs_cart_item_amounts", None) if request is not None else None
+        key = (self.pk, self.amount, self.modification_date)
+        if cache is not None and self.pk is not None and key in cache:
+            return cache[key]
+
+        rate = to_decimal(self.product.get_tax_rate(request))
+        price_includes_tax = self.product.price_includes_tax(request)
+        price_gross = self._get_unrounded_product_price_gross(request, price_includes_tax, rate)
+        amount = to_quantity(self.amount)
+        if price_includes_tax:
+            unit = MoneyAmounts.from_gross(price_gross, rate)
+            amounts = (unit, MoneyAmounts.from_gross(unit.gross * amount, rate))
+        else:
+            unit = MoneyAmounts.from_net(price_gross * 100 / (100 + rate), rate)
+            amounts = (unit, MoneyAmounts.from_net(unit.net * amount, rate))
+
+        if request is not None and self.pk is not None:
+            if cache is None:
+                cache = request._lfs_cart_item_amounts = {}
+            cache[key] = amounts
+        return amounts
+
+    def _get_unrounded_product_price_gross(
+        self, request: HttpRequest, price_includes_tax: bool, rate: Decimal
+    ) -> Decimal:
+        """
+        Returns the gross price of one unit as the price calculator gives it, based on selected properties, etc.
         """
         if not self.product.is_configurable_product():
             price = self.product.get_price_gross(request, amount=self.amount)
@@ -393,19 +465,20 @@ class CartItem(models.Model):
                             pass
                         else:
                             try:
-                                option_price = float(option.price)
+                                option_price = to_decimal(option.price)
                             except (TypeError, ValueError):
                                 pass
                             else:
-                                if not self.product.price_includes_tax(request):
-                                    option_price = option_price * ((100 + self.product.get_tax_rate(request)) / 100)
+                                if not price_includes_tax:
+                                    option_price = option_price * (100 + rate) / 100
                                 price += option_price
         return price
 
-    def get_calculated_price(self, request):
+    def get_calculated_price(self, request: HttpRequest) -> Decimal:
         """
         Returns the calculated gross price of the product based on property
-        values and the price calculation field of the product.
+        values and the price calculation field of the product, unrounded; the numbers of the formula count as
+        written (see ``_evaluate_arithmetic``).
         """
         pc = self.product.price_calculation
         tokens = self.product.price_calculation.split(" ")
@@ -430,13 +503,6 @@ class CartItem(models.Model):
 
         return _evaluate_arithmetic(pc)
 
-    def get_tax(self, request):
-        """
-        Returns the absolute tax of the item.
-        """
-        rate = self.product.get_tax_rate(request)
-        return self.get_price_gross(request) * (rate / (rate + 100))
-
     def get_properties(self):
         """
         Returns properties of the cart item. Resolves option names for select
@@ -458,7 +524,7 @@ class CartItem(models.Model):
                     option = PropertyOption.objects.get(pk=int(float(cipv.value)))
                 except (PropertyOption.DoesNotExist, ValueError):
                     value = cipv.value
-                    price = 0.0
+                    price = Decimal("0.00")
                 else:
                     value = option.name
                     price = option.price

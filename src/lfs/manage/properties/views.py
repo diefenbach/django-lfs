@@ -1,3 +1,4 @@
+from decimal import Decimal
 from typing import Dict, Any, List, Optional, Tuple, TypedDict
 from urllib.parse import urlencode
 
@@ -24,7 +25,8 @@ from lfs.catalog.models import (
 )
 from lfs.catalog.settings import PROPERTY_NUMBER_FIELD, PROPERTY_SELECT_FIELD, PROPERTY_TEXT_FIELD
 from lfs.core.signals import property_type_changed
-from lfs.core.utils import atof
+from lfs.core.money import round_money
+from lfs.core.utils import atodecimal
 from lfs.manage.load_on_scroll import LIST_PAGE_SIZE, LoadOnScrollMixin, get_page
 from lfs.manage.mixins import BackToProductMixin, DirectDeleteMixin, HtmxRedirectMixin
 from lfs.manage.properties.forms import PropertyAddForm, PropertyDataForm
@@ -302,12 +304,19 @@ class OptionsError(ValueError):
     """Raised when the options sent with the Data tab of a select field cannot be saved; nothing has been changed."""
 
 
-def _price(value: str) -> float:
-    """The price of an option as typed (empty is 0). Raises ``OptionsError`` for a value that is no number."""
+def _price(value: str) -> Decimal:
+    """The price of an option as typed, without sign and rounded half up to cents (empty is 0). Raises
+    ``OptionsError`` for a value that is no number or does not fit the price field."""
+    if not value.strip():
+        return Decimal("0.00")
+    field = PropertyOption._meta.get_field("price")
     try:
-        return abs(atof(value)) if value.strip() else 0.0
-    except (TypeError, ValueError):
-        raise OptionsError(pgettext_lazy("manage", "The price of an option must be a number.")) from None
+        price = round_money(abs(atodecimal(value)))
+    except (ArithmeticError, TypeError, ValueError):
+        price = None
+    if price is None or price >= Decimal(10) ** (field.max_digits - field.decimal_places):
+        raise OptionsError(pgettext_lazy("manage", "The price of an option must be a number."))
+    return price
 
 
 def _save_options(prop: Property, data: QueryDict) -> None:

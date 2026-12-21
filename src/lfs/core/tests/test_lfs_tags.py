@@ -1,6 +1,8 @@
 """The template tags and filters of lfs_tags that the themes use, rendered from templates where they put values into
 the context, otherwise called with real products, carts and orders."""
 
+from decimal import Decimal
+
 import pytest
 from django import forms
 from django.template import Context, Template, TemplateSyntaxError
@@ -68,6 +70,22 @@ class TestFilters:
         with translation.override("en"):
             assert lfs_tags.currency(value) == expected
 
+    @pytest.mark.parametrize(
+        "value, expected",
+        [
+            (Decimal("881.29"), "881.29 EUR"),
+            (Decimal("881.285"), "881.29 EUR"),
+            (Decimal("-3.5"), "-3.50 EUR"),
+            # Floats lose their noise first: 0.05 x 10 x 1.19 is 0.595, not the 0.59499... a float holds.
+            (0.05 * 10 * 1.19, "0.60 EUR"),
+            (881.2849999999999, "881.29 EUR"),
+        ],
+    )
+    def test_currency_shows_decimals_and_floats_rounded_half_up_to_cents(self, settings, value, expected):
+        settings.LFS_CURRENCY = "EUR"
+        with translation.override("en"):
+            assert lfs_tags.currency(value) == expected
+
     def test_currency_uses_the_decimal_separator_of_the_language(self, settings):
         settings.LFS_CURRENCY = "EUR"
         with translation.override("de"):
@@ -93,11 +111,29 @@ class TestFilters:
             assert render("{{ value|decimal_l10n:1 }}", value=2.5) == "2,5"
             assert render("{{ value|decimal_l10n:0 }}", value=2.5) == "3"
 
+    def test_decimal_l10n_rounds_decimals_and_floats_without_their_noise(self):
+        with translation.override("de"):
+            assert render("{{ value|decimal_l10n }}", value=Decimal("0.595")) == "0,60"
+            assert render("{{ value|decimal_l10n }}", value=0.05 * 10 * 1.19) == "0,60"
+            assert render("{{ value|decimal_l10n:3 }}", value=Decimal("2.145624")) == "2,146"
+
     def test_decimal_l10n_leaves_a_value_that_is_no_number(self):
         assert lfs_tags.decimal_l10n("n/a") == "n/a"
 
     @pytest.mark.parametrize(
-        "value, expected", [(1.0, "1"), ("2.0", "2"), (10.0, "10"), (2.5, "2.5"), (1.05, "1.05"), (3, "3")]
+        "value, expected",
+        [
+            (1.0, "1"),
+            ("2.0", "2"),
+            (10.0, "10"),
+            (2.5, "2.5"),
+            (1.05, "1.05"),
+            (3, "3"),
+            # Quantities from the database have six decimal places.
+            (Decimal("2.500000"), "2.5"),
+            (Decimal("100.000000"), "100"),
+            (Decimal("2.145624"), "2.145624"),
+        ],
     )
     def test_quantity_drops_only_zero_decimal_places(self, value, expected):
         assert render("{{ value|quantity }}", value=value) == expected
@@ -179,7 +215,7 @@ class TestCategoryProductPrices:
             request=request_,
         )
 
-        assert output == "8.0|False|10.0|-"
+        assert output == "8.00|False|10.00|-"
 
     def test_a_product_not_for_sale_has_no_standard_price(self, request_):
         product = Product.objects.create(name="Shirt", slug="shirt", price=10)
@@ -190,7 +226,7 @@ class TestCategoryProductPrices:
             request=request_,
         )
 
-        assert output == "10.0|-"
+        assert output == "10.00|-"
 
     def test_a_product_without_variants_gets_its_own_prices_with_cheapest_prices(self, request_):
         """Bug: a product without variants whose category variant is ``Cheapest prices`` (new products start with it,
@@ -206,7 +242,7 @@ class TestCategoryProductPrices:
             request=request_,
         )
 
-        assert output == "10.0|False"
+        assert output == "10.00|False"
 
     def test_with_cheapest_prices_a_variant_shows_the_cheapest_variant_starting_from(self, request_):
         parent = Product.objects.create(
@@ -229,7 +265,7 @@ class TestCategoryProductPrices:
             request=request_,
         )
 
-        assert output == "7.0|True"
+        assert output == "7.00|True"
 
     def test_an_active_packing_unit_adds_the_packing_price(self, request_):
         product = Product.objects.create(
@@ -240,7 +276,7 @@ class TestCategoryProductPrices:
             "{% category_product_prices_gross product.id %}{{ base_packing_price }}", product=product, request=request_
         )
 
-        assert output == "20.0"
+        assert output == "20.00"
 
     def test_the_tag_needs_the_product_id(self):
         with pytest.raises(TemplateSyntaxError):

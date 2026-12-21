@@ -106,10 +106,8 @@ msgstr "Wie viele Gutscheine angelegt werden."
 msgid "Value"
 msgstr "Wert"
 
-msgid ""
-"The value of each voucher, an amount or a percentage depending on "
-"\"Type\"."
-msgstr "Der Wert jedes Gutscheins, je nach „Typ“ ein Betrag oder ein Prozentsatz."
+msgid "The value of each voucher, an amount or a percentage depending on \"Type\". It has at most two decimal places."
+msgstr "Der Wert jedes Gutscheins, je nach „Typ“ ein Betrag oder ein Prozentsatz. Er hat höchstens zwei Nachkommastellen."
 
 msgid "Start date / End date"
 msgstr "Startdatum / Enddatum"
@@ -132,12 +130,8 @@ msgstr "„Prozentual“: Der Wert ist ein Prozentsatz."
 msgid "Effective from"
 msgstr "Effektiv ab"
 
-msgid ""
-"The minimum price of the products in the cart (without shipping and "
-"payment) from which the vouchers can be redeemed."
-msgstr ""
-"Der Mindestpreis der Produkte im Warenkorb (ohne Versand und Zahlung), ab"
-" dem die Gutscheine eingelöst werden können."
+msgid "The minimum price of the products in the cart (without shipping and payment) from which the vouchers can be redeemed, with at most two decimal places."
+msgstr "Der Mindestpreis der Produkte im Warenkorb (ohne Versand und Zahlung), ab dem die Gutscheine eingelöst werden können, mit höchstens zwei Nachkommastellen."
 
 msgid "Tax"
 msgstr "Steuer"
@@ -324,4 +318,3 @@ msgstr "Siehe auch"
 
 msgid ":ref:`Vouchers in General <marketing_concepts_vouchers>`"
 msgstr ":ref:`Gutscheine im Allgemeinen <marketing_concepts_vouchers>`"
-

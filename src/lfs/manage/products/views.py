@@ -1,5 +1,5 @@
-import math
 import uuid
+from decimal import Decimal
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple, TypedDict
 from urllib.parse import parse_qs, urlencode, urlparse
 
@@ -18,6 +18,7 @@ from django.views.generic import RedirectView, TemplateView, UpdateView, CreateV
 
 from lfs.catalog.models import (
     Product,
+    ProductAccessories,
     Category,
     Image,
     ProductAttachment,
@@ -58,7 +59,8 @@ from .forms import (
     VariantDataForm,
 )
 from lfs.core.signals import category_changed, product_changed
-from lfs.core.utils import atof
+from lfs.core.money import round_money, to_quantity
+from lfs.core.utils import atodecimal
 from lfs.manage import utils as manage_utils
 from lfs.caching.listeners import update_product_cache
 from lfs.marketing import product_lists
@@ -1117,10 +1119,7 @@ class ProductVariantsView(PermissionRequiredMixin, ProductTabMixin, TemplateView
 
                     price_val = request.POST.get(f"price-{vid}")
                     if price_val is not None:
-                        try:
-                            variant.price = abs(atof(str(price_val)))
-                        except (TypeError, ValueError):
-                            variant.price = 0.0
+                        variant.price = _variant_price(price_val)
 
                     variant.save()
 
@@ -1403,10 +1402,26 @@ class ProductRelatedProductsView(ProductListTabView):
         product_lists.save_set(product.related_products, product_ids)
 
 
-def _quantity(value: str | None) -> float:
-    """The quantity of an accessory as sent by the form. Raises ``ValueError`` unless it is a number above 0."""
-    quantity = float(value or "nan")
-    if not math.isfinite(quantity) or quantity <= 0:
+def _variant_price(value: str) -> Decimal:
+    """The price of a variant as typed in the Variants tab, without sign and rounded half up to cents; 0.00 for what
+    is no number or does not fit the price field."""
+    field = Product._meta.get_field("price")
+    try:
+        price = round_money(abs(atodecimal(value)))
+    except (ArithmeticError, ValueError):
+        return Decimal("0.00")
+    return price if price < Decimal(10) ** (field.max_digits - field.decimal_places) else Decimal("0.00")
+
+
+def _quantity(value: str | None) -> Decimal:
+    """The quantity of an accessory as sent by the form, to six places. Raises ``ValueError`` unless it is a number
+    above 0 that fits the quantity field."""
+    field = ProductAccessories._meta.get_field("quantity")
+    try:
+        quantity = to_quantity(Decimal(value or "nan"))
+    except (ArithmeticError, ValueError) as error:
+        raise ValueError(f"Invalid quantity: {value!r}") from error
+    if not 0 < quantity < Decimal(10) ** (field.max_digits - field.decimal_places):
         raise ValueError(f"Invalid quantity: {value!r}")
     return quantity
 

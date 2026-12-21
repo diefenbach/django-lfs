@@ -1,5 +1,7 @@
 """A shop manager creates a product in the management interface, and a visitor then finds it in the shop."""
 
+from decimal import Decimal
+
 import re
 
 from django.contrib.contenttypes.models import ContentType
@@ -34,7 +36,7 @@ def test_product_created_by_manager_is_shown_to_visitors(manager_page: Page, vis
 
     product = Product.objects.get(slug="rose-bush")
     assert product.active
-    assert product.price == 12.5
+    assert product.price == Decimal("12.50")
     assert product.tax == tax
     assert list(product.categories.all()) == [garden]
 

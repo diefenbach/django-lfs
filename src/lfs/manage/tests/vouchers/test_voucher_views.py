@@ -152,6 +152,16 @@ class TestCreatingVouchers:
 
         assert not xmas.vouchers.exists()
 
+    @pytest.mark.parametrize("field", ["value", "effective_from"])
+    @pytest.mark.parametrize("amount", ["1e20", "12.345"])
+    def test_refuses_an_amount_that_does_not_fit_in_cents(self, manager, xmas, field, amount):
+        """Both are stored with two places and at most 12 digits; a float form field let 1e20 through to the
+        database, where PostgreSQL refuses it."""
+        response = manager.post(tab("lfs_manage_voucher_group_vouchers", xmas), new_vouchers(**{field: amount}))
+
+        assert response.status_code == 302
+        assert not xmas.vouchers.exists()
+
     def test_stops_when_the_options_allow_no_more_unique_numbers(self, manager, xmas):
         """One letter and a length of one allow a single number."""
         VoucherOptions.objects.create(number_length=1, number_letters="A")

@@ -41,7 +41,7 @@ def slider(form: str) -> dict[str, str]:
 
 
 def test_slider_spans_the_prices_of_the_category(client, fences):
-    assert slider(price_filter(client)) == {"lower": "2.5", "upper": "49.9", "min": "2.5", "max": "49.9"}
+    assert slider(price_filter(client)) == {"lower": "2.50", "upper": "49.90", "min": "2.50", "max": "49.90"}
 
 
 def test_slider_keeps_the_full_range_while_a_price_filter_is_set(client, fences):
@@ -49,7 +49,7 @@ def test_slider_keeps_the_full_range_while_a_price_filter_is_set(client, fences)
     price_filter(client)  # filters are set on the category page; entering another category resets them
     client.post(reverse("lfs_set_price_filter", args=["fences"]), {"min": "5", "max": "20"})
 
-    assert slider(price_filter(client)) == {"lower": "2.5", "upper": "49.9", "min": "5.0", "max": "20.0"}
+    assert slider(price_filter(client)) == {"lower": "2.50", "upper": "49.90", "min": "5.0", "max": "20.0"}
 
 
 def test_no_slider_when_all_products_cost_the_same(client, fences):

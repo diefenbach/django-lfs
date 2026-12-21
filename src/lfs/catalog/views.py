@@ -1,5 +1,6 @@
 import math
 import json
+from decimal import Decimal
 from typing import TypedDict
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -24,6 +25,7 @@ from django.middleware.csrf import get_token
 import lfs.catalog.utils
 import lfs.core.utils
 import lfs.utils.misc
+from lfs.core.money import round_money, to_decimal, to_quantity
 
 from lfs.cart.views import add_to_cart
 from lfs.caching.utils import lfs_get_object_or_404, get_cache_group_id
@@ -37,7 +39,7 @@ from lfs.catalog.settings import CONTENT_PRODUCTS
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_DEFAULT
 from lfs.catalog.settings import SELECT
 from lfs.catalog.settings import SORTING_MAP
-from lfs.core.utils import PRODUCT_LIST_HEADER, LazyEncoder, Pagination, atof, lfs_pagination
+from lfs.core.utils import PRODUCT_LIST_HEADER, LazyEncoder, Pagination, lfs_pagination
 from lfs.core.templatetags import lfs_tags
 from lfs.manufacturer.models import Manufacturer
 from lfs.shipping.utils import get_product_delivery_time
@@ -78,7 +80,7 @@ def select_variant(request: HttpRequest) -> HttpResponse:
 def calculate_packing(
     request: HttpRequest,
     product_id: str,
-    quantity: float | None = None,
+    quantity: Decimal | int | None = None,
     with_properties: bool = False,
     as_string: bool = False,
     template_name: str = "lfs/catalog/packing_result.html",
@@ -91,23 +93,21 @@ def calculate_packing(
     product = lfs_get_object_or_404(Product, pk=product_id)
 
     if quantity is None:
-        try:
-            quantity = atof(request.POST.get("quantity"))
-        except (AttributeError, TypeError, ValueError):
-            quantity = 1
+        # As the cart reads it when the product is added: what is no finite number counts as 1.
+        quantity = product.get_clean_quantity_value(request.POST.get("quantity"), allow_zero=True)
 
     packing_amount, packing_unit = product.get_packing_info()
 
     try:
-        packs = math.ceil(round(quantity / packing_amount, 1))
-        real_quantity = packs * packing_amount
+        packs = math.ceil(round(to_quantity(quantity) / to_quantity(packing_amount), 1))
+        real_quantity = packs * to_quantity(packing_amount)
         price = product.get_price_gross(request, with_properties=with_properties, amount=quantity)
         price += _calculate_property_price(request)
-        price *= real_quantity
-    except TypeError:
+        price = round_money(price * real_quantity)
+    except TypeError:  # no packing unit
         packs = 0.0
         real_quantity = 0.0
-        price = 0.0
+        price = Decimal("0.00")
 
     html = render_to_string(
         template_name,
@@ -150,8 +150,8 @@ def calculate_price(request: HttpRequest, product_id: str) -> HttpResponse:
         for_sale_price = product.get_for_sale_price(request, with_properties=False)
         for_sale_price += property_price
     else:
-        for_sale_standard_price = 0
-        for_sale_price = 0
+        for_sale_standard_price = Decimal("0.00")
+        for_sale_price = Decimal("0.00")
 
     price = product.get_price(request, with_properties=False)
     price += property_price
@@ -914,11 +914,11 @@ def product_form_dispatcher(request):
         return HttpResponseRedirect(variant.get_absolute_url())
 
 
-def _calculate_property_price(request):
+def _calculate_property_price(request: HttpRequest) -> Decimal:
     """
     Calculates the price of the currently selected properties.
     """
-    property_price = 0
+    property_price = Decimal(0)
     for key, option_id in request.POST.items():
         if key.startswith("property"):
             try:
@@ -927,8 +927,7 @@ def _calculate_property_price(request):
                 if prop.is_select_field:
                     po = PropertyOption.objects.get(property=prop, pk=option_id)
                     if prop.add_price:
-                        po_price = float(po.price)
-                        property_price += po_price
+                        property_price += to_decimal(po.price)
             except (IndexError, ValueError, TypeError, PropertyOption.DoesNotExist, Property.DoesNotExist):
                 pass
     return property_price

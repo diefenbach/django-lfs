@@ -117,6 +117,7 @@ The sidebar groups this documentation into these parts:
    :titlesonly:
 
    developer/api.rst
+   developer/money.rst
    developer/settings.rst
    developer/cookie_consent.rst
    developer/management_commands.rst

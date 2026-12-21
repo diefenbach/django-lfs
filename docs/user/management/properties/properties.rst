@@ -128,7 +128,7 @@ Select field
 
         - To add an option, type its "Name" and "Price" and click "Add", or press Enter. It is added at the end,
           marked "New".
-        - Change the name or price of an option in its row.
+        - Change the name or price of an option in its row. A price is rounded to cents.
         - The trash button marks an option "Will be deleted". Click it again ("Undo") to keep the option.
 
         Options are saved with the property's "Save". "Cancel" brings back the stored ones. When options are

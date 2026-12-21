@@ -1,14 +1,21 @@
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
 from django.contrib import messages
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.translation import gettext as _
 
+from lfs.core.money import MoneyAmounts, to_decimal
 from lfs.core.signals import order_submitted
 from lfs.criteria import utils as criteria_utils
 from lfs.customer import utils as customer_utils
 from lfs.payment.models import PaymentMethod
 from lfs.payment.settings import PM_ORDER_IMMEDIATELY
+
+if TYPE_CHECKING:
+    from lfs.shipping.utils import Costs
 
 
 def update_to_valid_payment_method(request, customer, save=False):
@@ -66,29 +73,25 @@ def get_selected_payment_method(request):
         return get_default_payment_method(request)
 
 
-def get_payment_costs(request, payment_method):
+def get_payment_costs(request: HttpRequest, payment_method: PaymentMethod | None) -> "Costs":
     """
-    Returns the payment price and tax for the given request.
+    Returns the payment price and tax for the given request as Decimals rounded to cents: the price is gross, the tax
+    its rounded share, and the net price gross minus tax.
     """
     if payment_method is None:
-        return {"price_net": 0.0, "tax": 0.0, "price_gross": 0.0}
+        return {"price_net": Decimal("0.00"), "tax": Decimal("0.00"), "price_gross": Decimal("0.00")}
 
     try:
         tax_rate = payment_method.tax.rate
     except AttributeError:
-        tax_rate = 0.0
+        tax_rate = 0
 
     price = criteria_utils.get_first_valid(request, payment_method.prices.all())
     # TODO: this assumes that payment price is given as gross price, we have to add payment processor here
-    if price is None:
-        price = payment_method.price
-        tax = (tax_rate / (tax_rate + 100)) * price
+    gross = payment_method.price if price is None else price.price
+    amounts = MoneyAmounts.from_gross(gross, to_decimal(tax_rate))
 
-        return {"price_net": price - tax, "tax": tax, "price_gross": price}
-    else:
-        tax = (tax_rate / (tax_rate + 100)) * price.price
-
-        return {"price_net": price.price - tax, "tax": tax, "price_gross": price.price}
+    return {"price_net": amounts.net, "tax": amounts.tax, "price_gross": amounts.gross}
 
 
 def process_payment(request: HttpRequest) -> HttpResponse:

@@ -112,9 +112,9 @@ class TestCriteria:
             HTTP_HX_REQUEST="true",
         )
 
-        assert 'value="123.0"' in response.content.decode()
+        assert 'value="123.00"' in response.content.decode()
 
     def test_shows_the_saved_criteria(self, manager, summer):
         CartPriceCriterion.objects.create(content=summer, operator=CartPriceCriterion.LESS_THAN, value=512)
 
-        assert 'value="512.0"' in manager.get(tab("lfs_manage_discount_criteria", summer)).content.decode()
+        assert 'value="512.00"' in manager.get(tab("lfs_manage_discount_criteria", summer)).content.decode()

@@ -1,6 +1,8 @@
 """Categories: their tree (children, parents, products of subcategories), what they inherit (formats, image), their
 meta tags, and the category page (products or subcategories, pages, the session it keeps)."""
 
+import re
+
 import pytest
 from django.urls import reverse
 
@@ -129,11 +131,14 @@ class TestCategoryPage:
         Category.objects.create(name="Tools", slug="tools").products.add(spade)
 
         for page in (reverse("lfs_category", args=["tools"]), reverse("lfs_product", args=["spade"])):
-            response = client.get(page)
+            # The structured data for search engines has the gross price on purpose; the customer does not see it.
+            shown = re.sub(
+                r'<script type="application/ld\+json">.*?</script>', "", client.get(page).content.decode(), flags=re.S
+            )
 
-            assert b"10.00 EUR*" in response.content
-            assert b"11.90" not in response.content
-            assert b"*exc. VAT" in response.content
+            assert "10.00 EUR*" in shown
+            assert "11.90" not in shown
+            assert "*exc. VAT" in shown
 
     def test_the_cheapest_price_that_excludes_tax_is_shown_without_tax(self, client):
         tax = Tax.objects.create(rate=19)

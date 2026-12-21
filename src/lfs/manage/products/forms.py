@@ -1,5 +1,7 @@
 """Forms of a product's tabs in the management, and of its variants."""
 
+from decimal import Decimal
+
 from django import forms
 from django.forms import ModelForm, ChoiceField
 from django.forms.utils import ErrorList
@@ -91,6 +93,15 @@ HELP_TEXTS = {
     "sku": pgettext_lazy("manage", "Your unique article number of the product."),
 }
 ERRORS = {"slug": {"unique": pgettext_lazy("manage", "A product with this slug already exists.")}}
+
+
+def show_quantities_without_trailing_zeros(form: forms.ModelForm, *names: str) -> None:
+    """Let the form show the stored quantities ``names`` as entered: they have six decimal places in the database, so
+    a stock of 12 would otherwise show as 12.000000."""
+    for name in names:
+        value = form.initial.get(name)
+        if isinstance(value, Decimal) and value.is_finite():
+            form.initial[name] = Decimal(format(value.normalize(), "f"))
 
 
 def setup_unit_fields(form: forms.ModelForm) -> None:
@@ -378,6 +389,7 @@ class ProductDataForm(CheckboxClassMixin, forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super(ProductDataForm, self).__init__(*args, **kwargs)
+        show_quantities_without_trailing_zeros(self, "base_price_amount")
 
         self.fields["sub_type"].choices = PRODUCT_TYPE_FORM_CHOICES
         choices = [(index, d["name"]) for (index, d) in enumerate(PRODUCT_TEMPLATES)]
@@ -462,6 +474,7 @@ class VariantDataForm(CheckboxClassMixin, forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super(VariantDataForm, self).__init__(*args, **kwargs)
+        show_quantities_without_trailing_zeros(self, "base_price_amount")
         self.fields["active_base_price"].widget = Select(choices=CHOICES)
         setup_static_block_field(
             self, "static_block", reverse("lfs_manage_product_data", kwargs={"id": self.instance.pk})
@@ -512,6 +525,7 @@ class ProductStockForm(CheckboxClassMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super(ProductStockForm, self).__init__(*args, **kwargs)
         setup_unit_fields(self)
+        show_quantities_without_trailing_zeros(self, "stock_amount", "packing_unit")
 
         if kwargs.get("instance").is_variant():
             self.fields["active_packing_unit"].widget = Select(choices=CHOICES)

@@ -6,10 +6,12 @@ and add-ons compute their figures with these functions, so they agree.
 """
 
 import datetime
+from decimal import Decimal
 from typing import TypedDict
 
 from django.db.models import Count, Max, Q, QuerySet, Sum
 
+from lfs.core.money import round_money
 from lfs.core.utils import day_range
 from lfs.order.models import Order, OrderItem
 from lfs.order.settings import CANCELED, PAYMENT_FAILED, PAYMENT_FLAGGED
@@ -26,8 +28,8 @@ class PeriodRevenue(TypedDict):
     ``change`` is the difference in whole percent, None when the previous year had no revenue.
     """
 
-    revenue: float
-    previous: float
+    revenue: Decimal
+    previous: Decimal
     change: int | None
 
 
@@ -35,8 +37,8 @@ class AverageOrderValue(TypedDict):
     """The average order value of a period and of the same period of the previous year, None without orders.
     ``change`` is the difference in whole percent, None when one of them is None."""
 
-    value: float | None
-    previous: float | None
+    value: Decimal | None
+    previous: Decimal | None
     change: int | None
 
 
@@ -44,10 +46,10 @@ class PeriodFigures(TypedDict):
     """The revenue (gross), its tax and the number of orders of a period, and the average order value (gross), None
     without orders."""
 
-    revenue: float
-    tax: float
+    revenue: Decimal
+    tax: Decimal
     orders: int
-    average_order_value: float | None
+    average_order_value: Decimal | None
 
 
 class SalesSummary(TypedDict):
@@ -66,8 +68,8 @@ class TopProduct(TypedDict):
     product_id: int
     name: str
     sku: str
-    quantity: float
-    revenue: float
+    quantity: Decimal
+    revenue: Decimal
 
 
 def revenue_orders() -> QuerySet[Order]:
@@ -87,7 +89,7 @@ def a_year_earlier[D: (datetime.date, datetime.datetime)](moment: D) -> D:
         return moment.replace(year=moment.year - 1, day=28)
 
 
-def percent_change(value: float, previous: float) -> int | None:
+def percent_change(value: Decimal | int, previous: Decimal | int) -> int | None:
     """Returns the change from ``previous`` to ``value`` in whole percent, None when ``previous`` is zero."""
     return round((value - previous) / previous * 100) if previous else None
 
@@ -113,11 +115,11 @@ def get_sales_summary(start: datetime.date, end: datetime.date, until: datetime.
     """
     this_year, previous_year = _periods(start, end, until)
     sums = revenue_orders().aggregate(
-        revenue=Sum("price", filter=this_year, default=0.0),
-        tax_sum=Sum("tax", filter=this_year, default=0.0),
+        revenue=Sum("price", filter=this_year, default=Decimal("0.00")),
+        tax_sum=Sum("tax", filter=this_year, default=Decimal("0.00")),
         orders=Count("id", filter=this_year),
-        previous=Sum("price", filter=previous_year, default=0.0),
-        previous_tax=Sum("tax", filter=previous_year, default=0.0),
+        previous=Sum("price", filter=previous_year, default=Decimal("0.00")),
+        previous_tax=Sum("tax", filter=previous_year, default=Decimal("0.00")),
         previous_orders=Count("id", filter=previous_year),
     )
     return {
@@ -127,13 +129,13 @@ def get_sales_summary(start: datetime.date, end: datetime.date, until: datetime.
     }
 
 
-def _period_figures(revenue: float, tax: float, orders: int) -> PeriodFigures:
+def _period_figures(revenue: Decimal, tax: Decimal, orders: int) -> PeriodFigures:
     """The figures of a period from its sums; the average order value is None without orders."""
     return {
         "revenue": revenue,
         "tax": tax,
         "orders": orders,
-        "average_order_value": revenue / orders if orders else None,
+        "average_order_value": round_money(revenue / orders) if orders else None,
     }
 
 

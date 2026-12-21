@@ -1,5 +1,5 @@
 # python imports
-import math
+from decimal import ROUND_CEILING, Decimal
 
 # django imports
 from django import forms
@@ -8,6 +8,7 @@ from django.db import models
 # lfs imports
 import lfs
 
+from lfs.core.money import MoneyAmounts, calculated_money, round_money, to_decimal, to_quantity
 from lfs.payment.settings import PM_ORDER_IMMEDIATELY, PM_ORDER_ACCEPTED, PM_MSG_TOP, PM_MSG_FORM
 from lfs.order.settings import PAID
 
@@ -164,6 +165,14 @@ class PriceCalculator(object):
     """
     This is the base class that pricing calculators must inherit from.
 
+    Every price a calculator returns is a ``Decimal`` rounded to cents, and gross is net plus tax by the rounding rule
+    of ``lfs.core.money``: with a price that includes tax the gross price is rounded and the tax is the rounded share
+    of it, with a price that excludes tax the net price is rounded and the tax is the rounded share added to it. So
+    the product page shows the unit price the cart charges. Tax rates are Decimals, not rounded.
+
+    A subclass that overrides a getter and returns a float (as calculators written for LFS 1.x do) still works: LFS
+    converts the value where it calls the getter and emits a ``DeprecationWarning``.
+
     **Attributes:**
 
     product
@@ -189,9 +198,9 @@ class PriceCalculator(object):
         """
         return self.get_price(amount)
 
-    def get_price(self, with_properties=True, amount=1):
+    def get_price(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the stored price of the product without any tax calculations.
+        Returns the stored price of the product without any tax calculations, rounded to cents.
         It takes variants, properties and sale prices into account, though.
 
         **Parameters:**
@@ -212,18 +221,14 @@ class PriceCalculator(object):
             # A variant without a for-sale price of its own costs its parent's stored one (see get_for_sale_price),
             # never the for-sale price of the parent's default variant: with "Variant with the cheapest price" that
             # variant is found by these prices, which recursed endlessly.
-            price = product.get_for_sale_price(self.request, with_properties)
-        else:
-            if product.is_variant() and not product.active_price:
-                price = product.parent.price
-            else:
-                price = product.price
+            return product.get_for_sale_price(self.request, with_properties)
+        if product.is_variant() and not product.active_price:
+            return round_money(product.parent.price)
+        return round_money(product.price)
 
-        return price
-
-    def get_price_net(self, with_properties=True, amount=1):
+    def get_price_net(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the net price of the product.
+        Returns the net price of the product, rounded to cents: the price of ``get_price`` after taxes, see the class.
 
         **Parameters:**
 
@@ -234,11 +239,11 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        raise NotImplementedError
+        return self._amounts("get_price", with_properties, amount).net
 
-    def get_price_gross(self, with_properties=True, amount=1):
+    def get_price_gross(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the real gross price of the product. This is the base of
+        Returns the real gross price of the product, rounded to cents. This is the base of
         all price and tax calculations.
 
         **Parameters:**
@@ -250,11 +255,11 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        raise NotImplementedError
+        return self._amounts("get_price", with_properties, amount).gross
 
-    def get_standard_price(self, with_properties=True, amount=1):
+    def get_standard_price(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns always the stored standard price for the product. Independent
+        Returns always the stored standard price for the product, rounded to cents. Independent
         whether the product is for sale or not. If you want the real price of
         the product use ``get_price`` instead.
 
@@ -275,15 +280,15 @@ class PriceCalculator(object):
         if product.is_variant() and not product.active_price:
             product = product.parent
 
-        price = product.price
+        price = to_decimal(product.price)
         if with_properties and product.is_configurable_product():
             price += product.get_default_properties_price()
 
-        return price
+        return round_money(price)
 
-    def get_standard_price_net(self, with_properties=True, amount=1):
+    def get_standard_price_net(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns always the standard net price for the product. Independent
+        Returns always the standard net price for the product, rounded to cents. Independent
         whether the product is for sale or not. If you want the real net price
         of the product use ``get_price_net`` instead.
 
@@ -296,11 +301,11 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        raise NotImplementedError
+        return self._amounts("get_standard_price", with_properties, amount).net
 
-    def get_standard_price_gross(self, with_properties=True, amount=1):
+    def get_standard_price_gross(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns always the gross standard price for the product. Independent
+        Returns always the gross standard price for the product, rounded to cents. Independent
         whether the product is for sale or not. If you want the real gross
         price of the product use ``get_price_gross`` instead.
 
@@ -313,11 +318,11 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        raise NotImplementedError
+        return self._amounts("get_standard_price", with_properties, amount).gross
 
-    def get_for_sale_price(self, with_properties=True, amount=1):
+    def get_for_sale_price(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the sale price for the product.
+        Returns the stored sale price for the product, rounded to cents.
 
         **Parameters:**
 
@@ -336,15 +341,15 @@ class PriceCalculator(object):
         if product.is_variant() and not product.active_for_sale_price:
             product = product.parent
 
-        price = product.for_sale_price
+        price = to_decimal(product.for_sale_price)
         if with_properties and product.is_configurable_product():
             price += product.get_default_properties_price()
 
-        return price
+        return round_money(price)
 
-    def get_for_sale_price_net(self, with_properties=True, amount=1):
+    def get_for_sale_price_net(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the sale net price for the product.
+        Returns the sale net price for the product, rounded to cents.
 
         **Parameters:**
 
@@ -355,11 +360,11 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        raise NotImplementedError
+        return self._amounts("get_for_sale_price", with_properties, amount).net
 
-    def get_for_sale_price_gross(self, with_properties=True, amount=1):
+    def get_for_sale_price_gross(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the sale net price for the product.
+        Returns the sale gross price for the product, rounded to cents.
 
         **Parameters:**
 
@@ -370,11 +375,12 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        raise NotImplementedError
+        return self._amounts("get_for_sale_price", with_properties, amount).gross
 
-    def get_base_price(self, with_properties=True, amount=1):
+    def get_base_price(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the base price of the product.
+        Returns the base price of the product: the price per base price unit, rounded to cents, or 0 without a
+        base price amount.
 
         **Parameters:**
 
@@ -385,14 +391,11 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        try:
-            return self.get_price(with_properties, amount) / self.product.get_base_price_amount()
-        except (TypeError, ZeroDivisionError):
-            return 0.0
+        return self._base_price("get_price", with_properties, amount)
 
-    def get_base_price_net(self, with_properties=True, amount=1):
+    def get_base_price_net(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the net base price of the product.
+        Returns the net base price of the product, rounded to cents (see ``get_base_price``).
 
         **Parameters:**
 
@@ -403,14 +406,11 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        try:
-            return self.get_price_net(with_properties, amount) / self.product.get_base_price_amount()
-        except (TypeError, ZeroDivisionError):
-            return 0.0
+        return self._base_price("get_price_net", with_properties, amount)
 
-    def get_base_price_gross(self, with_properties=True, amount=1):
+    def get_base_price_gross(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the gross base price of the product.
+        Returns the gross base price of the product, rounded to cents (see ``get_base_price``).
 
         **Parameters:**
 
@@ -421,14 +421,11 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        try:
-            return self.get_price_gross(with_properties, amount) / self.product.get_base_price_amount()
-        except (TypeError, ZeroDivisionError):
-            return 0.0
+        return self._base_price("get_price_gross", with_properties, amount)
 
-    def get_base_packing_price(self, with_properties=True, amount=1):
+    def get_base_packing_price(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the base packing price of the product.
+        Returns the price of one packing unit of the product, rounded to cents.
 
         **Parameters:**
 
@@ -439,11 +436,11 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        return self.get_price(with_properties, amount) * self._calc_packing_amount()
+        return round_money(self._call("get_price", with_properties, amount) * self._calc_packing_amount())
 
-    def get_base_packing_price_net(self, with_properties=True, amount=1):
+    def get_base_packing_price_net(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the base packing net price of the product.
+        Returns the net price of one packing unit of the product, rounded to cents.
 
         **Parameters:**
 
@@ -454,11 +451,11 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        return self.get_price_net(with_properties, amount) * self._calc_packing_amount()
+        return round_money(self._call("get_price_net", with_properties, amount) * self._calc_packing_amount())
 
-    def get_base_packing_price_gross(self, with_properties=True, amount=1):
+    def get_base_packing_price_gross(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the base packing gross price of the product.
+        Returns the gross price of one packing unit of the product, rounded to cents.
 
         **Parameters:**
 
@@ -469,19 +466,19 @@ class PriceCalculator(object):
         amount
             The amount of products for which the price is calculated.
         """
-        return self.get_price_gross(with_properties, amount) * self._calc_packing_amount()
+        return round_money(self._call("get_price_gross", with_properties, amount) * self._calc_packing_amount())
 
-    def get_customer_tax_rate(self):
+    def get_customer_tax_rate(self) -> Decimal:
         """
-        Returns the tax rate for the current customer and product.
+        Returns the tax rate in percent for the current customer and product.
         """
         from lfs.customer_tax.utils import get_customer_tax_rate
 
-        return get_customer_tax_rate(self.request, self.product)
+        return to_decimal(get_customer_tax_rate(self.request, self.product))
 
-    def get_customer_tax(self, with_properties=True, amount=1):
+    def get_customer_tax(self, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
-        Returns the calculated tax for the current customer and product.
+        Returns the calculated tax for the current customer and product, rounded to cents: gross minus net.
 
         **Parameters:**
 
@@ -492,11 +489,13 @@ class PriceCalculator(object):
         amount
             The amount of products for which the tax is calculated.
         """
-        return self.get_price_gross(with_properties, amount) - self.get_price_net(with_properties, amount)
+        return self._call("get_price_gross", with_properties, amount) - self._call(
+            "get_price_net", with_properties, amount
+        )
 
-    def get_product_tax_rate(self):
+    def get_product_tax_rate(self) -> Decimal:
         """
-        Returns the stored tax rate of the product. If the product is a variant
+        Returns the stored tax rate of the product in percent. If the product is a variant
         it returns the parent's tax rate.
         """
         from django.core.cache import cache
@@ -512,8 +511,8 @@ class PriceCalculator(object):
             if tax_rate is None:
                 tax_rate = obj.tax.rate
                 cache.set(cache_key, tax_rate)
-            return tax_rate
-        return 0.0
+            return to_decimal(tax_rate)
+        return Decimal(0)
 
     def get_product_tax(self, with_properties=True):
         """
@@ -528,31 +527,59 @@ class PriceCalculator(object):
         """
         raise NotImplementedError
 
-    def _calc_product_tax_rate(self):
+    def _calc_product_tax_rate(self) -> Decimal:
         """
-        Returns the default tax rate for the product.
+        Returns the factor of the default tax rate for the product (1.19 for 19 %).
         """
-        tax_rate = self.get_product_tax_rate()
-        return (tax_rate + 100.0) / 100.0
+        return (to_decimal(self.get_product_tax_rate()) + 100) / 100
 
-    def _calc_customer_tax_rate(self):
+    def _calc_customer_tax_rate(self) -> Decimal:
         """
-        Returns the tax rate for the current customer.
+        Returns the factor of the tax rate for the current customer (1.19 for 19 %).
         """
-        return (self.get_customer_tax_rate() + 100.0) / 100.0
+        return (to_decimal(self.get_customer_tax_rate()) + 100) / 100
 
-    def _calc_packing_amount(self):
+    def _calc_packing_amount(self) -> Decimal:
+        """Returns the quantity of the smallest number of whole packing units that holds one unit."""
         packing_amount, packing_unit = self.product.get_packing_info()
         if not packing_amount:
-            return 1
-        packs = math.ceil(1 / packing_amount)
+            return Decimal(1)
+        packing_amount = to_quantity(packing_amount)
+        return (1 / packing_amount).to_integral_value(rounding=ROUND_CEILING) * packing_amount
 
-        return packs * packing_amount
+    def _call(self, method: str, *args: object) -> Decimal:
+        """Returns the amount of the getter ``method`` as a Decimal; a float from a subclass written for LFS 1.x is
+        converted with a warning, see ``lfs.core.money.calculated_money``."""
+        return calculated_money(getattr(self, method)(*args), self, method)
+
+    def _amounts(self, method: str, with_properties: bool, amount: float | Decimal) -> MoneyAmounts:
+        """Returns the rounded gross, net and tax of the stored price that the getter ``method`` returns, for the
+        current customer's tax rate.
+
+        A price that includes tax is the gross price for the product's tax rate: it is converted to the customer's
+        rate, rounded, and the tax is its share. A price that excludes tax is the net price; the tax is added.
+        """
+        price = self._call(method, with_properties, amount)
+        rate = to_decimal(self.get_customer_tax_rate())
+        if self.price_includes_tax():
+            return MoneyAmounts.from_gross(price * self._calc_customer_tax_rate() / self._calc_product_tax_rate(), rate)
+        return MoneyAmounts.from_net(price, rate)
+
+    def _base_price(self, method: str, with_properties: bool, amount: float | Decimal) -> Decimal:
+        """Returns the price of the getter ``method`` per base price unit, rounded to cents; 0 without a base price
+        amount."""
+        base_price_amount = self.product.get_base_price_amount()
+        if not base_price_amount:
+            return Decimal("0.00")
+        return round_money(self._call(method, with_properties, amount) / to_quantity(base_price_amount))
 
 
 class ShippingMethodPriceCalculator(object):
     """
     Base class from which all 3rd-party shipping method prices should inherit.
+
+    Like a ``PriceCalculator`` it returns Decimals rounded to cents, and gross is net plus tax; a subclass written
+    for LFS 1.x that returns floats works with a ``DeprecationWarning``.
 
     **Attributes:**
 
@@ -567,14 +594,17 @@ class ShippingMethodPriceCalculator(object):
         self.shipping_method = shipping_method
         self.request = request
 
-    def get_tax_rate(self):
+    def get_tax_rate(self) -> Decimal:
+        """
+        Returns the tax rate in percent of the shipping method: the first valid customer tax or the method's tax.
+        """
         from lfs.criteria.utils import get_first_valid
         from lfs.customer_tax.models import CustomerTax
         from django.core.cache import cache
 
         customer_tax = get_first_valid(self.request, CustomerTax.objects.all(), self.shipping_method)
         if customer_tax:
-            return customer_tax.rate
+            return to_decimal(customer_tax.rate)
 
         cache_key = "shipping_method_tax_{}".format(self.shipping_method.pk)
         tax_rate = cache.get(cache_key)
@@ -584,33 +614,40 @@ class ShippingMethodPriceCalculator(object):
             else:
                 tax_rate = self.shipping_method.tax.rate
             cache.set(cache_key, tax_rate, 60)
-        return tax_rate
+        return to_decimal(tax_rate)
 
-    def get_price(self):
+    def get_price(self) -> Decimal:
         """
-        Returns the stored price without any calculations.
+        Returns the stored price without any calculations, rounded to cents: the first valid additional price of the
+        shipping method, or its own price.
         """
         from lfs.criteria import utils as criteria_utils
 
         price = criteria_utils.get_first_valid(self.request, self.shipping_method.prices.all())
         if price:
-            return price.price
-        return self.shipping_method.price
+            return round_money(price.price)
+        return round_money(self.shipping_method.price)
 
-    def get_price_net(self):
+    def _stored_price(self) -> Decimal:
+        """Returns ``get_price`` as a Decimal, also from a subclass written for LFS 1.x (with a warning)."""
+        return calculated_money(self.get_price(), self, "get_price")
+
+    def get_price_net(self) -> Decimal:
         """
-        Returns the net price of the shipping method.
+        Returns the net price of the shipping method, rounded to cents.
         """
         raise NotImplementedError
 
-    def get_price_gross(self):
+    def get_price_gross(self) -> Decimal:
         """
-        Returns the gross price of the shipping method.
+        Returns the gross price of the shipping method, rounded to cents.
         """
         raise NotImplementedError
 
-    def get_tax(self):
+    def get_tax(self) -> Decimal:
         """
-        Returns the total tax of the shipping method.
+        Returns the total tax of the shipping method: gross minus net.
         """
-        return self.get_price_gross() - self.get_price_net()
+        return calculated_money(self.get_price_gross(), self, "get_price_gross") - calculated_money(
+            self.get_price_net(), self, "get_price_net"
+        )

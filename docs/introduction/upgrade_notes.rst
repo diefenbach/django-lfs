@@ -8,6 +8,75 @@ When upgrading LFS to a newer version, note the following. Each version first li
 shop managers. A paragraph **For themes and add-ons** follows for templates, code,
 settings and tests. The full list of changes is in the :doc:`release_notes`.
 
+Upgrading from 1.20 to 2.0
+==========================
+
+#. LFS rounds amounts to cents when it calculates them, not only when it shows them (see :doc:`/developer/money`).
+   This applies to the unit price, each line, shipping, payment, each discount and the voucher, half up. Totals and
+   the tax of an order are the sums of these rounded amounts. So amounts of new orders can differ by a cent from what
+   1.20 calculated for the same cart. This happens for example with net prices, percentage vouchers and discounts,
+   fractional quantities or packing units. Orders placed before the upgrade keep their stored amounts and are shown
+   as before.
+#. Prices, tax rates and quantities are stored as ``Decimal`` (``DecimalField``, see :doc:`/developer/money`).
+   Amounts and tax rates have two decimal places, quantities six. ``python manage.py migrate`` converts them. Back up
+   the database first, as before every upgrade.
+
+   * **Orders** keep the cents they were shown and charged with. Every amount of an order and its items is converted
+     from the stored float as the shop showed it: ``881.2849999999999`` was shown and paid as 881.28 and stays 881.28.
+     Old orders are not calculated again.
+   * **Products, shipping, payment, vouchers, discounts, price criteria and tax rates** are converted by the database.
+     First the migration checks that every value fits its new field without rounding. If one does not, for example a
+     price with three decimal places, it stops. It names the field and the IDs, such as ``catalog.Product.price: 1
+     value has more decimal places than 2 ... (ids 7)``. Correct these values (with LFS 1.20 in the management
+     interface, or in the database) and run ``migrate`` again. Until then nothing has been changed.
+   * Base price amounts with more than six decimal places (``0.4681647`` packages per m²) are rounded to six. The
+     base price changes by less than a millionth.
+   * Cart items with a quantity no field can hold (more than 999,999,999, as left by bots) are deleted.
+
+   The conversion takes seconds. On a copy of a shop with 20,289 orders, 59,747 order items, 179,327 cart items and
+   6,899 products, these migrations took about 10 seconds on PostgreSQL 17, 6 of them for the orders.
+#. The order items store the net price and the tax of one unit from the cart item (``CartItem.get_product_price_net``
+   and ``get_product_tax``). They are rounded and include the prices of the chosen options of a configurable product.
+   Before, they were the unrounded amounts of the product without its options.
+
+**For themes and add-ons:**
+
+* **Decimal amounts:** amounts are ``Decimal``, rounded to cents (see :doc:`/developer/money`). This applies to the
+  prices of ``Product`` and of the price calculators, and to ``CartItem.get_price_gross``, ``get_price_net``,
+  ``get_tax`` and ``get_product_price_gross``. It also applies to the totals of ``Cart`` and to
+  ``Cart.get_order_data`` with its dictionaries of shipping and payment costs, voucher and discounts. The results of
+  ``lfs.shipping.utils.get_shipping_costs`` and ``lfs.payment.utils.get_payment_costs`` are ``Decimal``, and so are
+  the prices and taxes of ``Discount``, ``Voucher`` and ``ShippingMethod``. Tax rates (``Product.get_tax_rate``) are
+  ``Decimal`` percentages. The net price of a line, shipping, payment, discount or voucher is always its gross price
+  minus its tax.
+* **Calculating with floats:** own code that adds or multiplies these amounts with floats fails with ``TypeError``. A
+  comparison with a float such as ``price == 0.3`` is false. Calculate with ``Decimal``
+  (``lfs.core.money.to_decimal``, ``round_money``). Tests that expect floats or unrounded amounts need the rounded
+  ``Decimal`` ones.
+* **Model fields:** code that assigns a float to one of the converted fields and calculates with the unsaved object
+  fails with ``TypeError``. Assign ``Decimal`` amounts. Aggregates such as ``Sum("price")`` return ``Decimal``.
+  Weight, height, length and width stay floats.
+* **Price calculators:** price calculators and shipping price calculators return ``Decimal`` amounts rounded to
+  cents. The base class ``lfs.plugins.PriceCalculator`` calculates the net, gross, sale and base prices from
+  ``get_price`` by the rounding rule. So ``GrossPriceCalculator`` and ``NetPriceCalculator`` only say whether the
+  price includes tax. Product pages and lists show the rounded prices, the same unit price as the cart. An own
+  calculator that returns floats keeps working in 2.0. LFS converts the value where it calls the calculator and emits
+  a ``DeprecationWarning`` that names it. Change it to return ``Decimal`` before 2.1, which will refuse floats. This
+  concerns lfs-bulk-prices and shipping calculators written for a shop.
+* **Cart item cache:** the amounts of a cart item are calculated once per request and stored state of the item (its
+  amount and modification date). Code that changes a product's price or tax within a request and then asks the same
+  cart item again gets the amounts calculated first (see :doc:`/developer/money`).
+* **Quantities:** ``Product.get_clean_quantity_value`` returns a ``Decimal`` with six decimal places
+  (``Decimal("2.000000")``), not a float or int. Code that formats it with ``%d`` or compares its text needs the
+  filter ``quantity`` or ``int(...)``.
+* **JSON-LD:** the JSON-LD offer of the product page shows the gross price, also for products whose prices are net. A
+  theme that overrides ``lfs/catalog/products/product_inline.html`` may take the offer price from ``get_price`` or
+  ``get_for_sale_price``. For these products it then shows the net price. Use ``{% offer_price product %}`` of
+  ``lfs_seo_tags`` instead.
+* **Analytics:** the analytics snapshots (``cart_items_to_tracking_snapshot``, ``order_to_tracking_snapshot``) still
+  contain numbers. They are now the floats of the rounded amounts. The value of a cart is the sum of its rounded
+  lines.
+
 Upgrading from 1.20.0 to 1.20.1
 ===============================
 

@@ -62,7 +62,7 @@ Add new vouchers
         How many vouchers to create.
 
     Value
-        The value of each voucher, an amount or a percentage depending on "Type".
+        The value of each voucher, an amount or a percentage depending on "Type". It has at most two decimal places.
 
     Start date / End date
         The period in which the vouchers can be redeemed.
@@ -75,7 +75,7 @@ Add new vouchers
 
     Effective from
         The minimum price of the products in the cart (without shipping and payment) from which the vouchers can be
-        redeemed.
+        redeemed, with at most two decimal places.
 
     Tax
         The tax of the vouchers. Leave it empty if it is not known.

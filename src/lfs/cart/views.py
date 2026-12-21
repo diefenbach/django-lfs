@@ -1,5 +1,6 @@
 # python imports
 import json
+from decimal import Decimal
 
 # django imports
 from django.contrib import messages as django_messages
@@ -23,12 +24,14 @@ import lfs.cart.utils
 import lfs.voucher.utils
 import lfs.discounts.utils
 from lfs.caching.utils import lfs_get_object_or_404
+from lfs.core.money import sum_money
 from lfs.core.signals import cart_changed
 from lfs.catalog.models import Product
 from lfs.catalog.models import Property
 from lfs.cart import utils as cart_utils
 from lfs.cart.models import CartItem
 from lfs.core.models import Country
+from lfs.core.templatetags.lfs_tags import quantity
 from lfs.core.utils import LazyEncoder
 from lfs.shipping import utils as shipping_utils
 from lfs.payment import utils as payment_utils
@@ -73,8 +76,8 @@ def cart_inline(request: HttpRequest, template_name: str = "lfs/cart/cart_inline
         )
 
     # The goods only: the customer chooses shipping and payment in the checkout, which adds their costs.
-    cart_price = cart.get_price_gross(request)
-    cart_tax = cart.get_tax(request)
+    prices = [cart.get_price_gross(request)]
+    taxes = [cart.get_tax(request)]
 
     # get voucher data (if voucher exists)
     voucher_data = lfs.voucher.utils.get_voucher_data(request, cart)
@@ -85,15 +88,16 @@ def cart_inline(request: HttpRequest, template_name: str = "lfs/cart/cart_inline
     discounts, use_voucher = lfs.discounts.utils.choose_discounts(voucher_data, discounts_data)
 
     for discount in discounts:
-        cart_price -= discount["price_gross"]
-        cart_tax -= discount["tax"]
+        prices.append(-discount["price_gross"])
+        taxes.append(-discount["tax"])
 
     if use_voucher:
-        cart_price -= voucher_data["voucher_value"]
-        cart_tax -= voucher_data["voucher_tax"]
+        prices.append(-voucher_data["voucher_value"])
+        taxes.append(-voucher_data["voucher_tax"])
 
-    cart_price = max(0, cart_price)
-    cart_tax = max(0, cart_tax)
+    # The sums of the rounded parts, as the order will store them (see Cart.get_order_data).
+    cart_price = max(sum_money(prices), Decimal("0.00"))
+    cart_tax = max(sum_money(taxes), Decimal("0.00"))
 
     # Calc delivery time for cart (which is the maximum of all cart items)
     max_delivery_time = cart.get_delivery_time(request)
@@ -180,7 +184,7 @@ def added_to_cart_items(
     Displays the added items for the added-to-cart view, with ``message`` (e.g. that an accessory was cut to its
     stock) above them.
     """
-    total = 0
+    total = Decimal("0.00")
     cart_items = []
     for cart_item in _added_cart_items(request):
         total += cart_item.get_price_gross(request)
@@ -226,7 +230,7 @@ def _limit_to_stock(cart_item: CartItem) -> str:
     else:
         message = _("Sorry, but '%(product)s' is only %(amount)s times available.") % {
             "product": product.name,
-            "amount": product.stock_amount,
+            "amount": quantity(product.stock_amount),
         }
     cart_item.amount = product.stock_amount
     cart_item.save()
@@ -564,11 +568,11 @@ def refresh_cart(request: HttpRequest) -> HttpResponse:
             else:
                 message = _("Sorry, but '%(product)s' is only %(amount)s times available.") % {
                     "product": item.product.name,
-                    "amount": amount,
+                    "amount": quantity(amount),
                 }
 
         if item.product.get_active_packing_unit():
-            item.amount = item.product.get_amount_by_packages(float(amount))
+            item.amount = item.product.get_amount_by_packages(amount)
         else:
             item.amount = amount
 

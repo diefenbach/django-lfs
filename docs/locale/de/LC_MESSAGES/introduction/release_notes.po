@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:23+0100\n"
+"POT-Creation-Date: 2026-12-18 17:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -27,8 +27,57 @@ msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Upgrade
 msgid "1.20.1 (2026-12-21)"
 msgstr "1.20.1 (2026-12-21)"
 
+msgid "2.0.0 (2026-12-21)"
+msgstr "2.0.0 (2026-12-21)"
+
 msgid "Changed"
 msgstr "Geändert"
+
+#, python-format
+msgid "Amounts are rounded to cents when LFS calculates them: the unit price, each line of the cart, shipping, payment, each discount and the voucher, half up. The total and the tax of the cart, the checkout and an order are the sums of these rounded amounts, so they always add up to the amounts shown, and the order stores what the customer saw. The tax of a line is calculated per line. Before, LFS stored unrounded amounts and rounded each only for display, so in a few percent of the orders the shown total differed by one to four cents from the sum of the shown parts, and an amount just below a half cent (0.05 net times 10 plus 19 % tax, 10 % of 1.15) was shown a cent too low. New orders can differ by a cent from what 1.18 calculated; existing orders are unchanged."
+msgstr "Beträge werden auf Cent gerundet, wenn LFS sie berechnet: der Einzelpreis, jede Position im Warenkorb, Versand, Zahlung, jeder Rabatt und der Gutschein, kaufmännisch. Summe und Steuer von Warenkorb, Kasse und Bestellung sind die Summen dieser gerundeten Beträge; sie gehen deshalb immer mit den angezeigten Beträgen auf, und die Bestellung speichert, was der Kunde gesehen hat. Die Steuer wird pro Position berechnet. Bisher hat LFS ungerundete Beträge gespeichert und jeden erst für die Anzeige gerundet; so wich in einigen Prozent der Bestellungen die angezeigte Summe um einen bis vier Cent von der Summe der angezeigten Teile ab, und ein Betrag knapp unter einem halben Cent (0,05 netto mal 10 plus 19 % Steuer, 10 % von 1,15) wurde einen Cent zu niedrig angezeigt. Neue Bestellungen können um einen Cent von dem abweichen, was 1.18 berechnet hätte; bestehende Bestellungen bleiben unverändert."
+
+msgid "The order items store the net price and the tax of one unit including the prices of the chosen options of a configurable product."
+msgstr "Die Bestellpositionen speichern Nettopreis und Steuer einer Einheit einschließlich der Preise der gewählten Optionen eines konfigurierbaren Produkts."
+
+msgid "Money is ``Decimal`` in LFS's calculations: the prices of products and price calculators, the cart, shipping, payment, discounts, vouchers, price criteria and ``Cart.get_order_data`` return ``Decimal`` amounts rounded to cents, and tax rates are ``Decimal``. Product pages, lists and the structured data for search engines show the rounded prices of the calculators, so they show the same unit price as the cart; before, a price with a half cent (15.325) showed as 15.32 on the product page and 15.33 in the cart. A price calculator that returns floats works with a ``DeprecationWarning``."
+msgstr "Geld ist in den Berechnungen von LFS ``Decimal``: Die Preise von Produkten und Preiskalkulatoren, Warenkorb, Versand, Zahlung, Rabatte, Gutscheine, Preiskriterien und ``Cart.get_order_data`` liefern auf Cent gerundete ``Decimal``-Beträge, und Steuersätze sind ``Decimal``. Produktseiten, Listen und die strukturierten Daten für Suchmaschinen zeigen die gerundeten Preise der Preiskalkulatoren und damit denselben Stückpreis wie der Warenkorb; bisher zeigte die Produktseite einen Preis mit halbem Cent (15,325) als 15,32 und der Warenkorb als 15,33. Ein Preiskalkulator, der Floats zurückgibt, funktioniert mit einer ``DeprecationWarning``."
+
+msgid "Prices, tax rates and quantities are stored as ``Decimal``: amounts of products, options, shipping, payment, vouchers, discounts, price criteria, orders and order items with two decimal places, tax rates with two, quantities of carts, orders, packing units, base prices, stock and accessories with six. The migration keeps the cents each existing order was shown and charged with, stops with the IDs of other values that do not fit their field, rounds base price amounts to six decimal places and deletes cart items with impossible quantities. See the upgrade notes."
+msgstr "Preise, Steuersätze und Mengen werden als ``Decimal`` gespeichert: Beträge von Produkten, Optionen, Versand, Zahlung, Gutscheinen, Rabatten, Preiskriterien, Bestellungen und Bestellpositionen mit zwei Nachkommastellen, Steuersätze mit zwei, Mengen von Warenkörben, Bestellungen, Verpackungseinheiten, Grundpreisen, Lagerbestand und Zubehör mit sechs. Die Migration behält die Cent, mit denen jede bestehende Bestellung angezeigt und abgerechnet wurde, bricht mit den IDs anderer Werte ab, die nicht in ihr Feld passen, rundet Grundpreis-Mengen auf sechs Nachkommastellen und löscht Warenkorbpositionen mit unmöglichen Mengen. Siehe die Upgrade-Hinweise."
+
+msgid "The filters ``currency`` and ``decimal_l10n`` round a float without its noise (0.05 × 10 × 1.19 shows as 0.60, not 0.59); the filter ``quantity`` shows a ``Decimal`` without trailing zeros. The message about the stock shows a quantity as 2, not 2.0."
+msgstr "Die Filter ``currency`` und ``decimal_l10n`` runden einen Float ohne sein Rauschen (0,05 × 10 × 1,19 erscheint als 0,60, nicht 0,59); der Filter ``quantity`` zeigt ein ``Decimal`` ohne Nullen am Ende. Die Meldung zum Lagerbestand zeigt eine Menge als 2, nicht 2.0."
+
+msgid "The numbers of a configurable product's price formula count as written (``1.15 * 0.1`` is 0.115)."
+msgstr "Die Zahlen in der Preisformel eines konfigurierbaren Produkts gelten so, wie sie geschrieben sind (``1.15 * 0.1`` ist 0,115)."
+
+msgid "The cart calculates the prices of each item once per request instead of for every amount it shows."
+msgstr "Der Warenkorb berechnet die Preise jeder Position einmal pro Request statt für jeden Betrag, den er anzeigt."
+
+msgid "``Product.get_clean_quantity_value`` returns a ``Decimal`` with six decimal places instead of a float or int, and reads every digit typed."
+msgstr "``Product.get_clean_quantity_value`` gibt ein ``Decimal`` mit sechs Nachkommastellen statt eines Floats oder Ints zurück und liest jede eingegebene Ziffer."
+
+msgid "The structured data of the product page (JSON-LD) shows the gross price for products whose prices are net, as Google Merchant expects the price the customer pays; before, it showed the net price."
+msgstr "Die strukturierten Daten der Produktseite (JSON-LD) zeigen bei Produkten mit Nettopreisen den Bruttopreis, denn Google Merchant erwartet den Preis, den der Kunde zahlt; bisher zeigten sie den Nettopreis."
+
+msgid "The voucher value and the minimum cart price of new vouchers take at most two decimal places; prices of variants and options entered in the management are rounded half up to cents (12.345 is stored as 12.35, not 12.34)."
+msgstr "Wert und Mindestwarenkorbpreis neuer Gutscheine nehmen höchstens zwei Nachkommastellen; in der Verwaltung eingegebene Preise von Varianten und Optionen werden kaufmännisch auf Cent gerundet (12.345 wird als 12,35 gespeichert, nicht als 12,34)."
+
+msgid "The demo orders of ``lfs_seed`` are rounded like orders of the shop, so their totals match their lines."
+msgstr "Die Demo-Bestellungen von ``lfs_seed`` werden wie Bestellungen des Shops gerundet, sodass ihre Summen zu ihren Positionen passen."
+
+msgid "Fixed"
+msgstr "Behoben"
+
+msgid "Adding a product to the cart, changing a quantity in the cart and the packing calculation no longer fail for a quantity of 1e300 (or nan and inf in the packing calculation); like other input that is no number it counts as 1."
+msgstr "In den Warenkorb legen, eine Menge im Warenkorb ändern und die Verpackungsberechnung scheitern nicht mehr an einer Menge von 1e300 (oder nan und inf in der Verpackungsberechnung); wie andere Eingaben, die keine Zahl sind, zählt sie als 1."
+
+msgid "Saving accessories refuses quantities that round to 0 or are too large for the field instead of storing them."
+msgstr "Das Speichern von Zubehör lehnt Mengen ab, die auf 0 gerundet werden oder zu groß für das Feld sind, statt sie zu speichern."
+
+msgid "The Variants tab stores a price that is no number or too large as 0, and the Data tab of a property refuses such an option price, instead of failing."
+msgstr "Der Tab „Varianten“ speichert einen Preis, der keine Zahl oder zu groß ist, als 0, und der Tab „Daten“ einer Eigenschaft lehnt einen solchen Optionspreis ab, statt zu scheitern."
 
 msgid "Headings (h1-h3) no longer have a negative letter-spacing, as in the Höhne shops."
 msgstr "Überschriften (h1-h3) haben keinen negativen Buchstabenabstand mehr, wie in den Höhne-Shops."
@@ -39,17 +88,23 @@ msgstr "Auf Kategorieseiten steht die Anzahl der Produkte neben der Beschreibung
 msgid "On the product page, the product's title stands above the portlet columns, like a category's heading. So the right portlet column starts level with the image and the box with the price. After a variant is chosen, the title names it. The tag ``display_product_name`` of ``lfs_theme_tags`` returns the name of the product the page shows."
 msgstr "Auf der Produktseite steht der Titel des Produkts über den Portlet-Spalten, wie die Überschrift einer Kategorie. Dadurch beginnt die rechte Portlet-Spalte auf gleicher Höhe mit dem Bild und der Box mit dem Preis. Ist eine Variante gewählt, nennt der Titel sie. Der Tag ``display_product_name`` aus ``lfs_theme_tags`` gibt den Namen des Produkts zurück, das die Seite zeigt."
 
+msgid "The theme's header is spaced like the Höhne shop themes: the shop name pushes the search field and the icons to the right, the icons sit 1rem after the search button on wide screens, and below the desktop menu the menu button and the search field are 0.75rem apart."
+msgstr "Der Kopfbereich des Themes hat die Abstände der Höhne-Shop-Themes: der Shopname schiebt das Suchfeld und die Symbole nach rechts, auf breiten Bildschirmen stehen die Symbole 1rem hinter dem Such-Button, und unterhalb des Desktop-Menüs liegen Menü-Button und Suchfeld 0,75rem auseinander."
+
 msgid "The English documentation and its German translation were rewritten in plainer language."
 msgstr "Die englische Dokumentation und ihre deutsche Übersetzung wurden in einfacherer Sprache neu geschrieben."
 
 msgid "The README was rewritten in Markdown as a short introduction with screenshots, the live demo and a comparison with other Django shops. The instructions for development moved to ``CONTRIBUTING.md``."
 msgstr "Das README wurde in Markdown neu geschrieben: eine kurze Einführung mit Screenshots, der Live-Demo und einem Vergleich mit anderen Django-Shops. Die Anleitung für die Entwicklung steht jetzt in ``CONTRIBUTING.md``."
 
-msgid "The theme's header is spaced like the Höhne shop themes: the shop name pushes the search field and the icons to the right, the icons sit 1rem after the search button on wide screens, and below the desktop menu the menu button and the search field are 0.75rem apart."
-msgstr "Der Kopfbereich des Themes hat die Abstände der Höhne-Shop-Themes: der Shopname schiebt das Suchfeld und die Symbole nach rechts, auf breiten Bildschirmen stehen die Symbole 1rem hinter dem Such-Button, und unterhalb des Desktop-Menüs liegen Menü-Button und Suchfeld 0,75rem auseinander."
-
 msgid "In the German management, the checkboxes on a product's \"Variants\" tab say \"Basisprodukt\" instead of \"Elternprodukt\", as the glossary does."
 msgstr "In der deutschen Verwaltung sagen die Häkchen im Tab „Varianten“ eines Produkts „Basisprodukt“ statt „Elternprodukt“, wie das Glossar."
+
+msgid "Removed"
+msgstr "Entfernt"
+
+msgid "The template tags ``category_tree`` and ``category_tree_children`` (``lfs_tags``), because their templates ``lfs/catalog/category_tree.html`` and ``lfs/catalog/category_tree_children.html`` no longer exist."
+msgstr "Die Template-Tags ``category_tree`` und ``category_tree_children`` (``lfs_tags``), weil es ihre Templates ``lfs/catalog/category_tree.html`` und ``lfs/catalog/category_tree_children.html`` nicht mehr gibt."
 
 msgid "1.20.0 (2026-12-18)"
 msgstr "1.20.0 (2026-12-18)"
@@ -104,9 +159,6 @@ msgstr "1.19.4 (2026-12-17)"
 
 msgid "The title of a product attachment holds 100 characters instead of 60, like the title of a static block file. An upload is titled after its file name, up to 100 characters. The field in the management takes 100 characters instead of 50. ``clean_file_titles`` completes the titles that it cut at 60 characters before (see the upgrade notes)."
 msgstr "Der Titel eines Produktanhangs fasst 100 statt 60 Zeichen, wie der Titel einer Datei eines statischen Blocks. Ein Upload erhält seinen Dateinamen als Titel, bis zu 100 Zeichen. Das Feld in der Verwaltung nimmt 100 statt 50 Zeichen auf. ``clean_file_titles`` vervollständigt die Titel, die es früher bei 60 Zeichen abgeschnitten hat (siehe Upgrade-Hinweise)."
-
-msgid "Fixed"
-msgstr "Behoben"
 
 msgid "A product with variants that shows \"Variant with the cheapest price\" raised a ``RecursionError`` if one of its variants was for sale without a for sale price of its own. The error came on its product page, its variants' pages and its categories' pages, and when it was saved. Such a variant now costs the for sale price entered at the product. It no longer costs the for sale price of the product's default variant."
 msgstr "Ein Produkt mit Varianten, das „Variante mit günstigstem Preis“ zeigt, löste einen ``RecursionError`` aus, wenn eine seiner Varianten im Angebot war, aber keinen eigenen Angebotspreis hatte. Der Fehler trat auf der Produktseite, auf den Seiten seiner Varianten und Kategorien sowie beim Speichern auf. Eine solche Variante kostet jetzt den Angebotspreis, der beim Basisprodukt eingetragen ist. Den Angebotspreis der Standardvariante des Produkts nimmt sie nicht mehr."
@@ -394,9 +446,6 @@ msgstr "Der Titel des Dialogs zum Hinzufügen einer Unterkategorie wird als Ganz
 msgid "A drag in the category tree or in the lists that pick products is no longer broken off when the page loads something else meanwhile. Such lists are topsellers, featured products, accessories, the products and properties of a property group, and so on. An example of such a load is the image browser, which every management page loads right after it is shown. Before, a category dragged in that moment was not sorted. Dropped products stood in the list without being marked or saved."
 msgstr "Ein Ziehen im Kategoriebaum oder in den Listen, in die man Produkte wählt, bricht nicht mehr ab, wenn die Seite gleichzeitig etwas anderes lädt. Solche Listen sind Topseller, herausgestellte Produkte, Zubehör, die Produkte und Eigenschaften einer Eigenschaftsgruppe und so weiter. Ein Beispiel für so einen Ladevorgang ist der Bildbrowser, den jede Seite der Verwaltung gleich nach dem Anzeigen lädt. Vorher wurde eine in diesem Moment gezogene Kategorie nicht einsortiert. Abgelegte Produkte standen in der Liste, ohne markiert oder gespeichert zu sein."
 
-msgid "Removed"
-msgstr "Entfernt"
-
 #, python-brace-format
 msgid "The template tag ``{% tabs %}`` and its template ``lfs/shop/tabs.html``. The default theme does not show tabs, and the tag found its group by the fixed ID 1. A theme shows the actions of a group with ``{% actions <name> %}``. ``lfs_init`` no longer creates the action group ``Tabs`` with its ``Contact`` action. Existing groups and actions stay."
 msgstr "Das Template-Tag ``{% tabs %}`` und sein Template ``lfs/shop/tabs.html``. Das Standard-Theme zeigt keine Tabs, und das Tag fand seine Gruppe über die feste ID 1. Ein Theme zeigt die Aktionen einer Gruppe mit ``{% actions <name> %}``. ``lfs_init`` legt die Aktionsgruppe ``Tabs`` mit ihrer Aktion ``Contact`` nicht mehr an. Bestehende Gruppen und Aktionen bleiben erhalten."
@@ -406,9 +455,6 @@ msgstr "Das ungenutzte kleine Modal der Verwaltung, ``manage/snippets/modals/mod
 
 msgid "The upload tab of the global images (``manage/images/upload/``) and its template ``manage/images/tabs/_upload.html``. The upload sits below the list."
 msgstr "Der Upload-Tab der globalen Bilder (``manage/images/upload/``) und sein Template ``manage/images/tabs/_upload.html``. Der Upload steht unter der Liste."
-
-msgid "The template tags ``category_tree`` and ``category_tree_children`` (``lfs_tags``), because their templates ``lfs/catalog/category_tree.html`` and ``lfs/catalog/category_tree_children.html`` no longer exist."
-msgstr "Die Template-Tags ``category_tree`` und ``category_tree_children`` (``lfs_tags``), weil es ihre Templates ``lfs/catalog/category_tree.html`` und ``lfs/catalog/category_tree_children.html`` nicht mehr gibt."
 
 msgid "1.18.5 (2026-12-15)"
 msgstr "1.18.5 (2026-12-15)"
@@ -2902,4 +2948,3 @@ msgstr "0.5.0 beta 1 (2009-12-27)"
 
 msgid "First public beta release."
 msgstr "Erste öffentliche Beta-Version."
-

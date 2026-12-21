@@ -12,6 +12,7 @@ from lfs.cart.models import Cart
 import logging
 from lfs.catalog.models import Category
 from lfs.catalog.utils import tracking_category
+from lfs.core.money import sum_money
 from lfs.manufacturer.models import Manufacturer
 
 logger = logging.getLogger(__name__)
@@ -25,22 +26,20 @@ def cart_items_to_tracking_snapshot(request, cart_items) -> dict | None:
         return None
 
     line_items = []
-    total = 0
     for cart_item in cart_items:
-        price = cart_item.get_product_price_gross(request)
-        total += price * cart_item.amount
         line_items.append(
             {
                 "sku": cart_item.product.get_sku(),
                 "name": cart_item.product.get_name(),
                 "category": tracking_category(cart_item.product),
-                "price": price,
-                "quantity": cart_item.amount,
+                "price": float(cart_item.get_product_price_gross(request)),
+                "quantity": float(cart_item.amount),
             }
         )
+    # Analytics expect numbers; the value is the sum of the rounded lines, as the cart shows it.
     return {
         "currency": "EUR",
-        "value": total,
+        "value": float(sum_money(cart_item.get_price_gross(request) for cart_item in cart_items)),
         "line_items": line_items,
     }
 
