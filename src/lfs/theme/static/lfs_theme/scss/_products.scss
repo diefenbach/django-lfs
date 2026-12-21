@@ -5,13 +5,16 @@
 
 // Product page (.pid = product inline default): images, prices, properties, variants, accessories, and the
 // bulk prices and samples of their add-ons; then the tabs below the product.
-.pid {
-  // No top padding of its own: #content (_base.scss) spaces every page alike.
+// The title stands above the columns (product_base.html, block page_header), outside .pid; #content (_base.scss)
+// spaces it from the breadcrumbs like a category's heading. The size of every page's h1 (Bootstrap: 28 px on phones
+// up to 40 px).
+h1.product-title {
+  margin-bottom: 0;
+}
 
-  // The size of every page's h1 (Bootstrap: 28 px on phones up to 40 px), no longer a fixed 32 px of its own.
-  .product-title {
-    padding-bottom: 8px;
-  }
+.pid {
+  // As the first portlet's margin-top beside the content (_portlets.scss), so image and right column start level.
+  padding-top: 10px;
 
   // Image and price box framed like the product cards and the filter portlet.
   .main-image {

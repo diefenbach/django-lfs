@@ -1,10 +1,7 @@
 @use "colors" as *;
 @use "breakpoints" as *;
 
-// Shared styles: headings, forms, menus that open over the page, pagination, sorting.
-h1, h2, h3 {
-  letter-spacing: -0.01em;
-}
+// Shared styles: forms, menus that open over the page, pagination, sorting.
 
 // Native radio buttons and checkboxes without Bootstrap classes (e.g. the variants table) in the accent colour.
 body {

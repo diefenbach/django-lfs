@@ -6,7 +6,8 @@
 Shop Settings
 =============
 
-This section describes the settings of the shop (``Shop / Shop settings``).
+The shop settings hold what applies to the whole shop, for example its name, its e-mail addresses and its order
+numbers. They are changed under "Shop" > "Shop settings".
 
 .. _preferences_tabs:
 
@@ -21,10 +22,10 @@ The preferences have these tabs, from left to right:
 * :ref:`SEO <preferences_seo>`
 * :ref:`Portlets <preferences_portlets>`
 * :ref:`Units <preferences_units>`
-* ``Carousel``, only with the add-on :doc:`lfs-carousel </addons/carousel>`
+* "Carousel", only with the add-on :doc:`lfs-carousel </addons/carousel>`
 
-On all tabs, ``Save`` and ``Cancel`` appear at the bottom of the screen as soon as you change a field: ``Save``
-saves the changes, ``Cancel`` discards them.
+On all tabs, "Save" and "Cancel" appear at the bottom of the screen as soon as a field changes. "Save" saves the
+changes, "Cancel" discards them.
 
 .. _preferences_shop:
 
@@ -43,11 +44,12 @@ Name
     The name of the shop. It is part of the title of every page and therefore important for search engines.
 
 Shop owner
-    The owner of the shop, used in several places, e.g. on the thank-you page.
+    The owner of the shop. Search engines read it from the structured data of the start page and the product pages
+    (as organisation and seller). Without it, the shop name is used.
 
 City
     Where the shop is, such as ``Seligenstadt``. The greeting on the :ref:`dashboard <dashboard_management>` shows
-    the weather there; leave it empty to show no weather.
+    the weather there. Leave it empty to show no weather.
 
 E-Mails
 ^^^^^^^
@@ -57,8 +59,8 @@ Sender email
 
 Notification emails
     The addresses that get the notifications of the shop, e.g. about new orders, and the messages of the contact
-    form. Separate several addresses by commas or line breaks. Without one, the contact form sends no message and
-    asks the visitor to contact the shop another way.
+    form. Separate several addresses by commas or line breaks. Without an address, the contact form sends no message
+    and asks the visitor to contact the shop another way.
 
 Checkout
 ^^^^^^^^
@@ -80,28 +82,28 @@ Back-in-stock notifications
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Back-in-stock notifications
-    If checked (the default), a product that is not deliverable shows a form instead of the cart button: customers
-    leave their e-mail address and get one mail when the product is deliverable again (see
-    :ref:`back_in_stock_management`). Uncheck it to remove the form; no mail goes out then, and the stored
-    notifications wait until you check it again.
+    If checked (the default), a product that is not deliverable shows a form instead of the cart button. Customers
+    leave their e-mail address there and get one mail when the product is deliverable again (see
+    :ref:`back_in_stock_management`). Uncheck it to remove the form. No mail goes out then, and the stored
+    notifications wait until it is checked again.
 
 Privacy policy page
-    Path or URL of the page with your privacy policy, e.g. ``/page/datenschutz/``. The back-in-stock form links to
-    it; leave it empty to show no link.
+    Path or URL of the page with the privacy policy, e.g. ``/page/datenschutz/``. The back-in-stock form links to it.
+    Leave it empty to show no link.
 
 Rating mails
 ^^^^^^^^^^^^
 
 Rating mail order states
-    The order states whose orders get a :ref:`rating mail <rating_mails_management>`; ``Closed`` by default. Choose
-    ``Sent`` too if your orders often stay sent. With no state chosen, no rating mails are sent.
+    The order states whose orders get a :ref:`rating mail <rating_mails_management>`. The default is "Closed". Choose
+    "Sent" too if orders often stay sent. With no state chosen, no rating mails are sent.
 
 Rating mail delay (days)
-    The days after an order's last change of state until it is due for a rating mail; 14 by default.
+    The days after an order's last change of state until it is due for a rating mail. The default is 14.
 
 Rating mail maximum age (days)
-    Orders whose state changed longer ago than this many days get no rating mail; 60 by default. It must be longer
-    than the delay.
+    Orders whose state changed longer ago than this many days get no rating mail. The default is 60. It must be
+    longer than the delay.
 
 Google
 ^^^^^^
@@ -117,9 +119,9 @@ Google Analytics e-commerce tracking
 
 .. note::
 
-    The default theme does not use these fields: they take effect only in a theme that includes the
-    template tags ``google_analytics_tracking`` and ``google_analytics_ecommerce`` (from ``lfs_tags``). For Google
-    Tag Manager use the add-on lfs-gtm, which brings up LFS's cookie consent banner.
+    The default theme does not use these fields. They take effect only in a theme that includes the template tags
+    ``google_analytics_tracking`` and ``google_analytics_ecommerce`` (from ``lfs_tags``). For Google Tag Manager, use
+    the add-on lfs-gtm, which brings LFS's cookie consent banner.
 
 Content
 ^^^^^^^
@@ -128,8 +130,8 @@ Description
     The description of the shop, displayed on the start page.
 
 Image
-    The image of the shop. Drop an image file on the upload area or click it to choose one; it is stored with
-    ``Save``.
+    The image of the shop. Drop an image file on the upload area, or click the area to choose a file. The image is
+    stored with "Save".
 
 Static block
     A :doc:`static block </user/management/html/static_block>` displayed on the start page.
@@ -154,9 +156,9 @@ Delivery time
     The delivery time used when none can be calculated for a product.
 
 Shipping costs page
-    The :doc:`page </user/management/html/page>` about the shipping costs. The note ``*inc. VAT`` (or ``*exc.
-    VAT``) below the prices on category pages, in the search results and on the product page links to it; without a
-    page the note is plain text. Choose an active page, as customers cannot open an inactive one.
+    The :doc:`page </user/management/html/page>` about the shipping costs. Below the prices on category pages, in
+    the search results and on the product page, the note ``*inc. VAT`` (or ``*exc. VAT``) links to it. Without a page
+    the note is plain text. Choose an active page, because customers cannot open an inactive one.
 
 Countries
 ^^^^^^^^^
@@ -166,31 +168,37 @@ Default shipping country
     a country.
 
 Invoice countries
-    The countries customers can select in the invoice address: check each one. A long list scrolls.
+    The countries customers can select in the invoice address. Check each one. A long list scrolls.
 
 Shipping countries
-    The countries customers can select in the shipping address: check each one. A long list scrolls.
+    The countries customers can select in the shipping address. Check each one. A long list scrolls.
 
 .. note::
 
-    The lists offer the countries in the database; add more in Django's admin under ``Core / Countries`` (see
+    The lists offer the countries in the database. Add more in Django's admin under ``Core / Countries`` (see
     :doc:`/introduction/getting_started`).
 
 Returns
 ^^^^^^^
 
 LFS writes the return policy into the structured data (schema.org ``MerchantReturnPolicy``) of every product, so
-search engines can show it, but only once the ``Return policy page`` is set: until then LFS makes no statement
-about returns. Check the other fields before you set the page; their defaults are 14 days and free return.
+search engines can show it. It does so only once the "Return policy page" is set. Until then LFS makes no statement
+about returns. Check the other fields before setting the page. Their defaults are 14 days and free return.
 
 Return days
-    The days a customer has to return a product; ``0`` means no returns.
+    The days a customer has to return a product. ``0`` means no returns.
 
 Return fees
-    ``Free return`` or ``Customer pays the return``.
+    Who pays the return:
+
+    * "Free return"
+    * "Customer pays the return"
 
 Return method
-    ``By mail`` or ``In store``.
+    How the product is returned:
+
+    * "By mail"
+    * "In store"
 
 Return policy page
     Path or URL of the page with the return policy, e.g. ``/page/return-policy/``. Without it the shop publishes no
@@ -209,15 +217,18 @@ Order Numbers tab
    :alt: The Order Numbers tab of the preferences
 
 Last order number
-    The number of the last order. The next order gets this number plus one. Saving changes this number only when you
-    edited it, so orders placed while the tab is open keep their numbers. If an order was placed after you opened the
-    tab, a changed number is not saved and you are asked to check it again. A number is refused if the next order
-    number it gives already belongs to an order; to start again at 1, e.g. in a new year, change the format as well
-    (``2027-%05d``).
+    The number of the last order. The next order gets this number plus one.
+
+    Saving changes this number only when it was edited, so orders placed while the tab is open keep their numbers.
+    If an order was placed after the tab was opened, a changed number is not saved, and LFS asks to check it again.
+
+    A number is refused if the next order number it gives already belongs to an order. To start again at 1, e.g. in
+    a new year, change the format as well (``2027-%05d``).
 
 Format
     The format of the order number. ``%d`` stands for the number, ``%04d`` for the number with at least four
-    digits, e.g. ``ACME-%04d`` gives ``ACME-0001``. A format without exactly one such placeholder is refused.
+    digits. For example, ``ACME-%04d`` gives ``ACME-0001``. An empty format gives the plain number. A format that
+    cannot turn the number into an order number, e.g. one without a placeholder or with two, is refused.
 
 .. index:: SEO
 
@@ -231,7 +242,7 @@ SEO tab
 .. image:: /images/manage_shop_seo.png
    :alt: The SEO tab of the preferences
 
-This tab is used to optimize the start page for search engines.
+This tab optimizes the start page for search engines.
 
 Meta title
     Displayed in the title tag of the start page. The default is ``<name>``, the name of the shop.
@@ -254,10 +265,9 @@ Portlets tab
 .. image:: /images/manage_shop_portlets.png
    :alt: The Portlets tab of the preferences
 
-This tab is used to assign :term:`portlets` to the shop. Categories, products and pages inherit them unless they
-block them.
+This tab assigns :term:`portlets` to the shop. Categories, products and pages inherit them unless they block them.
 
-To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.
+To add, edit, delete and sort portlets, see :ref:`Managing portlets <portlets_concepts_manage>`.
 
 .. _preferences_units:
 
@@ -268,13 +278,17 @@ To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_con
 Units tab
 ---------
 
-This tab holds the units of the shop, such as ``pcs.``, ``Paket``, ``qm`` or ``lfm``. The product forms offer them, in
-the order of this list, for the price unit, the quantity field unit, the packing unit and the base price unit of a
-product.
+This tab holds the units of the shop, such as ``pcs.``, ``Paket``, ``qm`` or ``lfm``. The product forms offer them
+in the order of this list. A product uses them for:
+
+* the price unit
+* the quantity field unit
+* the packing unit
+* the base price unit
 
 Add
-    Type the name into the empty field below the list and click ``Add`` (or press Enter). The new unit appears at
-    the end of the list, marked ``New``.
+    Type the name into the empty field below the list and click "Add" (or press Enter). The new unit appears at the
+    end of the list, marked "New".
 
 Rename
     Change the name in its field. Saving renames the unit in all products that use it as well.
@@ -283,12 +297,12 @@ Reorder
     Drag a unit by its handle to another place, or focus the handle and press Alt+Arrow up or down.
 
 Delete
-    Click the trash button of a unit; it is marked ``Will be deleted`` until you click the button again. A unit that
-    products still use cannot be deleted: saving is refused with the number of these products, and nothing is
+    Click the trash button of a unit. It is marked "Will be deleted" until the button is clicked again. A unit that
+    products still use cannot be deleted. Saving is then refused with the number of these products, and nothing is
     changed. Choose another unit for these products first.
 
-``Save`` stores all changes of the list at once; ``Cancel`` discards them. Each name can be used only once and can
-have at most 20 characters.
+"Save" stores all changes of the list at once. "Cancel" discards them. Each name can be used only once and can have
+at most 20 characters.
 
-A product keeps a unit that is no longer in the list: its form still shows it, and saving the product does not
+A product keeps a unit that is no longer in the list. Its form still shows the unit, and saving the product does not
 remove it.

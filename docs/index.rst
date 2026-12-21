@@ -2,9 +2,16 @@
 LFS documentation
 =================
 
-LFS (Lightning Fast Shop) is an online shop based on Django. The sidebar groups this documentation: the introduction,
-the concepts of LFS, the management interface page by page in the order of its menu, how-tos, add-ons, and the
-information for developers.
+LFS (Lightning Fast Shop) is an online shop based on Django.
+
+The sidebar groups this documentation into these parts:
+
+* the introduction
+* the concepts of LFS
+* the management interface, page by page in the order of its menu
+* how-tos
+* add-ons
+* information for developers
 
 .. _index_introduction:
 

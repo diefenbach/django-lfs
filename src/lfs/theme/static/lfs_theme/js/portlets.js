@@ -142,14 +142,14 @@ const foldOptions = (item, body) => {
     paint();
 };
 
-// The button at the bottom of the folded-open filter and the count beside the heading name the number of products the
-// list holds now; the count hides while the list is empty.
+// The button at the bottom of the folded-open filter and the count beside the description (or the heading) name the
+// number of products the list holds now; the count hides while the list is empty.
 const paintShowProducts = () => {
     const list = document.querySelector('.cpd[data-total-text]');
     const total = list?.dataset.totalText;
     const button = document.querySelector('#filter-body .filter-show-products button');
     if (button && total) button.textContent = button.dataset.label.replace('{total}', total);
-    const count = document.querySelector('.list-heading .lfs-list-total');
+    const count = document.querySelector('.lfs-list-total');
     if (count && total) {
         count.textContent = total;
         count.hidden = !list.querySelector('[data-product-id]');

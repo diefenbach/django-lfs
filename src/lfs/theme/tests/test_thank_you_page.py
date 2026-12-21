@@ -1,5 +1,7 @@
 """The thank-you page after an order: the whole order once, and the ways on."""
 
+import re
+
 import pytest
 from django.contrib.auth.models import User
 from django.core.management import call_command
@@ -7,6 +9,7 @@ from django.urls import reverse
 from django.utils import translation
 
 from lfs.addresses.models import Address
+from lfs.catalog.models import Product
 from lfs.order.models import Order, OrderItem
 from lfs.payment.models import PaymentMethod
 from lfs.shipping.models import ShippingMethod
@@ -126,3 +129,67 @@ def test_customers_with_an_account_find_their_orders(client, order):
     html = thank_you_page(client, order)
 
     assert f'href="{reverse("lfs_my_orders")}"' in html
+
+
+def test_shows_the_customers_message_with_its_line_breaks(client, order):
+    order.message = "Bitte vor der Garage abstellen.\nDanke!"
+    order.save()
+
+    html = thank_you_page(client, order)
+
+    assert "Ihre Nachricht an uns" in html
+    assert "Bitte vor der Garage abstellen.<br>Danke!" in html
+
+
+def test_escapes_html_in_the_customers_message(client, order):
+    order.message = '<script>alert("x")</script>'
+    order.save()
+
+    html = thank_you_page(client, order)
+
+    assert '<script>alert("x")</script>' not in html
+    assert "&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;" in html
+
+
+def test_shows_no_message_box_without_a_message(client, order):
+    html = thank_you_page(client, order)
+
+    assert "Ihre Nachricht an uns" not in html
+
+
+def item_image(html: str, name: str) -> str:
+    """Return the image cell of the order item named ``name``."""
+    [item] = [item for item in html.split('<div class="order-item">')[1:] if re.search(rf">\s*{name}\s*<", item)]
+    return item.split('<span class="order-item-name">')[0]
+
+
+def test_discounts_carry_a_tag_icon_and_items_without_image_the_image_placeholder(client, order):
+    OrderItem.objects.create(
+        order=order, product_name="Vorkasserabatt", product_amount=1, product_price_gross=-5.0, price_gross=-5.0
+    )
+
+    html = thank_you_page(client, order)
+
+    assert 'class="bi bi-tag"' in item_image(html, "Vorkasserabatt")
+    assert 'class="bi bi-image"' in item_image(html, "Rosenstock")
+    assert "bi-tag" not in item_image(html, "Rosenstock")
+
+
+def test_an_item_whose_product_was_deleted_keeps_the_image_placeholder(client, order):
+    """Deleting a product empties the item's product, as a discount has none; only the negative price tells them
+    apart."""
+    product = Product.objects.create(name="Gießkanne", slug="giesskanne", price=19.0)
+    OrderItem.objects.create(
+        order=order,
+        product=product,
+        product_name="Gießkanne",
+        product_amount=1,
+        product_price_gross=19.0,
+        price_gross=19.0,
+    )
+    product.delete()
+
+    html = thank_you_page(client, order)
+
+    assert 'class="bi bi-image"' in item_image(html, "Gießkanne")
+    assert "bi-tag" not in item_image(html, "Gießkanne")

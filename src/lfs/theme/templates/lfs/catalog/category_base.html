@@ -47,19 +47,24 @@
     <div class="row">
         {% if SlotLeft %}<div class="d-none d-xl-block col-xl-3"></div>{% endif %}
         <div class="col">
-            {# The number of products on the heading's line, so the products start level with the portlets beside them; #}
-            {# portlets.js keeps it in step with the list when a filter changes it. #}
-            <div class="list-heading">
-                <h1 class="first-heading">
-                    {{ category.name }}
-                </h1>
-                {% if pagination_data.total_text %}
-                    <span class="lfs-list-total"{% if not pagination_data.count %} hidden{% endif %}>{{ pagination_data.total_text }}</span>
+            {# The number of products beside the description, level with its last line; without a description beside #}
+            {# the heading. portlets.js keeps it in step with the list when a filter changes it. #}
+            {% with description_text=category.description|striptags %}
+                <div class="list-heading">
+                    <h1 class="first-heading">
+                        {{ category.name }}
+                    </h1>
+                    {% if not description_text.strip %}{% include "lfs_theme/list_total.html" %}{% endif %}
+                </div>
+                {% if description_text.strip %}
+                    <div class="list-intro">
+                        <div class="description category-description">
+                            {{ category.description|safe }}
+                        </div>
+                        {% include "lfs_theme/list_total.html" %}
+                    </div>
                 {% endif %}
-            </div>
-            <div class="description category-description">
-                {{ category.description|safe }}
-            </div>
+            {% endwith %}
         </div>
         {% if SlotRight %}<div class="d-none d-xl-block col-xl-3"></div>{% endif %}
     </div>

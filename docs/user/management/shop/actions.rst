@@ -6,17 +6,18 @@
 Actions
 =======
 
-This section describes the management interface for :ref:`actions <actions_concepts>` (``Shop / Actions``): the
-links of the shop's menus, e.g. in the footer.
+:ref:`Actions <actions_concepts>` are the links in the menus of the shop, for example "Imprint" in the footer. They
+are added and changed under "Shop" > "Actions".
 
-On the left are all actions, by group; on the right the selected action.
+On the left are all actions, by group. On the right is the selected action.
 
 Site Actions
 ============
 
 Add action
-    Opens a dialog to add an action: its ``Title``, ``Link`` and ``Group`` (``Footer`` for the footer, or a group
-    a developer has added for the theme).
+    Opens a dialog to add an action with "Active", "Title", "Link" and "Group". Only active actions are shown in the
+    shop, and "Active" is off at first. The group is "Footer" for the footer, or a group a developer has added for
+    the theme.
 
 Delete action
     Deletes the selected action, after a confirmation.
@@ -26,7 +27,7 @@ View in shop
 
 Sort actions
     Drag an action in the list on the left to its new position, also into the other group. The new order is stored
-    at once. If that fails, an error message appears and the list shows the stored order again.
+    at once. If that fails, an error message appears, and the list shows the stored order again.
 
 Search
     Filters the list by title.
@@ -46,10 +47,14 @@ Title
     The title of the action, displayed in the shop.
 
 Link
-    The target of the action: a path of the shop (e.g. ``/page/imprint/``), a full URL, or a ``mailto:`` link.
+    The target of the action, one of:
 
-As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
-changes, ``Cancel`` discards them.
+    * a path of the shop, e.g. ``/page/imprint/``
+    * a full URL
+    * a ``mailto:`` link
+
+As soon as a field changes, "Save" and "Cancel" appear at the bottom of the screen. "Save" saves the changes,
+"Cancel" discards them.
 
 See also
 ========

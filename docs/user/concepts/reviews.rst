@@ -6,37 +6,50 @@
 Reviews
 =======
 
-This section describes the reviews of LFS.
-
 Overview
 ========
 
-Shop customers can review the products.
+With reviews, customers tell others what they think of a product. A review
+consists of:
 
-A review consists of a score of 1-5 stars and an arbitrary text. The average
-rating for a product is calculated automatically and displayed within the
-product view and the :ref:`average rating portlet
-<portlets_concepts_average_rating>`.
+* a score of 1 to 5 stars
+* any text
 
-The reviews of a product with variants belong to the product itself, not to its variants: the page of every
-variant shows all reviews of the product and its average rating, and a review written there is stored for the
-product. Rating mails link to the product as well.
+LFS calculates the average rating of a product automatically. The product page
+and the :ref:`average rating portlet <portlets_concepts_average_rating>` show
+it.
 
-Logged in customers can review a product only once, anonymous customers just
-once in a session.
+The reviews of a product with variants belong to the product itself, not to its
+variants:
 
-Shop administrators can influence the way reviews are handled, e.g. whether
-reviews are moderated or which fields are required. See :ref:`settings
-<settings_reviews>` for more.
+* the page of every variant shows all reviews of the product and its average
+  rating;
+* a review written on a variant's page is stored for the product;
+* rating mails link to the product as well.
 
-When a review has been written, the shop sends two e-mails: a note to the shop's notification addresses (if reviews
-are moderated, with a link ``Approve review`` to the review in the management, where it is activated; the link
-itself changes nothing), and a thank-you to the reviewer with a link to the product. The thank-you goes out only if the reviewer entered an e-mail
-address or is logged in (then to the address of the account); if reviews are moderated, it says that the review
-appears after a check. It is sent from the shop's sender address.
+A logged-in customer can review a product only once. An anonymous customer can
+review it once per session.
 
-Shop owners can send :ref:`rating mails <rating_mails_management>` to shop
-customers in order to ask them to rate the products thy bought.
+Shop administrators control in the :ref:`settings <settings_reviews>` how
+reviews are handled, for example:
+
+* whether reviews are moderated
+* which fields are required
+
+When a review has been written, the shop sends two e-mails from its sender
+address:
+
+* A note to the shop's notification addresses. If reviews are moderated, it
+  contains a link "Approve review". The link leads to the review in the
+  management interface, where the review is activated. The link itself changes
+  nothing.
+* A thank-you to the reviewer with a link to the product. It goes out only if
+  the reviewer entered an e-mail address or is logged in. In the second case it
+  goes to the address of the account. If reviews are moderated, it says that the
+  review appears after a check.
+
+Shop owners can send :ref:`rating mails <rating_mails_management>` to customers.
+These ask customers to rate the products they bought.
 
 See Also
 ========

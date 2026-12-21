@@ -1,69 +1,36 @@
 from datetime import datetime, date
-from typing import Dict, Any, Optional
+from typing import Any, Optional
 
-from django.db.models import Q
+from django.db.models import QuerySet
 
-from lfs.catalog.stock import listed_low_stock, listed_out_of_stock
+from lfs.catalog.models import Product
+from lfs.catalog.product_filters import filter_products
 
 
 class ProductFilterService:
     """Service for filtering products based on various criteria."""
 
-    def filter_products(self, queryset, filters: Dict[str, Any], *, low_stock_threshold: int):
-        """Filter products based on session filters. The stock filter ``low`` lists the products whose stock runs
-        low up to ``low_stock_threshold`` (the threshold of the user's dashboard tile "Low stock")."""
-        # Handle case where filters might be a string (corrupted session data)
+    def filter_products(
+        self, queryset: QuerySet[Product], filters: Any, *, low_stock_threshold: int, query: str = ""
+    ) -> QuerySet[Product]:
+        """Filter products by the search ``query`` and the filters stored in the session (see
+        ``lfs.catalog.product_filters``). The stock filter ``low`` lists the products whose stock runs low up to
+        ``low_stock_threshold`` (the threshold of the user's dashboard tile "Low stock"). Filters that are no dict
+        (corrupted session data) are ignored."""
         if not isinstance(filters, dict):
             filters = {}
-
-        # Apply name filter
-        name = filters.get("name", "").strip()
-        if name:
-            queryset = queryset.filter(Q(name__icontains=name) | Q(short_description__icontains=name))
-
-        # Apply SKU filter
-        sku = filters.get("sku", "").strip()
-        if sku:
-            queryset = queryset.filter(sku__icontains=sku)
-
-        # Apply sub_type filter
-        sub_type = filters.get("sub_type", "").strip()
-        if sub_type:
-            queryset = queryset.filter(sub_type=sub_type)
-
-        # Apply price_calculator filter
-        price_calculator = filters.get("price_calculator", "").strip()
-        if price_calculator:
-            from lfs.core.utils import get_default_shop
-
-            # Get the default shop's price calculator
-            shop = get_default_shop()
-            shop_price_calculator = shop.price_calculator
-
-            # Filter products that either:
-            # 1. Have the explicit price_calculator set, OR
-            # 2. Have price_calculator=None and the shop default matches the filter
-            if price_calculator == shop_price_calculator:
-                # Include both explicit matches and products inheriting from shop
-                queryset = queryset.filter(Q(price_calculator=price_calculator) | Q(price_calculator__isnull=True))
-            else:
-                # Only include explicit matches (not inheriting from shop)
-                queryset = queryset.filter(price_calculator=price_calculator)
-
-        if filters.get("stock") == "out":
-            queryset = queryset.filter(listed_out_of_stock())
-        elif filters.get("stock") == "low":
-            queryset = queryset.filter(listed_low_stock(low_stock_threshold))
-
-        # Apply status filter
         status = filters.get("status", "").strip()
-        if status:
-            if status == "active":
-                queryset = queryset.filter(active=True)
-            elif status == "inactive":
-                queryset = queryset.filter(active=False)
-
-        return queryset
+        return filter_products(
+            queryset,
+            query=query,
+            name=filters.get("name", ""),
+            sku=filters.get("sku", ""),
+            sub_type=filters.get("sub_type", "").strip(),
+            price_calculator=filters.get("price_calculator", "").strip(),
+            out_of_stock=filters.get("stock") == "out",
+            low_stock_threshold=low_stock_threshold if filters.get("stock") == "low" else None,
+            active={"active": True, "inactive": False}.get(status),
+        )
 
     def parse_iso_date(self, date_string: str) -> Optional[date]:
         """Parse ISO format date string (YYYY-MM-DD) and return a date."""
