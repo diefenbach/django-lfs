@@ -24,6 +24,9 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when upgrading is in the :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Upgrade zu tun ist, steht in den :doc:`Upgrade-Hinweisen <upgrade_notes>`."
 
+msgid "1.20.1 (2026-12-21)"
+msgstr "1.20.1 (2026-12-21)"
+
 msgid "2.0 (unreleased)"
 msgstr "2.0 (unveröffentlicht)"
 
@@ -76,9 +79,6 @@ msgstr "Das Speichern von Zubehör lehnt Mengen ab, die auf 0 gerundet werden od
 msgid "The Variants tab stores a price that is no number or too large as 0, and the Data tab of a property refuses such an option price, instead of failing."
 msgstr "Der Tab „Varianten“ speichert einen Preis, der keine Zahl oder zu groß ist, als 0, und der Tab „Daten“ einer Eigenschaft lehnt einen solchen Optionspreis ab, statt zu scheitern."
 
-msgid "1.20.1 (unreleased)"
-msgstr "1.20.1 (unveröffentlicht)"
-
 msgid "Headings (h1-h3) no longer have a negative letter-spacing, as in the Höhne shops."
 msgstr "Überschriften (h1-h3) haben keinen negativen Buchstabenabstand mehr, wie in den Höhne-Shops."
 
@@ -94,8 +94,11 @@ msgstr "Der Kopfbereich des Themes hat die Abstände der Höhne-Shop-Themes: der
 msgid "The English documentation and its German translation were rewritten in plainer language."
 msgstr "Die englische Dokumentation und ihre deutsche Übersetzung wurden in einfacherer Sprache neu geschrieben."
 
+msgid "The README was rewritten in Markdown as a short introduction with screenshots, the live demo and a comparison with other Django shops. The instructions for development moved to ``CONTRIBUTING.md``."
+msgstr "Das README wurde in Markdown neu geschrieben: eine kurze Einführung mit Screenshots, der Live-Demo und einem Vergleich mit anderen Django-Shops. Die Anleitung für die Entwicklung steht jetzt in ``CONTRIBUTING.md``."
+
 msgid "In the German management, the checkboxes on a product's \"Variants\" tab say \"Basisprodukt\" instead of \"Elternprodukt\", as the glossary does."
-msgstr "In der deutschen Verwaltung sagen die Häkchen im Reiter „Varianten“ eines Produkts „Basisprodukt“ statt „Elternprodukt“, wie das Glossar."
+msgstr "In der deutschen Verwaltung sagen die Häkchen im Tab „Varianten“ eines Produkts „Basisprodukt“ statt „Elternprodukt“, wie das Glossar."
 
 msgid "Removed"
 msgstr "Entfernt"
