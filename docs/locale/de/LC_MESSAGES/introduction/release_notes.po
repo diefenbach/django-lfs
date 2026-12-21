@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:08+0100\n"
+"POT-Creation-Date: 2026-12-18 17:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -27,21 +27,29 @@ msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Upgrade
 msgid "1.20.1 (unreleased)"
 msgstr "1.20.1 (unveröffentlicht)"
 
-msgid "Removed"
-msgstr "Entfernt"
+msgid "Changed"
+msgstr "Geändert"
 
-#, python-brace-format
-msgid "The template tag ``{% tabs %}`` and its template ``lfs/shop/tabs.html``. The default theme does not show tabs, and the tag found its group by the fixed ID 1. A theme shows the actions of a group with ``{% actions <name> %}``. ``lfs_init`` no longer creates the action group ``Tabs`` with its ``Contact`` action. Existing groups and actions stay."
-msgstr "Das Template-Tag ``{% tabs %}`` und sein Template ``lfs/shop/tabs.html``. Das Standard-Theme zeigt keine Tabs, und das Tag fand seine Gruppe über die feste ID 1. Ein Theme zeigt die Aktionen einer Gruppe mit ``{% actions <name> %}``. ``lfs_init`` legt die Aktionsgruppe ``Tabs`` mit ihrer Aktion ``Contact`` nicht mehr an. Bestehende Gruppen und Aktionen bleiben erhalten."
+msgid "Headings (h1-h3) no longer have a negative letter-spacing, as in the Höhne shops."
+msgstr "Überschriften (h1-h3) haben keinen negativen Buchstabenabstand mehr, wie in den Höhne-Shops."
 
-msgid "The unused small modal of the management, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), which eight pages still included. ``shared.js`` no longer opens it for ``#modal-body-sm``."
-msgstr "Das ungenutzte kleine Modal der Verwaltung, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), das acht Seiten noch einbanden. ``shared.js`` öffnet es nicht mehr für ``#modal-body-sm``."
+msgid "On category pages the number of products stands beside the category's description. It sits on the right, level with the description's last line; on phones it stands below it, on the left. Without a description it stays beside the heading. The filter keeps the number up to date in both places."
+msgstr "Auf Kategorieseiten steht die Anzahl der Produkte neben der Beschreibung der Kategorie. Sie sitzt rechts auf Höhe der letzten Zeile, auf Smartphones links darunter. Ohne Beschreibung bleibt sie neben der Überschrift. Der Filter hält die Zahl an beiden Stellen aktuell."
 
-msgid "The upload tab of the global images (``manage/images/upload/``) and its template ``manage/images/tabs/_upload.html``. The upload sits below the list."
-msgstr "Der Upload-Tab der globalen Bilder (``manage/images/upload/``) und sein Template ``manage/images/tabs/_upload.html``. Der Upload steht unter der Liste."
+msgid "On the product page, the product's title stands above the portlet columns, like a category's heading. So the right portlet column starts level with the image and the box with the price. After a variant is chosen, the title names it. The tag ``display_product_name`` of ``lfs_theme_tags`` returns the name of the product the page shows."
+msgstr "Auf der Produktseite steht der Titel des Produkts über den Portlet-Spalten, wie die Überschrift einer Kategorie. Dadurch beginnt die rechte Portlet-Spalte auf gleicher Höhe mit dem Bild und der Box mit dem Preis. Ist eine Variante gewählt, nennt der Titel sie. Der Tag ``display_product_name`` aus ``lfs_theme_tags`` gibt den Namen des Produkts zurück, das die Seite zeigt."
 
-msgid "The template tags ``category_tree`` and ``category_tree_children`` (``lfs_tags``), because their templates ``lfs/catalog/category_tree.html`` and ``lfs/catalog/category_tree_children.html`` no longer exist."
-msgstr "Die Template-Tags ``category_tree`` und ``category_tree_children`` (``lfs_tags``), weil es ihre Templates ``lfs/catalog/category_tree.html`` und ``lfs/catalog/category_tree_children.html`` nicht mehr gibt."
+msgid "The English documentation and its German translation were rewritten in plainer language."
+msgstr "Die englische Dokumentation und ihre deutsche Übersetzung wurden in einfacherer Sprache neu geschrieben."
+
+msgid "The README was rewritten in Markdown as a short introduction with screenshots, the live demo and a comparison with other Django shops. The instructions for development moved to ``CONTRIBUTING.md``."
+msgstr "Das README wurde in Markdown neu geschrieben: eine kurze Einführung mit Screenshots, der Live-Demo und einem Vergleich mit anderen Django-Shops. Die Anleitung für die Entwicklung steht jetzt in ``CONTRIBUTING.md``."
+
+msgid "The theme's header is spaced like the Höhne shop themes: the shop name pushes the search field and the icons to the right, the icons sit 1rem after the search button on wide screens, and below the desktop menu the menu button and the search field are 0.75rem apart."
+msgstr "Der Kopfbereich des Themes hat die Abstände der Höhne-Shop-Themes: der Shopname schiebt das Suchfeld und die Symbole nach rechts, auf breiten Bildschirmen stehen die Symbole 1rem hinter dem Such-Button, und unterhalb des Desktop-Menüs liegen Menü-Button und Suchfeld 0,75rem auseinander."
+
+msgid "In the German management, the checkboxes on a product's \"Variants\" tab say \"Basisprodukt\" instead of \"Elternprodukt\", as the glossary does."
+msgstr "In der deutschen Verwaltung sagen die Häkchen im Reiter „Varianten“ eines Produkts „Basisprodukt“ statt „Elternprodukt“, wie das Glossar."
 
 msgid "1.20.0 (2026-12-18)"
 msgstr "1.20.0 (2026-12-18)"
@@ -66,27 +74,6 @@ msgstr "Auf den Produktkarten der Startseite, der Kategorien und der Suchergebni
 
 msgid "In the cart overview of the checkout, discounts show a tag icon in front of their name. Shipping and payment show a truck and a card in the same way."
 msgstr "In der Warenkorbübersicht der Kasse zeigen Rabatte ein Etikett-Symbol vor ihrem Namen. Versand und Zahlung zeigen dort ebenso einen Lastwagen und eine Karte."
-
-msgid "Changed"
-msgstr "Geändert"
-
-msgid "Headings (h1-h3) no longer have a negative letter-spacing, as in the Höhne shops."
-msgstr "Überschriften (h1-h3) haben keinen negativen Buchstabenabstand mehr, wie in den Höhne-Shops."
-
-msgid "On category pages the number of products stands beside the category's description. It sits on the right, level with the description's last line; on phones it stands below it, on the left. Without a description it stays beside the heading. The filter keeps the number up to date in both places."
-msgstr "Auf Kategorieseiten steht die Anzahl der Produkte neben der Beschreibung der Kategorie. Sie sitzt rechts auf Höhe der letzten Zeile, auf Smartphones links darunter. Ohne Beschreibung bleibt sie neben der Überschrift. Der Filter hält die Zahl an beiden Stellen aktuell."
-
-msgid "On the product page, the product's title stands above the portlet columns, like a category's heading. So the right portlet column starts level with the image and the box with the price. After a variant is chosen, the title names it. The tag ``display_product_name`` of ``lfs_theme_tags`` returns the name of the product the page shows."
-msgstr "Auf der Produktseite steht der Titel des Produkts über den Portlet-Spalten, wie die Überschrift einer Kategorie. Dadurch beginnt die rechte Portlet-Spalte auf gleicher Höhe mit dem Bild und der Box mit dem Preis. Ist eine Variante gewählt, nennt der Titel sie. Der Tag ``display_product_name`` aus ``lfs_theme_tags`` gibt den Namen des Produkts zurück, das die Seite zeigt."
-
-msgid "The English documentation and its German translation were rewritten in plainer language."
-msgstr "Die englische Dokumentation und ihre deutsche Übersetzung wurden in einfacherer Sprache neu geschrieben."
-
-msgid "The theme's header is spaced like the Höhne shop themes: the shop name pushes the search field and the icons to the right, the icons sit 1rem after the search button on wide screens, and below the desktop menu the menu button and the search field are 0.75rem apart."
-msgstr "Der Kopfbereich des Themes hat die Abstände der Höhne-Shop-Themes: der Shopname schiebt das Suchfeld und die Symbole nach rechts, auf breiten Bildschirmen stehen die Symbole 1rem hinter dem Such-Button, und unterhalb des Desktop-Menüs liegen Menü-Button und Suchfeld 0,75rem auseinander."
-
-msgid "In the German management, the checkboxes on a product's \"Variants\" tab say \"Basisprodukt\" instead of \"Elternprodukt\", as the glossary does."
-msgstr "In der deutschen Verwaltung sagen die Häkchen im Reiter „Varianten“ eines Produkts „Basisprodukt“ statt „Elternprodukt“, wie das Glossar."
 
 msgid "On the thank-you page and the customer's order page, discounts show a tag icon instead of the image placeholder."
 msgstr "Auf der Danke-Seite und der Bestellseite des Kunden zeigen Rabatte ein Etikett-Symbol statt des Bildplatzhalters."
@@ -406,6 +393,22 @@ msgstr "Der Titel des Dialogs zum Hinzufügen einer Unterkategorie wird als Ganz
 
 msgid "A drag in the category tree or in the lists that pick products is no longer broken off when the page loads something else meanwhile. Such lists are topsellers, featured products, accessories, the products and properties of a property group, and so on. An example of such a load is the image browser, which every management page loads right after it is shown. Before, a category dragged in that moment was not sorted. Dropped products stood in the list without being marked or saved."
 msgstr "Ein Ziehen im Kategoriebaum oder in den Listen, in die man Produkte wählt, bricht nicht mehr ab, wenn die Seite gleichzeitig etwas anderes lädt. Solche Listen sind Topseller, herausgestellte Produkte, Zubehör, die Produkte und Eigenschaften einer Eigenschaftsgruppe und so weiter. Ein Beispiel für so einen Ladevorgang ist der Bildbrowser, den jede Seite der Verwaltung gleich nach dem Anzeigen lädt. Vorher wurde eine in diesem Moment gezogene Kategorie nicht einsortiert. Abgelegte Produkte standen in der Liste, ohne markiert oder gespeichert zu sein."
+
+msgid "Removed"
+msgstr "Entfernt"
+
+#, python-brace-format
+msgid "The template tag ``{% tabs %}`` and its template ``lfs/shop/tabs.html``. The default theme does not show tabs, and the tag found its group by the fixed ID 1. A theme shows the actions of a group with ``{% actions <name> %}``. ``lfs_init`` no longer creates the action group ``Tabs`` with its ``Contact`` action. Existing groups and actions stay."
+msgstr "Das Template-Tag ``{% tabs %}`` und sein Template ``lfs/shop/tabs.html``. Das Standard-Theme zeigt keine Tabs, und das Tag fand seine Gruppe über die feste ID 1. Ein Theme zeigt die Aktionen einer Gruppe mit ``{% actions <name> %}``. ``lfs_init`` legt die Aktionsgruppe ``Tabs`` mit ihrer Aktion ``Contact`` nicht mehr an. Bestehende Gruppen und Aktionen bleiben erhalten."
+
+msgid "The unused small modal of the management, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), which eight pages still included. ``shared.js`` no longer opens it for ``#modal-body-sm``."
+msgstr "Das ungenutzte kleine Modal der Verwaltung, ``manage/snippets/modals/modal-sm.html`` (``#lfs-modal-sm``), das acht Seiten noch einbanden. ``shared.js`` öffnet es nicht mehr für ``#modal-body-sm``."
+
+msgid "The upload tab of the global images (``manage/images/upload/``) and its template ``manage/images/tabs/_upload.html``. The upload sits below the list."
+msgstr "Der Upload-Tab der globalen Bilder (``manage/images/upload/``) und sein Template ``manage/images/tabs/_upload.html``. Der Upload steht unter der Liste."
+
+msgid "The template tags ``category_tree`` and ``category_tree_children`` (``lfs_tags``), because their templates ``lfs/catalog/category_tree.html`` and ``lfs/catalog/category_tree_children.html`` no longer exist."
+msgstr "Die Template-Tags ``category_tree`` und ``category_tree_children`` (``lfs_tags``), weil es ihre Templates ``lfs/catalog/category_tree.html`` und ``lfs/catalog/category_tree_children.html`` nicht mehr gibt."
 
 msgid "1.18.5 (2026-12-15)"
 msgstr "1.18.5 (2026-12-15)"
