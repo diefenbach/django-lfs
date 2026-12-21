@@ -191,12 +191,53 @@ def list_total(response) -> str | None:
     return match and match.group(1)
 
 
+def description_total(response) -> re.Match | None:
+    """The number in the row of the category's description, after the text: group 1 is " hidden" when it is hidden,
+    group 2 its text."""
+    return re.search(
+        r'<div class="list-intro">\s*<div class="description category-description">.*?</div>\s*'
+        r'<span class="lfs-list-total"( hidden)?>([^<]+)</span>\s*</div>',
+        response.content.decode(),
+        re.S,
+    )
+
+
 class TestListTotal:
     def test_a_list_shows_its_number_of_products_also_when_it_fits_on_one_page(self, client, fences):
         """After filtering the list is often short; the visitor still wants to see how many products are left."""
         Category.objects.filter(slug="fences").update(product_rows=10)
 
         assert list_total(category_page(client)) == "13 products"
+
+    def test_a_category_with_description_shows_its_number_beside_the_description(self, client, fences):
+        """The number stands level with the description's last line, not beside the heading, and only once."""
+        Category.objects.filter(slug="fences").update(description="<p>Fences of every height.</p>")
+
+        response = category_page(client)
+
+        match = description_total(response)
+        assert match and not match.group(1) and match.group(2) == "13 products"
+        assert list_total(response) is None
+        assert response.content.decode().count('class="lfs-list-total"') == 1
+
+    def test_a_category_with_only_empty_markup_as_description_shows_its_number_beside_the_heading(self, client, fences):
+        """An editor leaves an empty paragraph behind; the number must not sit beside an empty row."""
+        Category.objects.filter(slug="fences").update(description="<p> </p>")
+
+        response = category_page(client)
+
+        assert list_total(response) == "13 products"
+        assert description_total(response) is None
+
+    def test_a_category_with_description_filtered_to_nothing_keeps_its_number_hidden_beside_it(self, client, fences):
+        """portlets.js finds the number beside the description too and shows it again when the filter finds products."""
+        Category.objects.filter(slug="fences").update(description="<p>Fences of every height.</p>")
+        category_page(client)
+        client.post(reverse("lfs_set_price_filter", args=["fences"]), {"min": "1000", "max": "2000"})
+
+        match = description_total(category_page(client))
+
+        assert match and match.group(1) == " hidden"
 
     def test_a_list_without_products_shows_no_number(self, client, fences):
         Category.objects.create(name="Empty", slug="empty")

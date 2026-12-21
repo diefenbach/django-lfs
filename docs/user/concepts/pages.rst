@@ -6,19 +6,20 @@
 Page
 ====
 
-This section describes the pages of LFS.
-
 Overview
 ========
 
-A page is a simple piece of HTML within the shop. It can be used to create
-landing pages or to display other information to shop customers like terms and
-conditions.
+A page is a simple piece of HTML for information that is not a product, for
+example:
 
-Pages are automatically displayed within the :ref:`pages portlet
-<portlets_concepts_pages>` or can be referred by :doc:`actions <actions>`.
+* the terms and conditions
+* a landing page for a campaign
+* information about shipping
 
-Like other objects pages can have :doc:`portlets <portlets>`.
+The :ref:`pages portlet <portlets_concepts_pages>` lists the active pages that
+are not excluded from the navigation. :doc:`Actions <actions>` can also link to a page.
+
+Like other objects, pages can have :doc:`portlets <portlets>`.
 
 See Also
 ========
