@@ -27,8 +27,8 @@ msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Upgrade
 msgid "1.20.1 (2026-12-21)"
 msgstr "1.20.1 (2026-12-21)"
 
-msgid "2.0 (unreleased)"
-msgstr "2.0 (unveröffentlicht)"
+msgid "2.0.0 (2026-12-21)"
+msgstr "2.0.0 (2026-12-21)"
 
 msgid "Changed"
 msgstr "Geändert"
