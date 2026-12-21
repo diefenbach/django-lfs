@@ -48,7 +48,7 @@ Fixed
 * The Variants tab stores a price that is no number or too large as 0, and the Data tab of a property refuses such an
   option price, instead of failing.
 
-1.20.1 (unreleased)
+1.20.1 (2026-12-21)
 ===================
 
 Changed
@@ -64,6 +64,8 @@ Changed
   right, the icons sit 1rem after the search button on wide screens, and below the desktop menu the menu button and
   the search field are 0.75rem apart.
 * The English documentation and its German translation were rewritten in plainer language.
+* The README was rewritten in Markdown as a short introduction with screenshots, the live demo and a comparison with
+  other Django shops. The instructions for development moved to ``CONTRIBUTING.md``.
 * In the German management, the checkboxes on a product's "Variants" tab say "Basisprodukt" instead of
   "Elternprodukt", as the glossary does.
 

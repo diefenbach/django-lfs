@@ -1,4 +1,4 @@
-include README.rst LICENSE.txt CREDITS.txt HISTORY.txt
+include README.md LICENSE.txt CREDITS.txt HISTORY.txt
 recursive-include src/lfs/cookie_consent/static *
 recursive-include src/lfs/cookie_consent/templates *
 recursive-include src/lfs/core/fixtures *
