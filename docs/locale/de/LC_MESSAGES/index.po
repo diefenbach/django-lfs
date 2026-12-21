@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:40+0100\n"
+"POT-Creation-Date: 2026-12-18 20:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -48,16 +48,29 @@ msgstr "Verschiedenes"
 msgid "LFS documentation"
 msgstr "LFS-Dokumentation"
 
-msgid ""
-"LFS (Lightning Fast Shop) is an online shop based on Django. The sidebar "
-"groups this documentation: the introduction, the concepts of LFS, the "
-"management interface page by page in the order of its menu, how-tos, add-"
-"ons, and the information for developers."
-msgstr ""
-"LFS (Lightning Fast Shop) ist ein Onlineshop auf Basis von Django. Die "
-"Seitenleiste gliedert diese Dokumentation: die Einführung, die Konzepte "
-"von LFS, die Verwaltung Seite für Seite in der Reihenfolge ihres Menüs, "
-"Anleitungen, Add-ons und die Informationen für Entwickler."
+msgid "LFS (Lightning Fast Shop) is an online shop based on Django."
+msgstr "LFS (Lightning Fast Shop) ist ein Onlineshop auf Basis von Django."
+
+msgid "The sidebar groups this documentation into these parts:"
+msgstr "Die Seitenleiste gliedert diese Dokumentation in folgende Teile:"
+
+msgid "the introduction"
+msgstr "die Einführung"
+
+msgid "the concepts of LFS"
+msgstr "die Konzepte von LFS"
+
+msgid "the management interface, page by page in the order of its menu"
+msgstr "die Verwaltung, Seite für Seite in der Reihenfolge ihres Menüs"
+
+msgid "how-tos"
+msgstr "Anleitungen"
+
+msgid "add-ons"
+msgstr "Add-ons"
+
+msgid "information for developers"
+msgstr "Informationen für Entwickler"
 
 msgid "Indices and tables"
 msgstr "Verzeichnisse"
@@ -70,4 +83,3 @@ msgstr ":ref:`genindex`"
 
 msgid ":ref:`search`"
 msgstr ":ref:`search`"
-

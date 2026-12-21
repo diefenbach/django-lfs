@@ -52,6 +52,13 @@
                     </div>
                 </div>
 
+                {% if order.message %}
+                    <div class="account-box order-message">
+                        <h2 class="account-box-title">{% trans 'Your message to us' %}</h2>
+                        <div class="account-box-body">{{ order.message|linebreaksbr }}</div>
+                    </div>
+                {% endif %}
+
                 <h2 class="order-items-title">{% trans 'Order Items' %}</h2>
                 <div class="account-box order-items">
                     {% include "lfs/order/_order_items.html" %}

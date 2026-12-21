@@ -4,21 +4,28 @@
 How to add a tab to the shop settings
 =====================================
 
-An add-on can add its own tab to the Shop settings page of the management interface, for settings that belong to the
-whole shop. It provides a view and a template and registers both as a ``ShopTab``; LFS lists the tab after its own
-tabs and serves the view under ``/manage/shop/tabs/<key>/`` (URL name ``lfs_manage_shop_tab``, with the argument
-``key``), so the shop does not include any URLs of the add-on. The product management page has the same mechanism
-with ``ProductTab`` and ``register_product_tab`` in ``lfs/manage/products/tabs.py``.
+An add-on can add its own tab to the "Shop settings" page of the management interface. This is for settings that
+belong to the whole shop.
+
+The add-on provides a view and a template and registers both as a ``ShopTab``. LFS lists the tab after its own tabs.
+It serves the view under ``/manage/shop/tabs/<key>/`` (URL name ``lfs_manage_shop_tab``, with the argument ``key``).
+So the shop does not include any URLs of the add-on.
+
+The product management page has the same mechanism with ``ProductTab`` and ``register_product_tab`` in
+``lfs/manage/products/tabs.py``.
 
 The view
 ========
 
 The view uses ``lfs.manage.shop.views.ShopTabMixin`` with ``tab_name`` set to the tab's key. The mixin renders
-``manage/shop/shop.html`` with the tabs of the page and puts the registered tab into the context as ``addon_tab``;
-the page then includes the tab's template. LFS calls the view with the request only and checks the ``manage_shop``
-permission before, so a user without it gets a 403 for every tab, registered or not. The view checks it as well, so
-it is safe if it is reached in another way. A tab with a form is typically an ``UpdateView`` of the add-on's own
-model, which goes back to its tab after saving:
+``manage/shop/shop.html`` with the tabs of the page. It puts the registered tab into the context as ``addon_tab``.
+The page then includes the tab's template.
+
+LFS calls the view with the request only. Before, it checks the ``manage_shop`` permission. So a user without it gets
+a 403 for every tab, registered or not. The view checks the permission as well. So it is safe if it is reached in
+another way.
+
+A tab with a form is typically an ``UpdateView`` of the add-on's own model. After saving, it goes back to its tab:
 
 .. code-block:: python
 
@@ -59,7 +66,7 @@ A form with errors is shown again on the tab, inside the shop page, as for the t
 The template
 ============
 
-The template holds only the content of the tab; ``manage/shop/shop.html`` includes it below the tab navigation, with
+The template holds only the content of the tab. ``manage/shop/shop.html`` includes it below the tab navigation, with
 the view's context (``form``, ``shop`` and what the view adds). Post the form to the tab's own URL:
 
 .. code-block:: html+django
@@ -72,13 +79,15 @@ the view's context (``form``, ``shop`` and what the view adds). Post the form to
     </form>
 
 The class ``lfs-form-width`` makes the form as wide as the window on a phone and at most 48rem on a wider screen, like
-the forms of LFS; ``lfs-form-width-narrow`` (at most 32rem) suits a short list such as the units. Leave a wide table
+the forms of LFS. ``lfs-form-width-narrow`` (at most 32rem) suits a short list such as the units. Leave a wide table
 without either. See :ref:`api_manage_widths` for the width rule of the whole management.
 
-A form with several groups of fields shows each group as a light card with its heading inside: a ``<fieldset
-class="lfs-form-section">`` with a ``<legend>``, or in a crispy layout ``Fieldset(_("General"), "name", "city",
-css_class="lfs-form-section")``. Give a section only to fields that belong together; a single field needs no heading
-of its own. A long list of checkboxes (a ``CheckboxSelectMultiple``) scrolls within the form when its crispy field has
+A form with several groups of fields shows each group as a light card with its heading inside. Use a ``<fieldset
+class="lfs-form-section">`` with a ``<legend>``. In a crispy layout, use ``Fieldset(_("General"), "name", "city",
+css_class="lfs-form-section")``. Give a section only to fields that belong together. A single field needs no heading
+of its own.
+
+A long list of checkboxes (a ``CheckboxSelectMultiple``) can scroll within the form. For this, its crispy field has
 ``wrapper_class="lfs-checkbox-list"``, as the shop's countries do: ``Field("countries",
 wrapper_class="lfs-checkbox-list")``.
 
@@ -113,7 +122,7 @@ Register the tab in the ``ready()`` method of the add-on's ``AppConfig``:
     The last part of the tab's URL and the ``tab_name`` of its view.
 
 ``label``
-    The tab's title in the navigation; use ``gettext_lazy``, so it shows in the manager's language.
+    The tab's title in the navigation. Use ``gettext_lazy``, so it shows in the manager's language.
 
 ``view``
     The view, called with the request only.
@@ -121,13 +130,21 @@ Register the tab in the ``ready()`` method of the add-on's ``AppConfig``:
 ``template``
     The template with the tab's content.
 
-All arguments are keyword arguments. Tabs are listed in the order they were registered; registering a tab with a key
-that is already registered replaces it. ``unregister_shop_tab(key)`` removes a tab, ``shop_tabs()`` returns all
-registered tabs and ``get_shop_tab(key)`` the one with ``key`` (or ``None``).
+All arguments are keyword arguments. Tabs are listed in the order they were registered. Registering a tab with a key
+that is already registered replaces it.
+
+* ``unregister_shop_tab(key)`` removes a tab.
+* ``shop_tabs()`` returns all registered tabs.
+* ``get_shop_tab(key)`` returns the one with ``key`` (or ``None``).
 
 Tests
 =====
 
-Test the tab through requests to ``lfs_manage_shop_tab``: what the tab shows, that saving stores the data and returns
-to the tab, that invalid input shows the errors, and that a user without the ``manage_shop`` permission is refused.
+Test the tab through requests to ``lfs_manage_shop_tab``. Test:
+
+* what the tab shows,
+* that saving stores the data and returns to the tab,
+* that invalid input shows the errors,
+* that a user without the ``manage_shop`` permission is refused.
+
 LFS's own tests of the mechanism are in ``lfs/manage/tests/shop/test_shop_tabs_from_addons.py``.

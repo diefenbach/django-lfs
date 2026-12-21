@@ -5,6 +5,9 @@
         <span class="order-item-image">
             {% if item.product.get_image.image %}
                 <img src="{{ item.product.get_image.image.url_60x60 }}" alt="{{ item.product_name }}">
+            {% elif not item.product and item.price_gross < 0 %}
+                {# A discount: no product, a negative price. A deleted product keeps the placeholder. #}
+                <i class="bi bi-tag" aria-hidden="true"></i>
             {% else %}
                 <i class="bi bi-image" aria-hidden="true"></i>
             {% endif %}

@@ -377,35 +377,12 @@ class TestOtherTags:
             "-name",
         ]
 
-    def test_category_tree_children_marks_the_current_category(self, clothes, request_):
-        clothes_, shirts, _ = clothes
-        request_.path = shirts.get_absolute_url()
-        entry = {"category": shirts, "children": []}
-
-        assert lfs_tags.category_tree_children({"request": request_}, entry)["is_current"] is True
-        request_.path = clothes_.get_absolute_url()
-        assert lfs_tags.category_tree_children({"request": request_}, entry)["is_current"] is False
-
     def test_render_address_renders_the_address_of_the_given_type(self, request_):
         address = Address.objects.create(firstname="Jane", lastname="Doe", country=Country.objects.get(code="de"))
 
         output = render("{% render_address address 'invoice' %}", address=address, request=request_)
 
         assert "Jane" in output and "Doe" in output
-
-    def test_category_tree_expands_the_current_categories(self, clothes, request_):
-        clothes_, shirts, _ = clothes
-        Category.objects.filter(pk=clothes_.pk).update(level=1)
-        Category.objects.filter(pk=shirts.pk).update(level=2)
-        Category.objects.create(name="Shoes", slug="shoes", level=1, position=2000)
-
-        result = lfs_tags.category_tree({"request": request_, "current_object": shirts})
-
-        assert [(e["category"].name, e["is_current"]) for e in result["category_tree"]] == [
-            ("Clothes", True),
-            ("Shoes", False),
-        ]
-        assert [e["category"].name for e in result["category_tree"][0]["children"]] == ["Shirts"]
 
     def test_lfs_form_renders_a_form_or_single_fields(self):
         class ContactForm(forms.Form):

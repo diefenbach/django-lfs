@@ -333,12 +333,9 @@ class ProductTabMixin:
         qs = Product.objects.exclude(sub_type=PRODUCT_VARIANT).annotate(
             variant_count=Coalesce(Subquery(variant_count), 0)
         )
-        if q:
-            qs = qs.filter(Q(name__icontains=q) | Q(sku__icontains=q))
-
         filter_service = ProductFilterService()
         return filter_service.filter_products(
-            qs, self._get_product_filters(), low_stock_threshold=get_low_stock_threshold(self.request.user)
+            qs, self._get_product_filters(), low_stock_threshold=get_low_stock_threshold(self.request.user), query=q
         ).order_by("name", "id")
 
     def _get_sidebar_context(self, product: Product) -> Dict[str, Any]:

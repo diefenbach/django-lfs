@@ -25,6 +25,8 @@ where the two disagree.
   (`src/lfs/core/locale/de/LC_MESSAGES/django.po`).
 - New strings in code and templates get their German translation in `src/lfs/core/locale/de/LC_MESSAGES/django.po`
   (and a compiled `.mo`) in the same change.
+- Architecture decisions are ADRs in `docs/adr/` (English Markdown, outside the Sphinx build, so without German
+  translation).
 
 ## Tests
 

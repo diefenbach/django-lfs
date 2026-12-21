@@ -114,8 +114,8 @@ def count_out_of_stock() -> int | None:
     return stock["out"] if stock["managed"] else None
 
 
-def get_shelf_warmers(days: int = SHELF_WARMER_DAYS) -> list[ShelfWarmer]:
-    """Returns the 5 products with the most stock that no revenue order of the last ``days`` days contains, most
+def get_shelf_warmers(days: int = SHELF_WARMER_DAYS, limit: int | None = SHELF_WARMERS) -> list[ShelfWarmer]:
+    """Returns the ``limit`` (None: all) products with the most stock that no revenue order of the last ``days`` days contains, most
     stock first (then by name).
 
     Only active products and variants that manage their stock, have some, and exist for ``days`` days at least (a
@@ -131,7 +131,7 @@ def get_shelf_warmers(days: int = SHELF_WARMER_DAYS) -> list[ShelfWarmer]:
         .exclude(pk__in=sold_lately)
         .annotate(last_sold=Max("orderitem__order__created", filter=~Q(orderitem__order__state__in=NOT_REVENUE_STATES)))
         .select_related("parent")
-        .order_by("-stock_amount", "name")[:SHELF_WARMERS]
+        .order_by("-stock_amount", "name")[:limit]
     )
     return [
         {"product_id": p.pk, "name": p.get_name(), "stock": p.stock_amount, "last_sold": p.last_sold} for p in products

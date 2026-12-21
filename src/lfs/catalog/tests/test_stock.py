@@ -51,3 +51,12 @@ def test_shelf_warmers_are_the_products_not_sold_for_the_given_days():
 
     assert [p["product_id"] for p in get_shelf_warmers(days=30)] == [lamp.pk]
     assert get_shelf_warmers() == []
+
+
+def test_shelf_warmers_list_no_more_products_than_the_limit_and_all_without_one():
+    for n in range(7):
+        stocked(f"Product {n}", 10 - n)
+
+    assert [p["stock"] for p in get_shelf_warmers(limit=2)] == [10, 9]
+    assert len(get_shelf_warmers()) == 5
+    assert len(get_shelf_warmers(limit=None)) == 7
