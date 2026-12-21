@@ -48,6 +48,9 @@ msgstr "Das README wurde in Markdown neu geschrieben: eine kurze Einführung mit
 msgid "The theme's header is spaced like the Höhne shop themes: the shop name pushes the search field and the icons to the right, the icons sit 1rem after the search button on wide screens, and below the desktop menu the menu button and the search field are 0.75rem apart."
 msgstr "Der Kopfbereich des Themes hat die Abstände der Höhne-Shop-Themes: der Shopname schiebt das Suchfeld und die Symbole nach rechts, auf breiten Bildschirmen stehen die Symbole 1rem hinter dem Such-Button, und unterhalb des Desktop-Menüs liegen Menü-Button und Suchfeld 0,75rem auseinander."
 
+msgid "In the German management, the checkboxes on a product's \"Variants\" tab say \"Basisprodukt\" instead of \"Elternprodukt\", as the glossary does."
+msgstr "In der deutschen Verwaltung sagen die Häkchen im Reiter „Varianten“ eines Produkts „Basisprodukt“ statt „Elternprodukt“, wie das Glossar."
+
 msgid "1.20.0 (2026-12-18)"
 msgstr "1.20.0 (2026-12-18)"
 

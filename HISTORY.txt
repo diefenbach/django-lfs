@@ -19,6 +19,8 @@ Changed
 * The English documentation and its German translation were rewritten in plainer language.
 * The README was rewritten in Markdown as a short introduction with screenshots, the live demo and a comparison with
   other Django shops. The instructions for development moved to ``CONTRIBUTING.md``.
+* In the German management, the checkboxes on a product's "Variants" tab say "Basisprodukt" instead of
+  "Elternprodukt", as the glossary does.
 
 Removed
 

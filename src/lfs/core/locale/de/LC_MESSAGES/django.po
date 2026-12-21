@@ -5545,26 +5545,26 @@ msgstr ""
 "Variante, die unten die „Kategorievariante“ bestimmt. Wählen Sie eine Variante nur aus einem Grund, etwa die "
 "meistgekaufte Größe; sie bleibt Standard, auch wenn sie nicht lieferbar ist. "
 "Die Häkchen vor Artikelnummer, Name und Preis verwenden den eigenen Wert der "
-"Variante; ohne Häkchen gilt der des Elternprodukts."
+"Variante; ohne Häkchen gilt der des Basisprodukts."
 
 #: manage/templates/manage/products/tabs/_variants.html
 msgctxt "manage"
 msgid "Use own SKU (otherwise the parent product’s) for all variants"
 msgstr ""
-"Eigene Artikelnummer verwenden (sonst die des Elternprodukts), für alle "
+"Eigene Artikelnummer verwenden (sonst die des Basisprodukts), für alle "
 "Varianten"
 
 #: manage/templates/manage/products/tabs/_variants.html
 msgctxt "manage"
 msgid "Use own name (otherwise the parent product’s) for all variants"
 msgstr ""
-"Eigenen Namen verwenden (sonst den des Elternprodukts), für alle Varianten"
+"Eigenen Namen verwenden (sonst den des Basisprodukts), für alle Varianten"
 
 #: manage/templates/manage/products/tabs/_variants.html
 msgctxt "manage"
 msgid "Use own price (otherwise the parent product’s) for all variants"
 msgstr ""
-"Eigenen Preis verwenden (sonst den des Elternprodukts), für alle Varianten"
+"Eigenen Preis verwenden (sonst den des Basisprodukts), für alle Varianten"
 
 #: manage/templates/manage/products/tabs/_variants.html
 #, python-format
@@ -5587,17 +5587,17 @@ msgstr ""
 #: manage/templates/manage/products/tabs/_variant_row.html
 msgctxt "manage"
 msgid "Use own SKU (otherwise the parent product’s)"
-msgstr "Eigene Artikelnummer verwenden (sonst die des Elternprodukts)"
+msgstr "Eigene Artikelnummer verwenden (sonst die des Basisprodukts)"
 
 #: manage/templates/manage/products/tabs/_variant_row.html
 msgctxt "manage"
 msgid "Use own name (otherwise the parent product’s)"
-msgstr "Eigenen Namen verwenden (sonst den des Elternprodukts)"
+msgstr "Eigenen Namen verwenden (sonst den des Basisprodukts)"
 
 #: manage/templates/manage/products/tabs/_variant_row.html
 msgctxt "manage"
 msgid "Use own price (otherwise the parent product’s)"
-msgstr "Eigenen Preis verwenden (sonst den des Elternprodukts)"
+msgstr "Eigenen Preis verwenden (sonst den des Basisprodukts)"
 
 #: manage/templates/manage/products/tabs/_variant_row.html
 msgctxt "manage"
