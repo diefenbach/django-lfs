@@ -82,6 +82,9 @@ msgstr "Auf der Produktseite steht der Titel des Produkts über den Portlet-Spal
 msgid "The English documentation and its German translation were rewritten in plainer language."
 msgstr "Die englische Dokumentation und ihre deutsche Übersetzung wurden in einfacherer Sprache neu geschrieben."
 
+msgid "In the German management, the checkboxes on a product's \"Variants\" tab say \"Basisprodukt\" instead of \"Elternprodukt\", as the glossary does."
+msgstr "In der deutschen Verwaltung sagen die Häkchen im Reiter „Varianten“ eines Produkts „Basisprodukt“ statt „Elternprodukt“, wie das Glossar."
+
 msgid "On the thank-you page and the customer's order page, discounts show a tag icon instead of the image placeholder."
 msgstr "Auf der Danke-Seite und der Bestellseite des Kunden zeigen Rabatte ein Etikett-Symbol statt des Bildplatzhalters."
 

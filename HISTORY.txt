@@ -14,6 +14,8 @@ Changed
   portlet column starts level with the image and the box with the price. After a variant is chosen, the title names
   it. The tag ``display_product_name`` of ``lfs_theme_tags`` returns the name of the product the page shows.
 * The English documentation and its German translation were rewritten in plainer language.
+* In the German management, the checkboxes on a product's "Variants" tab say "Basisprodukt" instead of
+  "Elternprodukt", as the glossary does.
 
 Removed
 
