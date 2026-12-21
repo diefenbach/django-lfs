@@ -4,25 +4,31 @@
 Testing LFS
 ===========
 
-This section describes how to run the tests of LFS. Set up the checkout first; see :doc:`developing`.
+The tests run in a checkout of LFS. Set it up first (see :doc:`developing`).
 
 Overview
 ========
 
 The tests use `pytest <https://docs.pytest.org/>`_ with `pytest-django <https://pytest-django.readthedocs.io/>`_.
-``uv sync`` installs them. The tests run against the settings in ``tests/settings.py``: LFS with the default theme,
-SQLite in memory, and no optional add-ons. Tests of features that need an add-on (for instance lfs-paypal or
-lfs-gtm) skip themselves when the add-on is not installed; they are marked with
-``lfs.tests.utils.requires_addon``.
+``uv sync`` installs them. The tests run against the settings in ``tests/settings.py``:
 
-The tests of an app live in its folder ``tests/``, e.g. ``src/lfs/catalog/tests/test_products.py``; those of the
-management interface in ``src/lfs/manage/tests/<area>/``. End-to-end tests in a browser are in ``tests_e2e/`` and run with
-``bin/test-e2e``, with four workers in parallel. To watch the browser, run them in one process:
-``bin/test-e2e -n 0 --headed --slowmo 500``.
+* LFS with the default theme,
+* SQLite in memory,
+* no optional add-ons.
 
-``bin/check-package-data`` builds the package and fails when a template, static or other data file that git tracks
-under ``src/lfs`` is missing from the wheel; a new app's files are added to ``MANIFEST.in``. CI runs it on every pull
-request.
+Some features need an add-on, for instance lfs-paypal or lfs-gtm. Their tests are marked with
+``lfs.tests.utils.requires_addon`` and skip themselves when the add-on is not installed.
+
+Where the tests are:
+
+* The tests of an app live in its folder ``tests/``, e.g. ``src/lfs/catalog/tests/test_products.py``.
+* The tests of the management interface live in ``src/lfs/manage/tests/<area>/``.
+* End-to-end tests in a browser are in ``tests_e2e/``. They run with ``bin/test-e2e``, with four workers in parallel.
+  To watch the browser, run them in one process: ``bin/test-e2e -n 0 --headed --slowmo 500``.
+
+``bin/check-package-data`` builds the package. It fails when a data file that git tracks under ``src/lfs`` is
+missing from the wheel, e.g. a template or a static file. A new app's files are added to ``MANIFEST.in``. CI runs the
+check on every pull request.
 
 Examples
 ========
