@@ -173,7 +173,12 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v7.6.0
       - run: uv export --locked --all-groups --no-emit-project --format requirements-txt -o requirements.txt
-      - run: uvx pip-audit==2.10.1 -r requirements.txt --disable-pip --require-hashes --progress-spinner off
+      # GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940): Pillow ImageMath integer division/modulo can trigger a hardware
+      # exception. LFS does not use PIL.ImageMath (it only scales uploaded images), so it is not affected.
+      # Remove the ignore when Pillow ships a fix (Dependabot).
+      - run: >-
+          uvx pip-audit==2.10.1 -r requirements.txt --disable-pip --require-hashes --progress-spinner off
+          --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
   coverage-badge:
     # After a push to main: publish the coverage as a Shields.io endpoint file on the branch "badges", which the
