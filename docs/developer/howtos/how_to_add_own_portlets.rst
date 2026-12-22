@@ -4,9 +4,10 @@
 How to add own portlets
 =======================
 
-A :term:`portlet` type is a model that inherits from ``portlets.models.Portlet`` (which gives it a ``title``), renders
-itself for the shop and offers a form for the management. Once it is registered, the ``Add new portlet`` card of every
-Portlets tab offers it as a tile. LFS's own portlets in ``lfs/portlet/models/`` are the examples to follow.
+Portlets are the boxes beside the main content of a shop page, for instance the cart. A :term:`portlet` type is a
+model that inherits from ``portlets.models.Portlet``. This gives it a ``title``. The model
+renders itself for the shop and offers a form for the management. Once it is registered, the "Add new portlet" card of
+every "Portlets" tab offers it as a tile. LFS's own portlets in ``lfs/portlet/models/`` are the examples to follow.
 
 The model
 =========
@@ -44,26 +45,26 @@ The model
             exclude = ()
 
 ``name``
-    The name of the portlet type in the management: on its tile, as the tooltip of its icon on the portlets of a
-    slot, and in the heading of its dialog. Mark it for translation. Without it, the name the type was registered
-    with is shown, translated only if the catalogs contain it.
+    The name of the portlet type in the management. It shows on its tile, as the tooltip of its icon on the portlets
+    of a slot, and in the heading of its dialog. Mark it for translation. Without it, the name the type was
+    registered with is shown. That name is translated only if the catalogs contain it.
 
 Defaults of the form
-    A portlet type dropped into a slot is added at once, without a dialog: with the name of its type as ``title``
-    and the initial values of its form for all other fields, which the form must accept. Give every required field
-    a default. Only a type whose form is invalid with its initial values opens its dialog right after the drop, to
-    be filled in.
+    A portlet type dropped into a slot is added at once, without a dialog. It gets the name of its type as ``title``
+    and the initial values of its form for all other fields. The form must accept these values. Give every required
+    field a default. Only a type whose form is invalid with its initial values opens its dialog right after the
+    drop, to be filled in.
 
 Icon
-    The tiles and the portlets of a slot show the Bootstrap icon of their type. LFS's own types have their own; any
-    other type shows ``bi-puzzle``.
+    The tiles and the portlets of a slot show the Bootstrap icon of their type. LFS's own types have their own icons.
+    Any other type shows ``bi-puzzle``.
 
 Registration
 ============
 
 Register the type after the migrations of django-portlets, as ``lfs/portlet/management.py`` does for LFS's own
-portlets, in a module that Django imports (such as the add-on's ``models.py``, or one imported in its
-``AppConfig.ready()``):
+portlets. Do it in a module that Django imports, such as the add-on's ``models.py`` or a module imported in its
+``AppConfig.ready()``:
 
 .. code-block:: python
 
@@ -78,4 +79,4 @@ portlets, in a module that Django imports (such as the add-on's ``models.py``, o
             register_portlet(OpeningHoursPortlet, "Opening hours")
 
 The registered name must be unique among the portlet types. A registration can be switched off (``active``) in the
-database; its tile is gone then, and portlets of the type can no longer be added.
+database. Then its tile is gone, and portlets of the type can no longer be added.

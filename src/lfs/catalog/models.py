@@ -6,6 +6,7 @@ import secrets
 import sys
 import uuid
 from collections.abc import Callable
+from decimal import ROUND_DOWN, Decimal, InvalidOperation
 from typing import TypedDict
 
 from django.contrib.contenttypes.fields import GenericForeignKey
@@ -25,6 +26,7 @@ import lfs.catalog.utils
 from lfs.core.fields.thumbs import ImageWithThumbsField
 from lfs.core import utils as core_utils
 from lfs.core.managers import ActiveManager
+from lfs.core.money import calculated_money, round_money, to_decimal, to_quantity
 from lfs.catalog.settings import CHOICES, CONTENT_CATEGORIES
 from lfs.catalog.settings import CHOICES_STANDARD
 from lfs.catalog.settings import CHOICES_YES
@@ -455,7 +457,7 @@ class Category(models.Model):
 class CheapestPrice(TypedDict):
     """The cheapest price of a product's variants, and whether the variants have different prices ("from")."""
 
-    price: float
+    price: Decimal
     starting_from: bool
 
 
@@ -635,11 +637,11 @@ class Product(models.Model):
     sku = models.CharField(
         _("SKU"), help_text=_("Your unique article number of the product."), blank=True, max_length=40
     )
-    price = models.FloatField(_("Price"), default=0.0)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     price_calculator = SettingsChoicesCharField(
         _("Price calculator"), null=True, blank=True, choices=lfs_setting("LFS_PRICE_CALCULATORS"), max_length=255
     )
-    effective_price = models.FloatField(_("Price"), blank=True)
+    effective_price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, blank=True)
     # The four unit fields hold the name of one of the shop's units (Unit, lfs.catalog.units) as text.
     price_unit = models.CharField(_("Price unit"), blank=True, max_length=20)
     unit = models.CharField(_("Quantity field unit"), blank=True, max_length=20)
@@ -671,7 +673,7 @@ class Product(models.Model):
     )
 
     for_sale = models.BooleanField(_("For sale"), default=False)
-    for_sale_price = models.FloatField(_("For sale price"), default=0.0)
+    for_sale_price = models.DecimalField(_("For sale price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     active = models.BooleanField(_("Active"), default=False)
     creation_date = models.DateTimeField(_("Creation date"), auto_now_add=True)
     modification_date = models.DateTimeField(_("Modification date"), auto_now=True)
@@ -698,10 +700,10 @@ class Product(models.Model):
     )
     ordered_at = models.DateField(_("Ordered at"), blank=True, null=True)
     manage_stock_amount = models.BooleanField(_("Manage stock amount"), default=False)
-    stock_amount = models.FloatField(_("Stock amount"), default=0)
+    stock_amount = models.DecimalField(_("Stock amount"), max_digits=15, decimal_places=6, default=Decimal("0"))
 
     active_packing_unit = models.PositiveSmallIntegerField(_("Active packing"), default=0, blank=True)
-    packing_unit = models.FloatField(_("Amount per packing"), blank=True, null=True)
+    packing_unit = models.DecimalField(_("Amount per packing"), max_digits=15, decimal_places=6, blank=True, null=True)
     packing_unit_unit = models.CharField(_("Packing unit"), blank=True, default="", max_length=30)
 
     static_block = models.ForeignKey(
@@ -766,7 +768,9 @@ class Product(models.Model):
     # Base price
     active_base_price = models.PositiveSmallIntegerField(_("Active base price"), default=0)
     base_price_unit = models.CharField(_("Base price unit"), blank=True, default="", max_length=30)
-    base_price_amount = models.FloatField(_("Base price amount"), default=0.0, blank=True, null=True)
+    base_price_amount = models.DecimalField(
+        _("Base price amount"), max_digits=15, decimal_places=6, default=Decimal("0"), blank=True, null=True
+    )
 
     # Manufacturer
     sku_manufacturer = models.CharField(_("SKU Manufacturer"), blank=True, max_length=100)
@@ -808,9 +812,9 @@ class Product(models.Model):
 
         # For newly added Product with Variants
         try:
-            self.effective_price = pc.get_effective_price()
+            self.effective_price = calculated_money(pc.get_effective_price(), pc, "get_effective_price")
         except ValueError:
-            self.effective_price = 0.0
+            self.effective_price = Decimal("0.00")
 
         if self.is_variant():
             # The parent's effective price is the price of its default variant. Saving a variant can change which
@@ -903,10 +907,11 @@ class Product(models.Model):
         """
         return len(self.get_attachments()) > 0
 
-    def get_amount_by_packages(self, quantity):
-        """ """
-        packing_unit, packing_unit_unit = self.get_packing_info()
-        packages = math.ceil(round(quantity / packing_unit, 1))
+    def get_amount_by_packages(self, quantity: Decimal | float | int) -> Decimal:
+        """Returns the quantity of the whole packages that hold ``quantity``; a package less when only a tenth of
+        one more would be needed (2.04 packages make 2)."""
+        packing_unit = to_quantity(self.get_packing_info()[0])
+        packages = math.ceil(round(to_quantity(quantity) / packing_unit, 1))
         return packages * packing_unit
 
     def get_categories(self, with_parents=False):
@@ -1046,26 +1051,25 @@ class Product(models.Model):
                 CHOICES_YES,
             )  # we have to check for 1 as it's value set by checkbox input
 
-    def get_base_packing_price(self, request, with_properties=True, amount=1):
+    def get_base_packing_price(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_base_packing_price(with_properties, amount)
+        return self._calculated(request, "get_base_packing_price", with_properties, amount)
 
-    def get_base_packing_price_net(self, request, with_properties=True, amount=1):
+    def get_base_packing_price_net(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_base_packing_price_net(with_properties, amount)
+        return self._calculated(request, "get_base_packing_price_net", with_properties, amount)
 
-    def get_base_packing_price_gross(self, request, with_properties=True, amount=1):
+    def get_base_packing_price_gross(
+        self, request, with_properties: bool = True, amount: float | Decimal = 1
+    ) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_base_packing_price_gross(with_properties, amount)
+        return self._calculated(request, "get_base_packing_price_gross", with_properties, amount)
 
     # TODO: Check whether there is a test case for that and write one if not.
     def get_for_sale(self):
@@ -1465,11 +1469,11 @@ class Product(models.Model):
         except KeyError:
             return False
 
-    def get_default_properties_price(self):
+    def get_default_properties_price(self) -> Decimal:
         """
-        Returns the total price of all default properties.
+        Returns the total price of all default properties (unrounded; the price calculator rounds the sum).
         """
-        price = 0
+        price = Decimal(0)
         for property_dict in self.get_configurable_properties():
             prop = property_dict["property"]
             property_group = property_dict["property_group"]
@@ -1490,12 +1494,12 @@ class Product(models.Model):
                             continue
                         else:
                             try:
-                                price += po.price
+                                price += to_decimal(po.price)
                             except TypeError:
                                 pass
                 else:
                     try:
-                        price += po.price
+                        price += to_decimal(po.price)
                     except TypeError:
                         pass
 
@@ -1519,96 +1523,84 @@ class Product(models.Model):
         price_calculator_class = lfs.core.utils.import_symbol(price_calculator)
         return price_calculator_class(request, self)
 
-    def get_price(self, request, with_properties=True, amount=1):
+    def get_price(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_price(with_properties, amount)
+        return self._calculated(request, "get_price", with_properties, amount)
 
-    def get_price_net(self, request, with_properties=True, amount=1):
+    def get_price_net(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_price_net(with_properties, amount)
+        return self._calculated(request, "get_price_net", with_properties, amount)
 
-    def get_price_gross(self, request, with_properties=True, amount=1):
+    def get_price_gross(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_price_gross(with_properties, amount)
+        return self._calculated(request, "get_price_gross", with_properties, amount)
 
-    def get_standard_price(self, request, with_properties=True, amount=1):
+    def get_standard_price(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_standard_price(with_properties, amount)
+        return self._calculated(request, "get_standard_price", with_properties, amount)
 
-    def get_standard_price_net(self, request, with_properties=True, amount=1):
+    def get_standard_price_net(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_standard_price_net(with_properties, amount)
+        return self._calculated(request, "get_standard_price_net", with_properties, amount)
 
-    def get_standard_price_gross(self, request, with_properties=True, amount=1):
+    def get_standard_price_gross(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_standard_price_gross(with_properties, amount)
+        return self._calculated(request, "get_standard_price_gross", with_properties, amount)
 
-    def get_for_sale_price(self, request, with_properties=True, amount=1):
+    def get_for_sale_price(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_for_sale_price(with_properties, amount)
+        return self._calculated(request, "get_for_sale_price", with_properties, amount)
 
-    def get_for_sale_price_net(self, request, with_properties=True, amount=1):
+    def get_for_sale_price_net(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_for_sale_price_net(with_properties, amount)
+        return self._calculated(request, "get_for_sale_price_net", with_properties, amount)
 
-    def get_for_sale_price_gross(self, request, with_properties=True, amount=1):
+    def get_for_sale_price_gross(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_for_sale_price_gross(with_properties, amount)
+        return self._calculated(request, "get_for_sale_price_gross", with_properties, amount)
 
-    def get_base_price(self, request, with_properties=True, amount=1):
+    def get_base_price(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_base_price(with_properties, amount)
+        return self._calculated(request, "get_base_price", with_properties, amount)
 
-    def get_base_price_net(self, request, with_properties=True, amount=1):
+    def get_base_price_net(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_base_price_net(with_properties, amount)
+        return self._calculated(request, "get_base_price_net", with_properties, amount)
 
-    def get_base_price_gross(self, request, with_properties=True, amount=1):
+    def get_base_price_gross(self, request, with_properties: bool = True, amount: float | Decimal = 1) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
-        pc = self.get_price_calculator(request)
-        return pc.get_base_price_gross(with_properties, amount)
+        return self._calculated(request, "get_base_price_gross", with_properties, amount)
 
-    def get_product_tax_rate(self, request=None):
+    def get_product_tax_rate(self, request=None) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
         pc = self.get_price_calculator(request)
-        return pc.get_product_tax_rate()
+        return to_decimal(pc.get_product_tax_rate())
 
     def get_product_tax(self, request=None):
         """
@@ -1618,19 +1610,24 @@ class Product(models.Model):
         pc = self.get_price_calculator(request)
         return pc.get_product_tax()
 
-    def get_tax_rate(self, request):
+    def get_tax_rate(self, request) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
         pc = self.get_price_calculator(request)
-        return pc.get_customer_tax_rate()
+        return to_decimal(pc.get_customer_tax_rate())
 
-    def get_tax(self, request):
+    def get_tax(self, request) -> Decimal:
         """
         See lfs.plugins.PriceCalculator
         """
+        return self._calculated(request, "get_customer_tax")
+
+    def _calculated(self, request, method: str, *args: object) -> Decimal:
+        """Returns the amount of the price calculator's ``method`` as a Decimal; a float from a calculator written
+        for LFS 1.x is converted with a warning (``lfs.core.money.calculated_money``)."""
         pc = self.get_price_calculator(request)
-        return pc.get_customer_tax()
+        return calculated_money(getattr(pc, method)(*args), pc, method)
 
     def price_includes_tax(self, request=None):
         """
@@ -1868,7 +1865,7 @@ class Product(models.Model):
         """
         return self._cheapest_variant(lambda variant: variant.get_base_price_net(None, amount=sys.maxsize))
 
-    def _cheapest_variant(self, price_of: "Callable[[Product], float]") -> "Product | None":
+    def _cheapest_variant(self, price_of: "Callable[[Product], Decimal]") -> "Product | None":
         """The first of ``_variants_to_show`` with the lowest ``price_of``; a price of 0 (no price) does not count."""
         prices = [(price, variant) for variant in self._variants_to_show() if (price := price_of(variant)) != 0]
         return min(prices, key=lambda pair: pair[0], default=(None, None))[1]
@@ -1903,10 +1900,10 @@ class Product(models.Model):
         compared to the cent; without active variants the price is 0.
         """
         prices = {
-            float("%.2f" % getattr(variant, f"get_{price}")(request, amount=sys.maxsize))
+            round_money(getattr(variant, f"get_{price}")(request, amount=sys.maxsize))
             for variant in self._variants_to_show()
         }
-        return {"price": min(prices, default=0), "starting_from": len(prices) > 1}
+        return {"price": min(prices, default=Decimal("0.00")), "starting_from": len(prices) > 1}
 
     def get_cheapest_standard_price_gross(self, request):
         """Return the cheapest gross standard price of the variants, see ``get_cheapest_price``."""
@@ -2164,30 +2161,28 @@ class Product(models.Model):
 
         return None
 
-    def get_clean_quantity_value(self, quantity: object = 1, allow_zero: bool = False) -> float | int:
+    def get_clean_quantity_value(self, quantity: object = 1, allow_zero: bool = False) -> Decimal:
         """
-        Returns the valid quantity based on the product's type of
-        quantity field.
+        Returns the valid quantity based on the product's type of quantity field, as a Decimal to six places
+        (``QUANTITY_STEP``); a product with an integer quantity field gets whole numbers.
 
-        Input that is no finite number (text, nan, inf, or a number too large for a float such as 1e400) counts
-        as 1.
+        Input that is no finite number (text, nan, inf, or a number too large for any quantity such as 1e300)
+        counts as 1.
         """
         try:
-            quantity = abs(core_utils.atof(str(quantity)))
-        except (TypeError, ValueError):
-            quantity = 1.0
+            value = abs(core_utils.atodecimal(quantity))
+            value = to_quantity(value) if value.is_finite() else Decimal(1)
+        except (TypeError, ValueError, InvalidOperation):
+            value = Decimal(1)
 
-        if not math.isfinite(quantity):
-            quantity = 1.0
-
-        if not allow_zero:
-            quantity = 1 if quantity <= 0 else quantity
+        if not allow_zero and value <= 0:
+            value = Decimal(1)
 
         type_of_quantity_field = self.get_type_of_quantity_field()
         if type_of_quantity_field == QUANTITY_FIELD_INTEGER or lfs_setting("LFS_FORCE_INTEGER_QUANTITY"):
-            quantity = int(quantity)
+            value = value.to_integral_value(rounding=ROUND_DOWN)
 
-        return quantity
+        return to_quantity(value)
 
     def get_clean_quantity(self, quantity=1):
         """
@@ -2277,7 +2272,7 @@ class ProductAccessories(models.Model):
         "Product", models.CASCADE, verbose_name=_("Accessory"), related_name="productaccessories_accessory"
     )
     position = models.IntegerField(_("Position"), default=999)
-    quantity = models.FloatField(_("Quantity"), default=1)
+    quantity = models.DecimalField(_("Quantity"), max_digits=15, decimal_places=6, default=Decimal("1"))
 
     class Meta:
         ordering = ("position",)
@@ -2292,7 +2287,7 @@ class ProductAccessories(models.Model):
         Returns the total price of the accessory based on the product price and
         the quantity in which the accessory is offered.
         """
-        return self.accessory.get_price(request) * self.quantity
+        return round_money(self.accessory.get_price(request) * to_quantity(self.quantity))
 
 
 class PropertyGroup(models.Model):
@@ -2434,7 +2429,7 @@ class Property(models.Model):
     filterable = models.BooleanField(_("Filterable"), default=False)
     configurable = models.BooleanField(_("Configurable"), default=False)
     type = models.PositiveSmallIntegerField(_("Type"), choices=PROPERTY_FIELD_CHOICES, default=PROPERTY_TEXT_FIELD)
-    price = models.FloatField(_("Price"), blank=True, null=True)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, blank=True, null=True)
     display_price = models.BooleanField(_("Display price"), default=True)
     add_price = models.BooleanField(_("Add price"), default=True)
     google_aspect = models.CharField(
@@ -2619,7 +2614,9 @@ class PropertyOption(models.Model):
     property = models.ForeignKey(Property, models.CASCADE, verbose_name=_("Property"), related_name="options")
 
     name = models.CharField(_("Name"), max_length=100)
-    price = models.FloatField(_("Price"), blank=True, null=True, default=0.0)
+    price = models.DecimalField(
+        _("Price"), max_digits=12, decimal_places=2, blank=True, null=True, default=Decimal("0.00")
+    )
     position = models.IntegerField(_("Position"), default=99)
 
     uid = models.CharField(max_length=50, editable=False, unique=True, default=get_unique_id_str)

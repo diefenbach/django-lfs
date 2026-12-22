@@ -1,4 +1,5 @@
 import datetime
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from django.contrib.auth.models import User
@@ -8,6 +9,7 @@ from django.http import HttpRequest
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from lfs.core.money import round_money, to_decimal
 from lfs.tax.models import Tax
 from lfs.voucher.settings import KIND_OF_CHOICES
 from lfs.voucher.settings import ABSOLUTE
@@ -122,10 +124,10 @@ class Voucher(models.Model):
     creator = models.ForeignKey(User, models.SET_NULL, blank=True, null=True)
     creation_date = models.DateTimeField(auto_now_add=True)
     start_date = models.DateField(blank=True, null=True)
-    effective_from = models.FloatField(default=0.0)
+    effective_from = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal("0.00"))
     end_date = models.DateField(blank=True, null=True)
     kind_of = models.PositiveSmallIntegerField(choices=KIND_OF_CHOICES)
-    value = models.FloatField(default=0.0)
+    value = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal("0.00"))
     tax = models.ForeignKey(Tax, models.SET_NULL, verbose_name=_("Tax"), blank=True, null=True)
     active = models.BooleanField(default=True)
     used_amount = models.PositiveSmallIntegerField(default=0)
@@ -139,29 +141,29 @@ class Voucher(models.Model):
     def __str__(self):
         return self.number
 
-    def get_price_net(self, request, cart=None):
-        """Returns the net price of the voucher."""
-        if self.kind_of == ABSOLUTE:
-            return self.value - self.get_tax(request)
-        else:
-            return cart.get_price_net(request) * (self.value / 100)
+    def get_price_net(self, request: HttpRequest, cart: "Cart | None" = None) -> Decimal:
+        """Returns the net price of the voucher: the rounded gross price minus the rounded tax."""
+        return self.get_price_gross(request, cart) - self.get_tax(request, cart)
 
-    def get_price_gross(self, request, cart=None):
-        """Returns the gross price of the voucher."""
+    def get_price_gross(self, request: HttpRequest, cart: "Cart | None" = None) -> Decimal:
+        """Returns the gross price of the voucher, rounded to cents: its value, or its percentage of the cart's gross
+        price."""
         if self.kind_of == ABSOLUTE:
-            return self.value
+            return round_money(self.value)
         else:
-            return cart.get_price_gross(request) * (self.value / 100)
+            return round_money(cart.get_price_gross(request) * to_decimal(self.value) / 100)
 
-    def get_tax(self, request, cart=None):
-        """Returns the absolute tax of the voucher"""
+    def get_tax(self, request: HttpRequest, cart: "Cart | None" = None) -> Decimal:
+        """Returns the absolute tax of the voucher, rounded to cents: the share of its tax rate of its value, or its
+        percentage of the cart's tax."""
         if self.kind_of == ABSOLUTE:
             if self.tax:
-                return (self.tax.rate / (100 + self.tax.rate)) * self.value
+                rate = to_decimal(self.tax.rate)
+                return round_money(round_money(self.value) * rate / (100 + rate))
             else:
-                return 0.0
+                return Decimal("0.00")
         else:
-            return cart.get_tax(request) * (self.value / 100)
+            return round_money(cart.get_tax(request) * to_decimal(self.value) / 100)
 
     def redeem(self) -> bool:
         """Counts one use of the voucher and returns True, or returns False and counts nothing when its limit is
@@ -200,7 +202,7 @@ class Voucher(models.Model):
             return (False, MESSAGES[3])
         if self.is_expired(today):
             return (False, MESSAGES[4])
-        if self.effective_from > cart.get_price_gross(request):
+        if to_decimal(self.effective_from) > cart.get_price_gross(request):
             return (False, MESSAGES[5])
 
         return (True, MESSAGES[0])

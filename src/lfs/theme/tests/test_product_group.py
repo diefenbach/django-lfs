@@ -9,11 +9,13 @@ from django.urls import reverse
 
 from lfs.catalog.models import Product, ProductPropertyValue, Property, PropertyGroup, PropertyOption
 from lfs.catalog.settings import (
+    CHOICES_YES,
     PRODUCT_WITH_VARIANTS,
     PROPERTY_SELECT_FIELD,
     PROPERTY_VALUE_TYPE_VARIANT,
     VARIANT,
 )
+from lfs.tax.models import Tax
 
 BASE = "https://testserver"
 
@@ -166,3 +168,33 @@ def test_all_offers_have_the_return_policy_of_the_shop(client, parent):
     assert policy["merchantReturnLink"] == f"{BASE}/page/widerrufsbelehrung/"
     _, other = blocks["ProductGroup"]["hasVariant"]
     assert other["offers"]["hasMerchantReturnPolicy"] == policy
+
+
+NET_PRICE_CALCULATOR = "lfs.net_price.calculator.NetPriceCalculator"
+
+
+def net_prices(product: Product) -> None:
+    """Let the product (and so its variants) keep net prices with 19 % tax."""
+    Product.objects.filter(pk=product.pk).update(price_calculator=NET_PRICE_CALCULATOR, tax=Tax.objects.create(rate=19))
+
+
+def test_offers_of_net_price_products_show_the_gross_price_the_customer_pays(client, parent):
+    """Google Merchant compares the offer price with the price in the checkout, which includes tax."""
+    net_prices(parent)
+
+    blocks = json_ld(client, "decking-board-215-m")
+
+    assert blocks["Product"]["offers"]["price"] == "26.45"  # 22.23 + 19 %
+    assert blocks["ProductGroup"]["hasVariant"][1]["offers"]["price"] == "29.87"  # 25.10 + 19 %
+
+
+def test_offers_of_net_price_products_on_sale_show_the_gross_sale_price(client, parent):
+    net_prices(parent)
+    Product.objects.filter(slug__startswith="decking-board-").update(
+        active_for_sale=CHOICES_YES, active_for_sale_price=True, for_sale_price=10
+    )
+
+    blocks = json_ld(client, "decking-board-215-m")
+
+    assert blocks["Product"]["offers"]["price"] == "11.90"
+    assert blocks["ProductGroup"]["hasVariant"][1]["offers"]["price"] == "11.90"

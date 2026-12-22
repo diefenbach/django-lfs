@@ -1,5 +1,6 @@
 # python imports
 import secrets
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 # django imports
@@ -48,10 +49,13 @@ def delete_current_voucher_number(request):
 
 
 def get_voucher_data(request, cart):
+    """Return the customer's voucher (from the session) for ``cart``: the voucher if it is effective, its gross value
+    and tax as Decimals rounded to cents (0 if not effective), whether it sums up, its number and the message for the
+    customer."""
     from .models import Voucher
 
-    voucher_value = 0.0
-    voucher_tax = 0.0
+    voucher_value = Decimal("0.00")
+    voucher_tax = Decimal("0.00")
     sums_up = False
     voucher_number = get_current_voucher_number(request)
     try:

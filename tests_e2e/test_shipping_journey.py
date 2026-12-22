@@ -3,6 +3,8 @@
 The cart shows the goods only; the customer chooses country and shipping in the checkout.
 """
 
+from decimal import Decimal
+
 import pytest
 from playwright.sync_api import Page, expect
 
@@ -108,5 +110,5 @@ def test_another_country_gets_its_own_shipping_method_also_in_the_order(
 
     expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
     order = Order.objects.get()
-    assert (order.shipping_method, order.shipping_price) == (international, pytest.approx(14.9))
+    assert (order.shipping_method, order.shipping_price) == (international, Decimal("14.90"))
     assert order.shipping_address.country.code == "at"

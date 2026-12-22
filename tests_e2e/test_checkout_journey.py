@@ -1,6 +1,8 @@
 """Buying in the shop: as a guest (the manager then finds the order in the management interface), after
 registering during checkout, as a customer who logs in, and with a voucher."""
 
+from decimal import Decimal
+
 import datetime
 import re
 import time
@@ -91,7 +93,7 @@ def test_visitor_orders_with_prepayment_and_manager_sees_the_order(
     expect(thanks.get_by_role("link", name="Rose Bush")).to_be_visible()
     expect(thanks.get_by_text("2 × 12.50 EUR")).to_be_visible()
     order = Order.objects.get()
-    assert order.price == pytest.approx(29.90)
+    assert order.price == Decimal("29.90")
     assert order.customer_email == "jane@example.com"
     assert (order.invoice_address.firstname, order.invoice_address.city) == (
         "Jane",
@@ -232,7 +234,7 @@ def test_visitor_redeems_a_voucher(visitor_page: Page, rose_bush: Product, stand
 
     expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
     order = Order.objects.get()
-    assert (order.voucher_number, order.voucher_price, order.price) == ("SPRING5", 5.0, pytest.approx(12.40))
+    assert (order.voucher_number, order.voucher_price, order.price) == ("SPRING5", Decimal("5.00"), Decimal("12.40"))
     voucher.refresh_from_db()
     assert voucher.used_amount == 1
 
@@ -252,7 +254,7 @@ def test_visitor_removes_a_voucher(visitor_page: Page, rose_bush: Product, stand
     review.get_by_role("button", name="Buy now").click()
     expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
     order = Order.objects.get()
-    assert (order.voucher_number, order.price) == ("", pytest.approx(17.40))
+    assert (order.voucher_number, order.price) == ("", Decimal("17.40"))
     voucher.refresh_from_db()
     assert voucher.used_amount == 0
 
@@ -285,7 +287,7 @@ def test_an_unknown_voucher_is_refused(visitor_page: Page, rose_bush: Product, s
     expect(review.get_by_text("Total: 17.40 EUR")).to_be_visible()
     review.get_by_role("button", name="Buy now").click()
     expect(visitor_page.get_by_role("heading", name="Thank you for your order!")).to_be_visible()
-    assert (Order.objects.get().voucher_number, Order.objects.get().price) == ("", pytest.approx(17.40))
+    assert (Order.objects.get().voucher_number, Order.objects.get().price) == ("", Decimal("17.40"))
 
 
 def test_the_buy_button_spins_and_is_locked_while_the_order_is_sent(

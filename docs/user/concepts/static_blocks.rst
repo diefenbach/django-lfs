@@ -6,19 +6,21 @@
 Static Blocks
 =============
 
-This section describes the concept of static blocks.
-
 Overview
 ========
 
-A static block is a piece of information which are managed on a central
-place within LFS and can be reused from several content objects like the front
-page, :ref:`categories <categories_management>` or :ref:`products
-<products_management>`. It consists out of an arbitrary HTML text and an
-arbitrary amount of attachments which can be provided for download.
+A static block is a piece of content that several places of the shop show, for
+example a size chart or a care video for many textiles. It is maintained in one
+place, so a change shows everywhere at once.
 
-An example is a description, image or video than should be displayed on several
-products or categories.
+A static block consists of:
+
+* any HTML text
+* any number of attachments for download
+
+It can be shown on the front page, in :ref:`categories <categories_management>`
+and on :ref:`products <products_management>`. The attachments are offered for
+download on product pages only.
 
 See Also
 ========

@@ -145,7 +145,7 @@
                     <div class="col-12 col-md-4">
                         {% if product.is_variant %}
                             <span class="form-control-plaintext">
-                                {{ product.parent.stock_amount }}
+                                {{ product.parent.stock_amount|quantity }}
                             </span>
                         {% endif %}
                     </div>

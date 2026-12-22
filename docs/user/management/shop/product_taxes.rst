@@ -6,25 +6,32 @@
 Product Taxes
 =============
 
-This section describes the management interface for product taxes (``Shop / Product taxes``): the tax rates you
-select for products, shipping and payment methods.
+Product taxes are the tax rates the shop charges, for example 19 % for most goods. Each product, shipping method and
+payment method gets one of them. They are added and changed under "Shop" > "Product taxes".
 
-On the left are all product taxes with their rate and description, lowest rate first; on the right the selected
+On the left are all product taxes with their rate and description, lowest rate first. On the right is the selected
 tax.
 
 Site Actions
 ============
 
-Add Tax
-    Opens a dialog to add a product tax with its ``Rate`` and ``Description``.
+Add product tax
+    Opens a dialog to add a product tax with its "Rate" and "Description".
 
-Delete Tax
+Delete product tax
     Deletes the selected product tax, after a confirmation.
 
     .. warning::
 
-        The tax is removed from all products, shipping methods, payment methods, discounts and vouchers that use
-        it; they have no tax afterwards. Assign another tax to them before you delete it.
+        The tax is removed from everything that uses it:
+
+        * products
+        * shipping methods
+        * payment methods
+        * discounts
+        * vouchers
+
+        They have no tax afterwards. Assign another tax to them before deleting it.
 
 View in shop
     Opens the shop in a new tab.
@@ -43,8 +50,8 @@ Rate
 Description
     A short description for internal use only.
 
-As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
-changes, ``Cancel`` discards them.
+As soon as a field changes, "Save" and "Cancel" appear at the bottom of the screen. "Save" saves the changes,
+"Cancel" discards them.
 
 See also
 ========

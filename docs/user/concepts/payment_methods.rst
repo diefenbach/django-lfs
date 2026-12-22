@@ -6,21 +6,22 @@
 Payment Methods
 ===============
 
-This section describes the concept of payment methods.
-
 Overview
 ========
 
-You can add as many payment methods as you want.
+Payment methods are the ways customers pay in the shop, for example invoice,
+cash on delivery or PayPal. A shop can have any number of them.
 
-All valid payment methods are displayed for selection to the shop customer. A
-payment method is valid if all :doc:`criteria <criteria>` of the payment method
-are true.
+The customer chooses from all valid payment methods. A payment method is valid
+if all of its :doc:`criteria <criteria>` are true. An example is cash on
+delivery only for customers in Germany.
 
-Payment methods can have many prices which are, as the payment method itself,
-also dependent of criteria. The first price which is valid - all of its criteria
-are true - is the current price for the payment method. If no price is valid the
-default price is taken (from the ``Data`` tab).
+A payment method can have several prices, for example a fee that drops from a
+certain cart price on. Each price has criteria of its own:
+
+* A price is valid if all of its criteria are true.
+* The first valid price is the current price of the payment method.
+* If no price is valid, LFS takes the default price from the "Data" tab.
 
 See Also
 ========

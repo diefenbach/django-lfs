@@ -115,7 +115,7 @@ class TestCriteriaTab:
 
         content = manager.get(url("lfs_manage_shipping_method_criteria", express)).content.decode()
 
-        assert 'value="512.0"' in content
+        assert 'value="512.00"' in content
 
     def test_shows_the_criteria_of_a_price_in_the_modal(self, manager, express):
         price = ShippingMethodPrice.objects.create(shipping_method=express, price=2.0)
@@ -125,7 +125,7 @@ class TestCriteriaTab:
             reverse("lfs_manage_shipping_price_criteria", kwargs={"price_id": price.id}), HTTP_HX_REQUEST="true"
         ).content.decode()
 
-        assert 'value="123.0"' in content
+        assert 'value="123.00"' in content
 
     def test_saving_without_criteria_removes_them(self, manager, express):
         CartPriceCriterion.objects.create(content=express, operator=CartPriceCriterion.LESS_THAN, value=500)

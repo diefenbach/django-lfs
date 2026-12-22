@@ -11,7 +11,6 @@ from django.template.loader import render_to_string
 from django.utils.translation import gettext_lazy as _
 
 import lfs.core.utils
-import lfs.discounts.utils
 import lfs.order.utils
 import lfs.payment.settings
 import lfs.payment.utils
@@ -153,41 +152,28 @@ def cart_inline(request: HttpRequest, template_name: str = "lfs/checkout/checkou
     """
     cart = cart_utils.get_cart(request)
 
-    # Shipping
-    selected_shipping_method = lfs.shipping.utils.get_selected_shipping_method(request)
-    shipping_costs = lfs.shipping.utils.get_shipping_costs(request, selected_shipping_method)
-
-    # Payment
-    selected_payment_method = lfs.payment.utils.get_selected_payment_method(request)
-    payment_costs = lfs.payment.utils.get_payment_costs(request, selected_payment_method)
-
-    # Cart costs
-    cart_price = 0
-    cart_tax = 0
     if cart is not None:
-        cart_price = cart.get_price_gross(request) + shipping_costs["price_gross"] + payment_costs["price_gross"]
-        cart_tax = cart.get_tax(request) + shipping_costs["tax"] + payment_costs["tax"]
-
-    # get voucher data (if voucher exists)
-    voucher_data = lfs.voucher.utils.get_voucher_data(request, cart)
-
-    # get discounts data
-    discounts_data = lfs.discounts.utils.get_discounts_data(request)
-
-    discounts, use_voucher = lfs.discounts.utils.choose_discounts(voucher_data, discounts_data)
-
-    for discount in discounts:
-        cart_price -= discount["price_gross"]
-        cart_tax -= discount["tax"]
-
-    if use_voucher:
-        cart_price -= voucher_data["voucher_value"]
-        cart_tax -= voucher_data["voucher_tax"]
-
-    if cart_price < 0:
-        cart_price = 0
-    if cart_tax < 0:
-        cart_tax = 0
+        # The amounts the order will store.
+        (
+            cart_price,
+            cart_tax,
+            selected_shipping_method,
+            shipping_costs,
+            selected_payment_method,
+            payment_costs,
+            voucher_data,
+            _discounts_data,
+            use_voucher,
+            discounts,
+        ) = cart.get_order_data(request)
+    else:
+        selected_shipping_method = lfs.shipping.utils.get_selected_shipping_method(request)
+        shipping_costs = lfs.shipping.utils.get_shipping_costs(request, selected_shipping_method)
+        selected_payment_method = lfs.payment.utils.get_selected_payment_method(request)
+        payment_costs = lfs.payment.utils.get_payment_costs(request, selected_payment_method)
+        voucher_data = lfs.voucher.utils.get_voucher_data(request, cart)
+        discounts, use_voucher = [], False
+        cart_price = cart_tax = 0
 
     cart_items = []
     if cart:

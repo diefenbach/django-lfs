@@ -7,6 +7,7 @@ by a few aggregate queries in the database. Days, months and years are the shop'
 """
 
 import datetime
+from decimal import Decimal
 from typing import Literal, TypedDict
 
 from django.contrib.contenttypes.models import ContentType
@@ -27,6 +28,9 @@ from lfs.order.figures import a_year_earlier, percent_change, revenue_orders
 from lfs.order.models import Order
 import lfs.order.settings
 from lfs.manage.order_states import order_states
+
+ZERO = Decimal("0.00")
+"""The revenue of a day or month without orders."""
 
 CHART_DAYS = 30
 # The line chart of the revenue per day, in SVG user units: one point every CHART_STEP, the best day CHART_PADDING
@@ -62,8 +66,8 @@ class DayRevenue(TypedDict):
     that day."""
 
     day: datetime.date
-    revenue: float
-    previous: float
+    revenue: Decimal
+    previous: Decimal
     change: int | None
     x: int
     y: int
@@ -77,8 +81,8 @@ class DailyRevenue(TypedDict):
     their chart (the best day of both years) and ``chart_half`` the revenue at its middle grid line."""
 
     days: list[DayRevenue]
-    chart_max: float
-    chart_half: float
+    chart_max: Decimal
+    chart_half: Decimal
 
 
 class DayOrders(TypedDict):
@@ -114,8 +118,8 @@ class MonthRevenue(TypedDict):
     year had no revenue in that month."""
 
     month: datetime.date
-    revenue: float
-    previous: float
+    revenue: Decimal
+    previous: Decimal
     change: int | None
     x: int
     y: int
@@ -129,8 +133,8 @@ class MonthlyRevenue(TypedDict):
     the top (``chart_max``, the best month of both) and the middle of the chart."""
 
     months: list[MonthRevenue]
-    chart_max: float
-    chart_half: float
+    chart_max: Decimal
+    chart_half: Decimal
 
 
 class LatestReview(TypedDict):
@@ -216,7 +220,7 @@ def get_due_rating_mails(shop: Shop) -> int:
     return get_orders_due_for_rating_mail(shop).count()
 
 
-def _chart_y(revenue: float, best: float) -> int:
+def _chart_y(revenue: Decimal | int, best: Decimal | int) -> int:
     """The height of a revenue in a chart whose top is ``best``; zero lies on the bottom line."""
     share = revenue / best if best else 0
     return round(CHART_HEIGHT - CHART_PADDING - share * (CHART_HEIGHT - 2 * CHART_PADDING))
@@ -252,7 +256,7 @@ def get_daily_revenue() -> DailyRevenue:
     rows = []
     for offset in range(CHART_DAYS):
         day = first_day + datetime.timedelta(days=offset)
-        rows.append((day.date(), per_day.get(day.date(), 0.0), per_day.get(a_year_earlier(day).date(), 0.0)))
+        rows.append((day.date(), per_day.get(day.date(), ZERO), per_day.get(a_year_earlier(day).date(), ZERO)))
     best = max(max(revenue, previous) for _, revenue, previous in rows)
     days: list[DayRevenue] = [
         {
@@ -343,7 +347,7 @@ def get_monthly_revenue() -> MonthlyRevenue:
     rows = []
     for offset in range(MONTH_CHART_MONTHS):
         month = _add_months(first_month, offset)
-        rows.append((month, per_month.get(month, 0.0), per_month.get(_add_months(month, -12), 0.0)))
+        rows.append((month, per_month.get(month, ZERO), per_month.get(_add_months(month, -12), ZERO)))
     best = max(max(revenue, previous) for _, revenue, previous in rows)
     months: list[MonthRevenue] = [
         {

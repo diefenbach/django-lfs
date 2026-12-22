@@ -2,6 +2,7 @@
 worth (absolute, a percentage of the cart or of the discounted products' lines), how their tax is split off, how
 discounts that sum up and those that do not are combined, and how they reach the order."""
 
+from decimal import Decimal
 import datetime
 
 import pytest
@@ -95,7 +96,7 @@ class TestValue:
         add_to_cart(request_, 25.0, amount=2)
         discount(value=10.0, discount_type=PERCENTAGE)
 
-        assert valid(request_)["Summer"]["price_gross"] == pytest.approx(20.0)
+        assert valid(request_)["Summer"]["price_gross"] == Decimal("20.00")
 
     def test_a_percentage_product_discount_is_a_share_of_its_products_lines_only(self, request_):
         add_to_cart(request_, 100.0)
@@ -103,7 +104,7 @@ class TestValue:
         lamps = discount("Lamps", value=10.0, discount_type=PERCENTAGE)
         lamps.products.add(lamp)
 
-        assert valid(request_)["Lamps"]["price_gross"] == pytest.approx(8.0)
+        assert valid(request_)["Lamps"]["price_gross"] == Decimal("8.00")
 
     @pytest.mark.parametrize("amount, expected", [(1, 10.0), (3, 30.0)])
     def test_an_absolute_product_discount_is_taken_off_each_piece(self, request_, amount, expected):
@@ -120,14 +121,18 @@ class TestValue:
         lamps = discount("Lamps", value=10.0)
         lamps.products.add(lamp)
 
-        assert valid(request_)["Lamps"]["price_gross"] == pytest.approx(12.0)
+        assert valid(request_)["Lamps"]["price_gross"] == Decimal("12.00")
 
     def test_the_tax_is_split_off_the_gross_value(self, request_):
         add_to_cart(request_, 100.0)
         discount(value=11.9, tax=Tax.objects.create(rate=19))
 
         summer = valid(request_)["Summer"]
-        assert (summer["price_gross"], summer["tax"], summer["price_net"]) == pytest.approx((11.9, 1.9, 10.0))
+        assert (summer["price_gross"], summer["tax"], summer["price_net"]) == (
+            Decimal("11.90"),
+            Decimal("1.90"),
+            Decimal("10.00"),
+        )
 
     def test_an_absolute_discount_without_tax_has_none(self, request_):
         add_to_cart(request_, 100.0)
@@ -205,7 +210,11 @@ class TestDiscountsInTheOrder:
 
         summer = valid(request_)["Summer"]
 
-        assert (summer["price_gross"], summer["tax"], summer["price_net"]) == pytest.approx((11.9, 1.9, 10.0))
+        assert (summer["price_gross"], summer["tax"], summer["price_net"]) == (
+            Decimal("11.90"),
+            Decimal("1.90"),
+            Decimal("10.00"),
+        )
 
     def test_the_order_lists_each_discount_as_a_negative_item(self, request_):
         add_to_cart(request_, 100.0)
@@ -217,8 +226,8 @@ class TestDiscountsInTheOrder:
         order = add_order(request_)
 
         item = order.items.get(product_name="Summer")
-        assert (item.price_gross, item.price_net, item.tax) == pytest.approx((-11.9, -10.0, -1.9))
-        assert order.price == pytest.approx(100.0 - 11.9)
+        assert (item.price_gross, item.price_net, item.tax) == (Decimal("-11.90"), Decimal("-10.00"), Decimal("-1.90"))
+        assert order.price == Decimal("88.10")
 
     def test_an_absolute_product_discount_lowers_the_order_by_its_value_per_piece(self, request_):
         lamp = add_to_cart(request_, 40.0, amount=3)
@@ -231,5 +240,5 @@ class TestDiscountsInTheOrder:
         order = add_order(request_)
 
         item = order.items.get(product_name="Lamps")
-        assert (item.price_gross, item.price_net, item.tax) == pytest.approx((-30.0, -24.0, -6.0))
-        assert order.price == pytest.approx(120.0 - 30.0)
+        assert (item.price_gross, item.price_net, item.tax) == (Decimal("-30.00"), Decimal("-24.00"), Decimal("-6.00"))
+        assert order.price == Decimal("90.00")

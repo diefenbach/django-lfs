@@ -1,11 +1,15 @@
 # django imports
+from decimal import Decimal
+
 from django.contrib.contenttypes.fields import GenericRelation
 from django.db import models
+from django.http import HttpRequest
 from django.utils.translation import gettext_lazy as _
 
 # lfs imports
 from lfs.criteria.base import Criteria
 from lfs.catalog.models import DeliveryTime
+from lfs.core.money import calculated_money, round_money
 from lfs.core.utils import import_symbol
 from lfs.tax.models import Tax
 
@@ -77,7 +81,7 @@ class ShippingMethod(models.Model, Criteria):
     note = models.TextField(_("Note"), blank=True)
     image = models.ImageField(_("Image"), upload_to="images", blank=True, null=True)
     tax = models.ForeignKey(Tax, models.SET_NULL, verbose_name=_("Tax"), blank=True, null=True)
-    price = models.FloatField(_("Price"), default=0.0)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     delivery_time = models.ForeignKey(
         DeliveryTime, models.SET_NULL, verbose_name=_("Delivery time"), blank=True, null=True
     )
@@ -102,46 +106,44 @@ class ShippingMethod(models.Model, Criteria):
     def __str__(self):
         return self.name
 
-    def get_price(self, request):
-        """
-        Returns the gross price of the shipping method.
-        """
-        if self.price_calculator:
-            price_class = import_symbol(self.price_calculator)
-            return price_class(request, self).get_price()
-        else:
-            return self.price
+    def _calculated(self, request: HttpRequest, method: str) -> Decimal:
+        """Returns the amount of the price calculator's ``method`` as a Decimal; a float from a calculator written
+        for LFS 1.x is converted with a warning (``lfs.core.money.calculated_money``)."""
+        calculator = import_symbol(self.price_calculator)(request, self)
+        return calculated_money(getattr(calculator, method)(), calculator, method)
 
-    def get_price_gross(self, request):
+    def get_price(self, request: HttpRequest) -> Decimal:
         """
-        Returns the default price of the shipping method.
+        Returns the stored price of the shipping method, rounded to cents.
         """
         if self.price_calculator:
-            price_class = import_symbol(self.price_calculator)
-            return price_class(request, self).get_price_gross()
-        else:
-            return self.price
+            return self._calculated(request, "get_price")
+        return round_money(self.price)
 
-    def get_price_net(self, request):
+    def get_price_gross(self, request: HttpRequest) -> Decimal:
         """
-        Returns the default price of the shipping method.
+        Returns the gross price of the shipping method, rounded to cents.
         """
         if self.price_calculator:
-            price_class = import_symbol(self.price_calculator)
-            return price_class(request, self).get_price_net()
-        else:
-            return self.price
+            return self._calculated(request, "get_price_gross")
+        return round_money(self.price)
 
-    def get_tax(self, request):
+    def get_price_net(self, request: HttpRequest) -> Decimal:
         """
-        Returns the absolute tax of the shipping method.
+        Returns the net price of the shipping method, rounded to cents.
         """
         if self.price_calculator:
-            price_class = import_symbol(self.price_calculator)
-            return price_class(request, self).get_tax()
-        else:
-            # TODO: this should be tax not tax rate
-            return 0.0
+            return self._calculated(request, "get_price_net")
+        return round_money(self.price)
+
+    def get_tax(self, request: HttpRequest) -> Decimal:
+        """
+        Returns the absolute tax of the shipping method, rounded to cents.
+        """
+        if self.price_calculator:
+            return self._calculated(request, "get_tax")
+        # TODO: this should be tax not tax rate
+        return Decimal("0.00")
 
 
 class ShippingMethodPrice(models.Model, Criteria):
@@ -167,7 +169,7 @@ class ShippingMethodPrice(models.Model, Criteria):
     shipping_method = models.ForeignKey(
         ShippingMethod, models.CASCADE, verbose_name=_("shipping_method"), related_name="prices"
     )
-    price = models.FloatField(_("Price"), default=0.0)
+    price = models.DecimalField(_("Price"), max_digits=12, decimal_places=2, default=Decimal("0.00"))
     priority = models.IntegerField(_("Priority"), default=0)
     active = models.BooleanField(_("Active"), default=True)
 

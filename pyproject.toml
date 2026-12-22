@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "django-lfs"
 dynamic = ["version"]
 description = "LFS - Lightning Fast Shop"
-readme = "README.rst"
+readme = "README.md"
 # LFS itself is BSD; the management interface bundles TinyMCE (GPL-2.0-or-later), Bootstrap, Bootstrap Icons,
 # flatpickr, SortableJS (MIT), htmx (0BSD), and Tom Select (Apache-2.0) under src/lfs/manage/static/lfs/manage/vendor/.
 license = "BSD-3-Clause AND GPL-2.0-or-later AND MIT AND 0BSD AND Apache-2.0"

@@ -12,6 +12,7 @@ from lfs.catalog.settings import CONFIGURABLE_PRODUCT
 from lfs.catalog.settings import PRODUCT_WITH_VARIANTS
 from lfs.catalog.settings import PROPERTY_VALUE_TYPE_FILTER
 from lfs.catalog.settings import STANDARD_PRODUCT
+from lfs.core.money import round_money
 from lfs.manufacturer.models import Manufacturer
 
 logger = logging.getLogger(__name__)
@@ -159,8 +160,8 @@ class PriceFilters(TypedDict):
     min: str | int
     max: str | int
     disabled: bool
-    lower: float | None
-    upper: float | None
+    lower: Decimal | None
+    upper: Decimal | None
 
 
 def get_price_filters(
@@ -180,7 +181,11 @@ def get_price_filters(
     res = lfs.catalog.models.Product.objects.filter(pk__in=products, active=True).aggregate(
         min_price=Min("effective_price"), max_price=Max("effective_price")
     )
-    bounds = {"lower": res["min_price"], "upper": res["max_price"]}
+    # Rounded to cents: SQLite returns the aggregates of a Decimal field with the digits of a float (49.9000000000000).
+    bounds = {
+        bound: None if price is None else round_money(price)
+        for bound, price in (("lower", res["min_price"]), ("upper", res["max_price"]))
+    }
 
     # If a price filter is set we return just this.
     if price_filter:

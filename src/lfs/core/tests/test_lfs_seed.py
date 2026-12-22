@@ -45,6 +45,13 @@ def test_seed_fills_a_new_shop_with_the_demo_data():
     assert min(created) < before - datetime.timedelta(days=30)
     assert Review.objects.filter(active=True).count() == 6
 
+    # The orders add up as LFS calculates them: totals are the sums of the rounded lines and shipping
+    for order in Order.objects.all():
+        items = list(order.items.all())
+        assert all(item.price_net + item.tax == item.price_gross for item in items)
+        assert order.price == sum(item.price_gross for item in items) + order.shipping_price
+        assert order.tax == sum(item.tax for item in items) + order.shipping_tax
+
     # The shop's order numbers continue after the demo orders
     assert OrderNumberGenerator.objects.get(id="order_number").get_next() == 10041
 

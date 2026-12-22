@@ -4,7 +4,7 @@
 Release notes
 =============
 
-All changes of every LFS release, newest first. What to do when you upgrade is in :doc:`upgrade_notes`.
+All changes of every LFS release, newest first. What to do when upgrading is in the :doc:`upgrade_notes`.
 
 .. include:: ../../HISTORY.txt
    :start-line: 3

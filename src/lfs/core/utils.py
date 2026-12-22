@@ -54,6 +54,14 @@ def atof(value: str) -> float:
     Converts inputs like "6,6", "6.6", "1.234,56", etc., into floats in a language-sensitive manner.
     Language is based on settings.LANGUAGE_CODE.
     """
+    return float(atodecimal(value))
+
+
+def atodecimal(value: object) -> Decimal:
+    """Read a number as typed, like ``atof``, but as a Decimal with every digit typed.
+
+    The result can be ``NaN``, infinite, or too large for any field. Raises ``ValueError`` for text that is no number.
+    """
     if not isinstance(value, str):
         value = str(value)
 
@@ -64,7 +72,7 @@ def atof(value: str) -> float:
     if language_code == "de" and "." in value and "," not in value:
         value = value.replace(".", ",")
 
-    return float(parse_decimal(value, locale=language_code))
+    return parse_decimal(value, locale=language_code)
 
 
 def format_percent(value: float | int | Decimal) -> str:

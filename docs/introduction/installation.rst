@@ -4,6 +4,9 @@
 Installation
 ============
 
+There are two ways to start with LFS: try the demo image with Docker, or install LFS in a Django project for a real
+shop.
+
 Try LFS with Docker
 ===================
 
@@ -11,12 +14,12 @@ To look at LFS before installing it, start the demo image. It needs only `Docker
 
     $ docker run --rm --pull=always -p 8000:8000 ghcr.io/diefenbach/lfs
 
-Then open http://localhost:8000/ for a shop with demo categories, products, and pages, and
-http://localhost:8000/manage/dashboard/ for the management interface (user ``admin``, password ``admin``). Stop it
-with Ctrl+C; every start begins with the same fresh demo shop, so your changes are lost. For a shop in another
-language, add ``-e DJANGO_LANGUAGE_CODE=de``.
+Then open http://localhost:8000/ for a shop with demo categories, products and pages. The management interface is
+at http://localhost:8000/manage/dashboard/ (user ``admin``, password ``admin``). Stop the shop with Ctrl+C. Every
+start begins with the same fresh demo shop, so all changes are lost. For a shop in another language, add
+``-e DJANGO_LANGUAGE_CODE=de``.
 
-The image is for trying LFS only: it runs with debug on, SQLite, and a known password. For a real shop, install LFS
+The image is for trying LFS only. It runs with debug on, SQLite and a known password. For a real shop, install LFS
 in a Django project as described below. The image is built from
 `lfs-docker <https://github.com/diefenbach/lfs-docker>`_.
 
@@ -25,20 +28,20 @@ Requirements
 
 * Python 3.12 or newer
 * Django 5.2 (installed with django-lfs)
-* A database supported by Django. PostgreSQL is recommended for a shop in production: it locks a cart while its
-  order is placed, so a change from another tab cannot slip in, and the search ignores accents (with
-  ``django.contrib.postgres`` in ``INSTALLED_APPS``). SQLite has no such lock; it is fine to try LFS.
+* A database supported by Django. PostgreSQL is recommended for a shop in production. It locks a cart while its
+  order is placed, so a change from another tab cannot slip in. With ``django.contrib.postgres`` in
+  ``INSTALLED_APPS``, the search also ignores accents. SQLite has no such lock, but it is fine for trying LFS.
 
 Install LFS in a Django project
 ===============================
 
-A shop with LFS is a Django project with LFS in it. The steps below create a new project; to add LFS to a project you
-already have, see :ref:`installation_existing_project`.
+A shop with LFS is a Django project with LFS in it. The steps below create a new project. To add LFS to an existing
+project, see :ref:`installation_existing_project`.
 
 .. note::
 
     The named constants of ``lfs.settings`` used below (except ``LFS_APPS``) and the command ``lfs_seed`` are new in
-    LFS 1.18.0. With an older version, write the values out; ``src/lfs/settings.py`` of 1.18.0 lists them.
+    LFS 1.18.0. With an older version, write the values out. ``src/lfs/settings.py`` of 1.18.0 lists them.
 
 #. Create a virtual environment, install LFS (it comes with its default theme), and create the project::
 
@@ -48,8 +51,9 @@ already have, see :ref:`installation_existing_project`.
     $ django-admin startproject myshop .
 
 #. Replace ``myshop/settings.py`` with the settings LFS needs. ``lfs.settings`` provides the values that are the same
-   in every LFS project as named constants, so you import them instead of copying them; paths, URLs and ``SITE_ID``
-   stay your own. These settings are for your computer; :doc:`production` describes what changes on a server::
+   in every LFS project as named constants. Import them instead of copying them. Paths, URLs and ``SITE_ID`` stay the
+   project's own. These settings are for the development computer. :doc:`production` describes what changes on a
+   server::
 
     from pathlib import Path
 
@@ -148,17 +152,19 @@ already have, see :ref:`installation_existing_project`.
     REVIEWS_IS_MODERATED = False
 
    The folder ``templates/`` next to ``manage.py`` takes templates that change single pages of the theme (see
-   :doc:`/developer/howtos/theme/index`); it may stay empty. ``LFS_CONTEXT_PROCESSORS`` contains the context
-   processors of Django (request, auth, messages) and LFS's own (``lfs.core.context_processors.main``). The shop and
-   the management interface show their notices ("You have been logged in.", ...) with Django's messages framework,
-   so keep ``django.contrib.messages.middleware.MessageMiddleware`` in ``MIDDLEWARE``.
+   :doc:`/developer/howtos/theme/index`). It may stay empty.
 
-   To add a value of your own, extend the constant instead of changing it, for example
+   ``LFS_CONTEXT_PROCESSORS`` contains Django's context processors (request, auth, messages) and LFS's own
+   (``lfs.core.context_processors.main``). The shop and the management interface show their notices ("You have been
+   logged in.", ...) with Django's messages framework. Keep ``django.contrib.messages.middleware.MessageMiddleware``
+   in ``MIDDLEWARE`` for that.
+
+   To add a value of the project's own, extend the constant instead of changing it, for example
    ``"context_processors": [*LFS_CONTEXT_PROCESSORS, "myshop.context_processors.extra"]``.
 
-   LFS has defaults for its own settings (price calculators, units, criteria, ...), so you only set those you want
-   to change, for example ``LFS_CURRENCY = "EUR"``; the review settings are described in :ref:`settings_reviews`, all
-   others in :doc:`/developer/settings`.
+   LFS has defaults for its own settings (price calculators, units, criteria, ...). Set only those that should differ,
+   for example ``LFS_CURRENCY = "EUR"``. :ref:`settings_reviews` describes the review settings,
+   :doc:`/developer/settings` all others.
 
 #. Replace ``myshop/urls.py`` with the URLs of the shop, the management interface (``manage/``), the reviews and
    Django's admin::
@@ -179,10 +185,10 @@ already have, see :ref:`installation_existing_project`.
         # On a server the web server serves the uploaded files.
         urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
-#. Create the tables and the shop (``lfs_init``: shop, delivery time, shipping and payment methods, pages, ...).
-   To fill it with demo data, a small clothing shop with products, variants, pictures, reviews and orders, add
-   ``lfs_seed``; leave it out for a shop you fill yourself. Then create a user for the management interface and
-   start the development server::
+#. Create the tables and the shop. ``lfs_init`` creates the shop, a delivery time, shipping and payment methods,
+   pages and more. ``lfs_seed`` adds demo data: a small clothing shop with products, variants, pictures, reviews and
+   orders. Leave it out for a shop that gets its own data. Then create a user for the management interface and start
+   the development server::
 
     $ python manage.py migrate
     $ python manage.py lfs_init
@@ -190,38 +196,45 @@ already have, see :ref:`installation_existing_project`.
     $ python manage.py createsuperuser
     $ python manage.py runserver
 
-#. Open http://127.0.0.1:8000/ for the shop and http://127.0.0.1:8000/manage/ for the management interface (log in
-   with the user you created).
+#. Open http://127.0.0.1:8000/ for the shop. The management interface is at http://127.0.0.1:8000/manage/; log in
+   with the user created above.
 
 .. _installation_existing_project:
 
 An existing Django project
 --------------------------
 
-LFS also goes into a project you already have. Take over the settings above where your project has none, and for
+LFS can also be added to an existing project. Take over the settings above that the project does not have yet. For
 the others:
 
-* ``INSTALLED_APPS``: add ``*LFS_APPS``; it contains the Django apps, LFS with its default theme, and the packages
+* ``INSTALLED_APPS``: add ``*LFS_APPS``. It contains the Django apps, LFS with its default theme and the packages
   LFS depends on, in an order that works. Remove the Django apps (``django.contrib.*``) that ``LFS_APPS`` already
-  contains from your own list.
-* ``TEMPLATES``: add LFS's context processors to yours, ``[*LFS_CONTEXT_PROCESSORS, ...]``.
-* ``AUTHENTICATION_BACKENDS`` and ``STATICFILES_FINDERS``: use the constants, followed by your own backends and
-  finders.
-* ``DEFAULT_AUTO_FIELD`` must be ``LFS_DEFAULT_AUTO_FIELD`` (``AutoField``), or Django wants to change every LFS
-  table. If your own apps use ``BigAutoField``, set it in their ``AppConfig`` (``default_auto_field``) instead.
+  contains from the project's own list.
+* ``TEMPLATES``: add LFS's context processors to the project's own, ``[*LFS_CONTEXT_PROCESSORS, ...]``.
+* ``AUTHENTICATION_BACKENDS`` and ``STATICFILES_FINDERS``: use the constants, followed by the project's own backends
+  and finders.
+* ``DEFAULT_AUTO_FIELD`` must be ``LFS_DEFAULT_AUTO_FIELD`` (``AutoField``). Otherwise Django wants to change every
+  LFS table. If the project's own apps use ``BigAutoField``, set it in their ``AppConfig`` (``default_auto_field``)
+  instead.
 
-Then add the URLs and run ``migrate`` and ``lfs_init`` as above. LFS takes the root of the site (``""``); to run
-your own pages next to it, put their URLs before ``include("lfs.core.urls")``.
+Then add the URLs and run ``migrate`` and ``lfs_init`` as above. LFS takes the root of the site (``""``). To run
+other pages next to it, put their URLs before ``include("lfs.core.urls")``.
 
 .. _installation_addons:
 
 Add-ons
 =======
 
-Each add-on is a package of its own. Install it (``pip install lfs-paypal``), add its app to ``INSTALLED_APPS``
-after ``*LFS_APPS``, include its URLs if it has any, set its settings, and run ``python manage.py migrate``.
-:doc:`/addons/index` describes each add-on and its settings. Install a payment add-on before you run ``lfs_init``:
-with lfs-paypal installed, ``lfs_init`` also creates the payment method ``PayPal``.
+Each add-on is a package of its own. To install one:
+
+#. Install the package (``pip install lfs-paypal``).
+#. Add its app to ``INSTALLED_APPS`` after ``*LFS_APPS``.
+#. Include its URLs, if it has any.
+#. Set its settings.
+#. Run ``python manage.py migrate``.
+
+:doc:`/addons/index` describes each add-on and its settings. Install a payment add-on before running ``lfs_init``.
+With lfs-paypal installed, ``lfs_init`` also creates the payment method "PayPal".
 
 =================== ======================== =========================================================
 Package             App                      Purpose
@@ -235,8 +248,8 @@ lfs-carousel        ``lfs_carousel``         Image carousel
 lfs-samples         ``lfs_samples``          Product samples
 =================== ======================== =========================================================
 
-The URLs of the add-ons, for ``urlpatterns`` in ``urls.py``; lfs-carousel's are on :doc:`its page
-</addons/carousel>`, lfs-gtm has none::
+The URLs of the add-ons go into ``urlpatterns`` in ``urls.py``. The URLs of lfs-carousel are on :doc:`its page
+</addons/carousel>`. lfs-gtm has none::
 
     path("paypal/", include("lfs_paypal.urls")),
     path("stripe/", include("lfs_stripe.urls")),
@@ -252,11 +265,11 @@ For running the shop on a server, see :doc:`production`.
 Developing LFS
 ==============
 
-To work on LFS itself or on an add-on, clone django-lfs and run its sandbox, a shop with demo data (new in 1.18.0);
-see :doc:`/developer/developing`.
+To work on LFS itself or on an add-on, clone django-lfs and run its sandbox. The sandbox is a shop with demo data
+(new in 1.18.0). See :doc:`/developer/developing`.
 
 What's next?
 ============
 
-Move on to :doc:`getting_started`. If you are upgrading an existing shop, read :doc:`upgrade_notes` first. If something
+Continue with :doc:`getting_started`. To upgrade an existing shop, read the :doc:`upgrade_notes` first. If something
 does not work, see :doc:`/misc/trouble_shooting`.

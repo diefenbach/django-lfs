@@ -2,6 +2,8 @@
 added-to-cart page, changing amounts, countries and methods, deleting items, prices with discounts and a voucher,
 merging the cart of a visitor who logs in, and the snapshot kept for tracking."""
 
+from decimal import Decimal
+
 import datetime
 import json
 import pickle
@@ -146,7 +148,7 @@ class TestAdding:
         "stock, message",
         [
             (1, "Sorry, but 'Spade' is only one time available."),
-            (2, "Sorry, but 'Spade' is only 2.0 times available."),
+            (2, "Sorry, but 'Spade' is only 2 times available."),
         ],
     )
     def test_more_than_in_stock_adds_what_is_there_and_says_so(self, client, product, stock, message):
@@ -428,8 +430,12 @@ class TestTheCart:
         cart = response.context["cart"]
         request = response.wsgi_request
         assert [i["product"].name for i in response.context["cart_items"]] == ["Fork", "Spade"]
-        assert (cart.get_price_gross(request), round(cart.get_price_net(request), 2)) == (110.0, 92.44)
-        assert round(cart.get_tax(request), 2) == 17.56
+        # The tax is rounded per line: 15.97 + 1.60, not 19 % of 110 (17.56).
+        assert (cart.get_price_gross(request), cart.get_price_net(request), cart.get_tax(request)) == (
+            Decimal("110.00"),
+            Decimal("92.43"),
+            Decimal("17.57"),
+        )
         assert response.context["cart_items_count"] == 2
 
     def test_an_item_that_ran_out_of_stock_is_reduced_or_removed(self, client, product):
@@ -549,7 +555,7 @@ class TestRefreshing:
         "stock, message",
         [
             (1, "Es tut uns leid, 'Spade' ist nur noch einmal im Lager."),
-            (2, "Es tut uns leid, 'Spade' ist nur noch 2.0 Mal im Lager."),
+            (2, "Es tut uns leid, 'Spade' ist nur noch 2 Mal im Lager."),
         ],
     )
     def test_more_than_in_stock_keeps_what_is_there_and_says_so_in_the_shops_language(

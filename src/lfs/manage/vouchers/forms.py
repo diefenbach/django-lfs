@@ -49,13 +49,15 @@ class VoucherForm(forms.Form):
         required=True,
         help_text=pgettext_lazy("manage", "Number of vouchers to create"),
     )
-    value = forms.FloatField(label=pgettext_lazy("manage", "Value"), required=True)
+    value = forms.DecimalField(label=pgettext_lazy("manage", "Value"), required=True, max_digits=12, decimal_places=2)
     start_date = forms.DateField(label=pgettext_lazy("manage", "Start date"), required=True)
     end_date = forms.DateField(label=pgettext_lazy("manage", "End date"), required=True)
     kind_of = forms.ChoiceField(label=pgettext_lazy("manage", "Type"), choices=KIND_OF_CHOICES, required=True)
-    effective_from = forms.FloatField(
+    effective_from = forms.DecimalField(
         label=pgettext_lazy("manage", "Effective from"),
         required=True,
+        max_digits=12,
+        decimal_places=2,
         help_text=pgettext_lazy("manage", "Minimum cart price from which the vouchers are valid"),
     )
     tax = forms.ChoiceField(label=pgettext_lazy("manage", "Tax"), required=False)
