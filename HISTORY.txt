@@ -1,6 +1,14 @@
 HISTORY
 =======
 
+2.0.1 (unreleased)
+==================
+
+Fixed
+
+* In the order mails, the blocks for the addresses and for the shipping and payment method have no line below them.
+  The two columns of a row can differ in height, so their lines did not line up.
+
 2.0.0 (2026-12-21)
 ==================
 

@@ -3,7 +3,7 @@
     The order in the order mails. Inline styles because mail clients drop most of a <style> block; `colors` comes
     from base.html (tag mail_colors).
 {% endcomment %}
-{% with table="width:100%;border-collapse:collapse;margin:0 0 24px 0;font-size:14px;" th="text-align:left;padding:8px 10px;font-size:13px;font-weight:bold;background-color:"|add:colors.surface|add:";color:"|add:colors.muted|add:";border-bottom:2px solid "|add:colors.border|add:";" td="padding:8px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;border-bottom:1px solid "|add:colors.border|add:";" label="width:1%;padding:8px 10px;vertical-align:top;text-align:left;white-space:nowrap;color:"|add:colors.muted|add:";border-bottom:1px solid "|add:colors.border|add:";" number="padding:8px 10px;vertical-align:top;text-align:right;white-space:nowrap;border-bottom:1px solid "|add:colors.border|add:";" %}
+{% with table="width:100%;border-collapse:collapse;margin:0 0 24px 0;font-size:14px;" th="text-align:left;padding:8px 10px;font-size:13px;font-weight:bold;background-color:"|add:colors.surface|add:";color:"|add:colors.muted|add:";border-bottom:2px solid "|add:colors.border|add:";" td="padding:8px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;border-bottom:1px solid "|add:colors.border|add:";" cell="padding:8px 10px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;" label="width:1%;padding:8px 10px;vertical-align:top;text-align:left;white-space:nowrap;color:"|add:colors.muted|add:";border-bottom:1px solid "|add:colors.border|add:";" number="padding:8px 10px;vertical-align:top;text-align:right;white-space:nowrap;border-bottom:1px solid "|add:colors.border|add:";" %}
 <table class="order-general" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="{{ table }}">
     <tr>
         <th colspan="2" style="{{ th }}">
@@ -84,7 +84,7 @@
                 </th>
             </tr>
             <tr>
-                <td style="{{ td }}">
+                <td style="{{ cell }}">
                 {% include "lfs/mail/_address.html" with address=order.shipping_address %}
                 </td>
             </tr>
@@ -99,7 +99,7 @@
                 </th>
             </tr>
             <tr>
-                <td style="{{ td }}">
+                <td style="{{ cell }}">
                 {% include "lfs/mail/_address.html" with address=order.invoice_address %}
                 </td>
             </tr>
@@ -115,7 +115,7 @@
                 </th>
             </tr>
             <tr>
-                <td style="{{ td }}">
+                <td style="{{ cell }}">
                 {% if order.shipping_method %}
                     <div>
                         {{ order.shipping_method }}
@@ -134,7 +134,7 @@
                 </th>
             </tr>
             <tr>
-                <td style="{{ td }}">
+                <td style="{{ cell }}">
                 {% if order.payment_method %}
                     <div>
                         {{ order.payment_method.name }}
