@@ -24,6 +24,12 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when upgrading is in the :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Upgrade zu tun ist, steht in den :doc:`Upgrade-Hinweisen <upgrade_notes>`."
 
+msgid "2.0.1 (unreleased)"
+msgstr "2.0.1 (unveröffentlicht)"
+
+msgid "In the order mails, the blocks for the addresses and for the shipping and payment method have no line below them. The two columns of a row can differ in height, so their lines did not line up."
+msgstr "In den Bestellmails haben die Blöcke für die Adressen sowie für Versandart und Zahlungsart keine Linie mehr darunter. Die beiden Spalten einer Zeile können unterschiedlich hoch sein, deshalb lagen ihre Linien nicht auf einer Höhe."
+
 msgid "1.20.1 (2026-12-21)"
 msgstr "1.20.1 (2026-12-21)"
 

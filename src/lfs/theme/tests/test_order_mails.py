@@ -125,3 +125,33 @@ def test_paid_mail_shows_all_filled_address_fields(paid_order):
     assert "Phone: 0221 123456" in message.body
     for value in expected[1:]:
         assert value in html
+
+
+def _address_column_cell_styles(html: str) -> list[str]:
+    """Return the style of every body cell inside the two-column blocks of an HTML order mail."""
+    columns = html.split('class="order-address-column"')[1:]
+    columns[-1] = columns[-1].split("</div>")[0]
+    return [style for column in columns for style in re.findall(r'<td style="([^"]*)"', column)]
+
+
+def test_paid_mail_column_cells_have_no_bottom_border(paid_order):
+    """Columns are inline-blocks of different heights: a bottom border under each would not line up."""
+    paid_order.invoice_address = Address.objects.create(
+        firstname="Erika",
+        lastname="Muster",
+        line1="Heidestraße 17",
+        zip_code="51147",
+        city="Köln",
+        phone="0221 123456",
+        email="rechnung@example.invalid",
+    )
+    paid_order.save()
+
+    with translation.override("en"):
+        order_paid.send(sender=paid_order, request=None)
+
+    [message] = [m for m in mail.outbox if m.to == ["erika@example.invalid"]]
+    styles = _address_column_cell_styles(message.alternatives[0][0])
+    assert len(styles) == 4
+    assert all("border-bottom" not in style for style in styles)
+    assert all("padding:8px 10px" in style for style in styles)
