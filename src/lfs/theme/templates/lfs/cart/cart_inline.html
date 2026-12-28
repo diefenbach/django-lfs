@@ -79,7 +79,7 @@
                     <div class="col-5 col-lg-2 text-end cart-item-total">
                         <span class="cart-item-price">{{ cart_item.product_price_gross|currency }}</span>
                         <button type="button" data-url="{% url 'lfs_delete_cart_item' cart_item.obj.id %}" class="delete-cart-item btn btn-link" aria-label="{% trans 'Remove' %}">
-                            <i class="bi bi-trash3-fill text-secondary" aria-hidden="true"></i>
+                            {% icon "trash" "text-secondary" %}
                             <span class="spinner-border spinner-border-sm text-secondary" role="status" hidden>
                                 <span class="visually-hidden">{% trans 'Loading...' %}</span>
                             </span>
@@ -96,7 +96,7 @@
                 {% for discount in discounts %}
                     <div class="row align-items-center" id="discounts-display">
                         <div class="col-auto text-center checkout-cart-icon cart-option-icon">
-                            <i class="bi bi-tag" aria-hidden="true"></i>
+                            {% icon "tag" %}
                         </div>
                         <div class="col fw-responsive">
                             {{ discount.name }}
@@ -120,7 +120,7 @@
                 {% if display_voucher %}
                     <div class="row align-items-center" id="voucher-display">
                         <div class="col-auto text-center checkout-cart-icon cart-option-icon">
-                            <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+                            {% icon "ticket" %}
                         </div>
                         <div class="col fw-responsive">
                             {% trans "Voucher" %} ({{ voucher_number }})
@@ -165,7 +165,7 @@
                         {% trans 'Continue shopping' %}
                     </a>
                     <a class="btn btn-lg btn-primary" href="{% url 'lfs_checkout_dispatcher' %}">
-                        <i class="pe-2 bi bi-cart-check-fill" aria-hidden="true"></i>
+                        {% icon "cart-check" "me-1" %}
                         {% trans 'Checkout' %}
                     </a>
                 </div>

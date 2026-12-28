@@ -16,19 +16,24 @@ def shop(db):
     call_command("loaddata", "lfs_shop.xml", verbosity=0)
 
 
-def test_header_shows_the_shop_name_as_a_link_to_the_home_page(client, shop):
+def header_logo(client) -> str:
+    """Return the source of the logo in the header, which links to the home page and is named after the shop."""
     html = client.get(reverse("lfs_shop_view")).content.decode()
-    assert '<a href="/" class="shop-brand"><span class="shop-name">LFS</span></a>' in html
+    match = re.search(
+        r'<a href="/" class="shop-brand"><img class="shop-logo(?: swinging-tag)?" src="([^"]*)" alt="LFS"></a>', html
+    )
+    assert match is not None
+    return match.group(1)
 
 
-def test_header_shows_the_shop_name_also_when_the_shop_has_a_logo(client, shop):
-    """The header showed the logo image instead of the name; the name is the brand now."""
+def test_header_shows_the_logo_of_the_theme_when_the_shop_has_no_image(client, shop):
+    assert header_logo(client) == "/static/lfs_theme/img/logo.svg"
+
+
+def test_header_shows_the_image_of_the_shop(client, shop):
     shop_ = Shop.objects.get()
     shop_.image.save("logo.png", png(400, 100))
-    html = client.get(reverse("lfs_shop_view")).content.decode()
-    [header] = re.findall(r"<header.*?</header>", html, re.S)
-    assert '<span class="shop-name">LFS</span>' in header
-    assert "logo" not in header
+    assert header_logo(client) == Shop.objects.get().image.url
 
 
 def test_cart_badge_is_hidden_while_the_cart_is_empty(client, shop):
@@ -113,7 +118,7 @@ def test_search_field_is_shown_on_small_screens_instead_of_a_search_icon(client,
     form = re.search(r'<form class="([^"]*)"[^>]*role="search"', _header_band(html)).group(1)
     assert "d-none" not in form.split()
     actions = html[html.index('<div class="header-actions">') :]
-    assert "bi-search" not in actions[: actions.index('class="cart-link"')]
+    assert "icon-search" not in actions[: actions.index('class="cart-link"')]
 
 
 STAR = "https://github.com/diefenbach/django-lfs"
@@ -139,7 +144,7 @@ def test_footer_links_to_the_repository_with_lfs_show_github_star(client, shop, 
 
     line = powered_by(client)
 
-    assert re.search(rf'<a href="{STAR}">\s*<i class="bi bi-star" aria-hidden="true"></i>\s*Star on GitHub</a>', line)
+    assert re.search(rf'<a href="{STAR}">\s*<svg class="icon icon-star" .*?</svg>\s*Star on GitHub</a>', line)
     assert ISSUES not in line
 
 

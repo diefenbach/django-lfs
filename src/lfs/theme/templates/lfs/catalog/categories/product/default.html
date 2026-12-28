@@ -41,16 +41,16 @@ first product of page N (data-scroll-to-page); when it does not reach back to th
                         {% endif %}
                     </div>
                     <div class="product-info col-12">
+                        {% with manufacturer=product.obj.get_manufacturer %}{% if manufacturer %}<div class="product-manufacturer">{{ manufacturer.name }}</div>{% endif %}{% endwith %}
                         <div class="product-header">
                             <h3 class="product-title"><a class="stretched-link" href="{% url 'lfs_product' product.slug %}">{{ product.name }}</a></h3>
                             {% card_rating product.obj ratings %}
                         </div>
-                        {% with description=product.obj.get_short_description %}{% if description|differs_from:product.name %}<div class="product-description">{{ description|safe }}</div>{% endif %}{% endwith %}
                         <div class="product-price">
                             {% if price_starting_from %}{% trans 'from' %}{% endif %}
                             {% if product.obj.get_for_sale %}
-                                <span class="for-sale-standard-price">{{ standard_price|currency }}</span>
                                 <span class="for-sale-price">{{ price|currency }}*</span>
+                                <span class="for-sale-standard-price">{{ standard_price|currency }}</span>
                             {% else %}
                                 {% if price %}<span class="standard-price">{{ price|currency }}*</span>{% else %}<span class="standard-price free-of-charge">{% trans 'free of charge' %}</span>{% endif %}
                             {% endif %}

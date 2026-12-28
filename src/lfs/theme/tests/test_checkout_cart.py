@@ -21,8 +21,8 @@ def row_of(html: str, label: str) -> str:
 def test_shipping_and_payment_rows_carry_an_icon_beside_the_chosen_method(checkout_client):
     html = checkout_client.get(reverse("lfs_checkout_check_and_pay")).content.decode()
 
-    assert '<i class="bi bi-truck" aria-hidden="true"></i>' in row_of(html, "Shipping: Spedition")
-    assert '<i class="bi bi-credit-card" aria-hidden="true"></i>' in row_of(html, "Payment: Vorkasse")
+    assert '<svg class="icon icon-truck" aria-hidden="true">' in row_of(html, "Shipping: Spedition")
+    assert '<svg class="icon icon-credit-card" aria-hidden="true">' in row_of(html, "Payment: Vorkasse")
 
 
 def test_discount_rows_carry_a_tag_icon_beside_the_name(checkout_client):
@@ -30,7 +30,7 @@ def test_discount_rows_carry_a_tag_icon_beside_the_name(checkout_client):
 
     html = checkout_client.get(reverse("lfs_checkout_check_and_pay")).content.decode()
 
-    assert '<i class="bi bi-tag" aria-hidden="true"></i>' in row_of(html, "Vorkasserabatt")
+    assert '<svg class="icon icon-tag" aria-hidden="true">' in row_of(html, "Vorkasserabatt")
 
 
 def test_the_voucher_row_carries_a_ticket_icon(checkout_client):
@@ -39,4 +39,4 @@ def test_the_voucher_row_carries_a_ticket_icon(checkout_client):
 
     html = checkout_client.get(reverse("lfs_checkout_check_and_pay")).content.decode()
 
-    assert '<i class="bi bi-ticket-perforated" aria-hidden="true"></i>' in row_of(html, r"Voucher \(GARTEN5\)")
+    assert '<svg class="icon icon-ticket" aria-hidden="true">' in row_of(html, r"Voucher \(GARTEN5\)")

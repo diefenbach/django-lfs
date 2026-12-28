@@ -1,16 +1,16 @@
-{% load i18n static lfs_tags lfs_bulk_prices_tags %}
+{% load i18n static lfs_tags lfs_bulk_prices_tags lfs_theme_tags %}
 {# Bulk prices of the product, from the optional lfs_bulk_prices add-on: the lowest price, opening the price steps. #}
 {% ifbulkprices %}
     {% bulk_prices %}
     <div class="bulk-prices">
         <button type="button" class="bulk-prices-toggle" data-bs-toggle="collapse" data-bs-target="#bulk-prices-steps"
                 aria-expanded="false" aria-controls="bulk-prices-steps">
-            <i class="bi bi-tags" aria-hidden="true"></i>
+            {% icon "tags" %}
             <span>
                 {% trans 'Bulk discounts' %}:
                 <strong>{% blocktrans with price=bulk_prices_min|currency %}from {{ price }}{% endblocktrans %}*</strong>{% if product.get_price_unit %} / {{ product.get_price_unit }}{% endif %}
             </span>
-            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            {% icon "chevron-down" %}
         </button>
         <div class="collapse" id="bulk-prices-steps">
             <table class="bulk-prices-steps">

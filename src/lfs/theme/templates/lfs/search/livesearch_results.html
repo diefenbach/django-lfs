@@ -1,8 +1,8 @@
-{% load i18n lfs_tags %}
+{% load i18n lfs_tags lfs_theme_tags %}
 {% if products %}
     <div class="container livesearch-results">
         {% for product in products %}
-            <div class="row pt-3 mb-2 position-relative {% cycle 'even' 'odd' %}">
+            <div class="row livesearch-row">
                 <div class="col-auto text-start image">
                     {% if product.get_image %}
                         <a href="{{ product.get_absolute_url }}">
@@ -17,7 +17,7 @@
                     {% include "lfs/catalog/products/_product_properties.html" with product=product configurable_properties=0 %}
                 </div>
                 {# On phones the price stands below the name, in one line. #}
-                <div class="col-12 col-sm-4 livesearch-price">
+                <div class="col-12 col-sm-auto livesearch-price">
                     <div class="price">
                         {{ product|get_price_gross:request|currency:request}}* {% if product.get_price_unit %}/ {{ product.get_price_unit }}{% endif %}
                     </div>
@@ -29,20 +29,10 @@
                 </div>
             </div>
         {% endfor %}
-        <div class="row">
-            <div class="col-12 pb-3 text-end all-results">
-                <a href="{% url 'lfs_search' %}?q={{ q }}">
-                    {% trans 'All results' %} ({{ total }})
-                </a>
-            </div>
+        <div class="all-results">
+            <a href="{% url 'lfs_search' %}?q={{ q }}">{% trans 'All results' %} ({{ total }}) {% icon "arrow-right" %}</a>
         </div>
     </div>
 {% else %}
-    <div class="container">
-        <div class="row">
-            <div class="col-12 my-4 text-end">
-                {% trans 'No products found' %}
-            </div>
-        </div>
-    </div>
+    <div class="livesearch-empty">{% icon "search" %} {% trans 'No products found' %}</div>
 {% endif %}

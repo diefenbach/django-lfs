@@ -15,7 +15,7 @@
             </div>
         {% endif %}
         {% if reviews and not has_rated %}
-            <a class="review-button btn" href="{% url 'reviews_add' content_type_id content_id %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% trans 'Write a review' %}</a>
+            <a class="review-button btn" href="{% url 'reviews_add' content_type_id content_id %}">{% icon "pencil" %} {% trans 'Write a review' %}</a>
         {% endif %}
     </div>
 
@@ -37,7 +37,7 @@
         <div class="reviews-empty">
             <p>{% trans 'There are no ratings for this product. Be the first one!' %}</p>
             {% if not has_rated %}
-                <a class="review-button btn" href="{% url 'reviews_add' content_type_id content_id %}"><i class="bi bi-pencil" aria-hidden="true"></i> {% trans 'Write a review' %}</a>
+                <a class="review-button btn" href="{% url 'reviews_add' content_type_id content_id %}">{% icon "pencil" %} {% trans 'Write a review' %}</a>
             {% endif %}
         </div>
     {% endif %}

@@ -34,7 +34,7 @@ form .errorlist {
     --bs-pagination-bg: #{$theme-surface};
     --bs-pagination-border-color: #{$theme-border};
     --bs-pagination-hover-color: #{$theme-primary};
-    --bs-pagination-hover-bg: #{$theme-sand};
+    --bs-pagination-hover-bg: #{$theme-tint};
     --bs-pagination-hover-border-color: #{$theme-border};
     --bs-pagination-focus-color: #{$theme-primary};
     --bs-pagination-active-color: #fff;
@@ -314,7 +314,7 @@ button,
 summary,
 [tabindex] {
   &:focus-visible {
-    outline: 2px solid $theme-primary-on-sand;
+    outline: 2px solid $theme-primary;
     outline-offset: 2px;
     box-shadow: none;
   }

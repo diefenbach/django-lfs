@@ -55,6 +55,11 @@ lfs_seed
         $ python manage.py lfs_init
         $ python manage.py lfs_seed
 
+    ``--pictures`` changes nothing but the pictures of the demo products: it draws them again. Use it in a demo shop
+    after an update that brings new drawings. Restart the shop if its cache is local memory::
+
+        $ python manage.py lfs_seed --pictures
+
 lfs_regenerate_thumbs
     Creates the missing thumbnails of the images of the shop, the categories and the products. Run it for instance
     after :ref:`LFS_THUMBNAIL_SIZES <settings_miscellaneous>` has been changed.

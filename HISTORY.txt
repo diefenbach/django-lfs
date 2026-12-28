@@ -1,6 +1,37 @@
 HISTORY
 =======
 
+Unreleased
+==========
+
+Added
+
+* The template tag ``icon`` (``lfs_theme_tags``) draws an icon of the default theme: ``{% icon "cart" %}``. The icons
+  are LFS's own and live in one file, ``lfs_theme/img/icons.svg``.
+* The start page of the default theme shows the three products with the highest discounts on a yellow band. The template
+  tag ``sale_products`` (``lfs_theme_tags``) returns them.
+* ``lfs_seed --pictures`` draws the pictures of the demo products again, in a demo shop that exists already.
+
+Changed
+
+* The default theme has a new look: dark green and yellow instead of sand and brown, the fonts Bricolage Grotesque
+  and IBM Plex Sans (served by the shop itself), product cards without a frame, larger prices, sale prices on a price
+  tag, and the button into the cart in the accent colour. The order mails use the new colours, too.
+* The default theme shows a logo in the header instead of the shop's name: the image of the shop, or the LFS logo,
+  a price tag that swings under the pointer. On wide screens logo, menu and search share one row.
+* Product cards show the manufacturer and one star with the average instead of the short description and five stars.
+* The product page shows the price first and the old price beside it. The short description and the displayed
+  properties follow below.
+* The live search shows its results in a compact panel below the search field, with image, name and price.
+* The slides of the carousel (lfs-carousel) stand across the page on the dark main colour, each with a button.
+* A product with variants and the display type "Select" shows the options of each property as buttons instead of a
+  select box. Options that lead to a variant which is not deliverable are struck through.
+* The demo products of ``lfs_seed`` have new pictures, with an own drawing for each kind of product.
+
+Removed
+
+* The default theme no longer includes Bootstrap Icons. The management interface keeps them. See the upgrade notes.
+
 2.0.1 (2026-12-27)
 ==================
 

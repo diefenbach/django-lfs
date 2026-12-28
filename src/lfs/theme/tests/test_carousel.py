@@ -45,3 +45,12 @@ def test_screen_reader_labels_are_translated():
     assert 'data-next-slide-message="Nächstes Bild"' in html
     assert 'data-pagination-bullet-message="Zu Bild {{index}}"' in html
     assert 'data-slide-label-message="{{index}} von {{slidesLength}}"' in html
+
+
+def test_slide_with_a_url_has_a_button_unless_its_text_brings_a_link():
+    def buttons(item: SimpleNamespace) -> int:
+        return render_to_string("lfs_carousel/carousel.html", {"items": [item]}).count('<a class="btn-primary"')
+
+    assert buttons(slide("/fences/")) == 1
+    assert buttons(slide("")) == 0
+    assert buttons(slide("/fences/", text='<h3><a href="/fences/">Fences</a></h3>')) == 0

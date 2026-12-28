@@ -61,9 +61,13 @@ Start page
 ==========
 
 ``lfs/shop/shop.html`` shows up to four product cards under a heading. They stand below the carousel (if
-``lfs_carousel`` is installed) and above the shop's static block and description.
+``lfs_carousel`` is installed) and above the sale band and the shop's static block and description.
 
-``{% home_products 4 as home %}`` (from ``lfs_theme_tags``) gives them:
+``{% sale_products 3 as sale %}`` (from ``lfs_theme_tags``) gives the sale band. ``sale.products`` holds the active
+products with the highest discounts, ``sale.discount`` the highest discount in percent. Without sale products, the band
+is left out. All cards of the page come from ``lfs_theme/product_card.html``.
+
+``{% home_products 4 as home %}`` gives the product cards:
 
 * ``home.products`` holds the active featured products in their order, at most the number given. ``home.title`` is
   "Featured products".
@@ -297,14 +301,30 @@ again."). The page stays as it was. A variant field shows the variant on the pag
 The cart's views answer with the whole ``lfs/cart/cart_inline.html``. ``cart.js`` puts the content of its
 ``#cart-inline`` into the page's ``#cart-inline``, or the whole answer if it has none.
 
-Page spacing and delivery flags
-===============================
+Icons
+=====
+
+``{% icon "cart" %}`` (from ``lfs_theme_tags``) draws an icon of the default theme. A second argument adds CSS classes:
+``{% icon "cart" "me-1" %}``.
+
+* The icons are the symbols of ``static/lfs_theme/img/icons.svg``. The ``id`` of a symbol is the name of its icon.
+* An icon is as large as the text around it. Its outline has the colour of the text, its filled part the colour
+  ``$theme-accent``. The CSS variable ``--icon-accent`` changes the filled part, ``none`` leaves it out.
+* Screen readers skip the icon. So a link or button without a text needs an ``aria-label``.
+* In a script, ``createIcon('check')`` returns the same markup, and ``setIcon(icon, 'star')`` exchanges the symbol
+  of an icon. Both are part of ``main.js``.
+
+A theme with its own icons copies the file to ``static/lfs_theme/img/icons.svg`` in an app listed before
+``LFS_APPS`` and changes the symbols there.
+
+Page spacing and delivery time
+==============================
 
 In the default theme, every page starts its content at the same distance below the header. ``#content`` has a top
 padding of 24 pixels. The breadcrumbs stand 10 pixels below the header. A template does not add a top margin of its
 own to its first heading.
 
-``lfs/shipping/shipping_tag.html`` shows the delivery time as a flag with a notched end:
+``lfs/shipping/shipping_tag.html`` shows the delivery time as a short text with an icon:
 
 * green with a clock for a deliverable product (``.deliverable``),
 * red with a cross for one that is not (``.not-deliverable``).
@@ -394,8 +414,12 @@ After changing ``_colors.scss`` in a checkout of django-lfs, rebuild them. Node.
 
     $ cd src/lfs/theme && npm install && npm run build:css
 
-Keep the accent colours dark enough for white text. Bootstrap uses white text on a button only when the contrast is
-at least 4.5:1. Otherwise it uses black text.
+Keep ``$theme-primary`` dark enough for white text. Bootstrap uses white text on a button only when the contrast is
+at least 4.5:1. Otherwise it uses black text. ``$theme-accent`` carries dark text, so it has to be light. The button
+into the cart, the icons and the active menu item use it.
+
+The fonts are set in ``_fonts.scss`` in the same folder. Their files are in ``static/lfs_theme/vendor/fonts/``, so
+the shop loads nothing from other servers.
 
 .. note::
 

@@ -2,22 +2,23 @@
 
 // Footer columns, and the bottom bar with the footer links.
 #footer {
-  margin-top: 40px;
-  background-color: $theme-sand-dark;
+  margin-top: 64px;
+  background-color: $theme-tint;
   color: $theme-dark;
 }
 
 #footer .container {
-  padding: 20px 20px 0 20px;
+  padding: 32px 20px 16px;
 }
 
 #footer a {
-  text-decoration: none;
-  color: $theme-primary-on-sand;
+  color: $theme-dark;
+  text-underline-offset: 3px;
 }
 
 #footer a:hover {
-  color: $theme-dark;
+  text-decoration-color: $theme-accent;
+  text-decoration-thickness: 2px;
 }
 
 #footer-bottom {
@@ -47,10 +48,16 @@
 .powered-by {
   margin: 1rem 0 0;
   font-size: 0.85rem;
-  opacity: 0.7;
+  opacity: 0.8;
+}
+
+.lfs-logo {
+  width: auto;
+  height: 2.25rem;
+  margin-left: 0.25rem;
 }
 
 .footer-title {
-  font-size: 1.1rem;
-  padding-bottom: 10px;
+  font-size: 1.25rem;
+  padding-bottom: 4px;
 }

@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_theme_tags %}
 {# One category of the mobile menu: a button that opens a level with its children, or a link. #}
 <li class="mobile-nav-item{% if category.children %} mobile-nav-expand{% endif %}">
     {% if category.children %}
@@ -7,9 +7,9 @@
         </button>
         <ul class="mobile-nav-items mobile-nav-sub-menu">
             <li class="mobile-nav-head">
-                <button type="button" class="mobile-nav-back-link" aria-label="{% trans 'Back' %}"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="mobile-nav-back-link" aria-label="{% trans 'Back' %}">{% icon "chevron-left" %}</button>
                 <span class="mobile-nav-title">{{ category.name }}</span>
-                <button type="button" class="mobile-nav-close" aria-label="{% trans 'Close menu' %}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                <button type="button" class="mobile-nav-close" aria-label="{% trans 'Close menu' %}">{% icon "x" %}</button>
             </li>
             <li class="mobile-nav-item">
                 <a class="mobile-nav-link mobile-nav-all" href="{{ category.url }}">

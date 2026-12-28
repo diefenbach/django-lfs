@@ -73,12 +73,12 @@
         <div class="buy-bar-info">
             {# Only for products with bulk prices: opens them in the buy box. #}
             <button type="button" class="buy-bar-bulk" aria-label="{% trans 'Bulk discounts' %}" hidden>
-                <i class="bi bi-tags" aria-hidden="true"></i>
+                {% icon "tags" %}
             </button>
             <div class="buy-bar-price"></div>
         </div>
         <button type="button" class="btn btn-primary buy-bar-button">
-            <i class="bi bi-cart-check-fill pe-2" aria-hidden="true"></i>{% trans 'Add to cart' %}
+            {% icon "cart-check" "me-1" %}{% trans 'Add to cart' %}
         </button>
     </div>
 

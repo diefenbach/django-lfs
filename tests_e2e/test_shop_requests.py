@@ -190,12 +190,12 @@ def test_a_variant_chosen_by_its_properties_that_cannot_be_loaded_keeps_the_show
     visitor_page.goto("/product/shirt/")
     visitor_page.wait_for_load_state("load")
     visitor_page.route("**/select-variant-from-properties/", lambda route: route.abort())
-    size = visitor_page.get_by_role("main").get_by_role("combobox")
+    size = visitor_page.get_by_role("group", name="Size")
 
-    size.select_option(label="M")
+    size.get_by_text("M", exact=True).click()
 
     expect(visitor_page.get_by_role("alert").filter(has_text=FAILED)).to_be_visible()
-    expect(size.locator("option:checked")).to_have_text("L")
+    expect(size.get_by_role("radio", name="L")).to_be_checked()
 
 
 @pytest.mark.usefixtures("sign")

@@ -48,14 +48,14 @@ def test_unit_stands_small_below_the_price(client, board):
     assert re.fullmatch(r'<span class="price-unit">pro Stück</span>', price.group(2).strip())
 
 
-def test_short_description_stands_beside_the_price(client, board):
-    """The buy box showed the price beside an empty area; the short description holds the product's key facts."""
+def test_short_description_stands_below_the_price(client, board):
+    """The price comes first; the short description holds the product's key facts."""
     Product.objects.filter(slug="board").update(short_description="<p>Larch, planed, 25 x 50 mm</p>")
 
     html = page(client)
     summary = html[html.index('class="buy-summary"') :]
 
-    assert summary.index("Larch, planed, 25 x 50 mm") < summary.index('class="standard-price-value"')
+    assert summary.index('class="standard-price-value"') < summary.index("Larch, planed, 25 x 50 mm")
 
 
 def test_no_short_description_that_only_repeats_the_name(client, board):

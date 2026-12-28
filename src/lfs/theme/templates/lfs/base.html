@@ -13,13 +13,10 @@
     <link rel="icon" href="{% static 'lfs_theme/img/favicon.svg' %}" type="image/svg+xml">
 
     <link rel="stylesheet" href="{% static 'lfs_theme/vendor/bootstrap/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'lfs_theme/vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
-    {% comment %}
-    The icon font loads only once the CSS is parsed, so the header's icons were blank for a moment on every page.
-    The URL must be the one bootstrap-icons.min.css asks for, query included, or the font is fetched twice.
-    {% endcomment %}
-    <link rel="preload" as="font" type="font/woff2" crossorigin
-          href="{% static 'lfs_theme/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2' %}?e34853135f9e39acf64315236852cd5a">
+    {# The icons ({% icon %}) and the fonts the first screen shows, so neither appears late. #}
+    <link rel="preload" as="image" type="image/svg+xml" href="{% static 'lfs_theme/img/icons.svg' %}">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{% static 'lfs_theme/vendor/fonts/bricolage-grotesque-latin.woff2' %}">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{% static 'lfs_theme/vendor/fonts/ibm-plex-sans-latin.woff2' %}">
     {# Before the theme's CSS, which restyles the cookie banner and dialog. #}
     {% if consent_needed %}<link rel="stylesheet" href="{% static 'lfs_cookie_consent/lfs_cookie_consent.css' %}">{% endif %}
     <link rel="stylesheet" href="{% static 'lfs_theme/css/lfs_theme.css' %}">
@@ -29,7 +26,7 @@
     {% block head %}{% endblock %}
     <title>{% block title %}{{ SHOP.get_meta_title }}{% endblock %}</title>
 </head>
-<body class="{% block section %}lfs{% endblock %}" data-request-error="{% trans 'The request failed. Please try again.' %}">
+<body class="{% block section %}lfs{% endblock %}" data-icons="{% static 'lfs_theme/img/icons.svg' %}" data-request-error="{% trans 'The request failed. Please try again.' %}">
 {% addon_include "lfs_gtm" "lfs_theme/addons/gtm/gtm_noscript.html" %}
 {# Only when something needs consent (an add-on's lfs_consent or LFS_COOKIE_CONSENT); see lfs.cookie_consent. #}
 {% cookie_banner %}
@@ -41,12 +38,12 @@
 <header id="header">
     <div class="container">
         <div class="header-bar">
-            {# The shop's name as the brand, also when the shop has a logo image (that one goes to JSON-LD and the share card). #}
-            <a href="{% url 'lfs_shop_view' %}" class="shop-brand"><span class="shop-name">{{ SHOP.name }}</span></a>
+            {# The shop's image from the preferences, else the logo of the theme (static/lfs_theme/img/logo.svg). #}
+            <a href="{% url 'lfs_shop_view' %}" class="shop-brand"><img class="shop-logo{% if not SHOP.image %} swinging-tag{% endif %}" src="{% if SHOP.image %}{{ SHOP.image.url }}{% else %}{% static 'lfs_theme/img/logo.svg' %}{% endif %}" alt="{{ SHOP.name }}"></a>
 
             <div class="header-band">
                 <button type="button" class="mobile-nav-toggle-btn" aria-controls="mobile-nav" aria-expanded="false">
-                    <i class="bi bi-list" aria-hidden="true"></i>
+                    {% icon "menu" %}
                     <span>{% trans 'Categories' %}</span>
                 </button>
                 <form class="search-form" action="{% url 'lfs_search' %}" autocomplete="off" role="search">
@@ -55,7 +52,7 @@
                                autocomplete="off" data-url="{% url 'lfs_livesearch' %}"
                                placeholder="{% trans 'Search' %}" aria-label="{% trans 'Search' %}">
                         <button class="btn btn-primary" type="submit" aria-label="{% trans 'Search' %}">
-                            <i class="bi bi-search" aria-hidden="true"></i>
+                            {% icon "search" %}
                         </button>
                     </div>
                     <div class="livesearch-wrapper">
@@ -69,7 +66,7 @@
                     <div class="dropdown account-menu">
                         <a href="{% url 'lfs_my_account' %}" class="dropdown-toggle" role="button" data-bs-toggle="dropdown"
                            aria-expanded="false" title="{% trans 'My account' %}" aria-label="{% trans 'My account' %}">
-                            <i class="bi bi-person" aria-hidden="true"></i>
+                            {% icon "user" %}
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="{% url 'lfs_my_account' %}">{% trans 'My account' %}</a></li>
@@ -97,12 +94,12 @@
                     </div>
                 {% elif not ANON_ONLY %}
                     <a href="{% url 'lfs_login' %}" title="{% trans 'Login' %}" aria-label="{% trans 'Login' %}">
-                        <i class="bi bi-person" aria-hidden="true"></i>
+                        {% icon "user" %}
                     </a>
                 {% endif %}
                 {% addon_include "lfs_support_chat" "lfs_theme/addons/support_chat_link.html" %}
                 <a href="{% url 'lfs_cart' %}" class="cart-link" aria-label="{% trans 'Cart' %}">
-                    <i class="bi bi-cart" aria-hidden="true"></i>
+                    {% icon "cart" %}
                     {% include "lfs_theme/cart_badge.html" %}
                 </a>
             </div>
@@ -188,7 +185,7 @@
             {% endfor %}
             {% if consent_needed %}<a href="#" class="cookie-settings-link">{% trans 'Cookie settings' %}</a>{% endif %}
         </nav>
-        <p class="powered-by text-end">{% trans 'Powered by' %} <a href="https://django-lfs.com/">LFS</a>{% if LFS_SHOW_GITHUB_STAR %} · <a href="https://github.com/diefenbach/django-lfs"><i class="bi bi-star" aria-hidden="true"></i> {% trans 'Star on GitHub' %}</a>{% endif %}{% if LFS_SHOW_BUG_REPORT_LINK %} · {% trans 'Found a bug?' %} <a href="https://github.com/diefenbach/django-lfs/issues">{% trans 'Report it on GitHub' %}</a>{% endif %}</p>
+        <p class="powered-by text-end">{% trans 'Powered by' %} <a href="https://django-lfs.com/"><img class="lfs-logo swinging-tag" src="{% static 'lfs_theme/img/logo-light.svg' %}" alt="LFS"></a>{% if LFS_SHOW_GITHUB_STAR %} · <a href="https://github.com/diefenbach/django-lfs">{% icon "star" %} {% trans 'Star on GitHub' %}</a>{% endif %}{% if LFS_SHOW_BUG_REPORT_LINK %} · {% trans 'Found a bug?' %} <a href="https://github.com/diefenbach/django-lfs/issues">{% trans 'Report it on GitHub' %}</a>{% endif %}</p>
     </div>
 </footer>
 

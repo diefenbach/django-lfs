@@ -1,4 +1,4 @@
-"""Variant select boxes mark the options that lead to a variant which is not deliverable, so a visitor does not pick
+"""The buttons of the variant properties mark the options that lead to a variant which is not deliverable, so a visitor does not pick
 a length only to read "not deliverable" afterwards."""
 
 import re
@@ -6,6 +6,7 @@ import re
 import pytest
 from django.core.management import call_command
 from django.urls import reverse
+from django.utils.html import strip_tags
 from django.utils import translation
 
 from lfs.catalog.models import Product, ProductPropertyValue, Property, PropertyGroup, PropertyOption
@@ -68,16 +69,23 @@ def board(db):
     return board
 
 
+def fieldsets(html: str) -> list[list[tuple[str, str]]]:
+    """The buttons of each variant property: the attributes of a button's radio and its visible or read-out text."""
+    result = []
+    for body in re.findall(r'<fieldset class="property-options">(.*?)</fieldset>', html, re.S):
+        labels = re.findall(r"<label[^>]*>\s*<input([^>]*)>(.*?)</label>", body, re.S)
+        result.append([(radio, " ".join(strip_tags(text).split())) for radio, text in labels])
+    return result
+
+
 def options(client, slug: str) -> dict[str, list[str]]:
-    """The options of each variant select box of the product page of ``slug``, as their visible texts."""
+    """The options of each variant property on the product page of ``slug``, as their texts, by the radios' name."""
     with translation.override("de"):
         html = client.get(reverse("lfs_product", kwargs={"slug": slug})).content.decode()
-    result = {}
-    for name, body in re.findall(r'<select class="property[^"]*"\s+name="([^"]+)"[^>]*>(.*?)</select>', html, re.S):
-        result[name] = [
-            re.sub(r"\s+", " ", text).strip() for text in re.findall(r"<option[^>]*>(.*?)</option>", body, re.S)
-        ]
-    return result
+    return {
+        re.search(r'name="([^"]+)"', buttons[0][0]).group(1): [text for _, text in buttons]
+        for buttons in fieldsets(html)
+    }
 
 
 def test_option_leading_to_a_variant_that_is_not_deliverable_is_marked(client, board):
@@ -95,14 +103,10 @@ def test_option_leading_to_a_deliverable_variant_is_not_marked(client, board):
     assert sorted(texts) == ["120 mm", "145 mm", "2,15 m", "2,44 m"]
 
 
-def selected(client, slug: str) -> dict[str, str]:
-    """The visible text of the selected option of each variant select box of the product page of ``slug``."""
+def selected(client, slug: str) -> list[str]:
+    """The text of the chosen option of each variant property on the product page of ``slug``."""
     html = client.get(reverse("lfs_product", kwargs={"slug": slug})).content.decode()
-    result = {}
-    for name, body in re.findall(r'<select class="property[^"]*"\s+name="([^"]+)"[^>]*>(.*?)</select>', html, re.S):
-        texts = re.findall(r"<option[^>]*\sselected[^>]*>(.*?)</option>", body, re.S)
-        result[name] = re.sub(r"\s+", " ", texts[0]).strip() if texts else ""
-    return result
+    return [text for buttons in fieldsets(html) for radio, text in buttons if "checked" in radio]
 
 
 def test_the_parent_page_offers_and_preselects_only_active_variants_when_the_default_variant_is_inactive(client, board):
@@ -114,7 +118,7 @@ def test_the_parent_page_offers_and_preselects_only_active_variants_when_the_def
     offered = options(client, "diele")
     chosen = selected(client, "diele")
 
-    assert sorted(chosen.values()) == ["120 mm", "2,44 m"]
+    assert sorted(chosen) == ["120 mm", "2,44 m"]
     assert sorted(text for texts in offered.values() for text in texts) == [
         "120 mm",
         "145 mm (Nicht lieferbar)",

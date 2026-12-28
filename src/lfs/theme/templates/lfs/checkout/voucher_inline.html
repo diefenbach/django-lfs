@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_theme_tags %}
 
 <h2 class="title">
     {% trans "Voucher code" %}
@@ -24,11 +24,11 @@
     {% if voucher_number %}
         <div class="col-12 col-md-6 mt-3 mt-md-0 align-self-start d-flex align-items-center voucher-current">
             <span class="voucher-chip">
-                <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+                {% icon "ticket" %}
                 <span class="visually-hidden">{% trans 'Your voucher code' %}:</span>
                 <span class="voucher-chip-code">{{ voucher_number }}</span>
                 <button type="button" data-url="{% url 'lfs_delete_voucher' %}" class="delete-voucher" aria-label="{% trans 'Remove voucher' %}">
-                    <i class="bi bi-trash3-fill" aria-hidden="true"></i>
+                    {% icon "trash" %}
                 </button>
             </span>
         </div>

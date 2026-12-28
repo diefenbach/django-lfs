@@ -74,18 +74,18 @@ const nextVariantSignal = abortPrevious();
 const loadVariant = async (url, formData) => {
     try {
         // The new content replaces the focused radio; put the focus back, so arrow keys keep moving through the list.
-        const hadFocus = document.activeElement?.matches('#product-inline input.variant');
+        const focused = document.activeElement?.closest('#product-inline input.variant, #product-inline input.property');
         const response = await fetch(url, {method: 'POST', body: formData, signal: nextVariantSignal()});
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
         document.getElementById('product-inline').innerHTML = data.product;
-        if (hadFocus) document.querySelector('#product-inline input.variant:checked')?.focus({preventScroll: true});
+        if (focused) document.querySelector(`#product-inline input[name="${focused.name}"]:checked`)?.focus({preventScroll: true});
         showVariant(data.message);
         document.body.dispatchEvent(new CustomEvent('product-updated'));
     } catch (error) {
         if (error.name === 'AbortError') return;
-        document.querySelectorAll('#product-inline input.variant').forEach((input) => { input.checked = input.defaultChecked; });
-        document.querySelectorAll('#product-inline select.property option').forEach((option) => { option.selected = option.defaultSelected; });
+        document.querySelectorAll('#product-inline input.variant, #product-inline input.property')
+            .forEach((input) => { input.checked = input.defaultChecked; });
         showRequestFailed(error);
     }
 };
@@ -116,12 +116,9 @@ const updateConfigurablePrice = async (container, form) => {
 
 /** Show ``message`` in the back-in-stock answer, after a green check (success) or a red exclamation mark (error). */
 const showBackInStockAnswer = (answer, message, ok) => {
-    const icon = document.createElement('i');
-    icon.className = `bi ${ok ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill'}`;
-    icon.setAttribute('aria-hidden', 'true');
     const text = document.createElement('span');
     text.textContent = message;
-    answer.replaceChildren(icon, text);
+    answer.replaceChildren(createIcon(ok ? 'check' : 'error'), text);
     answer.classList.toggle('is-error', !ok);
     answer.hidden = false;
 };
@@ -249,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
         main.title = thumbnail.title;
     });
 
-    // Variants: radio list or select fields.
+    // Variants: the list of variants or a row of buttons per property.
     container.addEventListener('change', (event) => {
         const form = document.getElementById('product-form');
         if (!form) return;
@@ -257,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(form);
             formData.set('variant_id', event.target.value);
             loadVariant(container.querySelector('.variants').dataset.url, formData);
-        } else if (event.target.matches('select.property')) {
+        } else if (event.target.matches('.property')) {
             loadVariant(form.dataset.url, new FormData(form));
         } else if (event.target.matches('select.cp-property')) {
             updateConfigurablePrice(container, form);

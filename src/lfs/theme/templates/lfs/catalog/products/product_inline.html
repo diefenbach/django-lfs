@@ -159,44 +159,27 @@
                     <div class="product-status-end">
                         {% if discount %}
                             <div class="product-flags">
-                                <div class="product-flag sale-flag"><i class="bi bi-percent" aria-hidden="true"></i> {% blocktrans %}Sale −{{ discount }} %{% endblocktrans %}</div>
+                                <div class="product-flag sale-flag">{% icon "sale" %} {% blocktrans %}Sale −{{ discount }} %{% endblocktrans %}</div>
                             </div>
                         {% endif %}
                         {% average_for_instance product.get_parent %}
                     </div>
                 </div>
-                {# Displayed properties #}
-                {% if product.get_displayed_properties %}
-                    <div class="product-properties">
-                        {% for property in product.get_displayed_properties %}
-                            <div>
-                                {{ property.title }}: {{ property.value }} {{ property.unit|safe }}
-                            </div>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-                
                 {# Prices #}
                 <div class="prices pb-3">
-                    {# The short description (the product's key facts) beside the price. #}
+                    {# The price, below it the product's key facts: the short description and the displayed properties. #}
                     <div class="buy-summary">
-                    {% with description=product.get_short_description %}{% if description|differs_from:product.get_name %}
-                        <div class="buy-short-description">{{ description|safe }}</div>
-                    {% endif %}{% endwith %}
-                    <div class="product-price text-end">
+                    <div class="product-price">
                         {% if product.get_for_sale %}
-                            <div>
-                                <p class="for-sale-standard-price" nowrap="nowrap">
-                                    <span class="for-sale-standard-price-value">
-                                        {{ product|get_standard_price:request|currency }}
-                                    </span>
-                                    ** {% if product.price_unit %}/ {{ product.price_unit }}{% endif %}
-                                </p>
+                            <div class="sale-prices">
                                 <p class="for-sale-price" nowrap="nowrap">
-                                            <span class="for-sale-price-value">{{ product|get_price:request|currency }}</span>*
-                                    {% if product.price_unit %}<span class="price-unit">{% trans 'per' %} {{ product.price_unit }}</span>{% endif %}
+                                    <span class="for-sale-price-tag"><span class="for-sale-price-value">{{ product|get_price:request|currency }}</span>*</span>
+                                </p>
+                                <p class="for-sale-standard-price" nowrap="nowrap">
+                                    <span class="for-sale-standard-price-value">{{ product|get_standard_price:request|currency }}</span>**
                                 </p>
                             </div>
+                            {% if product.price_unit %}<span class="price-unit">{% trans 'per' %} {{ product.price_unit }}</span>{% endif %}
                         {% else %}
                             <div class="standard-price"
                                     nowrap="nowrap">
@@ -214,6 +197,16 @@
                             </div>
                         {% endif %}
                     </div>
+                    {% with description=product.get_short_description %}{% if description|differs_from:product.get_name %}
+                        <div class="buy-short-description">{{ description|safe }}</div>
+                    {% endif %}{% endwith %}
+                    {% if product.get_displayed_properties %}
+                        <div class="buy-properties">
+                            {% for property in product.get_displayed_properties %}
+                                <div>{{ property.title }}: {{ property.value }} {{ property.unit|safe }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
                     </div>
                     
                     {# Properties for Configurable Product #}
@@ -313,26 +306,22 @@
                                 {% endfor %}
                             </div>
                         {% else %}
-                            {# Select Fields #}
+                            {# One row of buttons per property #}
                             <div class="properties-list">
                                 {% undeliverable_options product as undeliverable %}
                                 {% for property in properties %}
-                                    <span class="property-label">
-                                        {{ property.title }}:
-                                    </span>
-                                    <div>
-                                        <select class="property form-select"
-                                                name="property_{{ property.property_group_id }}|{{ property.id }}">
-                                            {% for option in property.options %}
-                                                {% option_in undeliverable property option as not_deliverable %}
-                                                <option value="{{ option.id }}"
-                                                        {% if not_deliverable %}class="is-not-deliverable"{% endif %}
-                                                        {% if option.selected %}selected="selected"{% endif %}>
-                                                    {{ option.name }}{% if not_deliverable %} ({% trans 'Not deliverable' %}){% endif %}
-                                                </option>
-                                            {% endfor %}
-                                        </select>
-                                    </div>
+                                    <fieldset class="property-options">
+                                        <legend class="property-label">{{ property.title }}</legend>
+                                        {% for option in property.options %}
+                                            {% option_in undeliverable property option as not_deliverable %}
+                                            <label class="property-option{% if not_deliverable %} is-not-deliverable{% endif %}">
+                                                <input type="radio" class="property visually-hidden"
+                                                       name="property_{{ property.property_group_id }}|{{ property.id }}"
+                                                       value="{{ option.id }}"{% if option.selected %} checked{% endif %}>
+                                                <span>{{ option.name }}</span>{% if not_deliverable %}<span class="visually-hidden"> ({% trans 'Not deliverable' %})</span>{% endif %}
+                                            </label>
+                                        {% endfor %}
+                                    </fieldset>
                                 {% endfor %}
                             </div>
                         {% endif %}
@@ -362,7 +351,7 @@
                         </details>
                     {% endif %}
                     {# Quantity and button stay on one line. #}
-                    <div class="d-flex justify-content-end align-items-center mt-4 buy-row">
+                    <div class="d-flex align-items-center mt-4 buy-row">
                         <div class="product-quantity">
                             {% if product.active_packing_unit %}
                                 <div class="product-quantity packing-unit"
@@ -395,7 +384,7 @@
 
                         {# Add to Cart Button #}
                         <button class="button-cart btn btn-primary ms-2 text-nowrap" type="submit" name="action" value="add-to-cart">
-                            <i class="pe-2 bi bi-cart-check-fill"></i> 
+                            {% icon "cart-check" "me-1" %}
                             {% trans 'Add to cart' %}
                         </button>
                     </div>
@@ -416,7 +405,7 @@
                     {% endif %}
 
                 {# Price Disclaimer #}                    
-                <div class="price-disclaimer text-end pt-4">
+                <div class="price-disclaimer pt-3">
                     {# The note links to the shop's page with the shipping costs, if it has one. #}
                     {% with page=SHOP.shipping_costs_page %}
                         {% if page %}<a target="_blank" rel="nofollow" href="{{ page.get_absolute_url }}">{% endif %}{% if price_includes_tax %}{% trans '*inc. VAT' %}{% else %}{% trans '*exc. VAT' %}{% endif %}{% if page %}</a>{% endif %}
@@ -428,7 +417,7 @@
 
                 {# Price Weight #}
                 {% if product.get_weight %}
-                    <div class="product-weight text-end">
+                    <div class="product-weight">
                         {% trans 'Shipping weight' %}: {{ product.get_weight|decimal_l10n:1 }} kg
                     </div>
                 {% endif %}

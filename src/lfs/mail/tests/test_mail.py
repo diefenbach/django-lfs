@@ -217,7 +217,7 @@ def test_order_mails_take_their_colours_from_the_generated_colour_file(order, si
     folder = tmp_path / "lfs" / "mail"
     folder.mkdir(parents=True)
     (folder / "mail_colors.css").write_text(
-        ":root{--primary: #123456;--dark: #222222;--muted: #333333;--sand: #444444;--surface: #555555;"
+        ":root{--primary: #123456;--dark: #222222;--muted: #333333;--tint: #444444;--surface: #555555;"
         "--border: #666666}"
     )
     settings.TEMPLATES = [{**settings.TEMPLATES[0], "DIRS": [str(tmp_path), *settings.TEMPLATES[0]["DIRS"]]}]

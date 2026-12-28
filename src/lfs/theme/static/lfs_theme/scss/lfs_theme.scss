@@ -1,5 +1,8 @@
-// The theme's styles. _colors.scss and _breakpoints.scss hold the settings the partials use; they emit no CSS.
+// The theme's styles. _colors.scss, _breakpoints.scss and _fonts.scss hold the settings the partials use; they emit no
+// CSS.
 // Bootstrap is built separately from bootstrap-custom.scss with the same colours.
+@use 'typography';
+@use 'icons';
 @use 'base';
 @use 'header';
 @use 'menu';

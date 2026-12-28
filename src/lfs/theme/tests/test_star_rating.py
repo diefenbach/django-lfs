@@ -1,4 +1,4 @@
-"""Star ratings are drawn with Bootstrap Icons: full, half, and empty stars for a score, and a review form whose
+"""Star ratings are drawn as icons: full, half, and empty stars for a score, and a review form whose
 stars set the score."""
 
 import re
@@ -15,8 +15,8 @@ from reviews.models import Review
 
 def stars(html: str) -> list[str]:
     """Return the kind of every star icon in ``html``: "fill", "half", or "empty"."""
-    kinds = {"bi-star-fill": "fill", "bi-star-half": "half", "bi-star": "empty"}
-    return [kinds[name] for name in re.findall(r'class="bi (bi-star(?:-fill|-half)?)"', html)]
+    kinds = {"star-fill": "fill", "star-half": "half", "star": "empty"}
+    return [kinds[name] for name in re.findall(r'class="icon icon-(star(?:-fill|-half)?)"', html)]
 
 
 def render(score: object) -> str:

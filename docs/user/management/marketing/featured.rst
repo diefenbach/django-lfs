@@ -9,6 +9,7 @@ Featured products are products the shop shows prominently, for example new arriv
 
 - The start page of the default theme shows the first four active ones. If there are fewer than a row holds, the
   cards on the start page get wider and fill the row.
+  Below them, the start page shows the three products with the highest discounts, if any are on sale.
 - The featured products portlet shows them too.
 
 .. image:: /images/manage_featured.png

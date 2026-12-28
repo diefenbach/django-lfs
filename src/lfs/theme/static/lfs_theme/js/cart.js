@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /** Dim the line and show the spinner instead of its delete icon while it is deleted, or undo that. */
     const showDeleting = (deleteButton, deleting) => {
         deleteButton.closest('.cart-item').classList.toggle('cart-item-deleting', deleting);
-        deleteButton.querySelector('.bi-trash3-fill').hidden = deleting;
+        deleteButton.querySelector('.icon-trash').toggleAttribute('hidden', deleting); // an SVG has no property ``hidden``
         deleteButton.querySelector('.spinner-border').hidden = !deleting;
     };
 

@@ -1,0 +1,20 @@
+@use "colors" as *;
+
+// The theme's icons ({% icon "name" %}, lfs_theme/img/icons.svg): as large as the text around them, their outline in its
+// colour and their filled part in the accent colour.
+.icon {
+  --icon-accent: #{$theme-accent};
+
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.28em;
+}
+
+// On coloured surfaces only the outline.
+.btn-primary .icon,
+.btn-secondary .icon,
+.button-cart .icon,
+#footer-bottom .icon {
+  --icon-accent: none;
+}

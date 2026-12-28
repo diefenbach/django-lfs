@@ -82,8 +82,8 @@
   }
 
   .step.active .step-circle {
-    background-color: $theme-primary-on-sand;
-    border-color: $theme-primary-on-sand;
+    background-color: $theme-primary;
+    border-color: $theme-primary;
     color: white;
   }
 
@@ -94,8 +94,8 @@
   }
 
   .step.completed a:hover .step-circle {
-    background-color: $theme-primary-on-sand;
-    border-color: $theme-primary-on-sand;
+    background-color: $theme-primary;
+    border-color: $theme-primary;
     color: white;
   }
 
@@ -220,7 +220,7 @@ body.checkout main {
   border: 1px solid $theme-border;
   border-radius: 999px;
 
-  > .bi {
+  > .icon {
     color: $theme-muted;
   }
 }

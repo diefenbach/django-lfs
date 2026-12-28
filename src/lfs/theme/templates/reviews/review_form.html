@@ -1,6 +1,7 @@
 {% extends "lfs/base.html" %}
 {% load static %}
 {% load i18n lfs_tags l10n crispy_forms_tags %}
+{% load lfs_theme_tags %}
 
 {% block section %}add-review {% endblock %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
@@ -32,7 +33,7 @@
                         {% for score in scores %}
                             <button type="button" class="rate" data-score="{% localize off %}{{ score.value }}{% endlocalize %}"
                                     aria-label="{% blocktrans with score=score.value|floatformat:'0' %}{{ score }} of 5 stars{% endblocktrans %}">
-                                <i class="bi bi-star" aria-hidden="true"></i>
+                                {% icon "star" %}
                             </button>
                         {% endfor %}
                     </div>

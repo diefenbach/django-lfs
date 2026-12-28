@@ -25,7 +25,7 @@
                 <h2 class="title d-flex justify-content-between">
                     {% trans 'Invoice address' %}
                     <a href="{% url 'lfs_checkout_addresses' %}" aria-label="{% trans 'Change invoice address' %}">
-                        <i class="bi bi-pencil-fill" aria-hidden="true"></i>
+                        {% icon "pencil" %}
                     </a>
                 </h2>
                 {% include "lfs/checkout/address_summary.html" with address=invoice_address.address %}
@@ -34,7 +34,7 @@
                 <h2 class="title d-flex justify-content-between">
                     {% trans 'Shipping address' %}
                     <a href="{% url 'lfs_checkout_addresses' %}" aria-label="{% trans 'Change shipping address' %}">
-                        <i class="bi bi-pencil-fill" aria-hidden="true"></i>
+                        {% icon "pencil" %}
                     </a>
                 </h2>
                 {% include "lfs/checkout/address_summary.html" with address=shipping_address.address %}
@@ -43,7 +43,7 @@
                 <h2 class="title d-flex justify-content-between" id="payment-method-title">
                     {% trans 'Payment method' %}
                     <a href="{% url 'lfs_checkout_payment_and_shipping' %}" aria-label="{% trans 'Change payment method' %}">
-                        <i class="bi bi-pencil-fill" aria-hidden="true"></i>
+                        {% icon "pencil" %}
                     </a>
                 </h2>
                 {{ payment_method.name }}
@@ -55,7 +55,7 @@
                 <h2 class="title d-flex justify-content-between">
                     {% trans 'Shipping method' %}
                     <a href="{% url 'lfs_checkout_payment_and_shipping' %}" aria-label="{% trans 'Change shipping method' %}">
-                        <i class="bi bi-pencil-fill" aria-hidden="true"></i>
+                        {% icon "pencil" %}
                     </a>
                 </h2>
                 <div>{{ shipping_method.name }}</div>
@@ -98,7 +98,7 @@
                 <div class="mt-5 d-grid d-sm-flex justify-content-sm-end">
                     {# Payment add-ons (lfs-stripe) show the spinner with style.display; the hidden attribute would win over it (Bootstrap: display:none !important). #}
                     <button class="btn btn-lg btn-primary" id="pay-button">
-                        <i class="pe-2 bi bi-cart-check-fill" id="cart-icon" aria-hidden="true"></i>
+                        <span id="cart-icon">{% icon "cart-check" %}</span>
                         <span class="spinner-border spinner-border-sm me-2" role="status" id="loading-spinner" style="display: none;">
                             <span class="visually-hidden">{% trans 'Loading...' %}</span>
                         </span>

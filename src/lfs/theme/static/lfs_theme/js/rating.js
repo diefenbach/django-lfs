@@ -6,9 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const show = (score) => rates.forEach((rate) => {
         const on = parseFloat(rate.dataset.score) <= score;
-        const icon = rate.querySelector('i');
-        icon.classList.toggle('bi-star-fill', on);
-        icon.classList.toggle('bi-star', !on);
+        setIcon(rate.querySelector('.icon'), on ? 'star-fill' : 'star');
         rate.setAttribute('aria-pressed', on && parseFloat(rate.dataset.score) === score ? 'true' : 'false');
     });
 

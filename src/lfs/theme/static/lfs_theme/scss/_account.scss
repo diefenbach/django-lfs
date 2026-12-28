@@ -23,7 +23,7 @@
   background-color: $theme-surface;
   font-weight: 600;
 
-  .bi {
+  .icon {
     color: $theme-primary;
     margin-right: 6px;
   }
@@ -43,22 +43,22 @@
     border-top: 0;
   }
 
-  .bi {
+  .icon {
     color: $theme-muted;
   }
 
   &:hover {
     background-color: $theme-surface;
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
   }
 
   &.active {
     border-left-color: $theme-primary;
     background-color: $theme-surface;
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
     font-weight: 600;
 
-    .bi {
+    .icon {
       color: $theme-primary;
     }
   }
@@ -162,14 +162,14 @@
   font-weight: 600;
   text-decoration: none;
 
-  .bi {
+  .icon {
     font-size: 1.5rem;
     color: $theme-primary;
   }
 
   &:hover {
     background-color: $theme-surface;
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
   }
 }
 
@@ -202,14 +202,14 @@
     color: $theme-dark;
   }
 
-  .bi {
+  .icon {
     color: $theme-muted;
   }
 }
 
 .order-number {
   font-weight: 600;
-  color: $theme-primary-on-sand;
+  color: $theme-primary;
 }
 
 .order-date {
@@ -235,7 +235,7 @@
     grid-column: 2;
   }
 
-  .order-row > .bi {
+  .order-row > .icon {
     display: none;
   }
 }
@@ -347,7 +347,7 @@
     text-decoration: none;
 
     &:hover {
-      color: $theme-primary-on-sand;
+      color: $theme-primary;
       text-decoration: underline;
     }
   }

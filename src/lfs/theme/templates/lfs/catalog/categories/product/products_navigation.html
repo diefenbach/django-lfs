@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_theme_tags %}
 {% if pagination.total_pages > 1 %}
 {% comment %}
 Page numbers for lists that do not load page by page (the list of manufacturers); product lists use load_more.html.
@@ -8,23 +8,23 @@ Page numbers for lists that do not load page by page (the list of manufacturers)
         {% if pagination.has_prev %}
             <li class="page-item">
                 <a class="page-link" href="{{ pagination.url }}?{{ pagination.getparam }}=1{{ pagination.getvars }}" aria-label="{% trans 'First page' %}">
-                    <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                    {% icon "chevrons-left" %}
                 </a>
             </li>
             <li class="page-item">
                 <a class="page-link" href="{{ pagination.url }}?{{ pagination.getparam }}={{ pagination.prev }}{{ pagination.getvars }}" aria-label="{% trans 'Previous page' %}">
-                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    {% icon "chevron-left" %}
                 </a>
             </li>
         {% else %}
             <li class="page-item disabled">
                 <span class="page-link" aria-disabled="true">
-                    <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+                    {% icon "chevrons-left" %}
                 </span>
             </li>
             <li class="page-item disabled">
                 <span class="page-link" aria-disabled="true">
-                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    {% icon "chevron-left" %}
                 </span>
             </li>
         {% endif %}
@@ -44,23 +44,23 @@ Page numbers for lists that do not load page by page (the list of manufacturers)
         {% if pagination.has_next %}
             <li class="page-item">
                 <a class="page-link" href="{{ pagination.url }}?{{ pagination.getparam }}={{ pagination.next }}{{ pagination.getvars }}" aria-label="{% trans 'Next page' %}">
-                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    {% icon "chevron-right" %}
                 </a>
             </li>
             <li class="page-item">
                 <a class="page-link" href="{{ pagination.url }}?{{ pagination.getparam }}={{ pagination.total_pages }}{{ pagination.getvars }}" aria-label="{% trans 'Last page' %}">
-                    <i class="bi bi-chevron-double-right" aria-hidden="true"></i>
+                    {% icon "chevrons-right" %}
                 </a>
             </li>
         {% else %}
             <li class="page-item disabled">
                 <span class="page-link" aria-disabled="true">
-                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    {% icon "chevron-right" %}
                 </span>
             </li>
             <li class="page-item disabled">
                 <span class="page-link" aria-disabled="true">
-                    <i class="bi bi-chevron-double-right" aria-hidden="true"></i>
+                    {% icon "chevrons-right" %}
                 </span>
             </li>
         {% endif %}

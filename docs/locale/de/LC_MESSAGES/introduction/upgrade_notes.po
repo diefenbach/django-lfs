@@ -7,15 +7,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 20:59+0100\n"
+"POT-Creation-Date: 2026-12-28 20:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
-"Language-Team: German\n"
 "Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.19.0\n"
 
 msgid "Upgrade notes"
@@ -23,6 +23,54 @@ msgstr "Upgrade-Hinweise"
 
 msgid "When upgrading LFS to a newer version, note the following. Each version first lists what changes for shop owners and shop managers. A paragraph **For themes and add-ons** follows for templates, code, settings and tests. The full list of changes is in the :doc:`release_notes`."
 msgstr "Beim Upgrade von LFS auf eine neuere Version ist Folgendes zu beachten. Jede Version nennt zuerst, was sich für Shopbetreiber und Shop-Manager ändert. Danach folgt ein Absatz **Für Themes und Add-ons** zu Templates, Code, Einstellungen und Tests. Die vollständige Liste der Änderungen steht in den :doc:`Versionshinweisen <release_notes>`."
+
+msgid "Upgrading from 2.0 to the next version"
+msgstr "Upgrade von 2.0 auf die nächste Version"
+
+msgid "The default theme has new colours, fonts and icons. A shop with its own ``_colors.scss`` has to adapt it, see below."
+msgstr "Das Standard-Theme hat neue Farben, Schriften und Icons. Ein Shop mit eigener ``_colors.scss`` muss sie anpassen, siehe unten."
+
+msgid "The header shows a logo instead of the shop's name. Upload it under \"Shop / Shop settings\", field \"Image\". Without an image, the header shows the LFS logo."
+msgstr "Die Kopfzeile zeigt ein Logo statt des Shop-Namens. Man lädt es unter „Shop / Shop-Einstellungen“ im Feld „Bild“ hoch. Ohne Bild zeigt die Kopfzeile das LFS-Logo."
+
+msgid "Product cards no longer show the short description. They show the manufacturer."
+msgstr "Produktkarten zeigen die Kurzbeschreibung nicht mehr. Sie zeigen den Hersteller."
+
+msgid "The display type \"Select\" of a product with variants shows buttons instead of select boxes."
+msgstr "Der Anzeigetyp „Auswahlbox“ eines Produkts mit Varianten zeigt Schaltflächen statt Auswahlboxen."
+
+msgid "Bootstrap Icons are no longer part of the shop. Icons in texts of the shop, such as ``<i class=\"bi bi-truck\"></i>`` in a static block, stay empty. Remove them, or load Bootstrap Icons in an own ``lfs/base.html``."
+msgstr "Bootstrap Icons gehören nicht mehr zum Shop. Icons in Texten des Shops, etwa ``<i class=\"bi bi-truck\"></i>`` in einem statischen Block, bleiben leer. Man entfernt sie oder lädt Bootstrap Icons in einer eigenen ``lfs/base.html``."
+
+msgid "**For themes and add-ons:**"
+msgstr "**Für Themes und Add-ons:**"
+
+#, python-brace-format, python-format
+msgid "**Icons:** templates use ``{% icon \"cart\" %}`` from ``lfs_theme_tags`` instead of ``<i class=\"bi bi-cart\"></i>``. Scripts use ``createIcon`` and ``setIcon`` of ``main.js``. Style an icon with ``.icon`` or ``.icon-<name>`` instead of ``.bi``. Copied templates that still use Bootstrap Icons need the new tag or their own copy of the icon font."
+msgstr "**Icons:** Templates verwenden ``{% icon \"cart\" %}`` aus ``lfs_theme_tags`` statt ``<i class=\"bi bi-cart\"></i>``. Skripte verwenden ``createIcon`` und ``setIcon`` aus ``main.js``. Im CSS spricht man ein Icon mit ``.icon`` oder ``.icon-<name>`` statt ``.bi`` an. Kopierte Templates, die noch Bootstrap Icons verwenden, brauchen das neue Tag oder eine eigene Kopie der Icon-Schrift."
+
+#, python-brace-format, python-format
+msgid "**Copied** ``lfs/base.html``: remove the links to ``lfs_theme/vendor/bootstrap-icons/``, as these files are gone. Add ``data-icons=\"{% static 'lfs_theme/img/icons.svg' %}\"`` to ``<body>``."
+msgstr "**Kopierte** ``lfs/base.html``: Die Links auf ``lfs_theme/vendor/bootstrap-icons/`` müssen entfernt werden, da es diese Dateien nicht mehr gibt. ``<body>`` braucht zusätzlich ``data-icons=\"{% static 'lfs_theme/img/icons.svg' %}\"``."
+
+msgid "**Colours:** in ``_colors.scss``, ``$theme-tint`` replaces ``$theme-sand``, ``$theme-sand-dark`` and ``$portlet-band``. ``$theme-surface`` replaces ``$theme-light``. ``$theme-primary`` replaces ``$theme-primary-on-sand``. ``$theme-accent`` and ``$theme-image`` are new. In mail templates, ``colors.tint`` replaces ``colors.sand``."
+msgstr "**Farben:** In ``_colors.scss`` ersetzt ``$theme-tint`` die Variablen ``$theme-sand``, ``$theme-sand-dark`` und ``$portlet-band``. ``$theme-surface`` ersetzt ``$theme-light``. ``$theme-primary`` ersetzt ``$theme-primary-on-sand``. ``$theme-accent`` und ``$theme-image`` sind neu. In Mail-Templates ersetzt ``colors.tint`` den Wert ``colors.sand``."
+
+#, python-brace-format
+msgid "**Header:** ``.shop-logo`` replaces ``.shop-name``. A theme replaces the LFS logo with its own ``static/lfs_theme/img/logo.svg``. The class ``swinging-tag`` lets the LFS logo swing under the pointer. A theme with its own logo switches this off with ``.swinging-tag { animation: none !important; }``."
+msgstr "**Kopfzeile:** ``.shop-logo`` ersetzt ``.shop-name``. Ein Theme ersetzt das LFS-Logo durch ein eigenes ``static/lfs_theme/img/logo.svg``. Die Klasse ``swinging-tag`` lässt das LFS-Logo unter dem Mauszeiger schaukeln. Ein Theme mit eigenem Logo schaltet das mit ``.swinging-tag { animation: none !important; }`` ab."
+
+msgid "**Start page:** the cards moved from ``lfs/shop/shop.html`` to ``lfs_theme/product_card.html``. The carousel moved from the block ``content`` to the block ``top_image``."
+msgstr "**Startseite:** Die Karten sind von ``lfs/shop/shop.html`` nach ``lfs_theme/product_card.html`` umgezogen. Das Karussell steht im Block ``top_image`` statt im Block ``content``."
+
+msgid "**Product page:** in ``product_inline.html``, ``.for-sale-price-tag`` around ``.for-sale-price-value`` draws the price tag. The displayed properties moved from ``.product-properties`` above the price to ``.buy-properties`` below it."
+msgstr "**Produktseite:** In ``product_inline.html`` zeichnet ``.for-sale-price-tag`` um ``.for-sale-price-value`` das Preisschild. Die angezeigten Eigenschaften sind von ``.product-properties`` über dem Preis nach ``.buy-properties`` darunter umgezogen."
+
+msgid "**Variants:** the options of a property are radio buttons, ``input.property`` in ``.property-options``. A copied ``product_inline.html`` with ``select.property`` keeps working."
+msgstr "**Varianten:** Die Optionen einer Eigenschaft sind Radiobuttons, ``input.property`` in ``.property-options``. Eine kopierte ``product_inline.html`` mit ``select.property`` funktioniert weiter."
+
+msgid "**Stars:** the context variable ``stars`` of ``lfs_theme/star_rating.html`` holds the icon names ``star-fill``, ``star-half`` and ``star`` instead of ``fill``, ``half`` and ``empty``."
+msgstr "**Sterne:** Die Kontextvariable ``stars`` von ``lfs_theme/star_rating.html`` enthält die Icon-Namen ``star-fill``, ``star-half`` und ``star`` statt ``fill``, ``half`` und ``empty``."
 
 msgid "Upgrading from 1.20 to 2.0"
 msgstr "Upgrade von 1.20 auf 2.0"
@@ -50,9 +98,6 @@ msgstr "Die Umwandlung dauert Sekunden. Auf einer Kopie eines Shops mit 20.289 B
 
 msgid "The order items store the net price and the tax of one unit from the cart item (``CartItem.get_product_price_net`` and ``get_product_tax``). They are rounded and include the prices of the chosen options of a configurable product. Before, they were the unrounded amounts of the product without its options."
 msgstr "Die Bestellpositionen speichern Nettopreis und Steuer einer Einheit aus der Warenkorbposition (``CartItem.get_product_price_net`` und ``get_product_tax``). Sie sind gerundet und enthalten die Preise der gewählten Optionen eines konfigurierbaren Produkts. Bisher waren es die ungerundeten Beträge des Produkts ohne seine Optionen."
-
-msgid "**For themes and add-ons:**"
-msgstr "**Für Themes und Add-ons:**"
 
 msgid "**Decimal amounts:** amounts are ``Decimal``, rounded to cents (see :doc:`/developer/money`). This applies to the prices of ``Product`` and of the price calculators, and to ``CartItem.get_price_gross``, ``get_price_net``, ``get_tax`` and ``get_product_price_gross``. It also applies to the totals of ``Cart`` and to ``Cart.get_order_data`` with its dictionaries of shipping and payment costs, voucher and discounts. The results of ``lfs.shipping.utils.get_shipping_costs`` and ``lfs.payment.utils.get_payment_costs`` are ``Decimal``, and so are the prices and taxes of ``Discount``, ``Voucher`` and ``ShippingMethod``. Tax rates (``Product.get_tax_rate``) are ``Decimal`` percentages. The net price of a line, shipping, payment, discount or voucher is always its gross price minus its tax."
 msgstr "**Decimal-Beträge:** Beträge sind ``Decimal``, auf Cent gerundet (siehe :doc:`/developer/money`). Das gilt für die Preise von ``Product`` und der Preiskalkulatoren sowie für ``CartItem.get_price_gross``, ``get_price_net``, ``get_tax`` und ``get_product_price_gross``. Es gilt auch für die Summen von ``Cart`` und für ``Cart.get_order_data`` mit seinen Dictionaries für Versand- und Zahlungskosten, Gutschein und Rabatte. Die Ergebnisse von ``lfs.shipping.utils.get_shipping_costs`` und ``lfs.payment.utils.get_payment_costs`` sind ``Decimal``, ebenso die Preise und Steuern von ``Discount``, ``Voucher`` und ``ShippingMethod``. Steuersätze (``Product.get_tax_rate``) sind Prozentwerte als ``Decimal``. Der Nettopreis einer Position, von Versand, Zahlung, Rabatt oder Gutschein ist immer ihr Bruttopreis minus ihre Steuer."

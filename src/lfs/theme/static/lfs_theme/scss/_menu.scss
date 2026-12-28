@@ -14,11 +14,6 @@
   cursor: pointer;
 }
 
-// The list glyph is drawn thinner and smaller than the search, person, and cart icons.
-.mobile-nav-toggle-btn i {
-  font-size: 1.2em;
-}
-
 // The drawer comes in from the left over a darkened page.
 .mobile-nav-backdrop {
   position: fixed;
@@ -36,7 +31,7 @@
   left: 0;
   width: min(320px, 85vw);
   height: 100vh;
-  background-color: $theme-light;
+  background-color: $theme-surface;
   border-right: 1px solid $theme-border;
   box-shadow: $theme-popup-shadow;
   overflow-x: hidden;
@@ -77,7 +72,7 @@
 // One level; a sub menu covers its parent level when opened.
 .mobile-nav-items {
   min-height: 100%;
-  background-color: $theme-light;
+  background-color: $theme-surface;
 }
 
 .mobile-nav-sub-menu {
@@ -107,7 +102,7 @@
   gap: 0.5rem;
   min-height: 3.25rem;
   padding: 0 0.5rem 0 1rem;
-  background-color: $theme-sand;
+  background-color: $theme-tint;
   border-bottom: 1px solid $theme-border;
 
   button {
@@ -151,19 +146,19 @@
   border: 0;
   text-align: left;
   padding: 0.875em 1em;
-  background-color: $theme-light;
+  background-color: $theme-surface;
   color: $theme-dark;
   font-size: 1rem;
   line-height: 1.5em;
 
   &:hover {
-    background-color: $theme-sand;
+    background-color: $theme-tint;
     color: $theme-dark;
   }
 
   &[aria-current="page"] {
     font-weight: 600;
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
   }
 }
 
@@ -173,28 +168,25 @@
 }
 
 .mobile-nav-sub-menu-link::after {
-  content: "\F285";
-  font-family: "bootstrap-icons";
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
 }
 
 .desktop-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.75rem;
-  padding-top: 12px;
-  margin-top: 12px;
-  // The band spans the full window width although the menu sits in the container.
-  background-color: $theme-sand;
-  box-shadow: 0 0 0 100vmax $theme-sand;
-  clip-path: inset(0 -100vmax);
 }
 
 .desktop-nav-item {
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   color: $theme-dark;
-  padding: 0 0 14px;
+  font-weight: 500;
+  padding: 10px 0 11px;
   border-bottom: 3px solid transparent;
   white-space: nowrap;
 }
@@ -202,7 +194,7 @@
 #header .desktop-nav-item.active,
 #header .desktop-nav-item:hover,
 #header .desktop-nav-item.is-open {
-  border-bottom-color: $theme-primary;
+  border-bottom-color: $theme-accent;
 }
 
 /* Desktop sub menu */
@@ -218,7 +210,7 @@
   width: 100%;
   background-color: $theme-surface;
   border: 1px solid $theme-border;
-  border-radius: 0 0 0.375rem 0.375rem;
+  border-radius: 0 0 0.75rem 0.75rem;
   box-shadow: $theme-popup-shadow;
   z-index: 1000;
 }
@@ -259,7 +251,9 @@
 #header a.desktop-nav-item-level-3.active,
 #header a.desktop-nav-item-level-2:hover,
 #header a.desktop-nav-item-level-3:hover {
-  color: $theme-primary-on-sand;
+  color: $theme-primary;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 a.desktop-nav-item-level-2.active,

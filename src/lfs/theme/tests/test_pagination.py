@@ -34,15 +34,15 @@ def test_product_count_stands_on_its_own_without_parentheses(client, makers):
 
 def test_first_page_cannot_go_back(client, makers):
     bar = pagination(client)
-    assert re.search(r'<span class="page-link[^"]*" aria-disabled="true">\s*<i class="bi bi-chevron-double-left"', bar)
-    assert re.search(r'<span class="page-link[^"]*" aria-disabled="true">\s*<i class="bi bi-chevron-left"', bar)
+    assert re.search(r'<span class="page-link[^"]*" aria-disabled="true">\s*<svg class="icon icon-chevrons-left"', bar)
+    assert re.search(r'<span class="page-link[^"]*" aria-disabled="true">\s*<svg class="icon icon-chevron-left"', bar)
     assert re.search(r'<a class="page-link" href="[^"]*start=2[^"]*" aria-label="Next page">', bar)
 
 
 def test_last_page_cannot_go_forward(client, makers):
     bar = pagination(client, "?start=2")
-    assert re.search(r'<span class="page-link[^"]*" aria-disabled="true">\s*<i class="bi bi-chevron-right"', bar)
-    assert re.search(r'<span class="page-link[^"]*" aria-disabled="true">\s*<i class="bi bi-chevron-double-right"', bar)
+    assert re.search(r'<span class="page-link[^"]*" aria-disabled="true">\s*<svg class="icon icon-chevron-right"', bar)
+    assert re.search(r'<span class="page-link[^"]*" aria-disabled="true">\s*<svg class="icon icon-chevrons-right"', bar)
     assert re.search(r'<a class="page-link" href="[^"]*start=1[^"]*" aria-label="First page">', bar)
 
 

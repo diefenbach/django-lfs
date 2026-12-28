@@ -3,7 +3,7 @@
 // Added to cart: the products just added and their total in a list like the accessory list, the buttons to the
 // checkout or back, and the product's accessories to add.
 .atc {
-  h1 .bi {
+  h1 .icon {
     color: $theme-success;
   }
 
@@ -52,7 +52,7 @@
       text-decoration: none;
 
       &:hover {
-        color: $theme-primary-on-sand;
+        color: $theme-primary;
         text-decoration: underline;
       }
     }
