@@ -13,7 +13,7 @@ note once. Takes "products".
                     <img class="portlet-product-image" alt="" loading="lazy" width="56" height="56"
                          src="{{ image.image.url_100x100 }}" />
                 {% else %}
-                    <span class="portlet-product-image portlet-product-placeholder" aria-hidden="true"><i class="bi bi-image"></i></span>
+                    <span class="portlet-product-image portlet-product-placeholder" aria-hidden="true">{% icon "image" %}</span>
                 {% endif %}
             {% endwith %}
             <span class="portlet-product-info">

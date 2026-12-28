@@ -13,17 +13,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const text = page.querySelector('[data-text]');
     const retry = page.querySelector('[data-retry]');
     const done = page.querySelector('[data-done]');
-    const icon = (state) => {
-        const i = document.createElement('i');
-        i.className = `bi ${state === 'done' ? 'bi-check-circle-fill' : 'bi-exclamation-circle-fill'} back-in-stock-icon is-${state}`;
-        i.setAttribute('aria-hidden', 'true');
-        return i;
-    };
+    const icon = (state) => createIcon(state === 'done' ? 'check' : 'error', `back-in-stock-icon is-${state}`);
 
     const confirm = async () => {
         retry.hidden = true;
         spinner.hidden = false;
-        page.querySelector('[data-heading] .bi')?.remove();
+        page.querySelector('[data-heading] .icon')?.remove();
         const body = new FormData();
         body.append('csrfmiddlewaretoken', page.querySelector('[name="csrfmiddlewaretoken"]').value);
         try {

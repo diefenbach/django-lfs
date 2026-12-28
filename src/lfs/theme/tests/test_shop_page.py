@@ -9,6 +9,7 @@ from django.core.management import call_command
 from django.urls import reverse
 
 from lfs.catalog.models import Product
+from lfs.manufacturer.models import Manufacturer
 from lfs.marketing.models import FeaturedProduct, Topseller
 from lfs.theme.tests.test_product_cards import Cards, with_portlets
 
@@ -65,7 +66,7 @@ def home_cards(client) -> tuple[list[str], list[str]]:
     """Return the headings and the product names of the cards on the start page."""
     html = client.get(reverse("lfs_shop_view")).content.decode()
     headings = re.findall(r'<h2 class="home-products-title[^"]*">([^<]*)</h2>', html)
-    names = re.findall(r'<h2 class="product-title"><a [^>]*>([^<]*)</a></h2>', html)
+    names = re.findall(r'<h3 class="product-title"><a [^>]*>([^<]*)</a></h3>', html)
     return headings, names
 
 
@@ -129,3 +130,35 @@ def test_start_page_grid_has_no_more_columns_than_products_and_the_portlet_colum
         FeaturedProduct.objects.create(product=product, position=position)
 
     assert start_page_columns(client) == [classes] * count
+
+
+def sale_band(client) -> tuple[str, list[str]] | None:
+    """Return the title and the product names of the start page's sale band, None without one."""
+    html = client.get(reverse("lfs_shop_view")).content.decode()
+    band = re.search(r'<section class="sale-band">(.*?)</section>', html, re.S)
+    if band is None:
+        return None
+    [title] = re.findall(r'<h2 class="sale-band-title">([^<]*)</h2>', band.group(1))
+    return title, re.findall(r'<h3 class="product-title"><a [^>]*>([^<]*)</a></h3>', band.group(1))
+
+
+def test_sale_band_shows_the_three_highest_discounts(client, topseller):
+    """Whole prices: SQLite divides them as integers unless they are cast, which made every discount the same."""
+    for name, sale_price, active in (("A", 9, True), ("B", 5, True), ("C", 7, True), ("D", 6, True), ("E", 1, False)):
+        Product.objects.create(
+            name=name, slug=name.lower(), active=active, price=10, for_sale=True, for_sale_price=sale_price
+        )
+
+    assert sale_band(client) == ("Sale: up to 50 % off", ["B", "D", "C"])
+
+
+def test_start_page_without_sale_products_has_no_sale_band(client, topseller):
+    assert sale_band(client) is None
+
+
+def test_card_shows_the_manufacturer(client, topseller):
+    Product.objects.update(manufacturer=Manufacturer.objects.create(name="Timber & Co", slug="timber"))
+
+    html = client.get(reverse("lfs_shop_view")).content.decode()
+
+    assert '<div class="product-manufacturer">Timber &amp; Co</div>' in html

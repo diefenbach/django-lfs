@@ -142,3 +142,9 @@ The management interface bundles third-party libraries in `src/lfs/manage/static
 - Bootstrap, Bootstrap Icons, flatpickr, SortableJS: MIT
 - htmx: 0BSD
 - Tom Select: Apache-2.0 (`tom-select/LICENSE`)
+
+The default theme bundles in `src/lfs/theme/static/lfs_theme/vendor/`:
+
+- Bootstrap, Swiper: MIT
+- htmx: 0BSD
+- the fonts Bricolage Grotesque and IBM Plex Sans: OFL-1.1 (`fonts/*-LICENSE.txt`)

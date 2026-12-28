@@ -1,20 +1,37 @@
 // Bootstrap with the theme's colours; built into vendor/bootstrap/bootstrap.min.css (see package.json).
 @use "sass:color";
 @use "colors" as *;
+@use "fonts" as *;
 
 $primary: $theme-primary;
-$secondary: $theme-dark;
+$secondary: $theme-muted;
+$success: $theme-success;
 $danger: $theme-danger;
+$body-color: $theme-dark;
+$border-color: $theme-border;
 $link-color: $theme-primary;
-$link-hover-color: color.adjust($theme-primary, $lightness: -10%);
+$link-hover-color: color.adjust($theme-primary, $lightness: 12%);
 $enable-shadows: false;
-$headings-font-weight: 600;
+$font-family-sans-serif: $font-text;
+$headings-font-family: $font-heading;
+$headings-font-weight: 800;
+$headings-line-height: 1.1;
+$h1-font-size: 3rem;
+$border-radius: 0.5rem;
+$btn-border-radius: 999px;
+$btn-border-radius-sm: 999px;
+$btn-border-radius-lg: 999px;
+$btn-padding-x: 1.25rem;
+$btn-padding-x-lg: 1.75rem;
+$btn-font-weight: 600;
+$input-border-color: color.mix($theme-muted, white, 60%); // 3:1 on white, so a field is seen as one
+$input-focus-border-color: $theme-primary;
 $dropdown-bg: $theme-surface;
 $dropdown-color: $theme-dark;
 $dropdown-border-color: $theme-border;
 $dropdown-link-color: $theme-dark;
 $dropdown-link-hover-color: $theme-dark;
-$dropdown-link-hover-bg: $theme-sand;
+$dropdown-link-hover-bg: $theme-tint;
 $dropdown-divider-bg: $theme-border;
 
 @import "../../../node_modules/bootstrap/scss/bootstrap";

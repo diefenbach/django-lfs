@@ -1,18 +1,20 @@
 @use "colors" as *;
 @use "breakpoints" as *;
 
-// Carousel of the optional lfs_carousel add-on: each slide is one card, image on white and text on the card's
-// surface. Swiper's own stylesheet is loaded after this one (only on pages with a carousel), so every rule here
-// starts with `.carousel` to win over Swiper's rules of the same name, e.g. `.swiper-slide { display: block }`.
+// Carousel of the optional lfs_carousel add-on, the hero of the start page: text on the left, image on the right, on
+// the dark primary colour across the page. Swiper's own stylesheet is loaded after this one (only on pages with a
+// carousel), so every rule here starts with `.carousel` to win over Swiper's rules of the same name, e.g.
+// `.swiper-slide { display: block }`.
 .swiper.carousel {
-  max-width: 1320px;
-  margin: 1rem auto 0;
+  padding-bottom: 1.25rem;
+  background-color: $theme-primary;
+  color: white;
 
   --swiper-navigation-size: 40px; // also the touch target on phones
-  --swiper-navigation-color: #{$theme-dark};
-  --swiper-pagination-color: #{$theme-primary};
-  --swiper-pagination-bullet-inactive-color: #{$theme-border};
-  --swiper-pagination-bullet-inactive-opacity: 1;
+  --swiper-navigation-color: white;
+  --swiper-pagination-color: #{$theme-accent};
+  --swiper-pagination-bullet-inactive-color: white;
+  --swiper-pagination-bullet-inactive-opacity: 0.4;
   --swiper-pagination-bullet-size: 10px;
 }
 
@@ -22,20 +24,21 @@
   .swiper-slide {
     display: flex;
     height: auto;
-    overflow: hidden;
-    border: 1px solid $theme-border;
-    border-radius: 0.5rem;
-    background-color: $theme-surface;
   }
 
-  // The image, or its link, takes the left half on white; images often carry text, so they are never cropped.
-  .swiper-slide > a,
-  .swiper-slide > img {
-    flex: 0 0 50%;
+  .slide-inner {
     display: flex;
+    flex-direction: row-reverse;
     align-items: center;
-    justify-content: center;
-    background-color: white;
+    gap: 2.5rem;
+    padding-block: clamp(2rem, 4vw, 3.5rem) 1rem;
+
+    // The image or its link; images often carry text, so they are never cropped.
+    > a,
+    > img {
+      flex: 0 0 56%;
+      min-width: 0;
+    }
   }
 
   .slide-image {
@@ -43,22 +46,23 @@
     width: 100%;
     max-width: 100%;
     height: auto;
-  }
-
-  a {
-    color: $theme-dark;
+    border-radius: 0.875rem;
   }
 
   .slide-text {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 2rem 2.5rem;
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 1.1875rem;
 
     h2 {
-      margin: 0 0 0.75rem;
-      font-size: 1.6rem;
+      margin: 0 0 1.25rem;
+      font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    a {
+      color: $theme-accent;
     }
 
     p,
@@ -76,8 +80,7 @@
       display: none;
     }
 
-    // A link in a heading is the slide's call to action: shown as a button in the dark accent, which carries white
-    // text in every theme (the plain accent may be too light for it).
+    // The slide's call to action, or a link in a heading of its text: a button in the accent colour.
     h3 {
       margin: 0.75rem 0 0;
       font-size: 1rem;
@@ -87,23 +90,24 @@
     h3 a,
     a.btn-primary {
       display: inline-block;
-      padding: 0.55rem 1.1rem;
-      border: 0;
-      border-radius: 0.375rem;
-      background-color: $theme-primary-on-sand;
-      color: white;
+      margin-top: 0.75rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      background-color: $theme-accent;
+      color: $theme-dark;
+      font-size: 1.125rem;
       font-weight: 600;
       text-decoration: none;
 
       &:hover,
       &:focus-visible {
-        background-color: color-mix(in srgb, #{$theme-primary-on-sand} 85%, black);
-        color: white;
+        background-color: mix($theme-accent, white, 80%);
+        color: $theme-dark;
       }
     }
   }
 
-  // Arrows and bullets in one row below the card, so they cover neither the image nor the text. Nested in
+  // Arrows and bullets in one row below the slide, so they cover neither the image nor the text. Nested in
   // `.carousel-controls` to win over Swiper's positioning, e.g. `.swiper-horizontal .swiper-button-next`.
   .carousel-controls {
     display: flex;
@@ -117,17 +121,15 @@
       position: static;
       box-sizing: border-box; // 40px with the border, the size of a touch target
       margin: 0;
-      border: 1px solid $theme-border;
+      border: 1px solid rgba(white, 0.5);
       border-radius: 50%;
-      background-color: white;
-      box-shadow: 0 1px 4px rgba($theme-dark, 0.15);
 
       svg {
         height: 14px;
       }
 
       &:hover {
-        border-color: $theme-primary;
+        border-color: $theme-accent;
       }
     }
 
@@ -145,22 +147,19 @@
       align-items: flex-start;
     }
 
-    .swiper-slide {
-      flex-direction: column;
-    }
+    .slide-inner {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 1.5rem;
 
-    .swiper-slide > a,
-    .swiper-slide > img {
-      flex: 0 0 auto;
+      > a,
+      > img {
+        flex: none;
+      }
     }
 
     .slide-text {
-      justify-content: flex-start;
-      padding: 1.25rem;
-
-      h2 {
-        font-size: 1.3rem;
-      }
+      flex: none;
     }
   }
 }

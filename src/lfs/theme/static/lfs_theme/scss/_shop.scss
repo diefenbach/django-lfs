@@ -1,19 +1,74 @@
 @use "colors" as *;
 @use "breakpoints" as *;
 
-.shop {
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-        .first-heading {
-            font-size: 1.5rem;
-        }
-        
-    }
+// Start page: product row and sale band; the hero above them is the carousel (_swiper.scss).
+.home-products-title,
+.sale-band-title {
+  font-size: clamp(1.875rem, 3.4vw, 2.625rem);
 }
-// Below xl the portlets stand above the content and already end with a 20px gap (see _portlets.scss); the heading's
-// mt-5, meant for the space below the carousel, would add 48px on top of it.
+
+.home-products-title {
+  margin: clamp(1.5rem, 3vw, 3rem) 0 1.25rem;
+}
+
+// Below xl the portlets stand above the content and already end with a gap (see _portlets.scss).
 @include down(xl) {
-  .row:has(> aside) > .col > .shop:first-child > .home-products-title:first-child {
-    margin-top: 0 !important;
+  .row:has(> aside) > .col > .shop > .home-products-title {
+    margin-top: 0;
+  }
+}
+
+// The best offers on the accent colour: title on the left, cards on the right. Across the whole page, or as a panel
+// beside the portlets.
+.sale-band {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin: clamp(2rem, 4vw, 3.5rem) 0;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  background-color: $theme-accent;
+  color: $theme-dark;
+  box-shadow: 0 0 0 100vmax $theme-accent;
+  clip-path: inset(0 -100vmax);
+
+  .row:has(> aside) & {
+    padding: 2rem;
+    border-radius: 0.875rem;
+    box-shadow: none;
+    clip-path: none;
+  }
+
+  .sale-band-text {
+    flex: 1 1 260px;
+    font-size: 1.125rem;
+  }
+
+  .sale-band-title {
+    font-size: clamp(2.25rem, 4.6vw, 3.625rem);
+    line-height: 1.02;
+  }
+
+  .cpd {
+    flex: 2.2 1 480px;
+    min-width: 0;
+  }
+
+  // Two cards per row on phones: the third would stand alone.
+  @include down(md) {
+    .cpd > :nth-child(3) {
+      display: none;
+    }
+  }
+
+  .product-image {
+    background-color: mix($theme-accent, white, 40%);
+  }
+
+  // Muted text is too light on the accent colour.
+  .product-manufacturer,
+  .card-rating-amount,
+  .for-sale-standard-price,
+  .price-disclaimer a {
+    color: $theme-dark;
   }
 }

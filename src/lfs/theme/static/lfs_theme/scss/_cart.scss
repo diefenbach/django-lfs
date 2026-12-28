@@ -82,8 +82,8 @@
     padding: 0;
 
     // Red only when the pointer or keyboard is on it, so it does not compete with "Zur Kasse".
-    &:hover .bi,
-    &:focus-visible .bi {
+    &:hover .icon,
+    &:focus-visible .icon {
       color: var(--bs-danger) !important;
     }
   }

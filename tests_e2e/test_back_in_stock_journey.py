@@ -21,7 +21,7 @@ def test_a_visitor_subscribes_confirms_and_gets_the_mail_when_the_product_is_bac
     visitor_page.get_by_role("button", name="Notify me").click()
 
     expect(visitor_page.get_by_role("status")).to_have_text(re.compile("Please check your inbox"))
-    expect(visitor_page.get_by_role("status").locator(".bi-check-circle-fill")).to_be_visible()
+    expect(visitor_page.get_by_role("status").locator(".icon-check")).to_be_visible()
     # Only the answer is left of the form.
     expect(visitor_page.get_by_label("Get an e-mail when this product is deliverable again")).to_have_count(0)
     assert visitor_page.url.endswith("/product/rose-bush/")  # answered in place, no page load
@@ -56,7 +56,7 @@ def test_an_invalid_address_is_answered_in_place_and_can_be_corrected(visitor_pa
     field.fill("jane@example")  # the browser takes it, the shop refuses it: the form stays for a retry
     field.press("Enter")
     expect(visitor_page.get_by_role("status")).to_have_text("Please enter a valid e-mail address.")
-    expect(visitor_page.get_by_role("status").locator(".bi-exclamation-circle-fill")).to_be_visible()
+    expect(visitor_page.get_by_role("status").locator(".icon-error")).to_be_visible()
     expect(field).to_be_visible()
     assert not BackInStockSubscription.objects.exists()
 

@@ -10,7 +10,7 @@
         <div class="col-12 col-md-10 col-lg-8">
             <h1 class="mt-3 mb-3">{% trans 'The payment did not work' %}</h1>
             <div class="alert alert-warning d-flex gap-3 align-items-start" role="alert">
-                <i class="bi bi-exclamation-triangle fs-4" aria-hidden="true"></i>
+                {% icon "warning" "fs-4" %}
                 <div>
                     <p class="mb-1 fw-bold">{% trans 'Your payment with PayPal could not be completed.' %}</p>
                     <p class="mb-0">{% trans 'Your order has not been sent yet and your cart is kept. You can try again or choose another payment method.' %}</p>

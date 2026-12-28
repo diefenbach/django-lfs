@@ -170,9 +170,9 @@ def test_discounts_carry_a_tag_icon_and_items_without_image_the_image_placeholde
 
     html = thank_you_page(client, order)
 
-    assert 'class="bi bi-tag"' in item_image(html, "Vorkasserabatt")
-    assert 'class="bi bi-image"' in item_image(html, "Rosenstock")
-    assert "bi-tag" not in item_image(html, "Rosenstock")
+    assert 'class="icon icon-tag"' in item_image(html, "Vorkasserabatt")
+    assert 'class="icon icon-image"' in item_image(html, "Rosenstock")
+    assert "icon-tag" not in item_image(html, "Rosenstock")
 
 
 def test_an_item_whose_product_was_deleted_keeps_the_image_placeholder(client, order):
@@ -191,5 +191,5 @@ def test_an_item_whose_product_was_deleted_keeps_the_image_placeholder(client, o
 
     html = thank_you_page(client, order)
 
-    assert 'class="bi bi-image"' in item_image(html, "Gießkanne")
-    assert "bi-tag" not in item_image(html, "Gießkanne")
+    assert 'class="icon icon-image"' in item_image(html, "Gießkanne")
+    assert "icon-tag" not in item_image(html, "Gießkanne")

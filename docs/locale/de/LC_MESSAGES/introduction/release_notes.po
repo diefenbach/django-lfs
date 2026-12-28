@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: django-lfs 1.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 17:08+0100\n"
+"POT-Creation-Date: 2026-12-28 20:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: django-lfs\n"
 "Language: de\n"
@@ -24,20 +24,66 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when upgrading is in the :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Upgrade zu tun ist, steht in den :doc:`Upgrade-Hinweisen <upgrade_notes>`."
 
+msgid "Unreleased"
+msgstr "Unveröffentlicht"
+
+msgid "Added"
+msgstr "Hinzugefügt"
+
+#, python-brace-format, python-format
+msgid "The template tag ``icon`` (``lfs_theme_tags``) draws an icon of the default theme: ``{% icon \"cart\" %}``. The icons are LFS's own and live in one file, ``lfs_theme/img/icons.svg``."
+msgstr "Das Template-Tag ``icon`` (``lfs_theme_tags``) zeichnet ein Icon des Standard-Themes: ``{% icon \"cart\" %}``. Die Icons sind LFS-eigene und liegen in einer Datei, ``lfs_theme/img/icons.svg``."
+
+msgid "The start page of the default theme shows the three products with the highest discounts on a yellow band. The template tag ``sale_products`` (``lfs_theme_tags``) returns them."
+msgstr "Die Startseite des Standard-Themes zeigt die drei Produkte mit den höchsten Rabatten auf einem gelben Band. Das Template-Tag ``sale_products`` (``lfs_theme_tags``) liefert sie."
+
+msgid "``lfs_seed --pictures`` draws the pictures of the demo products again, in a demo shop that exists already."
+msgstr "``lfs_seed --pictures`` zeichnet die Bilder der Demo-Produkte neu, in einem Demo-Shop, den es schon gibt."
+
+msgid "Changed"
+msgstr "Geändert"
+
+msgid "The default theme has a new look: dark green and yellow instead of sand and brown, the fonts Bricolage Grotesque and IBM Plex Sans (served by the shop itself), product cards without a frame, larger prices, sale prices on a price tag, and the button into the cart in the accent colour. The order mails use the new colours, too."
+msgstr "Das Standard-Theme sieht neu aus: Dunkelgrün und Gelb statt Sand und Braun, die Schriften Bricolage Grotesque und IBM Plex Sans (vom Shop selbst ausgeliefert), Produktkarten ohne Rahmen, größere Preise, Angebotspreise auf einem Preisschild und die Schaltfläche in den Warenkorb in der Akzentfarbe. Auch die Bestellmails haben die neuen Farben."
+
+msgid "The default theme shows a logo in the header instead of the shop's name: the image of the shop, or the LFS logo, a price tag that swings under the pointer. On wide screens logo, menu and search share one row."
+msgstr "Das Standard-Theme zeigt in der Kopfzeile ein Logo statt des Shop-Namens: das Bild des Shops oder das LFS-Logo, ein Preisschild, das unter dem Mauszeiger schaukelt. Auf breiten Bildschirmen stehen Logo, Menü und Suche in einer Zeile."
+
+msgid "Product cards show the manufacturer and one star with the average instead of the short description and five stars."
+msgstr "Produktkarten zeigen den Hersteller und einen Stern mit dem Durchschnitt statt der Kurzbeschreibung und fünf Sternen."
+
+msgid "The product page shows the price first and the old price beside it. The short description and the displayed properties follow below."
+msgstr "Die Produktseite zeigt zuerst den Preis und daneben den alten Preis. Darunter folgen die Kurzbeschreibung und die angezeigten Eigenschaften."
+
+msgid "The live search shows its results in a compact panel below the search field, with image, name and price."
+msgstr "Die Live-Suche zeigt ihre Treffer in einem kompakten Feld unter dem Suchfeld, mit Bild, Name und Preis."
+
+msgid "The slides of the carousel (lfs-carousel) stand across the page on the dark main colour, each with a button."
+msgstr "Die Bilder des Karussells (lfs-carousel) stehen über die ganze Breite auf der dunklen Hauptfarbe, jedes mit einer Schaltfläche."
+
+msgid "A product with variants and the display type \"Select\" shows the options of each property as buttons instead of a select box. Options that lead to a variant which is not deliverable are struck through."
+msgstr "Ein Produkt mit Varianten und dem Anzeigetyp „Auswahlbox“ zeigt die Optionen jeder Eigenschaft als Schaltflächen statt in einer Auswahlbox. Optionen, die zu einer nicht lieferbaren Variante führen, sind durchgestrichen."
+
+msgid "The demo products of ``lfs_seed`` have new pictures, with an own drawing for each kind of product."
+msgstr "Die Demo-Produkte von ``lfs_seed`` haben neue Bilder, mit einer eigenen Zeichnung für jede Produktart."
+
+msgid "Removed"
+msgstr "Entfernt"
+
+msgid "The default theme no longer includes Bootstrap Icons. The management interface keeps them. See the upgrade notes."
+msgstr "Das Standard-Theme enthält keine Bootstrap Icons mehr. Die Verwaltungsoberfläche behält sie. Siehe Upgrade-Hinweise."
+
 msgid "2.0.1 (2026-12-27)"
 msgstr "2.0.1 (2026-12-27)"
+
+msgid "Fixed"
+msgstr "Behoben"
 
 msgid "In the order mails, the blocks for the addresses and for the shipping and payment method have no line below them. The two columns of a row can differ in height, so their lines did not line up."
 msgstr "In den Bestellmails haben die Blöcke für die Adressen sowie für Versandart und Zahlungsart keine Linie mehr darunter. Die beiden Spalten einer Zeile können unterschiedlich hoch sein, deshalb lagen ihre Linien nicht auf einer Höhe."
 
-msgid "1.20.1 (2026-12-21)"
-msgstr "1.20.1 (2026-12-21)"
-
 msgid "2.0.0 (2026-12-21)"
 msgstr "2.0.0 (2026-12-21)"
-
-msgid "Changed"
-msgstr "Geändert"
 
 #, python-format
 msgid "Amounts are rounded to cents when LFS calculates them: the unit price, each line of the cart, shipping, payment, each discount and the voucher, half up. The total and the tax of the cart, the checkout and an order are the sums of these rounded amounts, so they always add up to the amounts shown, and the order stores what the customer saw. The tax of a line is calculated per line. Before, LFS stored unrounded amounts and rounded each only for display, so in a few percent of the orders the shown total differed by one to four cents from the sum of the shown parts, and an amount just below a half cent (0.05 net times 10 plus 19 % tax, 10 % of 1.15) was shown a cent too low. New orders can differ by a cent from what 1.18 calculated; existing orders are unchanged."
@@ -73,9 +119,6 @@ msgstr "Wert und Mindestwarenkorbpreis neuer Gutscheine nehmen höchstens zwei N
 msgid "The demo orders of ``lfs_seed`` are rounded like orders of the shop, so their totals match their lines."
 msgstr "Die Demo-Bestellungen von ``lfs_seed`` werden wie Bestellungen des Shops gerundet, sodass ihre Summen zu ihren Positionen passen."
 
-msgid "Fixed"
-msgstr "Behoben"
-
 msgid "Adding a product to the cart, changing a quantity in the cart and the packing calculation no longer fail for a quantity of 1e300 (or nan and inf in the packing calculation); like other input that is no number it counts as 1."
 msgstr "In den Warenkorb legen, eine Menge im Warenkorb ändern und die Verpackungsberechnung scheitern nicht mehr an einer Menge von 1e300 (oder nan und inf in der Verpackungsberechnung); wie andere Eingaben, die keine Zahl sind, zählt sie als 1."
 
@@ -84,6 +127,9 @@ msgstr "Das Speichern von Zubehör lehnt Mengen ab, die auf 0 gerundet werden od
 
 msgid "The Variants tab stores a price that is no number or too large as 0, and the Data tab of a property refuses such an option price, instead of failing."
 msgstr "Der Tab „Varianten“ speichert einen Preis, der keine Zahl oder zu groß ist, als 0, und der Tab „Daten“ einer Eigenschaft lehnt einen solchen Optionspreis ab, statt zu scheitern."
+
+msgid "1.20.1 (2026-12-21)"
+msgstr "1.20.1 (2026-12-21)"
 
 msgid "Headings (h1-h3) no longer have a negative letter-spacing, as in the Höhne shops."
 msgstr "Überschriften (h1-h3) haben keinen negativen Buchstabenabstand mehr, wie in den Höhne-Shops."
@@ -106,17 +152,11 @@ msgstr "Das README wurde in Markdown neu geschrieben: eine kurze Einführung mit
 msgid "In the German management, the checkboxes on a product's \"Variants\" tab say \"Basisprodukt\" instead of \"Elternprodukt\", as the glossary does."
 msgstr "In der deutschen Verwaltung sagen die Häkchen im Tab „Varianten“ eines Produkts „Basisprodukt“ statt „Elternprodukt“, wie das Glossar."
 
-msgid "Removed"
-msgstr "Entfernt"
-
 msgid "The template tags ``category_tree`` and ``category_tree_children`` (``lfs_tags``), because their templates ``lfs/catalog/category_tree.html`` and ``lfs/catalog/category_tree_children.html`` no longer exist."
 msgstr "Die Template-Tags ``category_tree`` und ``category_tree_children`` (``lfs_tags``), weil es ihre Templates ``lfs/catalog/category_tree.html`` und ``lfs/catalog/category_tree_children.html`` nicht mehr gibt."
 
 msgid "1.20.0 (2026-12-18)"
 msgstr "1.20.0 (2026-12-18)"
-
-msgid "Added"
-msgstr "Hinzugefügt"
 
 msgid "If the customer wrote a message to the shop, the thank-you page shows it below the addresses (\"Your message to us\")."
 msgstr "Hat der Kunde dem Shop eine Nachricht geschrieben, zeigt die Danke-Seite sie unter den Adressen („Ihre Nachricht an uns“)."

@@ -7,12 +7,15 @@ from typing import Any, TypedDict
 
 from django.apps import apps
 from django.conf import settings
+from django.db.models import F, FloatField
+from django.db.models.functions import Cast
 from django.forms import boundfield
 from django.template import Context, Library, Node, TemplateSyntaxError
 from django.template.base import Parser, Token
 from django.template.loader import get_template, render_to_string
+from django.templatetags.static import static
 from django.urls import reverse
-from django.utils.html import strip_tags
+from django.utils.html import format_html, strip_tags
 from django.utils.safestring import SafeString, mark_safe
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
@@ -27,11 +30,26 @@ import lfs.marketing.utils
 import lfs.payment.utils
 import lfs.shipping.utils
 from lfs.catalog.models import Product, ProductPropertyValue, StaticBlock
-from lfs.catalog.settings import PROPERTY_VALUE_TYPE_VARIANT
+from lfs.catalog.settings import PROPERTY_VALUE_TYPE_VARIANT, VARIANT
 from lfs.theme.navigation import get_category_tree, get_path
 from lfs.settings import lfs_setting
 
 register = Library()
+
+
+@register.simple_tag
+def icon(name: str, css: str = "") -> SafeString:
+    """Draw the theme's icon ``name``, a symbol of ``lfs_theme/img/icons.svg``, with the extra CSS classes ``css``.
+
+    It takes the size and the colour of the text around it (_icons.scss) and is hidden from screen readers, so a link or
+    button that shows only an icon needs an ``aria-label``.
+    """
+    return format_html(
+        '<svg class="{}" aria-hidden="true"><use href="{}#{}"></use></svg>',
+        f"icon icon-{name} {css}".rstrip(),
+        static("lfs_theme/img/icons.svg"),
+        name,
+    )
 
 
 @register.simple_tag(takes_context=True)
@@ -125,11 +143,33 @@ def home_products(limit: int = 4) -> dict[str, object]:
     """
     from lfs.marketing.models import FeaturedProduct
 
-    featured = FeaturedProduct.objects.select_related("product").order_by("position")
+    featured = FeaturedProduct.objects.select_related("product__manufacturer").order_by("position")
     products = [entry.product for entry in featured if entry.product.is_active()][:limit]
     if products:
         return {"title": _("Featured products"), "products": products}
     return {"title": _("Top sellers"), "products": list(lfs.marketing.utils.get_topseller(limit))}
+
+
+@register.simple_tag(takes_context=True)
+def sale_products(context: Context, limit: int = 3) -> dict[str, object]:
+    """The products with the highest discounts, for the sale band of the start page.
+
+    Returns ``{"discount": ..., "products": [...]}``: at most ``limit`` active products, and the highest discount among
+    them in whole percent.
+    """
+    on_sale = (
+        Product.objects.filter(active=True, for_sale=True, price__gt=0, for_sale_price__lt=F("price"))
+        .exclude(sub_type=VARIANT)
+        .select_related("manufacturer")
+        .order_by(Cast("for_sale_price", FloatField()) / Cast("price", FloatField()), "id")
+    )
+    # A product with variants shows its default variant, which may have no sale of its own: hence some in reserve.
+    discounts = [(product, sale_discount(context, product)) for product in on_sale[: limit * 3]]
+    shown = [(product, discount) for product, discount in discounts if discount][:limit]
+    return {
+        "discount": max((discount for _product, discount in shown), default=None),
+        "products": [product for product, _discount in shown],
+    }
 
 
 @register.tag("topseller")
@@ -191,7 +231,7 @@ def as_crispy_field_no_label(
 
 @register.simple_tag
 def mail_colors() -> dict[str, str]:
-    """Return the theme's colours for the HTML mails by name, e.g. ``{"primary": "#8a5a00", "sand": ...}``.
+    """Return the theme's colours for the HTML mails by name, e.g. ``{"primary": "#12332e", "tint": ...}``.
 
     They are read from the template lfs/mail/mail_colors.css, which ``npm run build:css`` generates from the theme's
     _colors.scss (see mail-colors.scss); mail clients need them written into inline styles. A shop theme brands its
@@ -202,7 +242,7 @@ def mail_colors() -> dict[str, str]:
 
 @register.inclusion_tag("lfs/mail/mail_html_header.html", takes_context=True)
 def email_html_header(context: Context) -> dict[str, Any]:
-    """Render the HTML header of the shop's e-mails: the shop's name on the theme's sand colour."""
+    """Render the HTML header of the shop's e-mails: the shop's name on the theme's tint."""
     return {"shop": lfs.core.utils.get_default_shop(context.get("request")), "colors": mail_colors()}
 
 
@@ -226,13 +266,13 @@ def cart_delivery_time(cart: Any, request: Any) -> Any:
 
 @register.inclusion_tag("lfs_theme/star_rating.html")
 def star_rating(score: float | None) -> dict[str, Any]:
-    """Draw ``score`` (0 to 5) as five Bootstrap Icons stars, rounded to half stars.
+    """Draw ``score`` (0 to 5) as five stars, rounded to half stars.
 
-    Each star is "fill", "half", or "empty"; ``score`` is passed on for the label that screen readers read out.
+    ``stars`` holds the name of each star's icon; ``score`` is passed on for the label that screen readers read out.
     """
     halves = round((score or 0) * 2)
-    kinds = ["fill" if halves >= 2 * i else "half" if halves == 2 * i - 1 else "empty" for i in range(1, 6)]
-    return {"stars": kinds, "score": score or 0}
+    stars = ["star-fill" if halves >= 2 * i else "star-half" if halves == 2 * i - 1 else "star" for i in range(1, 6)]
+    return {"stars": stars, "score": score or 0}
 
 
 class ReviewSummary(TypedDict):

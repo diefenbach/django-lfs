@@ -6,13 +6,13 @@
         {% comment %}Below xl the portlet stands above the category's heading, so it is folded behind this button.{% endcomment %}
         <button type="button" class="filter-toggle d-xl-none" data-bs-toggle="collapse" data-bs-target="#filter-body"
                 aria-expanded="false" aria-controls="filter-body">
-            <i class="bi bi-funnel" aria-hidden="true"></i>
+            {% icon "filter" %}
             <span>{% trans "Filter" %}</span>
             {% active_filter_count price_filters product_filters manufacturer_filters as active_filters %}
             {% if active_filters %}
                 <span class="badge rounded-pill filter-active-count">{{ active_filters }}<span class="visually-hidden"> {% trans "active" %}</span></span>
             {% endif %}
-            <i class="bi bi-chevron-down filter-toggle-icon" aria-hidden="true"></i>
+            {% icon "chevron-down" "filter-toggle-icon" %}
         </button>
         <div class="portlet-header d-none d-xl-block">{% trans "Filter" %}</div>
         {% comment %}
@@ -34,7 +34,7 @@
                                    hx-target=".cpd"
                                    hx-select=".cpd"     
                                    hx-swap="outerHTML">
-                                    <i class="bi bi-x-lg"></i>
+                                    {% icon "x" %}
                                 </a>
                             {% endif %}
                         </div>
@@ -133,7 +133,7 @@
                                                hx-target=".cpd"
                                                hx-select=".cpd"
                                                hx-swap="outerHTML">
-                                                <i class="bi bi-x-lg"></i>
+                                                {% icon "x" %}
                                             </a>
                                         {% endif %}
                                     </div>

@@ -1,9 +1,9 @@
-{% load i18n lfs_tags static %}
+{% load i18n lfs_tags static lfs_theme_tags %}
 
 <div class="cart-portlet portlet">
     <div class="portlet-header">
         <a href="{% url 'lfs_cart' %}" title="{% trans 'Go to cart' %}">
-            <i class="bi bi-cart" aria-hidden="true"></i>
+            {% icon "cart" %}
             {% if title %}{{ title }}{% else %}{% trans 'Cart' %}{% endif %}
         </a>
     </div>

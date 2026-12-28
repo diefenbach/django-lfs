@@ -1,5 +1,6 @@
 @use "breakpoints" as *;
 @use "colors" as *;
+@use "price-tag" as *;
 
 // The product page: images, buy box, variants, accessories, configurable products; the tabs are in _tabs.scss.
 
@@ -16,13 +17,19 @@ h1.product-title {
   // As the first portlet's margin-top beside the content (_portlets.scss), so image and right column start level.
   padding-top: 10px;
 
-  // Image and price box framed like the product cards and the filter portlet.
+  // The image on the same ground as on the product cards.
   .main-image {
-    border: 1px solid $theme-border;
-    border-radius: 0.5rem;
-    background-color: white;
-    padding: 10px;
-    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.125rem;
+    background-color: $theme-image;
+    padding: 24px;
+    height: 460px;
+
+    @include down(md) {
+      height: 360px;
+    }
   }
 
   // width/height attributes only give the aspect ratio; auto keeps the image within the box, also when
@@ -32,6 +39,7 @@ h1.product-title {
     height: auto;
     max-width: 100%;
     max-height: 100%;
+    mix-blend-mode: multiply; // a photo's white background takes the colour behind it
   }
 
   .sub-images {
@@ -39,10 +47,10 @@ h1.product-title {
   }
 
   .sub-images img {
-    border: 1px solid $theme-border;
-    border-radius: 0.35rem;
-    padding: 10px;
-    height: 60px;
+    border-radius: 0.5rem;
+    background-color: $theme-image;
+    padding: 8px;
+    height: 72px;
     margin-top: 5px;
   }
 
@@ -73,10 +81,11 @@ h1.product-title {
   }
 
   .product-box {
-    border: 1px solid $theme-border;
     border-radius: 0.5rem;
-    background-color: $theme-surface;
-    padding: 24px;
+
+    @include up(lg) {
+      padding-left: 24px;
+    }
 
     // Stacked below the image (below lg): the same gap as between the box and the tabs.
     @include down(lg) {
@@ -89,39 +98,41 @@ h1.product-title {
     animation: variant-changed 1.2s ease-out;
   }
 
-  // Delivery time: a small flag in the success colour, with a notched end.
-  .deliverable {
+  // Delivery time, or that the product is not deliverable: an icon and a short text.
+  .deliverable,
+  .not-deliverable-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 20px 3px 10px;
-    border-radius: 3px 0 0 3px;
-    background-color: $theme-success;
-    color: white;
+    gap: 8px;
     font-weight: 600;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+    white-space: nowrap;
   }
 
-  // Top line of the box: delivery status left, flags (sale) right, at the box's right edge and one
-  // below the other.
-  // On a phone the flags move below the delivery status when both do not fit on one line.
+  .deliverable {
+    color: $theme-success;
+  }
+
+  .not-deliverable-badge {
+    color: $theme-danger;
+  }
+
+  .deliverable .icon,
+  .not-deliverable-badge .icon {
+    --icon-accent: none;
+  }
+
+  // Top line of the box: delivery status left, flags (sale) and rating right. On a phone these move below the delivery
+  // status when both do not fit on one line.
   .product-status {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px 12px;
-    margin-bottom: 8px;
+    margin-bottom: 16px;
 
-    // The delivery flag hangs from the box's left edge, as the other flags from its right edge.
     .shipping-information {
-      margin-left: -24px;
       padding-bottom: 0;
-    }
-
-    .deliverable,
-    .not-deliverable-badge {
-      border-radius: 0;
     }
   }
 
@@ -138,55 +149,29 @@ h1.product-title {
     flex-direction: column;
     align-items: flex-end;
     gap: 6px;
-    margin-right: -24px;
-  }
-
-  .product-flags + * {
-    margin-top: 6px;
-  }
-
-  // A step below the body text, so that the flags do not compete with name and price.
-  .product-flag,
-  .deliverable,
-  .not-deliverable-badge {
-    white-space: nowrap;
-    font-size: 0.875rem;
   }
 
   .product-flag {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 3px 10px 3px 20px;
-    background-color: $theme-success;
+    padding: 5px 11px;
+    border-radius: 0.375rem;
+    background-color: $theme-primary;
     color: white;
+    font-size: 0.875rem;
     font-weight: 600;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%);
-
-    &.sale-flag {
-      background-color: $theme-danger;
-    }
-  }
-
-  // Not deliverable: the delivery-time flag in the danger colour, as the box then has no quantity field and no
-  // cart button.
-  .not-deliverable-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 20px 3px 10px;
-    border-radius: 3px 0 0 3px;
-    background-color: $theme-danger;
-    color: white;
-    font-weight: 600;
+    line-height: 1.2;
     white-space: nowrap;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%);
+
+    .icon {
+      --icon-accent: none;
+    }
   }
 
   // In place of quantity field and cart button.
   .not-deliverable-hint {
     margin: 24px 0 0;
-    text-align: right;
     font-weight: 600;
   }
 
@@ -212,8 +197,8 @@ h1.product-title {
     font-size: 0.875rem;
     font-weight: 600;
 
-    .bi {
-      color: $theme-primary-on-sand;
+    .icon {
+      color: $theme-primary;
     }
   }
 
@@ -248,7 +233,7 @@ h1.product-title {
       margin-top: 0;
     }
 
-    .bi-check-circle-fill {
+    .icon-check {
       color: $theme-success;
     }
 
@@ -278,20 +263,31 @@ h1.product-title {
     line-height: 1.1; // keeps the unit below close to the amount
   }
 
+  // The sale price on its tag, the old price beside it, as on the product cards.
+  .sale-prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+
+    p {
+      margin: 0;
+    }
+  }
+
   .for-sale-standard-price {
+    color: $theme-muted;
+    font-size: 1.125rem;
+  }
+
+  .for-sale-standard-price-value {
     text-decoration: line-through;
-    padding-bottom: 0;
-    margin-bottom: 0;
   }
 
-  .for-sale-price {
-    margin-bottom: 0;
-  }
+  .for-sale-price-tag {
+    @include price-tag;
 
-  .for-sale-price-value {
-    font-weight: bold;
-    font-size: 2em;
-    line-height: 1.1;
+    font-size: 1.625em; // smaller than a plain price: the tag already makes it stand out
   }
 
   // The unit (and the base price) small on a line of its own below the amount ("pro Stück"), on every product the same; within the large
@@ -306,8 +302,14 @@ h1.product-title {
   }
 
   .price-disclaimer {
-    font-size: 10px;
-    margin-top: 5px;
+    font-size: 0.875rem;
+  }
+
+  // The notes end on the right, below the end of the cart button (quantity 4rem, gap, button 24rem).
+  .price-disclaimer,
+  .product-weight {
+    max-width: 28.5rem;
+    text-align: right;
   }
 
   .price-disclaimer div,
@@ -321,7 +323,8 @@ h1.product-title {
   }
 
   .product-weight {
-    font-size: 0.8em;
+    color: $theme-muted;
+    font-size: 0.875rem;
   }
 
   .product-properties {
@@ -330,9 +333,63 @@ h1.product-title {
 
   .properties-list {
     display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 0.2rem 1rem;
+    gap: 1.25rem;
+  }
+
+  // One property of a product with variants (size, colour): its options as buttons in a row. The radio stays in the DOM
+  // for the keyboard, screen readers and product.js, but is hidden; the button shows the choice.
+  .property-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+
+    .property-label {
+      margin-bottom: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+  }
+
+  .property-option {
+    position: relative;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 3.5rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.875rem;
+    border: 1.5px solid mix($theme-muted, white, 60%);
+    border-radius: 0.5rem;
+    background-color: white;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $theme-primary;
+    }
+
+    // Still to be chosen: its variant offers the back-in-stock e-mail.
+    &.is-not-deliverable {
+      border-color: $theme-border;
+      background-color: $theme-surface;
+      color: $theme-muted;
+
+      > span:not(.visually-hidden) {
+        text-decoration: line-through;
+      }
+    }
+
+    &:has(input:checked) {
+      border-color: $theme-primary;
+      background-color: $theme-primary;
+      color: white;
+    }
+
+    &:has(input:focus-visible) {
+      outline: 2px solid $theme-primary;
+      outline-offset: 2px;
+    }
   }
 
   // Configurable properties: a framed list like the variant list, label on the left, the fields as wide as the box.
@@ -384,8 +441,8 @@ h1.product-title {
   }
 
   .variants-title {
-    padding-top: 20px;
-    font-size: 1.2em;
+    padding-top: 12px;
+    font-size: 1.25rem;
   }
 
   // Properties all variants share, once above the list.
@@ -426,15 +483,14 @@ h1.product-title {
       background-color: $theme-surface;
     }
 
-    // Selected: a bar in the accent colour on the left and a tint.
     &:has(input:checked) {
-      background-color: mix($theme-primary, white, 22%);
-      box-shadow: inset 5px 0 0 $theme-primary;
+      background-color: $theme-tint;
+      box-shadow: inset 0 0 0 2px $theme-primary;
       font-weight: 600;
     }
 
     &:has(input:focus-visible) {
-      outline: 2px solid $theme-primary-on-sand;
+      outline: 2px solid $theme-primary;
       outline-offset: -2px;
     }
   }
@@ -463,11 +519,6 @@ h1.product-title {
     color: $theme-muted;
     font-size: 0.75rem;
     font-weight: 400;
-  }
-
-  // Select fields: an option that leads to a variant which is not deliverable (lfs_theme_tags.undeliverable_options).
-  select.property option.is-not-deliverable {
-    color: $theme-muted;
   }
 
   // A variant that is not deliverable: muted, with a note at its price, so customers see it before they choose it.
@@ -604,11 +655,11 @@ h1.product-title {
       background-color: $theme-surface;
     }
 
-    > .bi-tags {
+    > .icon-tags {
       color: $theme-primary;
     }
 
-    > .bi-chevron-down {
+    > .icon-chevron-down {
       margin-left: auto;
       transition: transform 0.2s;
     }
@@ -617,7 +668,7 @@ h1.product-title {
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
 
-      > .bi-chevron-down {
+      > .icon-chevron-down {
         transform: rotate(180deg);
       }
     }
@@ -669,11 +720,6 @@ h1.product-title {
     .bulk-prices-discount {
       color: $theme-success;
     }
-  }
-
-  // As wide as the box, so the selects end flush with the price and the cart button.
-  .variants select {
-    width: 100%;
   }
 
   .product-tabs {
@@ -753,7 +799,7 @@ h1.product-title {
       text-decoration: none;
 
       &:hover {
-        color: $theme-primary-on-sand;
+        color: $theme-primary;
         text-decoration: underline;
       }
     }
@@ -795,12 +841,12 @@ h1.product-title {
       background-color: $theme-surface;
 
       .attachment-title {
-        color: $theme-primary-on-sand;
+        color: $theme-primary;
         text-decoration: underline;
       }
     }
 
-    > .bi {
+    > .icon {
       flex: 0 0 auto;
       font-size: 1.5rem;
       color: $theme-primary;
@@ -872,14 +918,38 @@ h1.product-title {
   }
 }
 
-// The unit beside the quantity is a label, not a button: in the tone of the card bands, not in the button green.
+// The button into the cart is the one in the accent colour, on the product page and in the bar at the bottom of phones.
+.button-cart,
+.buy-bar-button {
+  --bs-btn-bg: #{$theme-accent};
+  --bs-btn-border-color: #{$theme-accent};
+  --bs-btn-color: #{$theme-dark};
+  --bs-btn-hover-bg: #{mix($theme-accent, $theme-dark, 88%)};
+  --bs-btn-hover-border-color: #{mix($theme-accent, $theme-dark, 88%)};
+  --bs-btn-hover-color: #{$theme-dark};
+  --bs-btn-active-bg: #{mix($theme-accent, $theme-dark, 80%)};
+  --bs-btn-active-border-color: #{mix($theme-accent, $theme-dark, 80%)};
+  --bs-btn-active-color: #{$theme-dark};
+}
+
+// The unit beside the quantity is a label, not a button.
 .product-unit {
-  background-color: $portlet-band;
+  background-color: $theme-tint;
   border-color: $theme-border;
   color: $theme-dark;
 }
 
-// Quantity, unit and cart button on one line, also on a phone.
+// Quantity, unit and cart button on one line, also on a phone; the button takes the room beside the quantity.
+.buy-row .button-cart {
+  flex: 1 1 auto;
+  max-width: 24rem;
+}
+
+.buy-row .button-cart,
+.buy-row .form-control {
+  min-height: 3.25rem;
+}
+
 .buy-row .product-quantity {
   flex: 0 0 auto;
 
@@ -917,8 +987,8 @@ h1.product-title {
 }
 
 @media (max-width: 399.98px) {
-  .buy-row .button-cart .bi,
-  .buy-bar-button .bi {
+  .buy-row .button-cart .icon,
+  .buy-bar-button .icon {
     display: none;
   }
 }
@@ -993,25 +1063,16 @@ h1.product-title {
     text-align: left;
   }
 }
-// Short description and price side by side in the buy box: the facts on the left, the price on the right. Below sm
-// the description stands above the price.
+// The price in the buy box, and below it the product's key facts: short description and displayed properties.
 .pid .buy-summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 8px 24px;
-
-  .product-price {
-    flex: 0 0 auto;
-    margin-left: auto;
-  }
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
-.pid .buy-short-description {
-  flex: 1 1 260px;
+.pid .buy-short-description,
+.pid .buy-properties {
   max-width: 60ch;
-  padding-top: 6px;
   color: $theme-muted; // supporting information, quiet like the unit below the price
   font-size: 0.875rem;
   line-height: 1.45;
@@ -1054,7 +1115,7 @@ h1.product-title {
     padding: 4px;
     border: 0;
     background: none;
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
     font-size: 1.25rem;
     line-height: 1;
   }

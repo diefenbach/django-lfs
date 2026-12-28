@@ -1,0 +1,13 @@
+@use "colors" as *;
+
+// The shape of a price tag, pointed on the left as in the LFS logo, for sale prices.
+@mixin price-tag {
+  display: inline-block;
+  padding: 0.3em 0.6em 0.3em 1.1em;
+  background-color: $theme-primary;
+  color: $theme-accent;
+  clip-path: polygon(0.65em 0, 100% 0, 100% 100%, 0.65em 100%, 0 50%);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}

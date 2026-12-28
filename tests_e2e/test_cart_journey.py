@@ -31,7 +31,7 @@ def test_the_line_shows_a_spinner_while_it_is_deleted(visitor_page: Page, rose_b
     line.get_by_role("button", name="Remove").click()
 
     expect(line.get_by_role("status")).to_be_visible()
-    expect(line.locator(".bi-trash3-fill")).to_be_hidden()
+    expect(line.locator(".icon-trash")).to_be_hidden()
     expect(line).to_have_css("opacity", "0.5")
     expect(line).to_have_css("pointer-events", "none")
     held[0].continue_()
@@ -50,7 +50,7 @@ def test_the_line_returns_to_normal_when_deleting_fails(visitor_page: Page, rose
     held[0].abort()
 
     expect(line.get_by_role("status")).to_be_hidden()
-    expect(line.locator(".bi-trash3-fill")).to_be_visible()
+    expect(line.locator(".icon-trash")).to_be_visible()
     expect(line).to_have_css("opacity", "1")
     expect(line).to_have_css("pointer-events", "auto")
 

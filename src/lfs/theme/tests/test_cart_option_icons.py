@@ -22,8 +22,8 @@ def test_discount_rows_carry_a_tag_icon_and_product_rows_none(checkout_client):
 
     html = checkout_client.get(reverse("lfs_cart")).content.decode()
 
-    assert '<i class="bi bi-tag" aria-hidden="true"></i>' in row_of(html, "Vorkasserabatt")
-    assert "bi-tag" not in row_of(html, "Terrassendiele")
+    assert '<svg class="icon icon-tag" aria-hidden="true">' in row_of(html, "Vorkasserabatt")
+    assert "icon-tag" not in row_of(html, "Terrassendiele")
 
 
 def test_the_voucher_row_carries_a_ticket_icon(checkout_client):
@@ -32,5 +32,5 @@ def test_the_voucher_row_carries_a_ticket_icon(checkout_client):
 
     html = checkout_client.get(reverse("lfs_cart")).content.decode()
 
-    assert '<i class="bi bi-ticket-perforated" aria-hidden="true"></i>' in row_of(html, r"Voucher \(GARTEN5\)")
-    assert "bi-ticket-perforated" not in row_of(html, "Terrassendiele")
+    assert '<svg class="icon icon-ticket" aria-hidden="true">' in row_of(html, r"Voucher \(GARTEN5\)")
+    assert "icon-ticket" not in row_of(html, "Terrassendiele")

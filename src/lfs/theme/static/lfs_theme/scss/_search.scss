@@ -1,54 +1,112 @@
+@use "breakpoints" as *;
 @use "colors" as *;
 
 // Live search below the header search field, and the search results page.
 .livesearch-wrapper {
   position: relative;
-  top: 4px;
+  top: 10px;
 }
 
 #livesearch-result {
   position: absolute;
   right: 0;
   z-index: 1050;
-  color: $theme-dark;
-  width: min(700px, 90vw);
+  width: min(460px, 100vw - 2rem);
+  overflow: hidden;
+  border: 1px solid $theme-border;
+  border-radius: 0.875rem;
   background-color: white;
   box-shadow: $theme-popup-shadow;
-}
-
-#livesearch-result:empty {
-  display: none;
-}
-
-#livesearch-result a {
   color: $theme-dark;
-}
 
-#livesearch-result a:hover {
-  color: $theme-primary-on-sand;
-}
+  &:empty {
+    display: none;
+  }
 
-#livesearch-result .image {
-  width: calc(60px + var(--bs-gutter-x));
-  min-height: 60px;
-}
+  &:has(.livesearch-empty) {
+    width: max-content;
+    min-width: 100%;
+  }
 
-#livesearch-result .livesearch-price {
-  white-space: nowrap;
+  // As wide as the field, which fills its row there.
+  @include down(lg) {
+    left: 0;
+    width: auto;
+  }
 
-  // Phones: below the name, indented like it; in a third column the price broke into three or four lines.
-  @media (max-width: 575.98px) {
-    padding-left: calc(60px + 1.5 * var(--bs-gutter-x));
-    font-size: 0.9rem;
+  a {
+    color: $theme-dark;
+    text-decoration: none;
   }
 }
 
-#livesearch-result .container {
+// One row per product: image, name and properties, price on the right. The whole row is the link.
+.livesearch-results {
+  padding: 0.5rem;
   background-color: white;
 }
 
-.livesearch-results {
-  padding: 5px 25px;
+.livesearch-row {
+  --bs-gutter-x: 0.875rem;
+
+  position: relative;
+  align-items: center;
+  margin: 0;
+  padding: 0.5rem 0;
+  border-radius: 0.625rem;
+
+  &:hover,
+  &:focus-within {
+    background-color: $theme-surface;
+  }
+
+  .image a {
+    display: block;
+    border-radius: 0.5rem;
+    background-color: $theme-image;
+  }
+
+  .image img {
+    display: block;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .stretched-link {
+    font-weight: 600;
+  }
+}
+
+.livesearch-price {
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+
+  .base-price {
+    color: $theme-muted;
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+}
+
+.livesearch-results .all-results {
+  margin-top: 0.5rem;
+  border-top: 1px solid $theme-border;
+
+  a {
+    display: block;
+    padding: 0.875rem 0.5rem 0.5rem;
+    font-weight: 600;
+    text-align: center;
+  }
+}
+
+.livesearch-empty {
+  padding: 0.875rem 1rem;
+  color: $theme-muted;
+  text-align: center;
 }
 
 // The search field and, at the right end of its line, the sorting; on phones the sorting goes below the field.
@@ -78,7 +136,7 @@
   }
 
   a:not(.btn):hover {
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
   }
 
   .search-form {

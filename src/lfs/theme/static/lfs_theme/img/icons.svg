@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The theme's icons, one symbol each on a 24 x 24 grid, used with {% icon "name" %} (lfs_theme_tags). The outline
+       takes the text colour, the filled part the CSS variable icon-accent. -->
+  <symbol id="arrow-right" viewBox="0 0 24 24">
+    <path d="M4.5 12h15M13.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="bell" viewBox="0 0 24 24">
+    <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.7 1.5H4.3z" fill="var(--icon-accent, none)"/>
+    <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.7 1.5H4.3zM10 21h4M12 5V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="calculator" viewBox="0 0 24 24">
+    <path d="M8.3 7h7.4v3H8.3z" fill="var(--icon-accent, none)"/>
+    <path d="M5 3.5h14v17H5zM8.3 7h7.4v3H8.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7.8 14a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM10.8 14a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM13.8 14a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM7.8 17.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM10.8 17.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM13.8 17.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="cart" viewBox="0 0 24 24">
+    <path d="M5 8.5h14l1 12H4z" fill="var(--icon-accent, none)"/>
+    <path d="M5 8.5h14l1 12H4zM8.5 11.5V7a3.5 3.5 0 0 1 7 0v4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cart-check" viewBox="0 0 24 24">
+    <path d="M5 8.5h14l1 12H4z" fill="var(--icon-accent, none)"/>
+    <path d="M5 8.5h14l1 12H4zM8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5M8.8 14.5l2.3 2.3 4.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cart-plus" viewBox="0 0 24 24">
+    <path d="M5 8.5h14l1 12H4z" fill="var(--icon-accent, none)"/>
+    <path d="M5 8.5h14l1 12H4zM8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5M12 12v5.5M9.25 14.75h5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="chat" viewBox="0 0 24 24">
+    <path d="M4 5h16v11h-8l-4.5 4v-4H4z" fill="var(--icon-accent, none)"/>
+    <path d="M4 5h16v11h-8l-4.5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7.3 10.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM10.8 10.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM14.3 10.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24">
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM8 12.3l2.7 2.7L16 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="chevron-down" viewBox="0 0 24 24">
+    <path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="chevron-left" viewBox="0 0 24 24">
+    <path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="chevron-right" viewBox="0 0 24 24">
+    <path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="chevrons-left" viewBox="0 0 24 24">
+    <path d="M11.5 6l-6 6 6 6M18.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="chevrons-right" viewBox="0 0 24 24">
+    <path d="M5.5 6l6 6-6 6M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="clock" viewBox="0 0 24 24">
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="credit-card" viewBox="0 0 24 24">
+    <path d="M3 5.5h18v4.5H3z" fill="var(--icon-accent, none)"/>
+    <path d="M3 5.5h18v13H3zM3 10h18M6.5 14.5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="error" viewBox="0 0 24 24">
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM12 7.8v4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10.8 16a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="file-download" viewBox="0 0 24 24">
+    <path d="M5.5 3.5h8l5 5v12h-13z" fill="var(--icon-accent, none)"/>
+    <path d="M5.5 3.5h8l5 5v12h-13zM12 9.5v6.5M9.2 13.3L12 16l2.8-2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="filter" viewBox="0 0 24 24">
+    <path d="M3.5 5h17l-6.5 8v5l-4 2.5V13z" fill="var(--icon-accent, none)"/>
+    <path d="M3.5 5h17l-6.5 8v5l-4 2.5V13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="grid" viewBox="0 0 24 24">
+    <path d="M4 4h6.5v6.5H4zM13.5 13.5H20V20h-6.5z" fill="var(--icon-accent, none)"/>
+    <path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="image" viewBox="0 0 24 24">
+    <path d="M4 17l5-5.5 4 4 2.5-2.5 4.5 4.5v2H4z" fill="var(--icon-accent, none)"/>
+    <path d="M3.5 4.5h17v15h-17zM4 17l5-5.5 4 4 2.5-2.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14.1 8.8a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="info" viewBox="0 0 24 24">
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM12 11.5v4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10.8 8a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="key" viewBox="0 0 24 24">
+    <path d="M7.5 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9z" fill="var(--icon-accent, none)"/>
+    <path d="M7.5 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9zM12 12h9v4M17 12v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="mail" viewBox="0 0 24 24">
+    <path d="M3 5.5h18l-9 7.5z" fill="var(--icon-accent, none)"/>
+    <path d="M3 5.5h18v13H3zM3 5.5l9 7.5 9-7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="map-pin" viewBox="0 0 24 24">
+    <path d="M12 3a6.5 6.5 0 0 0-6.5 6.5C5.5 14.5 12 21 12 21s6.5-6.5 6.5-11.5A6.5 6.5 0 0 0 12 3z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3a6.5 6.5 0 0 0-6.5 6.5C5.5 14.5 12 21 12 21s6.5-6.5 6.5-11.5A6.5 6.5 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10.2 9.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="menu" viewBox="0 0 24 24">
+    <path d="M4 7h16M4 12h11M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="palette" viewBox="0 0 24 24">
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.8 0 2.3-1.2 1.8-2.5-.6-1.6.4-3 2.2-3h2c1.5 0 2.5-1 2.5-3C20.5 7 16.7 3.5 12 3.5z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.8 0 2.3-1.2 1.8-2.5-.6-1.6.4-3 2.2-3h2c1.5 0 2.5-1 2.5-3C20.5 7 16.7 3.5 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6.6 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM9.3 8a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM14 8.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="pencil" viewBox="0 0 24 24">
+    <path d="M4 20l1-4.5L15.5 5l3.5 3.5L8.5 19z" fill="var(--icon-accent, none)"/>
+    <path d="M4 20l1-4.5L15.5 5l3.5 3.5L8.5 19zM13 7.5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="sale" viewBox="0 0 24 24">
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17zM15.2 8.8l-6.4 6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M7.8 9.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM13.8 14.7a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="search" viewBox="0 0 24 24">
+    <path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13z" fill="var(--icon-accent, none)"/>
+    <path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13zM15.5 15.5L20.5 20.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="size" viewBox="0 0 24 24">
+    <path d="M3.5 15.5l12-12 5 5-12 12z" fill="var(--icon-accent, none)"/>
+    <path d="M3.5 15.5l12-12 5 5-12 12zM7 12l2 2M10 9l2.6 2.6M13 6l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="sliders" viewBox="0 0 24 24">
+    <path d="M4 7h9M18 7h2M4 17h2M11 17h9M15.5 4.7a2.3 2.3 0 1 0 0 4.6a2.3 2.3 0 0 0 0-4.6zM8.5 14.7a2.3 2.3 0 1 0 0 4.6a2.3 2.3 0 0 0 0-4.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 24 24">
+    <path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="star-fill" viewBox="0 0 24 24">
+    <path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="star-half" viewBox="0 0 24 24">
+    <path d="M12 3v14l-5.6 3 1.2-6.2L3 9.5l6.3-.8z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="table" viewBox="0 0 24 24">
+    <path d="M3.5 4.5h17v5h-17z" fill="var(--icon-accent, none)"/>
+    <path d="M3.5 4.5h17v15h-17zM3.5 9.5h17M3.5 14.5h17M9.5 9.5v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="tag" viewBox="0 0 24 24">
+    <path d="M9 5h11v14H9l-6-7z" fill="var(--icon-accent, none)"/>
+    <path d="M9 5h11v14H9l-6-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8.3 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="tags" viewBox="0 0 24 24">
+    <path d="M10.5 8.5h10v11.5h-10l-5-5.7z" fill="var(--icon-accent, none)"/>
+    <path d="M10.5 8.5h10v11.5h-10l-5-5.7zM16.5 4.5H8.2L3.2 10.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ticket" viewBox="0 0 24 24">
+    <path d="M3 8h18v2.5a1.8 1.8 0 0 0 0 3.5V17H3v-3a1.8 1.8 0 0 0 0-3.5z" fill="var(--icon-accent, none)"/>
+    <path d="M3 8h18v2.5a1.8 1.8 0 0 0 0 3.5V17H3v-3a1.8 1.8 0 0 0 0-3.5zM14.5 8v1.5M14.5 11.8v1.4M14.5 15.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="trash" viewBox="0 0 24 24">
+    <path d="M6.2 8h11.6l-1 12.5H7.2z" fill="var(--icon-accent, none)"/>
+    <path d="M6.2 8l1 12.5h9.6l1-12.5M3.8 8h16.4M9.2 8V4h5.6v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="truck" viewBox="0 0 24 24">
+    <path d="M2.5 6h11v10.5h-11z" fill="var(--icon-accent, none)"/>
+    <path d="M4.5 16.5h-2V6h11v10.5H9.5M13.5 9.5h4l4 4v3h-1.5M15 16.5h-1.5M7 15a2 2 0 1 0 0 4a2 2 0 0 0 0-4zM17.5 15a2 2 0 1 0 0 4a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="user" viewBox="0 0 24 24">
+    <path d="M12 3.5a4.2 4.2 0 1 0 0 8.4a4.2 4.2 0 0 0 0-8.4z" fill="var(--icon-accent, none)"/>
+    <path d="M12 3.5a4.2 4.2 0 1 0 0 8.4a4.2 4.2 0 0 0 0-8.4zM4.5 20.5c.6-4.2 3.6-6 7.5-6s6.9 1.8 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="warning" viewBox="0 0 24 24">
+    <path d="M12 4l9 16H3z" fill="var(--icon-accent, none)"/>
+    <path d="M12 4l9 16H3zM12 10v4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10.8 17a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0z" fill="currentColor"/>
+  </symbol>
+  <symbol id="x" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>

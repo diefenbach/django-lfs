@@ -1883,6 +1883,19 @@ msgstr "Empfohlene Produkte"
 msgid "Top sellers"
 msgstr "Topseller"
 
+#: src/lfs/theme/templates/lfs/shop/shop.html
+#, python-format
+msgid "Sale: up to %(discount)s %% off"
+msgstr "Sale: bis zu %(discount)s %% runter"
+
+#: src/lfs/theme/templates/lfs/shop/shop.html
+msgid "Reduced while stocks last."
+msgstr "Nur solange der Vorrat reicht."
+
+#: src/lfs/theme/templates/lfs_carousel/carousel.html
+msgid "Discover now"
+msgstr "Jetzt entdecken"
+
 #~ msgid "Payment method and shipping"
 #~ msgstr "Zahlungsweise und Versand"
 

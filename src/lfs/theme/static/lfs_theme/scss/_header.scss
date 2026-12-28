@@ -1,19 +1,22 @@
 @use "colors" as *;
 @use "breakpoints" as *;
 
-// Header bar: shop name, search field, and the icons for search, account, cart, and menu.
+// Header bar: logo, menu, search field, and the icons for search, account, cart, and menu.
 #header {
   background-color: white;
   color: $theme-dark;
   padding-top: 12px;
+  border-bottom: 1px solid $theme-border;
 
   a {
     color: $theme-dark;
     text-decoration: none;
   }
 
+  // One rounded field with its button, as the other buttons.
   .search-form .form-control {
-    border-color: $theme-border;
+    padding-left: 1.125rem;
+    border-radius: 999px 0 0 999px;
   }
 }
 
@@ -24,8 +27,7 @@
   min-height: 56px;
 }
 
-// The shop's name as a text brand: one line, cut with an ellipsis when it is longer than the room beside the icons.
-// Its right margin pushes search and icons to the right.
+// The logo; its right margin pushes search and icons to the right.
 .shop-brand {
   flex: 0 1 auto;
   margin-right: auto;
@@ -33,35 +35,94 @@
   min-height: 44px;
   display: flex;
   align-items: center;
+}
 
-  &:hover .shop-name {
-    color: $theme-primary-on-sand;
+.shop-logo {
+  width: auto;
+  max-width: 100%;
+  height: 44px;
+  object-fit: contain;
+}
+
+// The LFS logo is a tag on a string: under the pointer it swings from the top of the string and comes to rest. An image
+// of the shop itself stays still.
+@media (prefers-reduced-motion: no-preference) {
+  a:hover > .swinging-tag,
+  a:focus-visible > .swinging-tag {
+    transform-origin: 8% 9%;
+    animation: swing 1.4s ease-in-out;
   }
 }
 
-.shop-name {
-  overflow: hidden;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  @include down(md) {
-    font-size: 1.375rem;
-  }
+@keyframes swing {
+  15% { transform: rotate(10deg); }
+  35% { transform: rotate(-7deg); }
+  55% { transform: rotate(4deg); }
+  75% { transform: rotate(-2deg); }
 }
 
 .search-form {
   position: relative;
   flex: 0 1 320px;
+
+  // The focus ring goes around field and button, not only around the field.
+  .input-group {
+    border-radius: 999px;
+
+    &:focus-within {
+      box-shadow: 0 0 0 0.2rem rgba($theme-primary, 0.25);
+    }
+  }
+
+  .form-control:focus {
+    box-shadow: none;
+  }
 }
 
 // Menu button and search field. On wide screens they sit in the header bar as if the band were not there;
-// below the desktop menu the band becomes a sand-coloured row of its own, where the desktop menu would be.
+// below the desktop menu the band becomes a tinted row of its own, where the desktop menu would be.
 .header-band {
   display: contents;
+}
+
+// Desktop: logo, menu, search and icons in one row. The bar gives its children to the container, so the menu, which
+// follows it in the markup, can stand between them. A long menu wraps in its own column.
+@include up(lg) {
+  #header > .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 2.25rem;
+    padding-bottom: 12px;
+  }
+
+  .header-bar {
+    display: contents;
+  }
+
+  .shop-brand {
+    margin-right: 0;
+  }
+
+  .desktop-nav {
+    order: 1;
+    flex: 1 1 0;
+  }
+
+  .search-form {
+    order: 2;
+    flex: 0 1 220px;
+  }
+
+  .header-actions {
+    order: 3;
+    margin-left: -1rem;
+  }
+
+  .desktop-dropdown-container {
+    order: 4;
+    flex: 0 0 100%;
+  }
 }
 
 @include down(lg) {
@@ -78,9 +139,7 @@
     gap: 0.75rem;
     margin-top: 12px;
     padding: 10px 0;
-    background-color: $theme-sand;
-    box-shadow: 0 0 0 100vmax $theme-sand;
-    clip-path: inset(0 -100vmax);
+    border-image: linear-gradient($theme-tint 0 0) fill 0 / 0 / 0 100vmax; // the tint, across the whole page
 
     .search-form {
       flex: 1 1 auto;
@@ -91,9 +150,8 @@
     align-items: center;
     gap: 0.4rem;
     min-height: 44px;
+    font-weight: 500;
     white-space: nowrap;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
   }
 
   .header-band .search-form .form-control,
@@ -102,12 +160,12 @@
   }
 }
 
-// The icons close together: their 30 x 44 px boxes touch, which leaves 10 px between the icons.
+// The icons close together: their 38 x 44 px boxes touch.
 .header-actions {
   display: flex;
   align-items: center;
   gap: 0;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
 }
 
 // Every icon (search, account, cart, menu) as its own centred box, so they line up whatever their size.
@@ -120,16 +178,12 @@
   line-height: 1;
 }
 
-.header-actions .bi::before {
-  vertical-align: 0;
-}
-
 // The links themselves are 44 px high boxes, so a finger hits them.
 .header-actions > a,
 .header-actions > .dropdown > a,
 .header-actions > .chat-link {
   justify-content: center;
-  min-width: 30px;
+  min-width: 38px;
   min-height: 44px;
   color: $theme-dark;
 }
@@ -158,9 +212,9 @@
 // The link is a 44 px high box around the icon: the badge sits on the cart's top right corner, not the box's.
 .cart-link .badge {
   position: absolute;
-  font-size: 0.5em;
-  top: 4px;
-  right: -8px;
+  font-size: 0.55em;
+  top: 3px;
+  right: -4px;
 }
 
 // The person icon opens the account menu (my account, manage, logout); no caret next to the icon.

@@ -1,0 +1,49 @@
+{% load i18n lfs_tags lfs_seo_tags lfs_theme_tags %}
+{# A product card of the start page. Needs product, grid_class and ratings (the card_ratings of the list). #}
+{% category_product_prices_gross product.id %}
+<div class="{{ grid_class }}">
+    <div class="product row position-relative">
+        {% include "lfs_theme/card_flags.html" with product=product %}
+        <div class="product-image col-12">
+            {% if product.get_image.image.url_300x300 %}
+                {% with size=product.get_image.image|thumbnail_size:"300x300" %}
+                <img alt="{{ product.get_name }}"
+                     src="{{ product.get_image.image.url_300x300 }}"
+                     loading="lazy"
+                     {% if size %}width="{{ size.0 }}" height="{{ size.1 }}"{% endif %}/>
+                {% endwith %}
+            {% endif %}
+        </div>
+        <div class="product-info col-12">
+            {% with manufacturer=product.get_manufacturer %}{% if manufacturer %}<div class="product-manufacturer">{{ manufacturer.name }}</div>{% endif %}{% endwith %}
+            <div class="product-header">
+                <h3 class="product-title"><a class="stretched-link" href="{{ product.get_absolute_url }}">{{ product.get_name }}</a></h3>
+                {% card_rating product ratings %}
+            </div>
+            <div class="product-price">
+                {% if price_starting_from %}{% trans 'from' %}{% endif %}
+                {% if product.get_for_sale %}
+                    <span class="for-sale-price">{{ price|currency }}*</span>
+                    <span class="for-sale-standard-price">{{ standard_price|currency }}</span>
+                {% else %}
+                    <span class="standard-price">{{ price|currency }}*</span>
+                {% endif %}
+                {% if product.get_price_unit %} / {{ product.get_price_unit }} {% endif %}
+                {% if product.get_active_packing_unit %}
+                    <div class="base-price">
+                        {{ base_packing_price|currency }}* / {{ product.get_packing_info.1 }}
+                    </div>
+                {% endif %}
+                {% if product.get_active_base_price %}
+                    <div class="base-price">
+                        {% if base_price_starting_from %}{% trans 'from' %}{% endif %}
+                        {{ base_price|currency }}*
+                        {% if product.get_base_price_unit %} /
+                            {{ product.get_base_price_unit }}{% endif %}
+                    </div>
+                {% endif %}
+                {% include "lfs/catalog/price_disclaimer.html" with product=product %}
+            </div>
+        </div>
+    </div>
+</div>

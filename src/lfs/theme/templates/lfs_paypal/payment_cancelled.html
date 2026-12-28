@@ -10,7 +10,7 @@
         <div class="col-12 col-md-10 col-lg-8">
             <h1 class="mt-3 mb-3">{% trans 'Payment cancelled' %}</h1>
             <div class="alert alert-secondary d-flex gap-3 align-items-start" role="status">
-                <i class="bi bi-info-circle fs-4" aria-hidden="true"></i>
+                {% icon "info" "fs-4" %}
                 <div>
                     <p class="mb-1 fw-bold">{% trans 'You cancelled the payment at PayPal.' %}</p>
                     <p class="mb-0">{% trans 'Your order has not been sent yet and your cart is kept. You can try again or choose another payment method.' %}</p>

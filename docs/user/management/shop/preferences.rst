@@ -130,7 +130,7 @@ Description
     The description of the shop, displayed on the start page.
 
 Image
-    The image of the shop. Drop an image file on the upload area, or click the area to choose a file. The image is
+    The logo of the shop. The default theme shows it in the header. Without an image it shows the LFS logo. Drop an image file on the upload area, or click the area to choose a file. The image is
     stored with "Save".
 
 Static block

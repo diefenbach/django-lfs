@@ -1,0 +1,15 @@
+@use "colors" as *;
+@use "fonts" as *;
+
+@include font("Bricolage Grotesque", "bricolage-grotesque-latin", 200 800, $latin);
+@include font("Bricolage Grotesque", "bricolage-grotesque-latin-ext", 200 800, $latin-ext);
+@include font("IBM Plex Sans", "ibm-plex-sans-latin", 100 700, $latin);
+@include font("IBM Plex Sans", "ibm-plex-sans-latin-ext", 100 700, $latin-ext);
+@include font("IBM Plex Sans", "ibm-plex-sans-cyrillic", 100 700, $cyrillic);
+
+// The sizes, weights and families come from bootstrap-custom.scss.
+h1,
+h2 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}

@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n lfs_theme_tags %}
 {% comment %}
     The back-in-stock form of a product that is not deliverable, in place of quantity field and cart button: a small
     label with a bell, the address field and the button in one row, and only a small privacy link. It has no <form> of
@@ -8,7 +8,7 @@
 {% endcomment %}
 <div class="back-in-stock" data-url="{% url 'lfs_back_in_stock_subscribe' %}" data-error-message="{% trans 'Sorry, that did not work. Please try again later.' %}">
     <input type="hidden" name="back_in_stock_product_id" value="{{ product.id }}">
-    <label class="back-in-stock-label" for="back-in-stock-email"><i class="bi bi-bell" aria-hidden="true"></i>{% trans "Get an e-mail when this product is deliverable again" %}</label>
+    <label class="back-in-stock-label" for="back-in-stock-email">{% icon "bell" %}{% trans "Get an e-mail when this product is deliverable again" %}</label>
     <div class="back-in-stock-row">
         <input class="form-control" type="email" id="back-in-stock-email" name="back_in_stock_email" autocomplete="email"
                placeholder="{% trans 'Your e-mail address' %}">

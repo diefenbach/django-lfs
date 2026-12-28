@@ -168,7 +168,7 @@ Base price amount
         base price = price / base price amount
 
 Short description
-    A short description of the product, displayed in overviews like categories or the search result.
+    A short description of the product, displayed below the price on the product page.
 
 Description
     The detailed description of the product, displayed on the product page.
@@ -453,8 +453,8 @@ Category variant
     variants count.
 
 Display type
-    How the product page offers the variants. "List" shows all variants in a list. "Select" shows a select box per
-    property. If the customer selects a combination that does not exist, the shop says so.
+    How the product page offers the variants. "List" shows all variants in a list. "Select" shows a row of buttons
+    per property. If the customer selects a combination that does not exist, the shop says so.
 
     In the list, each variant shows its price and the values of the properties that tell the variants apart. A
     variant with a name of its own that differs from the product's name shows it in a small line below the values.

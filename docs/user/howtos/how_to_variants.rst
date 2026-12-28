@@ -67,7 +67,7 @@ How the shop shows the variants
 "Display type" at the bottom of the tab decides how customers choose:
 
 * "List" shows all variants in a list;
-* "Select" shows a select box per property.
+* "Select" shows a row of buttons per property.
 
 Select it and click "Save".
 

@@ -1,6 +1,7 @@
 {% extends "lfs/base.html" %}
 {% load i18n %}
 {% load lfs_tags l10n %}
+{% load lfs_theme_tags %}
 
 {% block section %}added-to-cart{% endblock %}
 
@@ -11,7 +12,7 @@
 {% block wrapper %}
     <div class="atc">
         <h1 class="mt-4 mb-4">
-            <i class="bi bi-check-circle" aria-hidden="true"></i>
+            {% icon "check" %}
             {% blocktrans count counter=cart_items_count %}This product has been added to cart{% plural %}These products have been added to cart{% endblocktrans %}
         </h1>
 
@@ -43,7 +44,7 @@
                             {% if accessory.is_configurable_product %}
                                 {# It needs the customer's choices, which only its own page asks for. #}
                                 <a class="btn btn-sm btn-outline-primary" href="{{ accessory.get_absolute_url }}">
-                                    <i class="bi bi-sliders" aria-hidden="true"></i> {% trans 'Configure' %}
+                                    {% icon "sliders" %} {% trans 'Configure' %}
                                 </a>
                             {% else %}
                                 {# htmx posts the accessory and puts the returned list of added items in place of the old one. #}
@@ -55,7 +56,7 @@
                                     {% csrf_token %}
                                     <input type="hidden" name="quantity" value="{{ product_accessory.quantity|unlocalize }}">
                                     <button type="submit" class="btn btn-sm btn-outline-primary">
-                                        <i class="bi bi-cart-plus" aria-hidden="true"></i> {% trans 'Add' %}
+                                        {% icon "cart-plus" %} {% trans 'Add' %}
                                     </button>
                                 </form>
                             {% endif %}

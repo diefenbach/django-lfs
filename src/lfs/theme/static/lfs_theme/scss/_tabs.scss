@@ -7,11 +7,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  margin-left: 16px;
-  --underline-height: 6px;
+  margin-left: 12px;
+  --underline-height: 3px;
   --color-inactive: #{$theme-border};
-  --color-hover: #{mix($theme-primary, $theme-border, 50%)};
-  --color-active: #{$theme-primary};
+  --color-hover: #{$theme-muted};
+  --color-active: #{$theme-accent};
 
   border-bottom: 0;
   gap: 0.75rem 2.2rem;
@@ -24,7 +24,7 @@
   position: relative;
   border: 0 !important;
   background: transparent;
-  padding: .25rem 0 .75rem;
+  padding: .25rem 0 .625rem;
   color: $theme-muted;
   font-weight: 600;
 }

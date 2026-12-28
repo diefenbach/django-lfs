@@ -1,9 +1,6 @@
 @use "colors" as *;
 @use "breakpoints" as *;
 
-// Text in the accent colour uses $theme-primary-on-sand, which stays readable on the light surfaces.
-
-
 // Every portlet is a card like the product cards: a border, rounded corners and room inside.
 .portlet {
   margin-top: 1rem;
@@ -33,7 +30,7 @@
   padding: 10px 16px;
   border-bottom: 1px solid $theme-border;
   border-radius: 0.5rem 0.5rem 0 0;
-  background-color: $portlet-band;
+  background-color: $theme-tint;
   font-weight: bold;
 
   // A linked title (the cart portlet's) stays plain.
@@ -52,7 +49,7 @@
   padding: 10px 16px;
   border-top: 1px solid $theme-border;
   border-radius: 0 0 0.5rem 0.5rem;
-  background-color: $portlet-band;
+  background-color: $theme-tint;
 
   a {
     display: flex;
@@ -87,16 +84,16 @@
   }
 
   &:hover {
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
 
     &::after {
-      color: $theme-primary-on-sand;
+      color: $theme-primary;
       transform: translateX(2px);
     }
   }
 
   &[aria-current="page"] {
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
     font-weight: 600;
   }
 }
@@ -117,7 +114,7 @@
   text-decoration: none;
 
   &:hover .portlet-product-name {
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
   }
 }
 
@@ -186,7 +183,7 @@
 }
 
 // One price line, left-aligned under the name: the sale price bold in the accent, the old price small and struck
-// through, the discount as a red badge; a unit other than pieces follows.
+// through, the discount as a badge; a unit other than pieces follows.
 .portlet-product-price {
   display: flex;
   flex-wrap: wrap;
@@ -201,7 +198,7 @@
   }
 
   .for-sale-price {
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
     font-weight: 700;
   }
 
@@ -220,9 +217,9 @@
 .portlet-product-discount {
   padding: 1px 5px;
   border-radius: 0.25rem;
-  background-color: $theme-danger;
-  color: white;
-  font-size: 0.6875rem;
+  background-color: $theme-primary;
+  color: $theme-accent;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -259,7 +256,7 @@
     opacity: 0.3;
   }
 
-  i {
+  .icon {
     opacity: 0.3;
     pointer-events: none;
     cursor: not-allowed;
@@ -369,7 +366,7 @@
     transition: background-color 0.15s ease;
 
     &:hover:not(:has(> label.disabled)) {
-      background-color: $theme-sand;
+      background-color: $theme-tint;
     }
 
     > label,
@@ -385,7 +382,7 @@
       cursor: pointer;
 
       &:hover {
-        color: $theme-primary-on-sand;
+        color: $theme-primary;
       }
     }
 
@@ -424,7 +421,7 @@
     padding: 3px 0;
     border: 0;
     background: none;
-    color: $theme-primary-on-sand;
+    color: $theme-primary;
     font-size: 0.875rem;
     text-decoration: underline;
     text-underline-offset: 3px;

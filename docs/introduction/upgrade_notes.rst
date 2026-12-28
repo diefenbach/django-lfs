@@ -8,6 +8,40 @@ When upgrading LFS to a newer version, note the following. Each version first li
 shop managers. A paragraph **For themes and add-ons** follows for templates, code,
 settings and tests. The full list of changes is in the :doc:`release_notes`.
 
+Upgrading from 2.0 to the next version
+======================================
+
+#. The default theme has new colours, fonts and icons. A shop with its own ``_colors.scss`` has to adapt it, see below.
+#. The header shows a logo instead of the shop's name. Upload it under "Shop / Shop settings", field "Image". Without
+   an image, the header shows the LFS logo.
+#. Product cards no longer show the short description. They show the manufacturer.
+#. The display type "Select" of a product with variants shows buttons instead of select boxes.
+#. Bootstrap Icons are no longer part of the shop. Icons in texts of the shop, such as ``<i class="bi bi-truck"></i>``
+   in a static block, stay empty. Remove them, or load Bootstrap Icons in an own ``lfs/base.html``.
+
+**For themes and add-ons:**
+
+* **Icons:** templates use ``{% icon "cart" %}`` from ``lfs_theme_tags`` instead of ``<i class="bi bi-cart"></i>``.
+  Scripts use ``createIcon`` and ``setIcon`` of ``main.js``. Style an icon with ``.icon`` or ``.icon-<name>`` instead
+  of ``.bi``. Copied templates that still use Bootstrap Icons need the new tag or their own copy of the icon font.
+* **Copied** ``lfs/base.html``: remove the links to ``lfs_theme/vendor/bootstrap-icons/``, as these files are gone. Add
+  ``data-icons="{% static 'lfs_theme/img/icons.svg' %}"`` to ``<body>``.
+* **Colours:** in ``_colors.scss``, ``$theme-tint`` replaces ``$theme-sand``, ``$theme-sand-dark`` and
+  ``$portlet-band``. ``$theme-surface`` replaces ``$theme-light``. ``$theme-primary`` replaces
+  ``$theme-primary-on-sand``. ``$theme-accent`` and ``$theme-image`` are new. In mail templates, ``colors.tint``
+  replaces ``colors.sand``.
+* **Header:** ``.shop-logo`` replaces ``.shop-name``. A theme replaces the LFS logo with its own
+  ``static/lfs_theme/img/logo.svg``. The class ``swinging-tag`` lets the LFS logo swing under the pointer. A theme with
+  its own logo switches this off with ``.swinging-tag { animation: none !important; }``.
+* **Start page:** the cards moved from ``lfs/shop/shop.html`` to ``lfs_theme/product_card.html``. The carousel moved
+  from the block ``content`` to the block ``top_image``.
+* **Product page:** in ``product_inline.html``, ``.for-sale-price-tag`` around ``.for-sale-price-value`` draws the price
+  tag. The displayed properties moved from ``.product-properties`` above the price to ``.buy-properties`` below it.
+* **Variants:** the options of a property are radio buttons, ``input.property`` in ``.property-options``. A copied
+  ``product_inline.html`` with ``select.property`` keeps working.
+* **Stars:** the context variable ``stars`` of ``lfs_theme/star_rating.html`` holds the icon names ``star-fill``,
+  ``star-half`` and ``star`` instead of ``fill``, ``half`` and ``empty``.
+
 Upgrading from 1.20 to 2.0
 ==========================
 

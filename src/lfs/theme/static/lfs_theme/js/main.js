@@ -35,6 +35,19 @@ const abortPrevious = () => {
     };
 };
 
+/** Return the theme's icon ``name`` with the extra CSS classes ``css``, as the template tag ``icon`` draws it. */
+const createIcon = (name, css = '') => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', `icon icon-${name} ${css}`.trim());
+    svg.setAttribute('aria-hidden', 'true');
+    svg.append(document.createElementNS('http://www.w3.org/2000/svg', 'use'));
+    setIcon(svg, name);
+    return svg;
+};
+
+/** Let ``svg`` show the theme's icon ``name``. */
+const setIcon = (svg, name) => svg.querySelector('use').setAttribute('href', `${document.body.dataset.icons}#${name}`);
+
 /** Show ``count`` in the cart badges of the header, or hide them when the cart is empty. */
 const updateCartBadge = (count) => {
     document.querySelectorAll('.cart-items-count').forEach((badge) => {

@@ -1,5 +1,5 @@
 {% extends "lfs/base.html" %}
-{% load i18n %}
+{% load i18n lfs_theme_tags %}
 
 {% block section %}add-review {% endblock %}
 
@@ -7,7 +7,7 @@
     <h1 class="mb-4">{% trans 'Review' %}</h1>
 
     <div class="review-card review-note">
-        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        {% icon "info" %}
         <p>{% trans 'You have already rated this product.' %}</p>
         <div class="d-flex flex-wrap gap-2">
             <a class="btn btn-outline-secondary" href="javascript:history.back()">{% trans 'Back to the product' %}</a>

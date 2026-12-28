@@ -7,24 +7,23 @@ in a table), a sold-out product with the back-in-stock form (Trail Runner), a co
 per unit (the socks: price per pack, base price per pair), accessories and related products, invented brands as
 manufacturers, delivery times, stock, topsellers and featured products, a voucher, reviews, and 40 orders over the
 last months for the dashboard. Every name, brand, customer and address is invented (customers at example.com). The
-product pictures are drawn with Pillow; there are no photos or third-party files.
+product pictures are drawn with Pillow (lfs.core.demo_pictures); there are no photos or third-party files.
+
+``--pictures`` leaves the shop as it is and only draws the pictures of its demo products again.
 
 Dates are relative to the run, so the dashboard looks alive for some weeks after it. The command creates no user:
 the project creates its own login (``createsuperuser``).
 """
 
 import datetime
-import io
 import random
 from decimal import Decimal
 
 from django.contrib.contenttypes.models import ContentType
 from django.core.files.base import ContentFile
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand, CommandError, CommandParser
 from django.db import transaction
 from django.utils import timezone
-from PIL import Image as PILImage
-from PIL import ImageChops, ImageDraw
 from portlets.models import PortletAssignment, Slot
 from reviews.models import Review
 
@@ -59,6 +58,7 @@ from lfs.catalog.settings import (
     SELECT,
     VARIANT,
 )
+from lfs.core.demo_pictures import picture
 from lfs.core.models import Action, ActionGroup, Country, Shop
 from lfs.core.money import MoneyAmounts, sum_money
 from lfs.core.utils import set_category_levels
@@ -71,6 +71,7 @@ from lfs.payment.models import PaymentMethod
 from lfs.portlet.models import FilterPortlet
 from lfs.shipping.models import ShippingMethod
 from lfs.tax.models import Tax
+from lfs.theme.templatetags.lfs_theme_tags import icon
 from lfs.voucher.models import Voucher, VoucherGroup
 from lfs.voucher.settings import PERCENTAGE
 
@@ -101,91 +102,33 @@ COLOURS = {
     "Tortoise": "#7a5230",
 }
 
-Point = tuple[int, int]
-Box = tuple[int, int, int, int]
-# A part of a shape: a polygon, or ("ellipse", box), or ("handle", box) for the arc of a bag's handle.
-ShapePart = list[Point] | tuple[str, Box]
-
-# Each shape is a list of parts on a 600 x 600 canvas.
-# fmt: off
-SHAPES: dict[str, list[ShapePart]] = {
-    "tee": [[(170, 140), (250, 110), (350, 110), (430, 140), (500, 230), (440, 270), (420, 245), (420, 490),
-             (180, 490), (180, 245), (160, 270), (100, 230)]],
-    "shirt": [[(170, 140), (255, 105), (300, 150), (345, 105), (430, 140), (480, 330), (430, 340), (420, 260),
-               (420, 500), (180, 500), (180, 260), (170, 340), (120, 330)]],
-    "hoodie": [[(170, 160), (230, 120), (250, 70), (350, 70), (370, 120), (430, 160), (490, 380), (435, 390),
-                (420, 280), (420, 500), (180, 500), (180, 280), (165, 390), (110, 380)]],
-    "jumper": [[(170, 140), (250, 110), (275, 140), (300, 148), (325, 140), (350, 110), (430, 140), (490, 400),
-                (435, 410), (420, 260), (420, 500), (180, 500), (180, 260), (165, 410), (110, 400)]],
-    "dress": [[(240, 90), (270, 90), (300, 130), (330, 90), (360, 90), (370, 200), (350, 250), (460, 510),
-               (140, 510), (250, 250), (230, 200)]],
-    "skirt": [[(220, 150), (380, 150), (390, 190), (470, 470), (130, 470), (210, 190)]],
-    "trousers": [[(200, 90), (400, 90), (420, 510), (330, 510), (300, 220), (270, 510), (180, 510)]],
-    "coat": [[(180, 110), (260, 90), (300, 160), (340, 90), (420, 110), (470, 520), (400, 525), (390, 300),
-              (390, 530), (210, 530), (210, 300), (200, 525), (130, 520)]],
-    "vest": [[(200, 110), (260, 95), (300, 170), (340, 95), (400, 110), (420, 220), (410, 500), (190, 500),
-              (180, 220)]],
-    "sneaker": [[(110, 380), (130, 300), (230, 290), (330, 330), (470, 360), (500, 400), (490, 430), (110, 430)]],
-    "boot": [[(170, 140), (300, 140), (310, 330), (470, 370), (500, 420), (490, 450), (160, 450), (170, 330)]],
-    "loafer": [[(100, 390), (150, 340), (300, 330), (450, 350), (500, 395), (480, 430), (110, 430)]],
-    "bag": [[(170, 230), (430, 230), (460, 500), (140, 500)], ("handle", (220, 110, 380, 300))],
-    "scarf": [[(200, 90), (400, 90), (400, 200), (360, 200), (360, 520), (290, 520), (290, 200), (200, 200)]],
-    "beanie": [("ellipse", (170, 160, 430, 420)), [(150, 330), (450, 330), (450, 420), (150, 420)]],
-    "hat": [("ellipse", (90, 330, 510, 430)), ("ellipse", (200, 190, 400, 380))],
-    "belt": [[(80, 270), (520, 270), (520, 330), (80, 330)], [(250, 255), (330, 255), (330, 345), (250, 345)]],
-    "socks": [[(200, 100), (300, 100), (300, 360), (380, 420), (360, 480), (220, 440), (200, 400)],
-              [(320, 140), (400, 140), (400, 360), (470, 410), (450, 470), (330, 430), (320, 400)]],
-    "sunglasses": [("ellipse", (120, 250, 280, 370)), ("ellipse", (320, 250, 480, 370)),
-                   [(270, 290), (330, 290), (330, 305), (270, 305)]],
-}
-# fmt: on
-
-
-def _darker(hex_colour: str, factor: float = 0.65) -> tuple[int, int, int]:
-    red, green, blue = (int(int(hex_colour[i : i + 2], 16) * factor) for i in (1, 3, 5))
-    return red, green, blue
-
-
-def _picture(shape: str, colour: str) -> ContentFile:
-    """A flat drawing of ``shape`` in ``colour`` on a white background, as PNG."""
-    fill = COLOURS[colour]
-    outline = _darker(fill)
-    canvas = PILImage.new("RGB", (600, 600), "white")
-    draw = ImageDraw.Draw(canvas)
-    draw.ellipse((90, 520, 510, 560), fill="#e7e1d8")  # shadow
-    polygons = [part for part in SHAPES[shape] if isinstance(part, list)]
-    for part in SHAPES[shape]:
-        if isinstance(part, list):
-            draw.polygon(part, fill=fill, outline=outline, width=6)
-        elif part[0] == "ellipse":
-            draw.ellipse(part[1], fill=fill, outline=outline, width=6)
-        else:
-            draw.arc(part[1], 180, 360, fill=outline, width=14)
-    if colour == "Stripes":
-        # The stripes only where the garment is, then its outline again on top of them.
-        mask = PILImage.new("L", canvas.size, 0)
-        mask_draw = ImageDraw.Draw(mask)
-        for polygon in polygons:
-            mask_draw.polygon(polygon, fill=255)
-        stripes = PILImage.new("RGB", canvas.size, "#2b3a55")
-        stripe_mask = PILImage.new("L", canvas.size, 0)
-        stripe_draw = ImageDraw.Draw(stripe_mask)
-        for y in range(150, 520, 44):
-            stripe_draw.rectangle((0, y, 600, y + 12), fill=255)
-        canvas.paste(stripes, (0, 0), ImageChops.multiply(stripe_mask, mask))
-        for polygon in polygons:
-            draw.polygon(polygon, outline=outline, width=6)
-    # The shapes and their shadow fill x 80-520, y 70-560: cut the empty margin, so the product fills the picture.
-    canvas = canvas.crop((50, 66, 550, 566)).resize((600, 600), PILImage.LANCZOS)
-    buf = io.BytesIO()
-    canvas.save(buf, "PNG")
-    return ContentFile(buf.getvalue(), f"{shape}-{colour.lower().replace(' ', '-')}.png")
-
 
 def _add_picture(product: Product, shape: str, colour: str) -> None:
     """Attach the drawing as the product's (or variant's) image."""
     image = Image(content=product, title=f"{product.name or product.parent.name} {colour}".strip())
-    image.image.save(f"{product.slug}.png", _picture(shape, colour), save=True)
+    image.image.save(f"{product.slug}.png", ContentFile(picture(shape, COLOURS[colour])), save=True)
+
+
+def redraw_pictures() -> int:
+    """Draw the pictures of the demo products again, e.g. after a change of the drawings; returns their number.
+
+    A picture of a demo product is known by its title, which only the seed gives (see ``_add_picture``). All other
+    images stay as they are.
+    """
+    count = 0
+    for name, slug, *_rest, shape, _material, colours, _sizes, _delivery_time, _stock in PRODUCTS:
+        product = Product.objects.filter(slug=slug).first()
+        if product is None:
+            continue
+        for owner in [product, *product.variants.all()]:
+            for colour in colours:
+                for image in owner.images.filter(title=f"{name} {colour}"):
+                    # The old files go last, so the new ones get a new name and no browser shows the old from its cache.
+                    old = Image.objects.get(pk=image.pk)
+                    image.image.save(f"{owner.slug}.png", ContentFile(picture(shape, COLOURS[colour])), save=True)
+                    old.image.delete(save=False)
+                    count += 1
+    return count
 
 
 # Catalog ---------------------------------------------------------------------------------------------------------
@@ -222,35 +165,35 @@ PRODUCTS: list[tuple[str, str, str, list[str], float, float | None, str, str, li
      ["Sand", "Sage", "Navy"], ["S", "M", "L"], "fast", 6),
     ("Organic Cotton Tee", "organic-cotton-tee", "Maple & Co", ["women"], 24.90, None, "tee", "Cotton",
      ["White", "Black", "Coral"], ["XS", "S", "M", "L"], "fast", 12),
-    ("High-Waist Jeans", "high-waist-jeans", "Northwind Supply", ["women"], 79, None, "trousers", "Denim",
+    ("High-Waist Jeans", "high-waist-jeans", "Northwind Supply", ["women"], 79, None, "jeans", "Denim",
      ["Indigo"], [], "fast", 15),
-    ("Merino Cardigan", "merino-cardigan", "Atelier Lumen", ["women"], 119, None, "coat", "Wool",
+    ("Merino Cardigan", "merino-cardigan", "Atelier Lumen", ["women"], 119, None, "cardigan", "Wool",
      ["Burgundy"], [], "medium", 4),
-    ("Pleated Midi Skirt", "pleated-midi-skirt", "Fjordline", ["women"], 69, None, "skirt", "Polyester",
+    ("Pleated Midi Skirt", "pleated-midi-skirt", "Fjordline", ["women"], 69, None, "pleated-skirt", "Polyester",
      ["Mustard"], [], "fast", 9),
-    ("Striped Breton Top", "striped-breton-top", "Maple & Co", ["women", "sale"], 39, 27, "tee", "Cotton",
+    ("Striped Breton Top", "striped-breton-top", "Maple & Co", ["women", "sale"], 39, 27, "breton", "Cotton",
      ["Stripes"], [], "fast", 20),
     ("Oxford Shirt", "oxford-shirt", "Northwind Supply", ["men"], 59, None, "shirt", "Cotton",
      ["Light blue", "White"], ["S", "M", "L", "XL"], "fast", 8),
     ("Hooded Sweatshirt", "hooded-sweatshirt", "Maple & Co", ["men"], 64, None, "hoodie", "Cotton",
      ["Grey", "Forest"], ["M", "L", "XL"], "fast", 7),
-    ("Chino Trousers", "chino-trousers", "Northwind Supply", ["men"], 74, None, "trousers", "Cotton",
+    ("Chino Trousers", "chino-trousers", "Northwind Supply", ["men"], 74, None, "chino", "Cotton",
      ["Camel"], [], "fast", 11),
-    ("Wool Overcoat", "wool-overcoat", "Atelier Lumen", ["men"], 289, None, "coat", "Wool",
+    ("Wool Overcoat", "wool-overcoat", "Atelier Lumen", ["men"], 289, None, "overcoat", "Wool",
      ["Navy"], [], "slow", 2),
     ("Quilted Vest", "quilted-vest", "Fjordline", ["men"], 89, None, "vest", "Polyester",
      ["Olive"], [], "fast", 6),
-    ("Rain Jacket", "rain-jacket", "Fjordline", ["men", "sale"], 129, 89, "coat", "Polyester",
+    ("Rain Jacket", "rain-jacket", "Fjordline", ["men", "sale"], 129, 89, "raincoat", "Polyester",
      ["Mustard"], [], "fast", 5),
     ("Canvas Sneaker", "canvas-sneaker", "Kestrel Footwear", ["shoes"], 69, None, "sneaker", "Canvas",
      ["White"], [f"EU {n}" for n in range(38, 45)], "fast", 4),
-    ("Trail Runner", "trail-runner", "Kestrel Footwear", ["shoes"], 119, None, "sneaker", "Polyester",
+    ("Trail Runner", "trail-runner", "Kestrel Footwear", ["shoes"], 119, None, "runner", "Polyester",
      ["Forest"], [], "medium", 6),
     ("Leather Chelsea Boot", "leather-chelsea-boot", "Kestrel Footwear", ["shoes"], 159, None, "boot", "Leather",
      ["Brown"], [f"EU {n}" for n in range(40, 46)], "medium", 3),
     ("Suede Loafer", "suede-loafer", "Atelier Lumen", ["shoes"], 129, None, "loafer", "Suede",
      ["Camel"], [], "medium", 5),
-    ("Espadrille", "espadrille", "Kestrel Footwear", ["shoes", "sale"], 49, 29, "loafer", "Canvas",
+    ("Espadrille", "espadrille", "Kestrel Footwear", ["shoes", "sale"], 49, 29, "espadrille", "Canvas",
      ["Navy"], [], "fast", 10),
     ("Leather Belt", "leather-belt", "Northwind Supply", ["accessories"], 45, None, "belt", "Leather",
      ["Brown"], [], "fast", 18),
@@ -264,25 +207,25 @@ PRODUCTS: list[tuple[str, str, str, list[str], float, float | None, str, str, li
      ["Tortoise"], [], "fast", 4),
     ("Straw Hat", "straw-hat", "Fjordline", ["accessories", "sale"], 45, 29, "hat", "Canvas",
      ["Natural"], [], "fast", 1),
-    ("Personalised Tote Bag", "personalised-tote-bag", "Maple & Co", ["accessories"], 35, None, "bag", "Canvas",
+    ("Personalised Tote Bag", "personalised-tote-bag", "Maple & Co", ["accessories"], 35, None, "tote", "Canvas",
      ["Natural"], [], "medium", 0),
-    ("Shirt Dress", "shirt-dress", "Fjordline", ["women"], 79, None, "dress", "Cotton",
+    ("Shirt Dress", "shirt-dress", "Fjordline", ["women"], 79, None, "shirt-dress", "Cotton",
      ["Light blue", "White"], ["XS", "S", "M", "L"], "fast", 5),
-    ("Wide-Leg Linen Trousers", "wide-leg-linen-trousers", "Fjordline", ["women"], 85, None, "trousers", "Linen",
+    ("Wide-Leg Linen Trousers", "wide-leg-linen-trousers", "Fjordline", ["women"], 85, None, "wide-trousers", "Linen",
      ["Sand"], [], "fast", 8),
-    ("Denim Jacket", "denim-jacket", "Northwind Supply", ["women"], 99, None, "coat", "Denim",
+    ("Denim Jacket", "denim-jacket", "Northwind Supply", ["women"], 99, None, "denim-jacket", "Denim",
      ["Indigo"], [], "fast", 6),
-    ("Wrap Blouse", "wrap-blouse", "Atelier Lumen", ["women"], 69, None, "shirt", "Polyester",
+    ("Wrap Blouse", "wrap-blouse", "Atelier Lumen", ["women"], 69, None, "blouse", "Polyester",
      ["Coral"], [], "medium", 7),
-    ("Cable Knit Jumper", "cable-knit-jumper", "Maple & Co", ["women"], 95, None, "jumper", "Wool",
+    ("Cable Knit Jumper", "cable-knit-jumper", "Maple & Co", ["women"], 95, None, "cable", "Wool",
      ["Natural"], [], "fast", 5),
-    ("Denim Mini Skirt", "denim-mini-skirt", "Northwind Supply", ["women", "sale"], 55, 39, "skirt", "Denim",
+    ("Denim Mini Skirt", "denim-mini-skirt", "Northwind Supply", ["women", "sale"], 55, 39, "mini-skirt", "Denim",
      ["Black"], [], "fast", 9),
-    ("Trench Coat", "trench-coat", "Atelier Lumen", ["women"], 229, None, "coat", "Cotton",
+    ("Trench Coat", "trench-coat", "Atelier Lumen", ["women"], 229, None, "trench", "Cotton",
      ["Camel"], [], "slow", 3),
-    ("Ribbed Tank Top", "ribbed-tank-top", "Maple & Co", ["women"], 19.90, None, "vest", "Cotton",
+    ("Ribbed Tank Top", "ribbed-tank-top", "Maple & Co", ["women"], 19.90, None, "tank", "Cotton",
      ["White"], [], "fast", 25),
-    ("Turtleneck Jumper", "turtleneck-jumper", "Atelier Lumen", ["women"], 109, None, "jumper", "Wool",
+    ("Turtleneck Jumper", "turtleneck-jumper", "Atelier Lumen", ["women"], 109, None, "turtleneck", "Wool",
      ["Grey"], [], "medium", 4),
     ("Linen Shirt", "linen-shirt", "Fjordline", ["men"], 69, None, "shirt", "Linen",
      ["White", "Sand"], ["M", "L", "XL"], "fast", 6),
@@ -356,10 +299,10 @@ CUSTOMERS = [
 ]
 
 TOUR = [
-    ("/category-women/", "funnel", "Filters and scrolling", "in Women"),
+    ("/category-women/", "filter", "Filters and scrolling", "in Women"),
     ("/product/linen-summer-dress/", "palette", "Size and colour", "Linen Summer Dress, one combination sold out"),
     ("/product/oxford-shirt/", "table", "Variants in a table", "Oxford Shirt"),
-    ("/product/canvas-sneaker/", "rulers", "Shoe sizes", "Canvas Sneaker, the largest sold out"),
+    ("/product/canvas-sneaker/", "size", "Shoe sizes", "Canvas Sneaker, the largest sold out"),
     ("/product/trail-runner/", "bell", "Back-in-stock e-mail", "Trail Runner, sold out"),
     ("/product/personalised-tote-bag/", "pencil", "Configurable product", "Personalised Tote Bag with your own text"),
     ("/product/cotton-socks/", "calculator", "Base price", "Cotton Socks, price per pack and per pair"),
@@ -371,9 +314,9 @@ def _shop_description() -> str:
     """The start page: what the demo is, the voucher, and a tour of what to try."""
     links = "\n".join(
         f'<div class="col"><a class="d-flex gap-3 h-100 p-3 rounded-3 bg-body-tertiary text-decoration-none '
-        f'text-body" href="{url}"><i class="bi bi-{icon} fs-4" aria-hidden="true"></i><span><strong '
+        f'text-body" href="{url}">{icon(name, "fs-4")}<span><strong '
         f'class="d-block">{title}</strong><span class="small text-body-secondary">{text}</span></span></a></div>'
-        for url, icon, title, text in TOUR
+        for url, name, title, text in TOUR
     )
     return f"""
 <h1 class="first-heading">Welcome to the Demo Shop</h1>
@@ -756,12 +699,20 @@ class Command(BaseCommand):
 
     help = "Fills a new shop (after lfs_init) with demo data: products, pictures, orders, reviews"
 
+    def add_arguments(self, parser: CommandParser) -> None:
+        parser.add_argument(
+            "--pictures", action="store_true", help="Only draw the pictures of the shop's demo products again"
+        )
+
     def handle(self, *args: str, **options: object) -> None:
-        """Create the demo data, all or nothing.
+        """Create the demo data, all or nothing. With ``--pictures``, only draw the pictures again.
 
         Raises CommandError when ``lfs_init`` has not run (no shop) or the catalog already has products, so demo
         data never mixes with a real shop's. Creates no user.
         """
+        if options["pictures"]:
+            self.stdout.write(f"Drew {redraw_pictures()} pictures again")
+            return
         if not Shop.objects.exists():
             raise CommandError("There is no shop: run lfs_init first.")
         if Product.objects.exists():

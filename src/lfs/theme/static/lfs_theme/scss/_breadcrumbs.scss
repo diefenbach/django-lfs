@@ -1,6 +1,18 @@
 @use "colors" as *;
 
+// The start page has none.
+#breadcrumbs:not(:has(li)) {
+    display: none;
+}
+
 #breadcrumbs {
+    color: $theme-muted;
+    font-size: 0.9375rem;
+
+    a {
+        color: inherit;
+    }
+
     ul {    
         list-style: none;
         display: inline-block;

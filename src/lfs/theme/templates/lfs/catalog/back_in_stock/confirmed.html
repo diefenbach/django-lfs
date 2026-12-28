@@ -6,7 +6,7 @@
 {% block breadcrumbs %}{% breadcrumbs _("Back-in-stock notification") %}{% endblock %}
 {% block content %}
     <div id="back-in-stock-page" class="back-in-stock-page">
-        <h1 class="first-heading"><i class="bi bi-check-circle-fill back-in-stock-icon is-done" aria-hidden="true"></i>{% trans "Thank you" %}</h1>
+        <h1 class="first-heading">{% icon "check" "back-in-stock-icon is-done" %}{% trans "Thank you" %}</h1>
         <p>
             {% blocktrans with name=subscription.product|variant_name %}We will notify you as soon as {{ name }} is deliverable again.{% endblocktrans %}
         </p>

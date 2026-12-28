@@ -58,11 +58,11 @@
                                 {% endif %}
                             </div>
                             <div class="product-info col-12">
+                                {% with manufacturer=product.get_manufacturer %}{% if manufacturer %}<div class="product-manufacturer">{{ manufacturer.name }}</div>{% endif %}{% endwith %}
                                 <div class="product-header">
                                     <h3 class="product-title"><a class="stretched-link" href="{{ product.get_absolute_url }}">{{ product.get_name }}</a></h3>
                                     {% card_rating product ratings %}
                                 </div>
-                                {% if product.short_description|differs_from:product.get_name %}<div class="product-description">{{ product.short_description|safe }}</div>{% endif %}
                                 {# The price as on a category's card: "from" the lowest variant price, packing and base price. #}
                                 {% category_product_prices_gross product.id %}
                                 <div class="product-price">

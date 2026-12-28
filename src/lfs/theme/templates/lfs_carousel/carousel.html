@@ -6,18 +6,20 @@
     <div class="swiper carousel" data-prev-slide-message="{% translate 'Previous slide' %}" data-next-slide-message="{% translate 'Next slide' %}" data-pagination-bullet-message="{% translate 'Go to slide {{index}}' %}" data-slide-label-message="{% translate '{{index}} of {{slidesLength}}' %}">
         <div class="swiper-wrapper">
             {% for item in items %}
-                <div class="swiper-slide">
+                <div class="swiper-slide"><div class="container slide-inner">
                     {% with size=item.image|image_size %}
                         {% if item.link %}<a href="{{ item.link }}">{% endif %}<img class="slide-image" src="{{ item.image.url }}" {% if size %}width="{{ size.0 }}" height="{{ size.1 }}" {% endif %}alt="{{ item.title|striptags }}">{% if item.link %}</a>{% endif %}
                     {% endwith %}
                     <div class="slide-text">
                         <h2><strong>{{ item.title|safe }}</strong></h2>
                         <div class="slide-body">{{ item.text|safe|tidy_editor_html }}</div>
+                        {# A text with its own link brings its own button. #}
+                        {% if item.link and "<a " not in item.text %}<a class="btn-primary" href="{{ item.link }}">{% translate 'Discover now' %}</a>{% endif %}
                     </div>
-                </div>
+                </div></div>
             {% endfor %}
         </div>
-        {# Arrows and bullets sit below the card, so they never cover the image or the text. #}
+        {# Arrows and bullets sit below the slide, so they never cover the image or the text. #}
         <div class="carousel-controls">
             <div class="swiper-button-prev"></div>
             <div class="swiper-pagination"></div>
