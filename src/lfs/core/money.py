@@ -60,14 +60,14 @@ def calculated_money(value: Decimal | float | int, calculator: object, method: s
 
     A Decimal is returned as it is. A float or int, as calculators written for LFS 1.x return, is rounded to cents
     and a ``DeprecationWarning`` names the calculator; LFS calls this wherever it calls a calculator, so such a
-    calculator keeps working for one release instead of failing with a ``TypeError`` in the checkout.
+    calculator keeps working until LFS 3.0 instead of failing with a ``TypeError`` in the checkout.
     """
     if isinstance(value, Decimal):
         return value
     calculator_class = type(calculator)
     warnings.warn(
         f"{calculator_class.__module__}.{calculator_class.__qualname__}.{method} returned {type(value).__name__}; "
-        "price calculators return Decimal since LFS 2.0, other types will fail in LFS 2.1.",
+        "price calculators return Decimal since LFS 2.0, other types will fail in LFS 3.0.",
         DeprecationWarning,
         stacklevel=3,
     )

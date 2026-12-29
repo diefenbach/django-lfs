@@ -312,8 +312,8 @@ PriceCalculator
     price that the cart charges. Tax rates are ``Decimal`` percentages (``Decimal("19")``). The base class implements
     every getter. An own calculator needs only ``price_includes_tax`` and the getters it changes.
 
-    A calculator written for LFS 1.x that returns floats keeps working in LFS 2.0. LFS converts the float where it
-    calls the getter and rounds it to cents. It emits a ``DeprecationWarning`` that names the calculator. LFS 2.1 will
+    A calculator written for LFS 1.x that returns floats keeps working in LFS 2.x. LFS converts the float where it
+    calls the getter and rounds it to cents. It emits a ``DeprecationWarning`` that names the calculator. LFS 3.0 will
     no longer accept floats.
 
     **Attributes:**
