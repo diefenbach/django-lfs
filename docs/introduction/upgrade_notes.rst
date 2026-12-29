@@ -8,8 +8,8 @@ When upgrading LFS to a newer version, note the following. Each version first li
 shop managers. A paragraph **For themes and add-ons** follows for templates, code,
 settings and tests. The full list of changes is in the :doc:`release_notes`.
 
-Upgrading from 2.0 to the next version
-======================================
+Upgrading from 2.0 to 2.1
+=========================
 
 #. The default theme has new colours, fonts and icons. A shop with its own ``_colors.scss`` has to adapt it, see below.
 #. The header shows a logo instead of the shop's name. Upload it under "Shop / Shop settings", field "Image". Without
@@ -94,8 +94,8 @@ Upgrading from 1.20 to 2.0
   cents. The base class ``lfs.plugins.PriceCalculator`` calculates the net, gross, sale and base prices from
   ``get_price`` by the rounding rule. So ``GrossPriceCalculator`` and ``NetPriceCalculator`` only say whether the
   price includes tax. Product pages and lists show the rounded prices, the same unit price as the cart. An own
-  calculator that returns floats keeps working in 2.0. LFS converts the value where it calls the calculator and emits
-  a ``DeprecationWarning`` that names it. Change it to return ``Decimal`` before 2.1, which will refuse floats. This
+  calculator that returns floats keeps working in 2.x. LFS converts the value where it calls the calculator and emits
+  a ``DeprecationWarning`` that names it. Change it to return ``Decimal`` before 3.0, which will refuse floats. This
   concerns lfs-bulk-prices and shipping calculators written for a shop.
 * **Cart item cache:** the amounts of a cart item are calculated once per request and stored state of the item (its
   amount and modification date). Code that changes a product's price or tax within a request and then asks the same

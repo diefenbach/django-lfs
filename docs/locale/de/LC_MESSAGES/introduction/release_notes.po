@@ -24,8 +24,11 @@ msgstr "Versionshinweise"
 msgid "All changes of every LFS release, newest first. What to do when upgrading is in the :doc:`upgrade_notes`."
 msgstr "Alle Änderungen jeder LFS-Version, die neueste zuerst. Was beim Upgrade zu tun ist, steht in den :doc:`Upgrade-Hinweisen <upgrade_notes>`."
 
-msgid "Unreleased"
-msgstr "Unveröffentlicht"
+msgid "2.1.0 (2026-12-29)"
+msgstr "2.1.0 (2026-12-29)"
+
+msgid "Price calculators that return floats keep working with a ``DeprecationWarning`` until LFS 3.0. The notes of 2.0 announced the end for 2.1."
+msgstr "Preiskalkulatoren, die Floats zurückgeben, funktionieren mit einer ``DeprecationWarning`` bis LFS 3.0 weiter. Die Hinweise zu 2.0 hatten das Ende für 2.1 angekündigt."
 
 msgid "Added"
 msgstr "Hinzugefügt"

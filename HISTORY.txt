@@ -1,8 +1,8 @@
 HISTORY
 =======
 
-Unreleased
-==========
+2.1.0 (2026-12-29)
+==================
 
 Added
 
@@ -27,6 +27,8 @@ Changed
 * A product with variants and the display type "Select" shows the options of each property as buttons instead of a
   select box. Options that lead to a variant which is not deliverable are struck through.
 * The demo products of ``lfs_seed`` have new pictures, with an own drawing for each kind of product.
+* Price calculators that return floats keep working with a ``DeprecationWarning`` until LFS 3.0. The notes of 2.0
+  announced the end for 2.1.
 
 Removed
 
